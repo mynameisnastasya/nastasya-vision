@@ -8,15 +8,64 @@
     const x = cap((n-a)/(b-a));
     return x*x*(3-2*x);
   }
-  const nav = $('.nav'), talk = $('.talk'), skip = $('.in-frame'), jump = $('.jump-contact');
+  const nav = $('.nav'), skip = $('.in-frame'), jump = $('.jump-contact');
   const intro = $('.intro'), portrait = $('.portrait'), canvas = $('#flight');
   const word = $('.word'), extras = $('.extras'), gaze = $('.gaze');
   const work = $('#work'), inner = $('.work-inner'), end = $('#contact'), outro = $('.outro');
   const about = $('#about'), catalogue = $('#works-list');
   const cards = $$('.project'), filters = $$('.filters [data-filter]');
   const cinema = $('#cinema'), video = $('#showreel');
+  if (typeof createLens !== 'function' || typeof createClosing !== 'function') return;
   const lens = createLens(canvas, portrait, invalidate);
   const film = createClosing(end, invalidate);
+  const guide = $('#guide');
+  const rates = $$('.rates-list details');
+  const goals = $$('.goals button');
+  const reasons = {
+    landing: 'На одной странице соберём предложение, примеры и цену. Клиент выберет формат консультации и оставит заявку.',
+    website: 'Разделим услуги и обучение. Человек сможет сравнить варианты, найти нужную программу и записаться.',
+    bot: 'Бот задаст несколько вопросов и предложит подходящий вариант. Вы получите запрос с деталями.',
+    crm: 'Бот уточнит задачу и сохранит ответы вместе с контактами в таблице или CRM. Переносить их из чата вручную не придётся.',
+    app: 'Клиент откроет в Telegram личный кабинет с календарём или своими данными. Для повторного входа достаточно вернуться в чат.'
+  };
+  function suggest(goal) {
+    const {rate,example} = goal.dataset;
+    const offer = document.getElementById('price-' + rate);
+    goals.forEach(b => b.setAttribute('aria-pressed', String(b === goal)));
+    $('.suggestion h3').textContent = offer.querySelector('.rates-ask').dataset.pick;
+    $('.suggestion-title span').textContent = offer.querySelector('.rates-fee').textContent;
+    $('.suggestion p').textContent = reasons[rate];
+    const sample = $('.sample');
+    const card = cards.find(c => c.dataset.id === example);
+    sample.hidden = !card;
+    if (card) {
+      sample.href = card.querySelector('.project-link').href;
+      sample.querySelector('img').src = 'projects/small/' + example + '.webp';
+      sample.querySelector('span').textContent = 'Кейс «' + card.querySelector('h3').textContent + '»';
+    }
+    $('.guide-next .contact').href = '#brief-' + rate;
+    $('.guide-next .text-link').href = '#' + offer.id;
+  }
+  goals.forEach(b => b.onclick = () => suggest(b));
+  if (guide.showModal) {
+    $$('[data-guide]').forEach(opener => {
+      opener.setAttribute('aria-haspopup','dialog');
+      opener.setAttribute('aria-controls','guide');
+      opener.onclick = e => {
+        e.preventDefault();
+        const current = goals.find(b => b.getAttribute('aria-pressed') === 'true');
+        suggest(current);
+        guide.showModal();
+        guide.scrollTop = 0;
+        current.focus({preventScroll:true});
+      };
+    });
+    guide.onclick = e => {
+      if (e.target !== guide) return;
+      const r = guide.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) guide.close();
+    };
+  }
   let height, run, closeStart, closeEnd, head, pageBottom;
   let frame, animation, focusOnArrival, progress = 0, closing = 0, dirty = true;
   let category = 'all', showing, selected, returnTo;
@@ -101,18 +150,6 @@
     nav.classList.toggle('by-desk', y >= closeStart && y < pageBottom - head);
     nav.style.opacity = alpha;
     nav.style.transform = alpha === 1 ? '' : 'translateY(' + ((alpha-1)*12) + 'px)';
-    const direct = y >= closeEnd - 2;
-    if (direct !== talk.hasAttribute('target')) {
-      if (direct) {
-        talk.href = $('.message').href;
-        talk.target = '_blank';
-        talk.rel = 'noopener noreferrer';
-      } else {
-        talk.href = '#contact';
-        talk.removeAttribute('target');
-        talk.removeAttribute('rel');
-      }
-    }
     if (focusOnArrival && !animation) {
       focusOnArrival.focus({preventScroll:true});
       focusOnArrival = null;
@@ -130,12 +167,25 @@
     category = value;
     filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === value)));
     for (const card of cards) card.hidden = value !== 'all' && !card.dataset.group.split(' ').includes(value);
+    const offers = $('.work-offer');
+    const subset = value === 'sites' ? ['landing','website'] : value === 'telegram' ? ['bot','app'] : [];
+    $('.work-summary').hidden = subset.length > 0;
+    offers.hidden = !subset.length;
+    offers.replaceChildren();
+    for (const id of subset) {
+      const service = document.getElementById('price-' + id);
+      const link = document.createElement('a');
+      link.href = '#' + service.id;
+      link.textContent = service.querySelector('.rates-ask').dataset.pick + ' ' + service.querySelector('.rates-fee').textContent;
+      link.onclick = navigate;
+      offers.append(link);
+    }
     $('#count').textContent = 'Показано работ — ' + cards.filter(card => !card.hidden).length;
     measure();
   }
   filters.forEach(btn => btn.addEventListener('click', () => {
     filter(btn.dataset.filter);
-    changeHash('#work');
+    changeHash(category === 'all' ? '#work' : '#' + category);
     if (scrollY > run + inner.offsetTop + $('.work-heading').offsetHeight) move(run);
   }));
 
@@ -164,7 +214,11 @@
   });
 
   // One on-demand player, with the same order and selection as the visible grid.
+  video.addEventListener('error', () => {
+    if (video.hasAttribute('src')) $('.film-error').hidden = false;
+  });
   function play(card) {
+    $('.film-error').hidden = true;
     showing = card;
     const visible = cards.filter(c => !c.hidden);
     $('#film-index').textContent = (visible.indexOf(card)+1) + ' / ' + visible.length;
@@ -173,7 +227,7 @@
     const demo = card.querySelector('.demo');
     $('.player-case').href = card.querySelector('.project-link').href;
     $('.player-demo').href = demo.href;
-    $('.player-demo').textContent = demo.textContent;
+    $('.player-demo span').textContent = demo.textContent;
     video.setAttribute('aria-label', 'Видео проекта «' + title.textContent + '»');
     video.poster = card.querySelector('img').currentSrc || card.querySelector('img').src;
     video.src = 'projects/' + card.dataset.id + '.mp4';
@@ -226,7 +280,17 @@
     card.querySelector('.project-link').onclick = e => remember(e,card);
   });
   $('.player-case').onclick = e => remember(e, showing);
-  $('.text-link').onclick = e => remember(e, cards.find(c => c.dataset.id === 'yulia'));
+  $$('.bio .text-link, .rates-examples a:not(.rates-ask)').forEach(a => {
+    const card = cards.find(c => c.querySelector('.project-link').href === a.href);
+    if (card) a.onclick = e => remember(e,card);
+  });
+  $('.sample').onclick = e => {
+    const card = cards.find(c => c.querySelector('.project-link').href === e.currentTarget.href);
+    if (card && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+      guide.close();
+      remember(e,card);
+    }
+  };
 
   function cancel() {
     cancelAnimationFrame(animation);
@@ -256,7 +320,9 @@
     }
     animation = requestAnimationFrame(tick);
   }
-  function go(hash, initial = false) {
+  function go(hash, initial = false, fly = false) {
+    const price = rates.find(item => '#' + item.id === hash);
+    const service = rates.find(item => '#brief-' + item.id.slice(6) === hash);
     const finale = hash === '#finale' || hash.startsWith('#finale-');
     const card = cards.find(c => hash === '#case-' + c.dataset.id);
     if (card) {
@@ -268,10 +334,13 @@
       // Offset within the grid is independent of the clip and scale of the intro.
       const where = run + card.offsetTop - head - 18;
       move(Math.max(run, where), 0, card);
+    } else if (hash === '#sites' || hash === '#telegram') {
+      filter(hash.slice(1));
+      move(run, 0, work);
     } else if (hash === '#work') {
-      if (initial && history.state?.category) filter(history.state.category);
+      if (initial && ['sites','telegram'].includes(history.state?.category)) filter(history.state.category);
       else if (category !== 'all') filter('all');
-      const duration = initial || scrollY >= run ? 0 : Math.max(280, 3250*(1-progress));
+      const duration = !fly || initial || scrollY >= run ? 0 : Math.max(280, 3250*(1-progress));
       move(run, duration, work);
     } else if (hash === '#contact' || finale) {
       if (reduce.matches || (!finale && (initial || scrollY > closeEnd))) move(closeEnd,0,end);
@@ -281,23 +350,32 @@
         move(closeEnd, Math.max(280, 3100*(1-part)), end);
       }
     } else if (hash === '#about') move(about.offsetTop, 0, about);
-    else if (['#prices','#brief','#ticket'].includes(hash)) {
-      const block = $(hash);
+    else if (price) {
+      rates.forEach(item => item.open = item === price);
+      move(scrollY + price.getBoundingClientRect().top - head - 8, 0, price.querySelector('summary'));
+    } else if (service || hash === '#brief-duo' || ['#prices','#brief','#ticket'].includes(hash)) {
+      const block = service || hash === '#brief-duo' ? $('#brief') : $(hash);
+      if (service || hash === '#brief-duo') {
+        block.dispatchEvent(new CustomEvent('pickservice', {detail:service?.querySelector('.rates-ask').dataset.pick || 'duo'}));
+      }
       move(scrollY + block.getBoundingClientRect().top - head, 0, block);
     }
-    else if (hash === '#top') move(0, initial || scrollY > run+120 ? 0 : 2200, $('.brand'));
+    else if (hash === '#top') move(0, initial || scrollY > run+120 ? 0 : 1300, initial ? null : $('.brand'));
     if (!initial && hash !== '#ticket') changeHash(hash);
   }
   $('.again').onclick = () => go('#finale');
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+  function navigate(e) {
+    const a = e.currentTarget;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target === '_blank') return;
     e.preventDefault();
+    if (guide.open) guide.close();
     if (a === skip) {changeHash('#work');move(run, 0, work);}
     else if (a === jump) {changeHash('#contact');move(closeEnd, 0, end);}
-    else go(a.getAttribute('href'));
-  }));
+    else go(a.getAttribute('href'), false, !!a.closest('.extras'));
+  }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click',navigate));
   addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || catalogue.open || e.target.closest('input,textarea,select')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || catalogue.open || guide.open || e.target.closest('input,textarea,select')) return;
     if (cinema.open) {
       if (e.target !== video && ['ArrowLeft','ArrowRight'].includes(e.key)) {
         e.preventDefault();
@@ -318,6 +396,7 @@
   addEventListener('hashchange',() => go(location.hash,true));
   reduce.addEventListener('change', resize);
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(work);
+  document.documentElement.classList.add('js');
   resize();
   const route = location.hash;
   const finale = route.startsWith('#finale');

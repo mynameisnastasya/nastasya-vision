@@ -144,3 +144,14 @@ html:has(#cinema[open]){overflow:hidden}
   .project h3{margin-top:2.1svh}
   .project p{margin:.55em 0 .58em}
 }
+
+.film-error{padding:.6em 4%;text-align:center;color:#c3da9a}
+.project-link,.demo,.sample,.player-tools a,.signoff .text-link{font-variant-emoji:text}
+@media(max-width:365px){
+ .read,.watch-row{font-size:clamp(.8rem,4vw,.89rem)}
+ .watch-row{gap:9px}
+}
+.player-demo,.player-case{gap:.38em}
+.work-offer:not([hidden]){display:flex;gap:0 1.45em;flex-wrap:wrap;margin-top:.5em}
+.work-offer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
+.work-offer a:hover{color:var(--accent)}

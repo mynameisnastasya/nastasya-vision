@@ -1,4 +1,4 @@
-# Настасья · Веб-дизайнер
+# Настасья · Маркетинг и веб-дизайн
 
 [Открыть портфолио](https://mynameisnastasya.github.io/nastasya-vision/) · [Сразу к работам](https://mynameisnastasya.github.io/nastasya-vision/#work) · [Услуги и цены](https://mynameisnastasya.github.io/nastasya-vision/#prices)
 
@@ -7,6 +7,13 @@
 В ленте 12 работ. У каждого проекта есть разбор, видео и ссылка на сайт или бота. Фильтры показывают сайты и Telegram-проекты, а стрелки и свайп в видеоплеере переключают ролики внутри выбранной категории.
 
 После галереи прокрутка отдаляет камеру от крышки ноутбука. Настасья закрывает его, и появляется кнопка [«Написать в Telegram»](https://t.me/April1Joke). [Смотреть финал](https://mynameisnastasya.github.io/nastasya-vision/#finale) · [Сразу к контактам](https://mynameisnastasya.github.io/nastasya-vision/#contact)
+
+## Прямые ссылки для Reels
+
+- [Сайты](https://mynameisnastasya.github.io/nastasya-vision/#sites) и [Telegram](https://mynameisnastasya.github.io/nastasya-vision/#telegram) открывают галерею с нужным фильтром и ценами.
+- [Заявка](https://mynameisnastasya.github.io/nastasya-vision/#brief) собирается локально. Текст можно изменить, скопировать или открыть в Telegram. Отправку подтверждает сам посетитель в чате.
+- Для конкретной услуги используйте `#price-bot` для цены или `#brief-bot` для заявки. Доступные варианты вместо `bot` — `landing`, `website`, `crm`, `app`.
+- «Подобрать формат» на обложке и в прайсе помогает выбрать услугу по задаче. Цены берутся из раздела услуг.
 
 ## Кейсы
 
