@@ -15,7 +15,18 @@
   const about = $('#about'), catalogue = $('#works-list');
   const cards = $$('.project'), filters = $$('.filters [data-filter]');
   const cinema = $('#cinema'), video = $('#showreel');
+  // A missing canvas should not disable the rest of the portfolio.
   if (typeof createLens !== 'function' || typeof createClosing !== 'function') return;
+  const focusSpot = $('.pupil-target');
+  const featureCaption = $('.work-heading');
+  const archive = $('.archive-head'), toggleLayout = $('.layout-toggle');
+  const flow = $('#flow');
+  const offerTitle = $('.suggestion-title span');
+  const filmMode = $('.switch-film');
+  let galleryOpen = false;
+  const navTargets = [...nav.querySelectorAll('nav a')];
+  const gallery = $('.work-grid');
+  let introDest = null;
   const lens = createLens(canvas, portrait, invalidate);
   const film = createClosing(end, invalidate);
   const guide = $('#guide');
@@ -29,12 +40,14 @@
     app: 'Клиент откроет в Telegram личный кабинет с календарём или своими данными. Для повторного входа достаточно вернуться в чат.'
   };
   function suggest(goal) {
-    const {rate,example} = goal.dataset;
+    const {rate,example,catalog} = goal.dataset;
+    $('.suggestion [data-example-crm]').hidden = rate !== 'crm';
     const offer = document.getElementById('price-' + rate);
     goals.forEach(b => b.setAttribute('aria-pressed', String(b === goal)));
     $('.suggestion h3').textContent = offer.querySelector('.rates-ask').dataset.pick;
-    $('.suggestion-title span').textContent = offer.querySelector('.rates-fee').textContent;
-    $('.suggestion p').textContent = reasons[rate];
+    offerTitle.textContent = catalog ? 'По задаче' : offer.querySelector('.rates-fee').textContent;
+    if (catalog) $('.suggestion h3').textContent = 'Каталог товаров';
+    $('.suggestion p').textContent = catalog ? 'Клиент выберет товары и отправит список в чат. Сайт стоит от 65 000 ₽. Стоимость каталога зависит от фильтров и способа заказа.' : reasons[rate];
     const sample = $('.sample');
     const card = cards.find(c => c.dataset.id === example);
     sample.hidden = !card;
@@ -43,7 +56,7 @@
       sample.querySelector('img').src = 'projects/small/' + example + '.webp';
       sample.querySelector('span').textContent = 'Кейс «' + card.querySelector('h3').textContent + '»';
     }
-    $('.guide-next .contact').href = '#brief-' + rate;
+    $('.guide-next .contact').href = '#brief-' + (catalog ? 'catalog' : rate);
     $('.guide-next .text-link').href = '#' + offer.id;
   }
   goals.forEach(b => b.onclick = () => suggest(b));
@@ -66,7 +79,29 @@
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) guide.close();
     };
   }
-  let height, run, closeStart, closeEnd, head, pageBottom;
+  // Visitors can try one branch of the bot, using example data only.
+  const answers = $$('.answers button');
+  const output = $('.example-result');
+  $$('[data-example-crm]').forEach(opener => opener.onclick = () => {
+    $('.example-wait').hidden = false;
+    output.hidden = true;
+    answers.forEach(b => b.setAttribute('aria-pressed','false'));
+    flow.showModal();
+  });
+  answers.forEach(btn => btn.onclick = () => {
+    answers.forEach(b => b.setAttribute('aria-pressed',String(btn === b)));
+    $('.example-wait').hidden = true;
+    output.hidden = false;
+    output.querySelector('b').textContent = btn.textContent;
+    if (!reduce.matches) output.animate?.([{opacity:0, transform:'translateY(8px)'},{opacity:1,transform:'none'}], {duration:240, easing:'ease-out'});
+  });
+  $('.example-end button').onclick = () => flow.close();
+  flow.addEventListener('click', e => {
+    if(e.target !== flow) return;
+    const r = flow.getBoundingClientRect();
+    if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) flow.close();
+  });
+  let height, run, closeStart, closeEnd, head, pageBottom, priceTop;
   let frame, animation, focusOnArrival, progress = 0, closing = 0, dirty = true;
   let category = 'all', showing, selected, returnTo;
   function invalidate() {
@@ -83,9 +118,18 @@
     height = intro.clientHeight;
     run = work.offsetTop;
     closeStart = outro.offsetTop;
-    closeEnd = closeStart + outro.offsetHeight - end.offsetHeight;
+    closeEnd = document.documentElement.scrollHeight - innerHeight;
     head = nav.offsetHeight;
     pageBottom = about.offsetTop;
+    priceTop = $('#prices').offsetTop + pageBottom;
+    introDest = cards.find(c=>!c.hidden)?.querySelector('.project-art');
+    if (introDest) {
+      // Offset coordinates stay stable while the portal itself is transformed.
+      let x=0,y=0;
+      for(let el=introDest;el && el!==work;el=el.offsetParent){x+=el.offsetLeft;y+=el.offsetTop;}
+      introDest.cx=x+introDest.offsetWidth/2;
+      introDest.cy=y+introDest.offsetHeight/2;
+    }
     end.dataset.start = closeStart;
     end.dataset.end = closeEnd;
     invalidate();
@@ -94,6 +138,9 @@
     const onGrid = Math.abs(scrollY - run) < 2;
     const onEnd = Math.abs(scrollY - closeEnd) < 2;
     measure();
+    const scene = canvas.getBoundingClientRect(), face = portrait.getBoundingClientRect();
+    focusSpot.style.left = (face.left-scene.left+face.width*704.2/1254)+'px';
+    focusSpot.style.top = (face.top-scene.top+face.height*373.5/1254)+'px';
     lens.resize();
     film.resize();
     if (!animation && (onGrid || onEnd)) scrollTo(0, onGrid ? run : closeEnd);
@@ -116,12 +163,24 @@
     work.classList.toggle('entering', !revealed);
     work.inert = !simple && p < .97;
     work.style.visibility = simple || p > .67 ? 'visible' : 'hidden';
-    work.style.opacity = simple ? 1 : ease(.69, .79, p);
+    work.style.opacity = simple ? 1 : ease(.678,.745,p);
     // The first viewport follows the pupil only during the approach.
     // At the exit both transforms are identity and the list scrolls natively.
     work.style.transform = revealed || p < .67 ? '' : 'translateY(' + (scrollY-run) + 'px)';
     work.style.clipPath = simple || p >= .98 ? 'none' : 'circle(' + radius.toFixed(2) + 'px at 50% 50svh)';
-    inner.style.transform = simple || p >= .977 || p < .67 ? '' : 'scale(' + (.23+ease(.676,.977,p)*.77) + ')';
+    // Open on a detail from the first piece, then align it with the gallery.
+    const reveal = simple || p < .67 ? 1 : ease(.75,.98,p);
+    if (introDest && reveal < 1) {
+      const k = 1-reveal;
+      const zoom = 1 + k * (innerWidth > 740 ? 1.07 : .59);
+      const x = (innerWidth/2 - introDest.cx)*k*zoom;
+      const y = (height/2 - introDest.cy)*k*zoom;
+      inner.style.transform = 'translate3d('+x+'px,'+y+'px,0) scale('+zoom+')';
+      featureCaption.style.opacity = ease(.844,.98,p);
+    } else {
+      inner.style.transform = '';
+      featureCaption.style.opacity = '';
+    }
   }
   function paint() {
     frame = 0;
@@ -140,14 +199,22 @@
     progress = p;
     closing = q;
     dirty = false;
-    const dark = y >= run - head/2 && y < closeStart - head/2;
+    const dark = y >= run - head/2 && y < pageBottom - head/2;
+    const section = dark ? '#work' : y >= priceTop - head - 3 && y < closeStart - head ? '#prices' :
+      y >= pageBottom - head && y < priceTop - head ? '#about' : '';
+    for (const a of navTargets) {
+      const active = a.hash === section;
+      if (active && !a.hasAttribute('aria-current')) a.setAttribute('aria-current','location');
+      if (!active && a.hasAttribute('aria-current')) a.removeAttribute('aria-current');
+    }
+    document.documentElement.style.setProperty('--position', cap(y/Math.max(1,closeEnd)));
     const alpha = reduce.matches ? 1 :
       Math.max(1-ease(.015,.12,p),ease(.95,1,p)) *
       Math.max(1-ease(.15,.172,q),ease(.85,.98,q));
     nav.classList.toggle('over', dark);
     nav.classList.toggle('away', alpha < .05);
     nav.classList.toggle('solid', y > run+1);
-    nav.classList.toggle('by-desk', y >= closeStart && y < pageBottom - head);
+    nav.classList.toggle('by-desk', y >= closeStart);
     nav.style.opacity = alpha;
     nav.style.transform = alpha === 1 ? '' : 'translateY(' + ((alpha-1)*12) + 'px)';
     if (focusOnArrival && !animation) {
@@ -163,15 +230,69 @@
     gaze.style.transform = 'translate(' + x*6/scale + 'px,' + y*3/scale + 'px)';
   }, {passive:true});
 
+  // Use the actual pointer for depth. No timers or video downloads on hover.
+  let depthFrame;
+  for (const card of cards) {
+    const art = card.querySelector('.cover');
+    card.addEventListener('pointermove',e=>{
+      if (e.pointerType!=='mouse'||reduce.matches||card.classList.contains('compact')||innerWidth<=740) return;
+      cancelAnimationFrame(depthFrame);
+      depthFrame = requestAnimationFrame(()=>{
+        const box = art.getBoundingClientRect();
+        const x = cap((e.clientX-box.left)/box.width)-.5;
+        const y = cap((e.clientY-box.top)/box.height)-.5;
+        art.style.setProperty('--px',x.toFixed(3));
+        art.style.setProperty('--py',y.toFixed(3));
+      });
+    }, {passive:true});
+    card.addEventListener('pointerleave',()=>{
+      cancelAnimationFrame(depthFrame);
+      art.style.removeProperty('--px');
+      art.style.removeProperty('--py');
+    });
+  }
+  function layoutProjects() {
+    const visible = cards.filter(c => !c.hidden);
+    const split = visible.length > 5;
+    archive.hidden = !split;
+    const lead = visible.length % 2 === 1 || split;
+    // Switching the archive view must not move the first five projects.
+    const boundary = 5;
+    if (split && archive.nextElementSibling !== visible[boundary]) gallery.insertBefore(archive,visible[boundary]);
+    visible.forEach((c,i) => {
+      const wideEnd = split && galleryOpen && visible.length % 2 === 0 && i === visible.length - 1;
+      c.classList.toggle('feature', (lead && i === 0) || wideEnd);
+      const compact = split && !galleryOpen && i >= boundary;
+      c.classList.toggle('compact',compact);
+      const img = c.querySelector('.screen img');
+      const sizes = compact ? '220px' : i===0 && lead ? '(max-width:960px) 90vw, 58vw' : '(max-width:740px) 90vw, 45vw';
+      if(img.sizes!==sizes)img.sizes = sizes;
+    });
+    toggleLayout.setAttribute('aria-pressed',String(galleryOpen));
+    toggleLayout.querySelector('span').textContent = galleryOpen ? 'Списком' : 'Крупные обложки';
+    measure();
+  }
+  toggleLayout.onclick = () => {
+    galleryOpen = !galleryOpen;
+    layoutProjects();
+    changeHash(category === 'all' ? '#work' : '#' + category);
+    const y = archive.getBoundingClientRect().top;
+    if (y < head || y > height*.55) move(scrollY+y-head-12);
+  };
   function filter(value) {
     category = value;
     filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === value)));
     for (const card of cards) card.hidden = value !== 'all' && !card.dataset.group.split(' ').includes(value);
     const offers = $('.work-offer');
-    const subset = value === 'sites' ? ['landing','website'] : value === 'telegram' ? ['bot','app'] : [];
+    const subset = value === 'sites' ? ['landing','website'] : value === 'telegram' ? ['bot','crm','app'] : [];
     $('.work-summary').hidden = subset.length > 0;
     offers.hidden = !subset.length;
     offers.replaceChildren();
+    if (subset.length) {
+      const label = document.createElement('strong');
+      label.textContent = 'Сколько стоит';
+      offers.append(label);
+    }
     for (const id of subset) {
       const service = document.getElementById('price-' + id);
       const link = document.createElement('a');
@@ -181,7 +302,7 @@
       offers.append(link);
     }
     $('#count').textContent = 'Показано работ — ' + cards.filter(card => !card.hidden).length;
-    measure();
+    layoutProjects();
   }
   filters.forEach(btn => btn.addEventListener('click', () => {
     filter(btn.dataset.filter);
@@ -217,7 +338,13 @@
   video.addEventListener('error', () => {
     if (video.hasAttribute('src')) $('.film-error').hidden = false;
   });
-  function play(card) {
+  function play(card,vertical=false) {
+    const hasFilm = card.dataset.id === 'lyub';
+    filmMode.hidden = !hasFilm;
+    const reel = hasFilm && vertical;
+    cinema.classList.toggle('vertical',reel);
+    filmMode.textContent = reel ? 'Обзор сайта · 0:12' : 'Фильм · 0:23';
+    filmMode.setAttribute('aria-label',reel?'Смотреть обзор сайта, 12 секунд':'Смотреть презентацию, 23 секунды');
     $('.film-error').hidden = true;
     showing = card;
     const visible = cards.filter(c => !c.hidden);
@@ -230,13 +357,20 @@
     $('.player-demo span').textContent = demo.textContent;
     video.setAttribute('aria-label', 'Видео проекта «' + title.textContent + '»');
     video.poster = card.querySelector('img').currentSrc || card.querySelector('img').src;
-    video.src = 'projects/' + card.dataset.id + '.mp4';
-    video.play().catch(() => {});
+    video.src = 'projects/' + card.dataset.id + (reel ? '-film' : '') + '.mp4';
+    video.muted = !reel;
+    video.play().catch(() => {
+      if (reel && cinema.open && showing===card && cinema.classList.contains('vertical')) {
+        video.muted=true;
+        video.play().catch(()=>{});
+      }
+    });
   }
   function step(direction) {
     const choices = cards.filter(card => !card.hidden);
     play(choices[(choices.indexOf(showing)+direction+choices.length)%choices.length]);
   }
+  filmMode.onclick = () => play(showing,!cinema.classList.contains('vertical'));
   $('.previous').onclick = () => step(-1);
   $('.following').onclick = () => step(1);
   let swipe;
@@ -267,16 +401,16 @@
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     mark(card);
     changeHash('#case-' + card.dataset.id);
-    try { sessionStorage.setItem('folio-back', JSON.stringify({id:card.dataset.id,category})); } catch {}
+    try { sessionStorage.setItem('folio-back', JSON.stringify({id:card.dataset.id,category,galleryOpen})); } catch {}
     if (cinema.open) cinema.close();
     if (catalogue.open) catalogue.close();
   }
   cards.forEach(card => {
-    card.querySelector('.watch').onclick = e => {
+    card.querySelectorAll('.watch,.presentation').forEach(button => button.onclick = e => {
       returnTo = e.currentTarget;
       cinema.showModal();
-      play(card);
-    };
+      play(card,button.classList.contains('presentation'));
+    });
     card.querySelector('.project-link').onclick = e => remember(e,card);
   });
   $('.player-case').onclick = e => remember(e, showing);
@@ -298,7 +432,7 @@
     focusOnArrival = null;
   }
   function changeHash(hash) {
-    try {history.replaceState({category}, '', hash);} catch {}
+    try {history.replaceState({category,galleryOpen}, '', hash);} catch {}
   }
   function move(to, duration = 0, focus = null) {
     cancel();
@@ -323,12 +457,14 @@
   function go(hash, initial = false, fly = false) {
     const price = rates.find(item => '#' + item.id === hash);
     const service = rates.find(item => '#brief-' + item.id.slice(6) === hash);
+    const customService = ({'#brief-duo':'duo','#brief-catalog':'Каталог'})[hash];
     const finale = hash === '#finale' || hash.startsWith('#finale-');
     const card = cards.find(c => hash === '#case-' + c.dataset.id);
     if (card) {
       let previous;
       try { previous = JSON.parse(sessionStorage.getItem('folio-back')); } catch {}
       const group = history.state?.category || (previous?.id === card.dataset.id && previous.category);
+      galleryOpen = history.state?.galleryOpen ?? (previous?.id===card.dataset.id && !!previous?.galleryOpen);
       filter(card.dataset.group.split(' ').includes(group) ? group : 'all');
       mark(card);
       // Offset within the grid is independent of the clip and scale of the intro.
@@ -340,23 +476,23 @@
     } else if (hash === '#work') {
       if (initial && ['sites','telegram'].includes(history.state?.category)) filter(history.state.category);
       else if (category !== 'all') filter('all');
-      const duration = !fly || initial || scrollY >= run ? 0 : Math.max(280, 3250*(1-progress));
+      const duration = !fly || initial || scrollY >= run ? 0 : Math.max(280, 1780*(1-progress));
       move(run, duration, work);
     } else if (hash === '#contact' || finale) {
       if (reduce.matches || (!finale && (initial || scrollY > closeEnd))) move(closeEnd,0,end);
       else {
         if (finale || scrollY < closeStart) move(closeStart);
         const part = cap((scrollY-closeStart)/Math.max(1,closeEnd-closeStart));
-        move(closeEnd, Math.max(280, 3100*(1-part)), end);
+        move(closeEnd, Math.max(280, 1980*(1-part)), end);
       }
     } else if (hash === '#about') move(about.offsetTop, 0, about);
     else if (price) {
       rates.forEach(item => item.open = item === price);
       move(scrollY + price.getBoundingClientRect().top - head - 8, 0, price.querySelector('summary'));
-    } else if (service || hash === '#brief-duo' || ['#prices','#brief','#ticket'].includes(hash)) {
-      const block = service || hash === '#brief-duo' ? $('#brief') : $(hash);
-      if (service || hash === '#brief-duo') {
-        block.dispatchEvent(new CustomEvent('pickservice', {detail:service?.querySelector('.rates-ask').dataset.pick || 'duo'}));
+    } else if (service || customService || ['#prices','#brief','#ticket'].includes(hash)) {
+      const block = service || customService ? $('#brief') : $(hash);
+      if (service || customService) {
+        block.dispatchEvent(new CustomEvent('pickservice', {detail:service?.querySelector('.rates-ask').dataset.pick || customService}));
       }
       move(scrollY + block.getBoundingClientRect().top - head, 0, block);
     }
@@ -368,6 +504,7 @@
     const a = e.currentTarget;
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target === '_blank') return;
     e.preventDefault();
+    if (flow.open) flow.close();
     if (guide.open) guide.close();
     if (a === skip) {changeHash('#work');move(run, 0, work);}
     else if (a === jump) {changeHash('#contact');move(closeEnd, 0, end);}
@@ -375,7 +512,7 @@
   }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click',navigate));
   addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || catalogue.open || guide.open || e.target.closest('input,textarea,select')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || catalogue.open || guide.open || flow.open || e.target.closest('input,textarea,select')) return;
     if (cinema.open) {
       if (e.target !== video && ['ArrowLeft','ArrowRight'].includes(e.key)) {
         e.preventDefault();
@@ -395,8 +532,14 @@
   addEventListener('resize',resize,{passive:true});
   addEventListener('hashchange',() => go(location.hash,true));
   reduce.addEventListener('change', resize);
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(work);
+  if ('ResizeObserver' in window) {
+    const observe = new ResizeObserver(measure);
+    observe.observe(work);
+    observe.observe(about);
+  }
   document.documentElement.classList.add('js');
+  galleryOpen = !!history.state?.galleryOpen;
+  layoutProjects();
   resize();
   const route = location.hash;
   const finale = route.startsWith('#finale');

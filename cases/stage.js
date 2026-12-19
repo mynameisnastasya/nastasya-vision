@@ -21,19 +21,36 @@
     };
   }
 
-  const film=$('.film'), filmEye=$('.film-eye'), video=$('.film video');
+  const film=$('.film'), filmEye=$('.film-eye');
   const draw=eye(filmEye,$('.film .film-lid'));
   const door=$('.door'), doorBox=$('.door-eye div'), drawDoor=eye(doorBox,$('.door .film-lid'));
   const phones=$('.phones:not(.cabinet)');
-  let lid=reduce.matches||document.documentElement.classList.contains('arrived')?1:0, frame=0;
+  // A brief iris reveal, independent of scroll position. Never mask the film again.
+  let intro=0;
+  function reveal(){
+    if(!intro)return;
+    cancelAnimationFrame(intro);
+    draw(1);
+    intro=0;
+  }
+  if(!reduce.matches&&!scrollY&&!document.documentElement.classList.contains('arrived')){
+    const start=performance.now();
+    function open(now){
+      const t=cap((now-start)/670);
+      if(t>=1)return reveal();
+      draw(soft(cap((t-.26)/.74)),mix(.2,1,soft(cap(t/.42))));
+      intro=requestAnimationFrame(open);
+    }
+    open(start);
+    film.addEventListener('pointerdown',reveal,{once:true});
+    film.addEventListener('focusin',reveal,{once:true});
+  }
+
+  let frame=0;
   function paint(){
     frame=0;
-    const vh=innerHeight, box=film.getBoundingClientRect();
-    const top=box.top+scrollY, rest=Math.max((vh-box.height)/2,0);
-    const p=reduce.matches?1:soft(cap(scrollY/Math.max(200,(top-rest)*.94)));
-    draw(p,lid);film.classList.toggle('open',p>.8);
-    // The cover holds still inside the eye. The film starts as the lid lifts.
-    if(p>.3&&!film.dataset.lifted){film.dataset.lifted='';film.dispatchEvent(new Event('lift'))}
+    const vh=innerHeight;
+    if(scrollY>24)reveal();
     const d=door.getBoundingClientRect();
     if(d.top<vh*1.2)drawDoor(reduce.matches?.03:.04*cap((vh-d.top)/(d.height*.95)),reduce.matches?1:mix(.12,1,soft(cap((vh-d.top-d.height*.25)/(d.height*.6)))));
     if(phones&&!reduce.matches){
@@ -43,23 +60,8 @@
   }
   const queue=()=>{frame||=requestAnimationFrame(paint)};
   addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});
-  reduce.addEventListener('change',()=>{lid=1;queue()});
+  reduce.addEventListener('change',()=>{reveal();queue()});
   paint();
-  if(!lid){
-    let start;
-    requestAnimationFrame(function open(now){
-      start??=now+140;
-      const t=cap((now-start)/1050);lid=1-Math.pow(1-t,3.4);paint();
-      if(t<1)requestAnimationFrame(open);
-    });
-  }
-
-  /* One quiet control instead of the browser's own bar. */
-  const toggle=$('.film-toggle');
-  video.controls=false;toggle.hidden=false;
-  const label=()=>{toggle.classList.toggle('stopped',video.paused);toggle.setAttribute('aria-label',video.paused?'Воспроизвести видео':'Приостановить видео')};
-  video.addEventListener('play',label);video.addEventListener('pause',label);label();
-  toggle.onclick=video.onclick=()=>video.paused?video.play().catch(()=>{}):video.pause();
 
   /* The next cover grows into the next film. */
   const film2next=on=>{filmEye.style.viewTransitionName=on?'none':'';doorBox.style.viewTransitionName=on?'film':''};
