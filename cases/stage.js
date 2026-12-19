@@ -146,7 +146,8 @@
     // A demo must never scroll or replace the page it lives in.
     function tame(){
       const win=frameEl.contentWindow,doc=frameEl.contentDocument;
-      if(!doc)return;
+      if(!doc){frameEl.classList.add('ready');return}
+      if(live.dataset.mode==='external'){frameEl.classList.add('ready');return}
       const glide=el=>win.scrollTo({top:el.getBoundingClientRect().top+win.scrollY-12,behavior:reduce.matches?'auto':'smooth'});
       win.Element.prototype.scrollIntoView=function(){glide(this)};
       doc.addEventListener('click',e=>{

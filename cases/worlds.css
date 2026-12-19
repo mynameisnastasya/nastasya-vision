@@ -2,7 +2,7 @@
    project stylesheets. A world can be set on a whole case or on one link. */
 @font-face{font-family:manrope;src:url(../projects/fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:manrope;src:url(../projects/fonts/manrope-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-.w-liza,.w-astroday,.w-yulia,.w-valeria,.w-lepestok,.w-kadr,.w-05-photo,.w-interior,.w-01-language,.w-04-ceramics,.w-03-bicycle,.w-02-grooming{
+.w-lyub,.w-liza,.w-astroday,.w-yulia,.w-valeria,.w-lepestok,.w-kadr,.w-05-photo,.w-interior,.w-01-language,.w-04-ceramics,.w-03-bicycle,.w-02-grooming{
   --face:cormorant-garamond,Georgia,serif;--weight:500;--style:normal;--case:none;--track:-.065em;--lead:.7;--skew:0deg;--size:13vw;--phone-size:22vw;
   --em-face:cormorant-garamond,Georgia,serif;--em-weight:500;--em-size:1em;--em-case:none;--em:currentColor;--title:var(--fg)
 }
@@ -26,3 +26,5 @@
 .display em{font-family:var(--em-face);font-style:italic;font-weight:var(--em-weight);font-size:var(--em-size);text-transform:var(--em-case);color:var(--em);line-height:.8;letter-spacing:var(--track);white-space:nowrap}
 @media(min-width:801px){.w-04-ceramics .display br,.w-05-photo .display br,.w-kadr .display br{display:none}}
 @media(max-width:800px){.display{font-size:var(--phone-size)}}
+
+.w-lyub{--bg:#f9e8eb;--fg:#481328;--em:#80223b;--weight:500;--lead:.93;--size:14vw;--phone-size:24vw;--track:-.04em}

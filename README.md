@@ -4,7 +4,7 @@
 
 Прокрутка приближает портрет и открывает галерею через зелёную радужку. Нажатие на глаз запускает пролёт автоматически. При системной настройке уменьшения движения сайт пропускает анимацию и оставляет запуск видео посетителю.
 
-В ленте 12 работ. У каждого проекта есть разбор, видео и ссылка на сайт или бота. Фильтры показывают сайты и Telegram-проекты, а стрелки и свайп в видеоплеере переключают ролики внутри выбранной категории.
+В ленте 13 работ. У каждого проекта есть разбор, видео и ссылка на сайт или бота. Фильтры показывают сайты и Telegram-проекты, а стрелки и свайп в видеоплеере переключают ролики внутри выбранной категории.
 
 После галереи прокрутка отдаляет камеру от крышки ноутбука. Настасья закрывает его, и появляется кнопка [«Написать в Telegram»](https://t.me/April1Joke). [Смотреть финал](https://mynameisnastasya.github.io/nastasya-vision/#finale) · [Сразу к контактам](https://mynameisnastasya.github.io/nastasya-vision/#contact)
 
@@ -17,6 +17,7 @@
 
 ## Кейсы
 
+- [L’YUB](https://mynameisnastasya.github.io/nastasya-vision/cases/lyub.html) · [Каталог украшений](https://mynameisnastasya.github.io/lyub-jwlr/) · [Исходники](https://github.com/mynameisnastasya/lyub-jwlr)
 - [Лиза, что делать?](https://mynameisnastasya.github.io/nastasya-vision/cases/liza.html) · [Сайт астролога и академии](https://liz-ty666-academy.floot.app/)
 - [ASTRODAY](https://mynameisnastasya.github.io/nastasya-vision/cases/astroday.html) · [Telegram-бот и мини-приложение](https://t.me/Lizty666bot)
 - [Юля онлайн](https://mynameisnastasya.github.io/nastasya-vision/cases/yulia.html) · [Сайт тренера](https://yulia-training.marsel01042002.chatgpt.site/) · [@YuliaPeachBot](https://t.me/YuliaPeachBot?start=site) · [Попробовать в браузере](https://mynameisnastasya.github.io/nastasya-vision/projects/bots/yulia/) · [Код бота](https://github.com/mynameisnastasya/yulia-training/tree/main/bot)
@@ -38,7 +39,7 @@
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Затем откройте [локальную версию](http://127.0.0.1:8000/). Внешние ссылки ведут на сайты Лизы и Юли, в Telegram и на Kwork. Скачивание кадра, расчёты и сохранение планов работают в браузере.
+Затем откройте [локальную версию](http://127.0.0.1:8000/). Внешние ссылки ведут на сайты L’YUB, Лизы и Юли, в Telegram и на Kwork. Скачивание кадра, расчёты и сохранение планов работают в браузере.
 
 ## Структура
 
