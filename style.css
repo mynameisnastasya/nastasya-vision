@@ -386,7 +386,12 @@ html:has(#works-list[open]){overflow:hidden}
  .js .picker{padding-top:1.65svh}
  .gallery-inner{padding-bottom:2svh}
 }
+/* The cover flies into the case and back. */
+@view-transition{navigation:auto}
+::view-transition-group(film){animation-duration:.7s;animation-timing-function:cubic-bezier(.3,.75,.15,1)}
+.screen{view-transition-name:film}
 @media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   :root{--track:100svh}
 }

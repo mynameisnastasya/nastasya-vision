@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#101013">
   <title>Кадр за кадром — Telegram-бот для съёмки reels · Настасья</title>
   <meta name="description" content="Идею короткого видео бывает трудно превратить в план съёмки. Бот раскладывает историю по секундам и подсказывает, что показать в кадре.">
   <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/cases/kadr.html">
@@ -22,10 +22,15 @@
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="stylesheet" href="../projects/fonts/onest.css">
   <link rel="stylesheet" href="../projects/fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="../projects/fonts/oswald.css">
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="worlds.css">
+  <link rel="stylesheet" href="stage.css">
+  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('arrived')})</script>
   <script defer src="case.js"></script>
+  <script defer src="stage.js"></script>
 </head>
-<body id="top" class="case-kadr" style="--tone:#161827;--accent:#394eb2;--light:#cad2ff">
+<body id="top" class="case case-kadr w-kadr" style="--tone:#161827;--accent:#394eb2;--light:#cad2ff">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <g id="mark" fill="none" stroke="currentColor" stroke-width="3.6">
@@ -39,22 +44,26 @@
   <header>
     <a class="logo" href="../index.html" aria-label="Настасья, к началу портфолио"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>Настасья</span></a>
     <a class="back" href="../index.html#case-kadr"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> К работам</a>
-    <a class="pill" href="../projects/bots/kadr/index.html">Попробовать <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="pill top" href="../projects/bots/kadr/index.html">Попробовать <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </header>
   <main>
+  <div class="opening">
     <div class="hero">
       <div>
         <div class="kicker"><span>05 / 11</span> Telegram-бот для съёмки Reels</div>
-        <h1>Кадр <em>за</em> кадром</h1>
+        <h1 class="display">Кадр <em>за</em> <br>кадром</h1>
       </div>
       <div><p>Идею короткого видео бывает трудно превратить в план съёмки. Бот раскладывает историю по секундам и подсказывает, что показать в кадре.</p><a class="to-chat" href="https://t.me/KadrReelsBot" target="_blank" rel="noopener noreferrer">В Telegram <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </div>
     <figure class="film">
-      <video src="../projects/kadr.mp4" poster="../projects/kadr.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Telegram-бот для съёмки Reels «Кадр за кадром»"></video>
+      <div class="film-eye"><video src="../projects/kadr.mp4" poster="../projects/kadr.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Telegram-бот для съёмки Reels «Кадр за кадром»"></video></div>
+      <svg class="film-lid" aria-hidden="true"><path/></svg>
+      <button class="film-toggle" type="button" aria-label="Приостановить видео" hidden><span></span></button>
     </figure>
+  </div>
     <article class="brief">
       <div class="tag">Задача</div>
-      <div class="prose"><h2>От темы <em>к сценам</em></h2><p>Для ролика про керамику можно снять движение рук, обжиг или уже готовую пиалу. Но что показать в первую секунду, если хочется научить зрителя новому приёму?</p><p>Я собрала библиотеку сценариев. Бот уточняет тему, цель, сюжет и длину видео. Из ответов складывается последовательность сцен с описанием ракурсов и короткими титрами.</p></div>
+      <div class="prose"><h2>От темы <em>к сценам</em></h2><p>Для ролика про керамику можно снять движение рук, обжиг или уже готовую пиалу. Но что показать в первую секунду, если хочется научить зрителя новому приёму?</p><p>Я собрала библиотеку сценариев. Бот уточняет тему, цель, сюжет и длину видео. Из ответов складывается последовательность сцен с описанием ракурсов и короткими титрами.</p></div>
     </article>
     <section class="solution">
       <div class="explain">
@@ -62,7 +71,7 @@
         <h2>Тридцать <em>секунд</em></h2><p>В начале урока по керамике я показываю готовый результат — в пиалу льют чай. Дальше камера переходит к гончарному кругу, и мастер по шагам объясняет технику.</p><p>Для каждой сцены я указала начало и конец, действие и текст на экране. Если титр звучит непривычно, его можно переписать отдельно. Хронометраж останется прежним.</p>
       </div>
       <figure class="sample">
-        <a class="view wide" href="images/kadr.webp" aria-label="Увеличить. Репетиция второй сцены ролика о керамике" ><img src="images/kadr.webp" alt="Репетиция второй сцены ролика о керамике" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+        <a class="view wide" data-rest=".16 .57" href="images/kadr.webp" aria-label="Увеличить. Репетиция второй сцены ролика о керамике" ><img src="images/kadr.webp" alt="Репетиция второй сцены ролика о керамике" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
         <figcaption>Репетиция второй сцены ролика о керамике</figcaption>
       </figure>
     </section>
@@ -75,6 +84,33 @@
       </div>
       <div class="phones"><a class="view phone" href="phone/kadr.webp" aria-label="Увеличить. Выбор темы для ролика" ><img src="phone/kadr.webp" alt="Выбор темы для ролика" loading="lazy" decoding="async"><span aria-hidden="true"></span></a><a class="view phone" href="phone/kadr-alt.webp" aria-label="Увеличить. Таймер и съёмочный лист" ><img src="phone/kadr-alt.webp" alt="Таймер и съёмочный лист" loading="lazy" decoding="async"><span aria-hidden="true"></span></a></div>
     </section>
+    <section class="live" data-src="../projects/bots/kadr/index.html" data-title="Кадр за кадром, рабочая версия">
+      <div class="live-head">
+        <div>
+          <div class="tag">Потрогать</div>
+          <h2>Бот <em>вживую</em></h2>
+          <p>Это рабочая веб-версия бота. Измените ширину экрана, и всё внутри перестроится.</p>
+        </div>
+        <div class="sizes" role="group" aria-label="Ширина экрана"><button type="button">Компьютер</button><button type="button">Планшет</button><button type="button">Телефон</button></div>
+      </div>
+      <div class="rig">
+        <div class="device">
+          <div class="pane" style="background-image:url(../projects/medium/kadr.webp)"></div>
+          <button class="enter" type="button"><span>Попробовать здесь</span></button>
+          <div class="grip" role="slider" tabindex="0" aria-label="Ширина экрана" aria-valuemin="360" aria-valuemax="1280" aria-valuenow="1280"></div>
+        </div>
+      </div>
+      <div class="live-foot"><output aria-live="off">1280 px</output><button class="leave" type="button">Вернуться к кейсу</button><a href="../projects/bots/kadr/index.html">Открыть отдельно</a></div>
+    </section>
+    <section class="trial" style="background-color:#101013;color:#fafafa">
+      <div class="trial-head">
+        <h2>Примерьте <em>на себя</em></h2>
+        <p>Наберите своё имя или название и выберите цвет из палитры проекта.</p>
+      </div>
+      <label class="name"><span class="sr-only">Ваше имя или название</span><input class="display" type="text" value="Кадр за кадром" placeholder="Ваше имя" maxlength="22" autocomplete="off" spellcheck="false" enterkeyhint="done" style="color:inherit"></label>
+      <div class="swatches" role="group" aria-label="Палитра проекта"><button type="button" style="background-color:#101013;color:#fafafa" aria-pressed="true" aria-label="Цвет #101013">#101013</button><button type="button" style="background-color:#5261ff;color:#ffffff" aria-pressed="false" aria-label="Цвет #5261ff">#5261ff</button><button type="button" style="background-color:#a1abff;color:#101013" aria-pressed="false" aria-label="Цвет #a1abff">#a1abff</button><button type="button" style="background-color:#38383f;color:#a1abff" aria-pressed="false" aria-label="Цвет #38383f">#38383f</button><button type="button" style="background-color:#fafafa;color:#101013" aria-pressed="false" aria-label="Цвет #fafafa">#fafafa</button></div>
+      <p class="fonts">Oswald и Onest</p>
+    </section>
     <section class="order">
       <h2>Есть <em>задача?</em></h2>
       <div>
@@ -85,10 +121,12 @@
         </div>
       </div>
     </section>
-    <a class="next" href="05-photo.html">
-      <img src="../projects/medium/05-photo.webp" width="1080" height="608" loading="lazy" alt="">
-      <div><span>Следующий кейс · 06</span><h2>Свет <em>и</em> тень</h2></div>
-      <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <a class="next door w-05-photo" href="05-photo.html">
+      <div class="door-title">
+        <div><span>Следующий кейс · 06</span><h2 class="display">Свет <br><em>и тень</em></h2></div>
+        <svg class="arrow" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor"/></svg>
+      </div>
+      <div class="door-eye"><div><img src="../projects/medium/05-photo.webp" width="1080" height="608" loading="lazy" alt=""></div><svg class="film-lid" aria-hidden="true"><path/></svg></div>
     </a>
   </main>
   <footer>

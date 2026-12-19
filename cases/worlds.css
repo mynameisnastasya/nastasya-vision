@@ -1,0 +1,26 @@
+/* Each project brings its own colour and lettering. The values come from the
+   project stylesheets. A world can be set on a whole case or on one link. */
+@font-face{font-family:manrope;src:url(../projects/fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:manrope;src:url(../projects/fonts/manrope-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+.w-liza,.w-astroday,.w-valeria,.w-lepestok,.w-kadr,.w-05-photo,.w-interior,.w-01-language,.w-04-ceramics,.w-03-bicycle,.w-02-grooming{
+  --face:cormorant-garamond,Georgia,serif;--weight:500;--style:normal;--case:none;--track:-.065em;--lead:.7;--skew:0deg;--size:13vw;--phone-size:22vw;
+  --em-face:cormorant-garamond,Georgia,serif;--em-weight:500;--em-size:1em;--em-case:none;--em:currentColor;--title:var(--fg)
+}
+.w-liza{--bg:#0b080b;--fg:#f4ece5;--em:#f16b86;--face:onest,Arial,sans-serif;--weight:800;--case:uppercase;--em-case:uppercase;--em-size:1.06em;--lead:.98;--size:8.6vw;--phone-size:14.6vw}
+.w-astroday{--bg:#1c080d;--fg:#f6f0e9;--em:#f3a8b8;--size:14.5vw;--phone-size:25vw}
+.w-valeria{--bg:#460d1a;--fg:#fff5ea;--size:15vw;--phone-size:25vw}
+.w-lepestok{--bg:#fff4e8;--fg:#411c16;--face:cormorant-garamond,Georgia,serif;--style:italic;--weight:550;--size:14.5vw;--phone-size:25vw;--title:#b72f1c}
+.w-kadr{--bg:#101013;--fg:#fafafa;--em:#8b96ff;--face:oswald,Impact,sans-serif;--weight:700;--case:uppercase;--track:-.045em;--lead:1.02;--size:8.2vw;--phone-size:20vw;--em-size:1.12em;--em-weight:600}
+.w-05-photo{--bg:#f6f5f1;--fg:#151514;--size:13.4vw;--phone-size:23vw}
+.w-interior{--bg:#281e18;--fg:#f6f3ed;--face:manrope,Arial,sans-serif;--weight:430;--lead:1;--size:13vw;--phone-size:23vw}
+.w-01-language{--bg:#e2ecfc;--fg:#142e5a;--face:playfair-display,Georgia,serif;--style:italic;--weight:820;--lead:1.02;--size:12vw;--phone-size:20vw;--title:#ae301f;--em-face:playfair-display,Georgia,serif;--em-weight:820}
+.w-04-ceramics{--bg:#faf3e6;--fg:#492719;--em:#923f22;--weight:550;--size:12.6vw;--phone-size:22vw}
+.w-03-bicycle{--bg:#090a09;--fg:#f6f6f0;--face:oswald,Impact,sans-serif;--weight:700;--case:uppercase;--track:-.045em;--lead:1.08;--skew:-7deg;--size:17vw;--phone-size:31vw;--title:#ccff22}
+.w-02-grooming{--bg:#ffdc7c;--fg:#2e1959;--face:unbounded,Arial,sans-serif;--weight:780;--lead:1.05;--size:11vw;--phone-size:18.5vw;--title:#46208d}
+.display{
+  font-family:var(--face);font-weight:var(--weight);font-style:var(--style);font-size:var(--size);line-height:var(--lead);
+  letter-spacing:var(--track);text-transform:var(--case);color:var(--title);transform:skewX(var(--skew));transform-origin:0 100%;margin:0
+}
+.display em{font-family:var(--em-face);font-style:italic;font-weight:var(--em-weight);font-size:var(--em-size);text-transform:var(--em-case);color:var(--em);line-height:.8;letter-spacing:var(--track);white-space:nowrap}
+@media(min-width:801px){.w-04-ceramics .display br,.w-05-photo .display br,.w-kadr .display br{display:none}}
+@media(max-width:800px){.display{font-size:var(--phone-size)}}

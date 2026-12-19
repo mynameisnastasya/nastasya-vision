@@ -2,14 +2,17 @@
   'use strict';
   const film=document.querySelector('.film video');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const frame=film.closest('.film');
   let active=false, automatic=!reduce.matches;
+  const lifted=()=>'lifted' in frame.dataset;
+  frame.addEventListener('lift',()=>playback());
   function playback(){
-    if(!active||document.hidden||document.querySelector('dialog[open]')){
+    if(!active||!lifted()||document.hidden||document.querySelector('dialog[open]')){
       film.pause();
     }else if(automatic)film.play().catch(()=>{});
   }
   film.addEventListener('pause',()=>{
-    if(active&&!document.hidden&&!document.querySelector('dialog[open]'))automatic=false;
+    if(active&&lifted()&&!document.hidden&&!document.querySelector('dialog[open]'))automatic=false;
   });
   film.addEventListener('play',()=>{automatic=true});
   const watch=new IntersectionObserver(([entry])=>{

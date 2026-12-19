@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#0b080b">
   <title>Лиза, что делать? — сайт астролога и академии · Настасья</title>
   <meta name="description" content="Разбор для себя, курс по астрологии или прогноз на каждый день. Как собрать всё это на одной странице и помочь человеку выбрать?">
   <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/cases/liza.html">
@@ -23,9 +23,13 @@
   <link rel="stylesheet" href="../projects/fonts/onest.css">
   <link rel="stylesheet" href="../projects/fonts/cormorant-garamond.css">
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="worlds.css">
+  <link rel="stylesheet" href="stage.css">
+  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('arrived')})</script>
   <script defer src="case.js"></script>
+  <script defer src="stage.js"></script>
 </head>
-<body id="top" class="case-liza" style="--tone:#511422;--accent:#891e36;--light:#f2b9c5">
+<body id="top" class="case case-liza w-liza" style="--tone:#511422;--accent:#891e36;--light:#f2b9c5">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <g id="mark" fill="none" stroke="currentColor" stroke-width="3.6">
@@ -39,19 +43,23 @@
   <header>
     <a class="logo" href="../index.html" aria-label="Настасья, к началу портфолио"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>Настасья</span></a>
     <a class="back" href="../index.html#case-liza"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> К работам</a>
-    <a class="pill" href="https://liz-ty666-academy.floot.app/" target="_blank" rel="noopener noreferrer">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="pill top" href="https://liz-ty666-academy.floot.app/" target="_blank" rel="noopener noreferrer">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </header>
   <main>
+  <div class="opening">
     <div class="hero">
       <div>
         <div class="kicker"><span>01 / 11</span> Сайт астролога и академии</div>
-        <h1>Лиза, <em>что делать?</em></h1>
+        <h1 class="display">Лиза, <br><em>что делать?</em></h1>
       </div>
       <div><p>Разбор для себя, курс по астрологии или прогноз на каждый день. Как собрать всё это на одной странице и помочь человеку выбрать?</p></div>
     </div>
     <figure class="film">
-      <video src="../projects/liza.mp4" poster="../projects/liza.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Сайт астролога и академии «Лиза, что делать?»"></video>
+      <div class="film-eye"><video src="../projects/liza.mp4" poster="../projects/liza.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Сайт астролога и академии «Лиза, что делать?»"></video></div>
+      <svg class="film-lid" aria-hidden="true"><path/></svg>
+      <button class="film-toggle" type="button" aria-label="Приостановить видео" hidden><span></span></button>
     </figure>
+  </div>
     <article class="brief">
       <div class="tag">Задача</div>
       <div class="prose"><h2>Три повода <em>прийти</em></h2><p>К Лизе приходят с разными вопросами. Одному человеку нужно разобраться в личной ситуации, другой хочет научиться читать натальную карту. Третий уже знает название услуги и ищет цену.</p><p>Сначала я вынесла на обложку два действия — выбрать разбор или открыть ежедневный прогноз. Для тех, кто уже определился, оставила в шапке короткий путь в прайс. Курсы собрала в отдельный раздел академии.</p></div>
@@ -62,7 +70,7 @@
         <h2>Когда знаешь <em>название</em></h2><p>В большом каталоге легко потерять нужную строку. Я добавила поиск и фильтры по направлениям. Если набрать «Соляр», рядом окажутся два варианта с описаниями и ценами.</p><p>Прямо из карточки можно перейти к заказу или уточнить детали у Лизы. Во втором случае в Telegram уже подставлено название услуги.</p>
       </div>
       <figure class="sample">
-        <a class="view wide" href="images/liza.webp" aria-label="Увеличить. Два результата по запросу «Соляр»" ><img src="images/liza.webp" alt="Два результата по запросу «Соляр»" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+        <a class="view wide" data-rest=".85 .75" href="images/liza.webp" aria-label="Увеличить. Два результата по запросу «Соляр»" ><img src="images/liza.webp" alt="Два результата по запросу «Соляр»" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
         <figcaption>Два результата по запросу «Соляр»</figcaption>
       </figure>
     </section>
@@ -75,6 +83,14 @@
       </div>
       <div class="phones"><a class="view phone" href="phone/liza.webp" aria-label="Увеличить. Обложка сайта Лизы" ><img src="phone/liza.webp" alt="Обложка сайта Лизы" loading="lazy" decoding="async"><span aria-hidden="true"></span></a><a class="view phone" href="phone/liza-alt.webp" aria-label="Увеличить. Раздел обучения с тремя курсами" ><img src="phone/liza-alt.webp" alt="Раздел обучения с тремя курсами" loading="lazy" decoding="async"><span aria-hidden="true"></span></a></div>
     </section>
+    <section class="trial" style="background-color:#0b080b;color:#f4ece5">
+      <div class="trial-head">
+        <h2>Примерьте <em>на себя</em></h2>
+        <p>Наберите своё имя или название и выберите цвет из палитры проекта.</p>
+      </div>
+      <label class="name"><span class="sr-only">Ваше имя или название</span><input class="display" type="text" value="Лиза" placeholder="Ваше имя" maxlength="22" autocomplete="off" spellcheck="false" enterkeyhint="done" style="color:inherit"></label>
+      <div class="swatches" role="group" aria-label="Палитра проекта"><button type="button" style="background-color:#0b080b;color:#f4ece5" aria-pressed="true" aria-label="Цвет #0b080b">#0b080b</button><button type="button" style="background-color:#511422;color:#f4ece5" aria-pressed="false" aria-label="Цвет #511422">#511422</button><button type="button" style="background-color:#ba1f3c;color:#ffffff" aria-pressed="false" aria-label="Цвет #ba1f3c">#ba1f3c</button><button type="button" style="background-color:#f16b86;color:#1a0a0f" aria-pressed="false" aria-label="Цвет #f16b86">#f16b86</button><button type="button" style="background-color:#eee8e1;color:#8c1c34" aria-pressed="false" aria-label="Цвет #eee8e1">#eee8e1</button></div>
+    </section>
     <section class="order">
       <h2>Есть <em>задача?</em></h2>
       <div>
@@ -85,10 +101,12 @@
         </div>
       </div>
     </section>
-    <a class="next" href="astroday.html">
-      <img src="../projects/medium/astroday.webp" width="1080" height="608" loading="lazy" alt="">
-      <div><span>Следующий кейс · 02</span><h2>Astro<em>day</em></h2></div>
-      <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <a class="next door w-astroday" href="astroday.html">
+      <div class="door-title">
+        <div><span>Следующий кейс · 02</span><h2 class="display">Astro<em>day</em></h2></div>
+        <svg class="arrow" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor"/></svg>
+      </div>
+      <div class="door-eye"><div><img src="../projects/medium/astroday.webp" width="1080" height="608" loading="lazy" alt=""></div><svg class="film-lid" aria-hidden="true"><path/></svg></div>
     </a>
   </main>
   <footer>

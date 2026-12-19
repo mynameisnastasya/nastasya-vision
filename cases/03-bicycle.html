@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#090a09">
   <title>Спица — веломастерская · Настасья</title>
   <meta name="description" content="Когда скрипят тормоза, не обязательно знать название каждой детали. Достаточно отметить, что происходит в дороге, и показать список в мастерской.">
   <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/cases/03-bicycle.html">
@@ -22,10 +22,16 @@
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="stylesheet" href="../projects/fonts/onest.css">
   <link rel="stylesheet" href="../projects/fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="../projects/fonts/oswald.css">
+  <link rel="stylesheet" href="../projects/fonts/unbounded.css">
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="worlds.css">
+  <link rel="stylesheet" href="stage.css">
+  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('arrived')})</script>
   <script defer src="case.js"></script>
+  <script defer src="stage.js"></script>
 </head>
-<body id="top" class="case-03-bicycle" style="--tone:#141614;--accent:#384612;--light:#d2fc38">
+<body id="top" class="case case-03-bicycle w-03-bicycle" style="--tone:#141614;--accent:#384612;--light:#d2fc38">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <g id="mark" fill="none" stroke="currentColor" stroke-width="3.6">
@@ -39,41 +45,72 @@
   <header>
     <a class="logo" href="../index.html" aria-label="Настасья, к началу портфолио"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>Настасья</span></a>
     <a class="back" href="../index.html#case-03-bicycle"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> К работам</a>
-    <a class="pill" href="../projects/web/03-bicycle.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="pill top" href="../projects/web/03-bicycle.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </header>
   <main>
+  <div class="opening">
     <div class="hero">
       <div>
         <div class="kicker"><span>10 / 11</span> Веломастерская</div>
-        <h1>Спица</h1>
+        <h1 class="display">Спица</h1>
       </div>
       <div><p>Когда скрипят тормоза, не обязательно знать название каждой детали. Достаточно отметить, что происходит в дороге, и показать список в мастерской.</p></div>
     </div>
     <figure class="film">
-      <video src="../projects/03-bicycle.mp4" poster="../projects/03-bicycle.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Веломастерская «Спица»"></video>
+      <div class="film-eye"><video src="../projects/03-bicycle.mp4" poster="../projects/03-bicycle.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Веломастерская «Спица»"></video></div>
+      <svg class="film-lid" aria-hidden="true"><path/></svg>
+      <button class="film-toggle" type="button" aria-label="Приостановить видео" hidden><span></span></button>
     </figure>
+  </div>
     <article class="brief">
       <div class="tag">Задача</div>
-      <div class="prose"><h2>Разговор <em>с механиком</em></h2><p>«Колесо виляет», «проскакивает цепь» — так проще начать разговор о ремонте. Я взяла за основу пять признаков, которые велосипедист может заметить сам.</p><p>Сделала их короткими пунктами с множественным выбором. На одной поездке могут проявиться сразу несколько проблем, и для каждой важно сохранить своё описание.</p></div>
+      <div class="prose"><h2>Разговор <em>с механиком</em></h2><p>«Колесо виляет», «проскакивает цепь» — так проще начать разговор о ремонте. Я взяла за основу пять признаков, которые велосипедист может заметить сам.</p><p>Сделала их короткими пунктами с множественным выбором. На одной поездке могут проявиться сразу несколько проблем, и для каждой важно сохранить своё описание.</p></div>
     </article>
     <section class="solution">
       <div class="explain">
         <div class="tag">Решение</div>
-        <h2>Показать <em>на схеме</em></h2><p>Список и рисунок работают в паре. Если отметить цепь и колесо, на велосипеде подсветятся соответствующие узлы. Повторное нажатие убирает отметку.</p><p>Лаймовый цвет с крупного снимка рамы перешёл на схему и кнопки. Чтобы всё было понятно и без цвета, добавила галочки и текстовые названия узлов.</p>
+        <h2>Показать <em>на схеме</em></h2><p>Список и рисунок работают в паре. Если отметить цепь и колесо, на велосипеде подсветятся соответствующие узлы. Повторное нажатие убирает отметку.</p><p>Лаймовый цвет с крупного снимка рамы перешёл на схему и кнопки. Чтобы всё было понятно и без цвета, добавила галочки и текстовые названия узлов.</p>
       </div>
       <figure class="sample">
-        <a class="view wide" href="images/03-bicycle.webp" aria-label="Увеличить. Три признака и подсветка на схеме велосипеда" ><img src="images/03-bicycle.webp" alt="Три признака и подсветка на схеме велосипеда" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+        <a class="view wide" data-rest=".69 .63" href="images/03-bicycle.webp" aria-label="Увеличить. Три признака и подсветка на схеме велосипеда" ><img src="images/03-bicycle.webp" alt="Три признака и подсветка на схеме велосипеда" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
         <figcaption>Три признака и подсветка на схеме велосипеда</figcaption>
       </figure>
     </section>
     <section class="mobile">
       <div class="explain">
         <div class="tag">Мобильная версия</div>
-        <h2>Список <em>на вынос</em></h2><p>После выбора сайт собирает план осмотра. В нём рядом с каждым наблюдением написано, что стоит проверить в мастерской. Причину поломки определит механик.</p><p>На телефоне схема появляется сразу под списком. Подготовленный текст можно сохранить файлом и открыть в мастерской даже без связи.</p>
+        <h2>Список <em>на вынос</em></h2><p>После выбора сайт собирает план осмотра. В нём рядом с каждым наблюдением написано, что стоит проверить в мастерской. Причину поломки определит механик.</p><p>На телефоне схема появляется сразу под списком. Подготовленный текст можно сохранить файлом и открыть в мастерской даже без связи.</p>
 
         <a class="pill" href="../projects/web/03-bicycle.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
       <div class="phones"><a class="view phone" href="phone/03-bicycle.webp" aria-label="Увеличить. Первый экран веломастерской" ><img src="phone/03-bicycle.webp" alt="Первый экран веломастерской" loading="lazy" decoding="async"><span aria-hidden="true"></span></a><a class="view phone" href="phone/03-bicycle-alt.webp" aria-label="Увеличить. Список признаков и схема" ><img src="phone/03-bicycle-alt.webp" alt="Список признаков и схема" loading="lazy" decoding="async"><span aria-hidden="true"></span></a></div>
+    </section>
+    <section class="live" data-src="../projects/web/03-bicycle.html" data-title="Спица, рабочая версия">
+      <div class="live-head">
+        <div>
+          <div class="tag">Потрогать</div>
+          <h2>Сайт <em>вживую</em></h2>
+          <p>Это сам сайт, а не снимок. Измените ширину экрана, и всё внутри перестроится.</p>
+        </div>
+        <div class="sizes" role="group" aria-label="Ширина экрана"><button type="button">Компьютер</button><button type="button">Планшет</button><button type="button">Телефон</button></div>
+      </div>
+      <div class="rig">
+        <div class="device">
+          <div class="pane" style="background-image:url(../projects/medium/03-bicycle.webp)"></div>
+          <button class="enter" type="button"><span>Попробовать здесь</span></button>
+          <div class="grip" role="slider" tabindex="0" aria-label="Ширина экрана" aria-valuemin="360" aria-valuemax="1280" aria-valuenow="1280"></div>
+        </div>
+      </div>
+      <div class="live-foot"><output aria-live="off">1280 px</output><button class="leave" type="button">Вернуться к кейсу</button><a href="../projects/web/03-bicycle.html">Открыть отдельно</a></div>
+    </section>
+    <section class="trial" style="background-color:#090a09;color:#ccff22">
+      <div class="trial-head">
+        <h2>Примерьте <em>на себя</em></h2>
+        <p>Наберите своё имя или название и выберите цвет из палитры проекта.</p>
+      </div>
+      <label class="name"><span class="sr-only">Ваше имя или название</span><input class="display" type="text" value="Спица" placeholder="Ваше имя" maxlength="22" autocomplete="off" spellcheck="false" enterkeyhint="done" style="color:inherit"></label>
+      <div class="swatches" role="group" aria-label="Палитра проекта"><button type="button" style="background-color:#090a09;color:#ccff22" aria-pressed="true" aria-label="Цвет #090a09">#090a09</button><button type="button" style="background-color:#ccff22;color:#090a09" aria-pressed="false" aria-label="Цвет #ccff22">#ccff22</button><button type="button" style="background-color:#393a38;color:#f6f6f0" aria-pressed="false" aria-label="Цвет #393a38">#393a38</button><button type="button" style="background-color:#c7c7c7;color:#090a09" aria-pressed="false" aria-label="Цвет #c7c7c7">#c7c7c7</button><button type="button" style="background-color:#f6f6f0;color:#090a09" aria-pressed="false" aria-label="Цвет #f6f6f0">#f6f6f0</button></div>
+      <p class="fonts">Oswald, Unbounded и Manrope</p>
     </section>
     <section class="order">
       <h2>Есть <em>задача?</em></h2>
@@ -85,10 +122,12 @@
         </div>
       </div>
     </section>
-    <a class="next" href="02-grooming.html">
-      <img src="../projects/medium/02-grooming.webp" width="1080" height="608" loading="lazy" alt="">
-      <div><span>Следующий кейс · 11</span><h2>Лапки</h2></div>
-      <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <a class="next door w-02-grooming" href="02-grooming.html">
+      <div class="door-title">
+        <div><span>Следующий кейс · 11</span><h2 class="display">Лапки</h2></div>
+        <svg class="arrow" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor"/></svg>
+      </div>
+      <div class="door-eye"><div><img src="../projects/medium/02-grooming.webp" width="1080" height="608" loading="lazy" alt=""></div><svg class="film-lid" aria-hidden="true"><path/></svg></div>
     </a>
   </main>
   <footer>

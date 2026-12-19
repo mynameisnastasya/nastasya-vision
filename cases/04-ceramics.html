@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#faf3e6">
   <title>Тёплая глина — гончарная мастерская · Настасья</title>
   <meta name="description" content="Как будет выглядеть пиала в шалфейной глазури и сколько стоит занятие для троих? На сайте можно собрать свой вариант мастер-класса.">
   <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/cases/04-ceramics.html">
@@ -22,10 +22,15 @@
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="stylesheet" href="../projects/fonts/onest.css">
   <link rel="stylesheet" href="../projects/fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="../projects/fonts/oswald.css">
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="worlds.css">
+  <link rel="stylesheet" href="stage.css">
+  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('arrived')})</script>
   <script defer src="case.js"></script>
+  <script defer src="stage.js"></script>
 </head>
-<body id="top" class="case-04-ceramics" style="--tone:#883c25;--accent:#8b5530;--light:#e8d5b5">
+<body id="top" class="case case-04-ceramics w-04-ceramics" style="--tone:#883c25;--accent:#8b5530;--light:#e8d5b5">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <g id="mark" fill="none" stroke="currentColor" stroke-width="3.6">
@@ -39,22 +44,26 @@
   <header>
     <a class="logo" href="../index.html" aria-label="Настасья, к началу портфолио"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>Настасья</span></a>
     <a class="back" href="../index.html#case-04-ceramics"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> К работам</a>
-    <a class="pill" href="../projects/web/04-ceramics.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="pill top" href="../projects/web/04-ceramics.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </header>
   <main>
+  <div class="opening">
     <div class="hero">
       <div>
         <div class="kicker"><span>09 / 11</span> Гончарная мастерская</div>
-        <h1>Тёплая <em>глина</em></h1>
+        <h1 class="display">Тёплая <br><em>глина</em></h1>
       </div>
       <div><p>Как будет выглядеть пиала в шалфейной глазури и сколько стоит занятие для троих? На сайте можно собрать свой вариант мастер-класса.</p></div>
     </div>
     <figure class="film">
-      <video src="../projects/04-ceramics.mp4" poster="../projects/04-ceramics.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Гончарная мастерская «Тёплая глина»"></video>
+      <div class="film-eye"><video src="../projects/04-ceramics.mp4" poster="../projects/04-ceramics.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Гончарная мастерская «Тёплая глина»"></video></div>
+      <svg class="film-lid" aria-hidden="true"><path/></svg>
+      <button class="film-toggle" type="button" aria-label="Приостановить видео" hidden><span></span></button>
     </figure>
+  </div>
     <article class="brief">
       <div class="tag">Задача</div>
-      <div class="prose"><h2>Начать <em>с предмета</em></h2><p>Новичку проще выбрать чашку для утреннего кофе, чем технику работы с глиной. Поэтому я поставила в начало три предмета, которые можно сделать своими руками.</p><p>За каждой фотографией — свой способ лепки и время занятия. Чашку собирают из пласта, пиалу вытягивают на круге, а на блюде оставляют отпечатки листьев.</p></div>
+      <div class="prose"><h2>Начать <em>с предмета</em></h2><p>Новичку проще выбрать чашку для утреннего кофе, чем технику работы с глиной. Поэтому я поставила в начало три предмета, которые можно сделать своими руками.</p><p>За каждой фотографией — свой способ лепки и время занятия. Чашку собирают из пласта, пиалу вытягивают на круге, а на блюде оставляют отпечатки листьев.</p></div>
     </article>
     <section class="solution">
       <div class="explain">
@@ -62,18 +71,45 @@
         <h2>Примерка <em>цвета</em></h2><p>Нарисовала для каждого предмета силуэт и добавила четыре образца глазури. Оттенок меняется на самом изделии. Рядом с палитрой остаётся название цвета.</p><p>В этой же панели можно выбрать от одного до шести гостей. Стоимость пересчитывается сразу. Например, три места на занятии с пиалой стоят 9 600 ₽.</p>
       </div>
       <figure class="sample">
-        <a class="view wide" href="images/04-ceramics.webp" aria-label="Увеличить. Пиала в глазури «Шалфей», расчёт на троих" ><img src="images/04-ceramics.webp" alt="Пиала в глазури «Шалфей», расчёт на троих" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+        <a class="view wide" data-rest=".24 .71" href="images/04-ceramics.webp" aria-label="Увеличить. Пиала в глазури «Шалфей», расчёт на троих" ><img src="images/04-ceramics.webp" alt="Пиала в глазури «Шалфей», расчёт на троих" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
         <figcaption>Пиала в глазури «Шалфей», расчёт на троих</figcaption>
       </figure>
     </section>
     <section class="mobile">
       <div class="explain">
         <div class="tag">Мобильная версия</div>
-        <h2>Билет <em>для компании</em></h2><p>Взяла за основу оттенки тёплой бумаги и обожжённой глины. Для билета выбрала тонкую рамку и поместила рисунок предмета в центр, как на старой открытке.</p><p>В билет попадают выбранный предмет, глазурь, время, число гостей и общая сумма. Его можно сохранить картинкой и отправить друзьям для обсуждения. Бронирование остаётся отдельным шагом.</p>
+        <h2>Билет <em>для компании</em></h2><p>Взяла за основу оттенки тёплой бумаги и обожжённой глины. Для билета выбрала тонкую рамку и поместила рисунок предмета в центр, как на старой открытке.</p><p>В билет попадают выбранный предмет, глазурь, время, число гостей и общая сумма. Его можно сохранить картинкой и отправить друзьям для обсуждения. Бронирование остаётся отдельным шагом.</p>
 
         <a class="pill" href="../projects/web/04-ceramics.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
       <div class="phones"><a class="view phone" href="phone/04-ceramics.webp" aria-label="Увеличить. Обложка мастерской с печатью" ><img src="phone/04-ceramics.webp" alt="Обложка мастерской с печатью" loading="lazy" decoding="async"><span aria-hidden="true"></span></a><a class="view phone" href="phone/04-ceramics-alt.webp" aria-label="Увеличить. План занятия для трёх гостей" ><img src="phone/04-ceramics-alt.webp" alt="План занятия для трёх гостей" loading="lazy" decoding="async"><span aria-hidden="true"></span></a></div>
+    </section>
+    <section class="live" data-src="../projects/web/04-ceramics.html" data-title="Тёплая глина, рабочая версия">
+      <div class="live-head">
+        <div>
+          <div class="tag">Потрогать</div>
+          <h2>Сайт <em>вживую</em></h2>
+          <p>Это сам сайт, а не снимок. Измените ширину экрана, и всё внутри перестроится.</p>
+        </div>
+        <div class="sizes" role="group" aria-label="Ширина экрана"><button type="button">Компьютер</button><button type="button">Планшет</button><button type="button">Телефон</button></div>
+      </div>
+      <div class="rig">
+        <div class="device">
+          <div class="pane" style="background-image:url(../projects/medium/04-ceramics.webp)"></div>
+          <button class="enter" type="button"><span>Попробовать здесь</span></button>
+          <div class="grip" role="slider" tabindex="0" aria-label="Ширина экрана" aria-valuemin="360" aria-valuemax="1280" aria-valuenow="1280"></div>
+        </div>
+      </div>
+      <div class="live-foot"><output aria-live="off">1280 px</output><button class="leave" type="button">Вернуться к кейсу</button><a href="../projects/web/04-ceramics.html">Открыть отдельно</a></div>
+    </section>
+    <section class="trial" style="background-color:#faf3e6;color:#923f22">
+      <div class="trial-head">
+        <h2>Примерьте <em>на себя</em></h2>
+        <p>Наберите своё имя или название и выберите цвет из палитры проекта.</p>
+      </div>
+      <label class="name"><span class="sr-only">Ваше имя или название</span><input class="display" type="text" value="Тёплая глина" placeholder="Ваше имя" maxlength="22" autocomplete="off" spellcheck="false" enterkeyhint="done" style="color:inherit"></label>
+      <div class="swatches" role="group" aria-label="Палитра проекта"><button type="button" style="background-color:#faf3e6;color:#923f22" aria-pressed="true" aria-label="Цвет #faf3e6">#faf3e6</button><button type="button" style="background-color:#923f22;color:#faf3e6" aria-pressed="false" aria-label="Цвет #923f22">#923f22</button><button type="button" style="background-color:#512819;color:#ffc598" aria-pressed="false" aria-label="Цвет #512819">#512819</button><button type="button" style="background-color:#ffc598;color:#492719" aria-pressed="false" aria-label="Цвет #ffc598">#ffc598</button><button type="button" style="background-color:#efe0cb;color:#492719" aria-pressed="false" aria-label="Цвет #efe0cb">#efe0cb</button></div>
+      <p class="fonts">Cormorant Garamond и Manrope</p>
     </section>
     <section class="order">
       <h2>Есть <em>задача?</em></h2>
@@ -85,10 +121,12 @@
         </div>
       </div>
     </section>
-    <a class="next" href="03-bicycle.html">
-      <img src="../projects/medium/03-bicycle.webp" width="1080" height="608" loading="lazy" alt="">
-      <div><span>Следующий кейс · 10</span><h2>Спица</h2></div>
-      <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <a class="next door w-03-bicycle" href="03-bicycle.html">
+      <div class="door-title">
+        <div><span>Следующий кейс · 10</span><h2 class="display">Спица</h2></div>
+        <svg class="arrow" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor"/></svg>
+      </div>
+      <div class="door-eye"><div><img src="../projects/medium/03-bicycle.webp" width="1080" height="608" loading="lazy" alt=""></div><svg class="film-lid" aria-hidden="true"><path/></svg></div>
     </a>
   </main>
   <footer>

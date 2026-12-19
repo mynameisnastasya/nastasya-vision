@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#fff4e8">
   <title>Лепесток — Telegram-бот для подбора букета · Настасья</title>
   <meta name="description" content="Букет для мамы, подруги или самой себя. Бот помогает выразить настроение через цветы и передать флористу понятное описание.">
   <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/cases/lepestok.html">
@@ -22,10 +22,15 @@
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="stylesheet" href="../projects/fonts/onest.css">
   <link rel="stylesheet" href="../projects/fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="../projects/fonts/oswald.css">
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="worlds.css">
+  <link rel="stylesheet" href="stage.css">
+  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('arrived')})</script>
   <script defer src="case.js"></script>
+  <script defer src="stage.js"></script>
 </head>
-<body id="top" class="case-lepestok" style="--tone:#542343;--accent:#843b6e;--light:#fddae7">
+<body id="top" class="case case-lepestok w-lepestok" style="--tone:#542343;--accent:#843b6e;--light:#fddae7">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <g id="mark" fill="none" stroke="currentColor" stroke-width="3.6">
@@ -39,19 +44,23 @@
   <header>
     <a class="logo" href="../index.html" aria-label="Настасья, к началу портфолио"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>Настасья</span></a>
     <a class="back" href="../index.html#case-lepestok"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> К работам</a>
-    <a class="pill" href="../projects/bots/lepestok/index.html">Попробовать <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="pill top" href="../projects/bots/lepestok/index.html">Попробовать <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </header>
   <main>
+  <div class="opening">
     <div class="hero">
       <div>
         <div class="kicker"><span>04 / 11</span> Telegram-бот для подбора букета</div>
-        <h1>Лепесток</h1>
+        <h1 class="display">Лепесток</h1>
       </div>
       <div><p>Букет для мамы, подруги или самой себя. Бот помогает выразить настроение через цветы и передать флористу понятное описание.</p><a class="to-chat" href="https://t.me/LepestokSelectBot" target="_blank" rel="noopener noreferrer">В Telegram <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </div>
     <figure class="film">
-      <video src="../projects/lepestok.mp4" poster="../projects/lepestok.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Telegram-бот для подбора букета «Лепесток»"></video>
+      <div class="film-eye"><video src="../projects/lepestok.mp4" poster="../projects/lepestok.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Telegram-бот для подбора букета «Лепесток»"></video></div>
+      <svg class="film-lid" aria-hidden="true"><path/></svg>
+      <button class="film-toggle" type="button" aria-label="Приостановить видео" hidden><span></span></button>
     </figure>
+  </div>
     <article class="brief">
       <div class="tag">Задача</div>
       <div class="prose"><h2>Какого цвета <em>спасибо?</em></h2><p>У человека может быть точная сумма и очень ясное чувство, но ни одного названия цветка в голове. Мне хотелось, чтобы с этого уже можно было начать.</p><p>Я выстроила разговор из пяти шагов. Сначала бот спрашивает, для кого букет и по какому поводу. Дальше предлагает выбрать оттенки, указать бюджет и придумать несколько слов для открытки.</p></div>
@@ -59,10 +68,10 @@
     <section class="solution">
       <div class="explain">
         <div class="tag">Решение</div>
-        <h2>Сумерки <em>в саду</em></h2><p>Для трёх палитр я подготовила фотографии букетов. При выборе оттенка меняются цвет страницы и композиция. Так легче решить, какие цветы подойдут.</p><p>В этом примере хочется поблагодарить маму. Для сиреневого букета до 5 000 ₽ бот предлагает сочетание дельфиниумов и роз. Итоговую стоимость и доступность цветов нужно уточнить у флориста.</p>
+        <h2>Сумерки <em>в саду</em></h2><p>Для трёх палитр я подготовила фотографии букетов. При выборе оттенка меняются цвет страницы и композиция. Так легче решить, какие цветы подойдут.</p><p>В этом примере хочется поблагодарить маму. Для сиреневого букета до 5 000 ₽ бот предлагает сочетание дельфиниумов и роз. Итоговую стоимость и доступность цветов нужно уточнить у флориста.</p>
       </div>
       <figure class="sample">
-        <a class="view wide" href="images/lepestok.webp" aria-label="Увеличить. Подбор букета и подпись для мамы" ><img src="images/lepestok.webp" alt="Подбор букета и подпись для мамы" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+        <a class="view wide" data-rest=".66 .22" href="images/lepestok.webp" aria-label="Увеличить. Подбор букета и подпись для мамы" ><img src="images/lepestok.webp" alt="Подбор букета и подпись для мамы" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
         <figcaption>Подбор букета и подпись для мамы</figcaption>
       </figure>
     </section>
@@ -75,6 +84,33 @@
       </div>
       <div class="phones"><a class="view phone" href="phone/lepestok.webp" aria-label="Увеличить. Первый вопрос бота" ><img src="phone/lepestok.webp" alt="Первый вопрос бота" loading="lazy" decoding="async"><span aria-hidden="true"></span></a><a class="view phone" href="phone/lepestok-alt.webp" aria-label="Увеличить. Готовый букет и текст открытки" ><img src="phone/lepestok-alt.webp" alt="Готовый букет и текст открытки" loading="lazy" decoding="async"><span aria-hidden="true"></span></a></div>
     </section>
+    <section class="live" data-src="../projects/bots/lepestok/index.html" data-title="Лепесток, рабочая версия">
+      <div class="live-head">
+        <div>
+          <div class="tag">Потрогать</div>
+          <h2>Бот <em>вживую</em></h2>
+          <p>Это рабочая веб-версия бота. Измените ширину экрана, и всё внутри перестроится.</p>
+        </div>
+        <div class="sizes" role="group" aria-label="Ширина экрана"><button type="button">Компьютер</button><button type="button">Планшет</button><button type="button">Телефон</button></div>
+      </div>
+      <div class="rig">
+        <div class="device">
+          <div class="pane" style="background-image:url(../projects/medium/lepestok.webp)"></div>
+          <button class="enter" type="button"><span>Попробовать здесь</span></button>
+          <div class="grip" role="slider" tabindex="0" aria-label="Ширина экрана" aria-valuemin="360" aria-valuemax="1280" aria-valuenow="1280"></div>
+        </div>
+      </div>
+      <div class="live-foot"><output aria-live="off">1280 px</output><button class="leave" type="button">Вернуться к кейсу</button><a href="../projects/bots/lepestok/index.html">Открыть отдельно</a></div>
+    </section>
+    <section class="trial" style="background-color:#fff4e8;color:#b72f1c">
+      <div class="trial-head">
+        <h2>Примерьте <em>на себя</em></h2>
+        <p>Наберите своё имя или название и выберите цвет из палитры проекта.</p>
+      </div>
+      <label class="name"><span class="sr-only">Ваше имя или название</span><input class="display" type="text" value="Лепесток" placeholder="Ваше имя" maxlength="22" autocomplete="off" spellcheck="false" enterkeyhint="done" style="color:inherit"></label>
+      <div class="swatches" role="group" aria-label="Палитра проекта"><button type="button" style="background-color:#fff4e8;color:#b72f1c" aria-pressed="true" aria-label="Цвет #fff4e8">#fff4e8</button><button type="button" style="background-color:#b72f1c;color:#fff4e8" aria-pressed="false" aria-label="Цвет #b72f1c">#b72f1c</button><button type="button" style="background-color:#f9f2f8;color:#773b77" aria-pressed="false" aria-label="Цвет #f9f2f8">#f9f2f8</button><button type="button" style="background-color:#773b77;color:#f9f2f8" aria-pressed="false" aria-label="Цвет #773b77">#773b77</button><button type="button" style="background-color:#411c16;color:#f8dfd9" aria-pressed="false" aria-label="Цвет #411c16">#411c16</button></div>
+      <p class="fonts">Cormorant Garamond и Onest</p>
+    </section>
     <section class="order">
       <h2>Есть <em>задача?</em></h2>
       <div>
@@ -85,10 +121,12 @@
         </div>
       </div>
     </section>
-    <a class="next" href="kadr.html">
-      <img src="../projects/medium/kadr.webp" width="1080" height="608" loading="lazy" alt="">
-      <div><span>Следующий кейс · 05</span><h2>Кадр <em>за</em> кадром</h2></div>
-      <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <a class="next door w-kadr" href="kadr.html">
+      <div class="door-title">
+        <div><span>Следующий кейс · 05</span><h2 class="display">Кадр <em>за</em> <br>кадром</h2></div>
+        <svg class="arrow" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor"/></svg>
+      </div>
+      <div class="door-eye"><div><img src="../projects/medium/kadr.webp" width="1080" height="608" loading="lazy" alt=""></div><svg class="film-lid" aria-hidden="true"><path/></svg></div>
     </a>
   </main>
   <footer>

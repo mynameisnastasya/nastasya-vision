@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#f6f5f1">
   <title>Свет и тень — портфолио фотографа · Настасья</title>
   <meta name="description" content="Фотокнига из пяти чёрно-белых портретов и маленькая мастерская, где один и тот же снимок можно примерить к разным форматам.">
   <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/cases/05-photo.html">
@@ -23,9 +23,13 @@
   <link rel="stylesheet" href="../projects/fonts/onest.css">
   <link rel="stylesheet" href="../projects/fonts/cormorant-garamond.css">
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="worlds.css">
+  <link rel="stylesheet" href="stage.css">
+  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('arrived')})</script>
   <script defer src="case.js"></script>
+  <script defer src="stage.js"></script>
 </head>
-<body id="top" class="case-05-photo" style="--tone:#31312f;--accent:#6f6b63;--light:#eee9de">
+<body id="top" class="case case-05-photo w-05-photo" style="--tone:#31312f;--accent:#6f6b63;--light:#eee9de">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <g id="mark" fill="none" stroke="currentColor" stroke-width="3.6">
@@ -39,22 +43,26 @@
   <header>
     <a class="logo" href="../index.html" aria-label="Настасья, к началу портфолио"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>Настасья</span></a>
     <a class="back" href="../index.html#case-05-photo"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> К работам</a>
-    <a class="pill" href="../projects/web/05-photo.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="pill top" href="../projects/web/05-photo.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </header>
   <main>
+  <div class="opening">
     <div class="hero">
       <div>
         <div class="kicker"><span>06 / 11</span> Портфолио фотографа</div>
-        <h1>Свет <em>и</em> тень</h1>
+        <h1 class="display">Свет <br><em>и тень</em></h1>
       </div>
       <div><p>Фотокнига из пяти чёрно-белых портретов и маленькая мастерская, где один и тот же снимок можно примерить к разным форматам.</p></div>
     </div>
     <figure class="film">
-      <video src="../projects/05-photo.mp4" poster="../projects/05-photo.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Портфолио фотографа «Свет и тень»"></video>
+      <div class="film-eye"><video src="../projects/05-photo.mp4" poster="../projects/05-photo.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Портфолио фотографа «Свет и тень»"></video></div>
+      <svg class="film-lid" aria-hidden="true"><path/></svg>
+      <button class="film-toggle" type="button" aria-label="Приостановить видео" hidden><span></span></button>
     </figure>
+  </div>
     <article class="brief">
       <div class="tag">Задача</div>
-      <div class="prose"><h2>Один кадр <em>за раз</em></h2><p>Мне хотелось сохранить паузу между фотографиями. Когда пять портретов стоят рядом в сетке, взгляд успевает сравнить их раньше, чем заметит свет на лице или движение руки.</p><p>Я оставила на развороте один крупный снимок, короткую авторскую заметку и полоску миниатюр. Положение в серии видно по счётчику. Чтобы рассмотреть свет и фактуру, можно раскрыть кадр на весь экран.</p></div>
+      <div class="prose"><h2>Один кадр <em>за раз</em></h2><p>Мне хотелось сохранить паузу между фотографиями. Когда пять портретов стоят рядом в сетке, взгляд успевает сравнить их раньше, чем заметит свет на лице или движение руки.</p><p>Я оставила на развороте один крупный снимок, короткую авторскую заметку и полоску миниатюр. Положение в серии видно по счётчику. Чтобы рассмотреть свет и фактуру, можно раскрыть кадр на весь экран.</p></div>
     </article>
     <section class="solution">
       <div class="explain">
@@ -62,18 +70,45 @@
         <h2>Где пройдёт <em>граница</em></h2><p>В квадратном аватаре и на широкой обложке сайта один и тот же портрет приходится компоновать по-разному. Поэтому к серии я добавила инструмент кадрирования с четырьмя пропорциями, от вертикальной истории до обложки 16:9.</p><p>При смене формата фотография остаётся в редакторе. Её можно приблизить, сдвинуть и скачать в JPEG. Рядом с рамкой я вывела точный размер готового файла в пикселях.</p>
       </div>
       <figure class="sample">
-        <a class="view wide" href="images/05-photo.webp" aria-label="Увеличить. Квадратное кадрирование второго портрета" ><img src="images/05-photo.webp" alt="Квадратное кадрирование второго портрета" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+        <a class="view wide" data-rest=".3 .5" href="images/05-photo.webp" aria-label="Увеличить. Квадратное кадрирование второго портрета" ><img src="images/05-photo.webp" alt="Квадратное кадрирование второго портрета" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
         <figcaption>Квадратное кадрирование второго портрета</figcaption>
       </figure>
     </section>
     <section class="mobile">
       <div class="explain">
         <div class="tag">Мобильная версия</div>
-        <h2>Фотокнига <em>в руках</em></h2><p>На обложке заголовок заходит на снимок, как в печатном альбоме. В редакторе фон меняется со светлого на угольный, чтобы границы фотографии были заметны.</p><p>На телефоне портреты листаются свайпом. Для точной настройки кадра оставила ползунки, а для быстрой — перетаскивание фотографии пальцем.</p>
+        <h2>Фотокнига <em>в руках</em></h2><p>На обложке заголовок заходит на снимок, как в печатном альбоме. В редакторе фон меняется со светлого на угольный, чтобы границы фотографии были заметны.</p><p>На телефоне портреты листаются свайпом. Для точной настройки кадра оставила ползунки, а для быстрой — перетаскивание фотографии пальцем.</p>
 
         <a class="pill" href="../projects/web/05-photo.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
       <div class="phones"><a class="view phone" href="phone/05-photo.webp" aria-label="Увеличить. Первый разворот фотокниги" ><img src="phone/05-photo.webp" alt="Первый разворот фотокниги" loading="lazy" decoding="async"><span aria-hidden="true"></span></a><a class="view phone" href="phone/05-photo-alt.webp" aria-label="Увеличить. Кадрирование для профиля" ><img src="phone/05-photo-alt.webp" alt="Кадрирование для профиля" loading="lazy" decoding="async"><span aria-hidden="true"></span></a></div>
+    </section>
+    <section class="live" data-src="../projects/web/05-photo.html" data-title="Свет и тень, рабочая версия">
+      <div class="live-head">
+        <div>
+          <div class="tag">Потрогать</div>
+          <h2>Сайт <em>вживую</em></h2>
+          <p>Это сам сайт, а не снимок. Измените ширину экрана, и всё внутри перестроится.</p>
+        </div>
+        <div class="sizes" role="group" aria-label="Ширина экрана"><button type="button">Компьютер</button><button type="button">Планшет</button><button type="button">Телефон</button></div>
+      </div>
+      <div class="rig">
+        <div class="device">
+          <div class="pane" style="background-image:url(../projects/medium/05-photo.webp)"></div>
+          <button class="enter" type="button"><span>Попробовать здесь</span></button>
+          <div class="grip" role="slider" tabindex="0" aria-label="Ширина экрана" aria-valuemin="360" aria-valuemax="1280" aria-valuenow="1280"></div>
+        </div>
+      </div>
+      <div class="live-foot"><output aria-live="off">1280 px</output><button class="leave" type="button">Вернуться к кейсу</button><a href="../projects/web/05-photo.html">Открыть отдельно</a></div>
+    </section>
+    <section class="trial" style="background-color:#f6f5f1;color:#151514">
+      <div class="trial-head">
+        <h2>Примерьте <em>на себя</em></h2>
+        <p>Наберите своё имя или название и выберите цвет из палитры проекта.</p>
+      </div>
+      <label class="name"><span class="sr-only">Ваше имя или название</span><input class="display" type="text" value="Свет и тень" placeholder="Ваше имя" maxlength="22" autocomplete="off" spellcheck="false" enterkeyhint="done" style="color:inherit"></label>
+      <div class="swatches" role="group" aria-label="Палитра проекта"><button type="button" style="background-color:#f6f5f1;color:#151514" aria-pressed="true" aria-label="Цвет #f6f5f1">#f6f5f1</button><button type="button" style="background-color:#151514;color:#f6f5f1" aria-pressed="false" aria-label="Цвет #151514">#151514</button><button type="button" style="background-color:#272626;color:#f09d7d" aria-pressed="false" aria-label="Цвет #272626">#272626</button><button type="button" style="background-color:#cacac7;color:#151514" aria-pressed="false" aria-label="Цвет #cacac7">#cacac7</button><button type="button" style="background-color:#a22d1d;color:#f6f5f1" aria-pressed="false" aria-label="Цвет #a22d1d">#a22d1d</button></div>
+      <p class="fonts">Cormorant Garamond и Manrope</p>
     </section>
     <section class="order">
       <h2>Есть <em>задача?</em></h2>
@@ -85,10 +120,12 @@
         </div>
       </div>
     </section>
-    <a class="next" href="interior.html">
-      <img src="../projects/medium/interior.webp" width="1080" height="608" loading="lazy" alt="">
-      <div><span>Следующий кейс · 07</span><h2>Форма</h2></div>
-      <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <a class="next door w-interior" href="interior.html">
+      <div class="door-title">
+        <div><span>Следующий кейс · 07</span><h2 class="display">Форма</h2></div>
+        <svg class="arrow" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor"/></svg>
+      </div>
+      <div class="door-eye"><div><img src="../projects/medium/interior.webp" width="1080" height="608" loading="lazy" alt=""></div><svg class="film-lid" aria-hidden="true"><path/></svg></div>
     </a>
   </main>
   <footer>

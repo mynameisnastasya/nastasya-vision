@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#1c080d">
   <title>ASTRODAY — Telegram-бот и мини-приложение · Настасья</title>
   <meta name="description" content="Персональный прогноз приходит в Telegram. За подробностями можно перейти из чата в мини-приложение и вернуться к нужной дате.">
   <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/cases/astroday.html">
@@ -23,9 +23,13 @@
   <link rel="stylesheet" href="../projects/fonts/onest.css">
   <link rel="stylesheet" href="../projects/fonts/cormorant-garamond.css">
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="worlds.css">
+  <link rel="stylesheet" href="stage.css">
+  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('arrived')})</script>
   <script defer src="case.js"></script>
+  <script defer src="stage.js"></script>
 </head>
-<body id="top" class="case-astroday" style="--tone:#2e111d;--accent:#9e5265;--light:#f6d5cc">
+<body id="top" class="case case-astroday w-astroday" style="--tone:#2e111d;--accent:#9e5265;--light:#f6d5cc">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <g id="mark" fill="none" stroke="currentColor" stroke-width="3.6">
@@ -39,19 +43,23 @@
   <header>
     <a class="logo" href="../index.html" aria-label="Настасья, к началу портфолио"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>Настасья</span></a>
     <a class="back" href="../index.html#case-astroday"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> К работам</a>
-    <a class="pill" href="https://t.me/Lizty666bot" target="_blank" rel="noopener noreferrer">Открыть бота <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="pill top" href="https://t.me/Lizty666bot" target="_blank" rel="noopener noreferrer">Открыть бота <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </header>
   <main>
+  <div class="opening">
     <div class="hero">
       <div>
         <div class="kicker"><span>02 / 11</span> Telegram-бот и мини-приложение</div>
-        <h1>Astro<em>day</em></h1>
+        <h1 class="display">Astro<em>day</em></h1>
       </div>
       <div><p>Персональный прогноз приходит в Telegram. За подробностями можно перейти из чата в мини-приложение и вернуться к нужной дате.</p></div>
     </div>
     <figure class="film">
-      <video src="../projects/astroday.mp4" poster="../projects/astroday.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Telegram-бот и мини-приложение «ASTRODAY»"></video>
+      <div class="film-eye"><video src="../projects/astroday.mp4" poster="../projects/astroday.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Telegram-бот и мини-приложение «ASTRODAY»"></video></div>
+      <svg class="film-lid" aria-hidden="true"><path/></svg>
+      <button class="film-toggle" type="button" aria-label="Приостановить видео" hidden><span></span></button>
     </figure>
+  </div>
     <article class="brief">
       <div class="tag">Задача</div>
       <div class="prose"><h2>Утро <em>в Telegram</em></h2><p>Короткое сообщение удобно прочитать по дороге. Но если захочется посмотреть завтрашний день или свериться с картой рождения, искать старые сообщения в чате неудобно.</p><p>Я разделила эти задачи между ботом и личным кабинетом. Бот @Lizty666bot присылает прогноз. В кабинете собраны разбор дня, лунный календарь и натальная карта.</p></div>
@@ -69,11 +77,19 @@
     <section class="mobile">
       <div class="explain">
         <div class="tag">Макеты кабинета</div>
-        <h2>Три взгляда <em>на день</em></h2><p>В кабинете повторила винные оттенки с сайта Лизы. В заголовок дня встроила лунный диск. Он отделяет главный прогноз от пояснений ниже.</p><p>Частые действия доступны из нижнего меню. Между прогнозом, датами и картой можно переключаться одной рукой. Здесь можно пролистать макеты этих трёх разделов.</p>
+        <h2>Три взгляда <em>на день</em></h2><p>В кабинете повторила винные оттенки с сайта Лизы. В заголовок дня встроила лунный диск. Он отделяет главный прогноз от пояснений ниже.</p><p>Частые действия доступны из нижнего меню. Между прогнозом, датами и картой можно переключаться одной рукой. Здесь можно пролистать макеты этих трёх разделов.</p>
         <div class="switcher" role="group" aria-label="Показать экран кабинета" hidden><button type="button" aria-pressed="true">Мой день</button><button type="button" aria-pressed="false">Календарь</button><button type="button" aria-pressed="false">Моя карта</button></div>
         <a class="pill" href="https://t.me/Lizty666bot" target="_blank" rel="noopener noreferrer">Открыть бота <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
       <div class="phones cabinet"><a class="view phone" href="images/a0.webp" aria-label="Увеличить. Главная страница мини-приложения" ><img src="images/a0.webp" alt="Главная страница мини-приложения" loading="lazy" decoding="async"><span aria-hidden="true"></span></a><a class="view phone" href="images/a1.webp" aria-label="Увеличить. Лунный календарь" ><img src="images/a1.webp" alt="Лунный календарь" loading="lazy" decoding="async"><span aria-hidden="true"></span></a><a class="view phone" href="images/a2.webp" aria-label="Увеличить. Моя карта" ><img src="images/a2.webp" alt="Моя карта" loading="lazy" decoding="async"><span aria-hidden="true"></span></a></div>
+    </section>
+    <section class="trial" style="background-color:#1c080d;color:#f3a8b8">
+      <div class="trial-head">
+        <h2>Примерьте <em>на себя</em></h2>
+        <p>Наберите своё имя или название и выберите цвет из палитры проекта.</p>
+      </div>
+      <label class="name"><span class="sr-only">Ваше имя или название</span><input class="display" type="text" value="Astroday" placeholder="Ваше имя" maxlength="22" autocomplete="off" spellcheck="false" enterkeyhint="done" style="color:inherit"></label>
+      <div class="swatches" role="group" aria-label="Палитра проекта"><button type="button" style="background-color:#1c080d;color:#f3a8b8" aria-pressed="true" aria-label="Цвет #1c080d">#1c080d</button><button type="button" style="background-color:#340913;color:#f6f0e9" aria-pressed="false" aria-label="Цвет #340913">#340913</button><button type="button" style="background-color:#793446;color:#fff3ee" aria-pressed="false" aria-label="Цвет #793446">#793446</button><button type="button" style="background-color:#f3a8b8;color:#340913" aria-pressed="false" aria-label="Цвет #f3a8b8">#f3a8b8</button><button type="button" style="background-color:#f6f0e9;color:#652739" aria-pressed="false" aria-label="Цвет #f6f0e9">#f6f0e9</button></div>
     </section>
     <section class="order">
       <h2>Есть <em>задача?</em></h2>
@@ -85,10 +101,12 @@
         </div>
       </div>
     </section>
-    <a class="next" href="valeria.html">
-      <img src="../projects/medium/valeria.webp" width="1080" height="608" loading="lazy" alt="">
-      <div><span>Следующий кейс · 03</span><h2>Валерия</h2></div>
-      <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <a class="next door w-valeria" href="valeria.html">
+      <div class="door-title">
+        <div><span>Следующий кейс · 03</span><h2 class="display">Валерия</h2></div>
+        <svg class="arrow" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor"/></svg>
+      </div>
+      <div class="door-eye"><div><img src="../projects/medium/valeria.webp" width="1080" height="608" loading="lazy" alt=""></div><svg class="film-lid" aria-hidden="true"><path/></svg></div>
     </a>
   </main>
   <footer>

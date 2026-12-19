@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#ffdc7c">
   <title>Лапки — студия груминга · Настасья</title>
   <meta name="description" content="Первый поход к грумеру глазами хозяина собаки. Чем займётся мастер, сколько времени заложить и что захватить из дома?">
   <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/cases/02-grooming.html">
@@ -22,10 +22,15 @@
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="stylesheet" href="../projects/fonts/onest.css">
   <link rel="stylesheet" href="../projects/fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="../projects/fonts/unbounded.css">
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="worlds.css">
+  <link rel="stylesheet" href="stage.css">
+  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('arrived')})</script>
   <script defer src="case.js"></script>
+  <script defer src="stage.js"></script>
 </head>
-<body id="top" class="case-02-grooming" style="--tone:#452477;--accent:#582688;--light:#ffdf80">
+<body id="top" class="case case-02-grooming w-02-grooming" style="--tone:#452477;--accent:#582688;--light:#ffdf80">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <g id="mark" fill="none" stroke="currentColor" stroke-width="3.6">
@@ -39,22 +44,26 @@
   <header>
     <a class="logo" href="../index.html" aria-label="Настасья, к началу портфолио"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>Настасья</span></a>
     <a class="back" href="../index.html#case-02-grooming"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> К работам</a>
-    <a class="pill" href="../projects/web/02-grooming.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="pill top" href="../projects/web/02-grooming.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </header>
   <main>
+  <div class="opening">
     <div class="hero">
       <div>
         <div class="kicker"><span>11 / 11</span> Студия груминга</div>
-        <h1>Лапки</h1>
+        <h1 class="display">Лапки</h1>
       </div>
       <div><p>Первый поход к грумеру глазами хозяина собаки. Чем займётся мастер, сколько времени заложить и что захватить из дома?</p></div>
     </div>
     <figure class="film">
-      <video src="../projects/02-grooming.mp4" poster="../projects/02-grooming.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Студия груминга «Лапки»"></video>
+      <div class="film-eye"><video src="../projects/02-grooming.mp4" poster="../projects/02-grooming.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Студия груминга «Лапки»"></video></div>
+      <svg class="film-lid" aria-hidden="true"><path/></svg>
+      <button class="film-toggle" type="button" aria-label="Приостановить видео" hidden><span></span></button>
     </figure>
+  </div>
     <article class="brief">
       <div class="tag">Задача</div>
-      <div class="prose"><h2>Знакомство <em>без спешки</em></h2><p>Для щенка первый визит может состоять только из знакомства со столом, феном и щётками. Поэтому я дала короткому знакомству такое же место, как и остальным вариантам ухода.</p><p>На первом шаге человек выбирает, что нужно собаке. Под каждым вариантом я собрала описание процедуры, фотографию и примерное время для питомцев разного размера.</p></div>
+      <div class="prose"><h2>Знакомство <em>без спешки</em></h2><p>Для щенка первый визит может состоять только из знакомства со столом, феном и щётками. Поэтому я дала короткому знакомству такое же место, как и остальным вариантам ухода.</p><p>На первом шаге человек выбирает, что нужно собаке. Под каждым вариантом я собрала описание процедуры, фотографию и примерное время для питомцев разного размера.</p></div>
     </article>
     <section class="solution">
       <div class="explain">
@@ -62,7 +71,7 @@
         <h2>Сколько <em>это займёт</em></h2><p>Для купания и сушки оставила три варианта размера. При переключении сразу видно, сколько времени стоит выделить. Например, для средней собаки ориентир — полтора часа.</p><p>Крупные кнопки удобно нажимать с телефона. Фотография меняется вместе с процедурой, а подпись остаётся рядом с выбором размера.</p>
       </div>
       <figure class="sample">
-        <a class="view wide" href="images/02-grooming.webp" aria-label="Увеличить. Купание и сушка для собаки среднего размера" ><img src="images/02-grooming.webp" alt="Купание и сушка для собаки среднего размера" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+        <a class="view wide" data-rest=".58 .69" href="images/02-grooming.webp" aria-label="Увеличить. Купание и сушка для собаки среднего размера" ><img src="images/02-grooming.webp" alt="Купание и сушка для собаки среднего размера" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
         <figcaption>Купание и сушка для собаки среднего размера</figcaption>
       </figure>
     </section>
@@ -75,6 +84,33 @@
       </div>
       <div class="phones"><a class="view phone" href="phone/02-grooming.webp" aria-label="Увеличить. Главная страница студии" ><img src="phone/02-grooming.webp" alt="Главная страница студии" loading="lazy" decoding="async"><span aria-hidden="true"></span></a><a class="view phone" href="phone/02-grooming-alt.webp" aria-label="Увеличить. План визита Булочки с памяткой" ><img src="phone/02-grooming-alt.webp" alt="План визита Булочки с памяткой" loading="lazy" decoding="async"><span aria-hidden="true"></span></a></div>
     </section>
+    <section class="live" data-src="../projects/web/02-grooming.html" data-title="Лапки, рабочая версия">
+      <div class="live-head">
+        <div>
+          <div class="tag">Потрогать</div>
+          <h2>Сайт <em>вживую</em></h2>
+          <p>Это сам сайт, а не снимок. Измените ширину экрана, и всё внутри перестроится.</p>
+        </div>
+        <div class="sizes" role="group" aria-label="Ширина экрана"><button type="button">Компьютер</button><button type="button">Планшет</button><button type="button">Телефон</button></div>
+      </div>
+      <div class="rig">
+        <div class="device">
+          <div class="pane" style="background-image:url(../projects/medium/02-grooming.webp)"></div>
+          <button class="enter" type="button"><span>Попробовать здесь</span></button>
+          <div class="grip" role="slider" tabindex="0" aria-label="Ширина экрана" aria-valuemin="360" aria-valuemax="1280" aria-valuenow="1280"></div>
+        </div>
+      </div>
+      <div class="live-foot"><output aria-live="off">1280 px</output><button class="leave" type="button">Вернуться к кейсу</button><a href="../projects/web/02-grooming.html">Открыть отдельно</a></div>
+    </section>
+    <section class="trial" style="background-color:#ffdc7c;color:#46208d">
+      <div class="trial-head">
+        <h2>Примерьте <em>на себя</em></h2>
+        <p>Наберите своё имя или название и выберите цвет из палитры проекта.</p>
+      </div>
+      <label class="name"><span class="sr-only">Ваше имя или название</span><input class="display" type="text" value="Лапки" placeholder="Ваше имя" maxlength="22" autocomplete="off" spellcheck="false" enterkeyhint="done" style="color:inherit"></label>
+      <div class="swatches" role="group" aria-label="Палитра проекта"><button type="button" style="background-color:#ffdc7c;color:#46208d" aria-pressed="true" aria-label="Цвет #ffdc7c">#ffdc7c</button><button type="button" style="background-color:#46208d;color:#ffdc7c" aria-pressed="false" aria-label="Цвет #46208d">#46208d</button><button type="button" style="background-color:#e9dffd;color:#46208d" aria-pressed="false" aria-label="Цвет #e9dffd">#e9dffd</button><button type="button" style="background-color:#fffcf4;color:#2e1959" aria-pressed="false" aria-label="Цвет #fffcf4">#fffcf4</button><button type="button" style="background-color:#2e1959;color:#e9dffd" aria-pressed="false" aria-label="Цвет #2e1959">#2e1959</button></div>
+      <p class="fonts">Unbounded и Onest</p>
+    </section>
     <section class="order">
       <h2>Есть <em>задача?</em></h2>
       <div>
@@ -85,10 +121,12 @@
         </div>
       </div>
     </section>
-    <a class="next" href="liza.html">
-      <img src="../projects/medium/liza.webp" width="1080" height="608" loading="lazy" alt="">
-      <div><span>Следующий кейс · 01</span><h2>Лиза, <em>что делать?</em></h2></div>
-      <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <a class="next door w-liza" href="liza.html">
+      <div class="door-title">
+        <div><span>Следующий кейс · 01</span><h2 class="display">Лиза, <br><em>что делать?</em></h2></div>
+        <svg class="arrow" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor"/></svg>
+      </div>
+      <div class="door-eye"><div><img src="../projects/medium/liza.webp" width="1080" height="608" loading="lazy" alt=""></div><svg class="film-lid" aria-hidden="true"><path/></svg></div>
     </a>
   </main>
   <footer>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#e2ecfc">
   <title>Bonjour! — школа французского · Настасья</title>
   <meta name="description" content="Урок французского для первой поездки в Париж. Два коротких разговора, в которых можно ошибиться, переспросить и попробовать снова.">
   <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/cases/01-language.html">
@@ -22,10 +22,15 @@
   <link rel="apple-touch-icon" href="../assets/touch-icon.png">
   <link rel="stylesheet" href="../projects/fonts/onest.css">
   <link rel="stylesheet" href="../projects/fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="../projects/fonts/playfair-display.css">
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="worlds.css">
+  <link rel="stylesheet" href="stage.css">
+  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('arrived')})</script>
   <script defer src="case.js"></script>
+  <script defer src="stage.js"></script>
 </head>
-<body id="top" class="case-01-language" style="--tone:#173151;--accent:#af3d25;--light:#d9e8fe">
+<body id="top" class="case case-01-language w-01-language" style="--tone:#173151;--accent:#af3d25;--light:#d9e8fe">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <g id="mark" fill="none" stroke="currentColor" stroke-width="3.6">
@@ -39,22 +44,26 @@
   <header>
     <a class="logo" href="../index.html" aria-label="Настасья, к началу портфолио"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg><span>Настасья</span></a>
     <a class="back" href="../index.html#case-01-language"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> К работам</a>
-    <a class="pill" href="../projects/web/01-language.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="pill top" href="../projects/web/01-language.html">Открыть сайт <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </header>
   <main>
+  <div class="opening">
     <div class="hero">
       <div>
         <div class="kicker"><span>08 / 11</span> Школа французского</div>
-        <h1>Bonjour<em>!</em></h1>
+        <h1 class="display">Bonjour!</h1>
       </div>
       <div><p>Урок французского для первой поездки в Париж. Два коротких разговора, в которых можно ошибиться, переспросить и попробовать снова.</p></div>
     </div>
     <figure class="film">
-      <video src="../projects/01-language.mp4" poster="../projects/01-language.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Школа французского «Bonjour!»"></video>
+      <div class="film-eye"><video src="../projects/01-language.mp4" poster="../projects/01-language.webp" width="1280" height="720" muted playsinline loop preload="metadata" controls aria-label="Видеообзор. Школа французского «Bonjour!»"></video></div>
+      <svg class="film-lid" aria-hidden="true"><path/></svg>
+      <button class="film-toggle" type="button" aria-label="Приостановить видео" hidden><span></span></button>
     </figure>
+  </div>
     <article class="brief">
       <div class="tag">Задача</div>
-      <div class="prose"><h2>Начать <em>с кофе</em></h2><p>Как показать человеку с нулевым французским, что он уже может участвовать в разговоре? Я выбрала две знакомые ситуации — заказ завтрака и поиск входа в метро.</p><p>У каждого диалога три шага. Сначала собеседник произносит фразу, а рядом появляется маленькая задача. Нужно выбрать ответ. Перевод можно открыть в любой момент.</p></div>
+      <div class="prose"><h2>Начать <em>с кофе</em></h2><p>Как показать человеку с нулевым французским, что он уже может участвовать в разговоре? Я выбрала две знакомые ситуации — заказ завтрака и поиск входа в метро.</p><p>У каждого диалога три шага. Сначала собеседник произносит фразу, а рядом появляется маленькая задача. Нужно выбрать ответ. Перевод можно открыть в любой момент.</p></div>
     </article>
     <section class="solution">
       <div class="explain">
@@ -62,7 +71,7 @@
         <h2>Почему <em>musée?</em></h2><p>Если вместо метро спросить про музей, подсказка объяснит, что именно услышал прохожий. Можно тут же поправиться и продолжить с той же реплики.</p><p>Во втором шаге нужно различить «налево» и «направо». Прогресс показывают три короткие линии. В конце остаются фразы, которые пригодились в разговоре.</p>
       </div>
       <figure class="sample">
-        <a class="view wide" href="images/01-language.webp" aria-label="Увеличить. Первая реплика разговора у метро" ><img src="images/01-language.webp" alt="Первая реплика разговора у метро" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+        <a class="view wide" data-rest=".63 .48" href="images/01-language.webp" aria-label="Увеличить. Первая реплика разговора у метро" ><img src="images/01-language.webp" alt="Первая реплика разговора у метро" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
         <figcaption>Первая реплика разговора у метро</figcaption>
       </figure>
     </section>
@@ -75,6 +84,33 @@
       </div>
       <div class="phones"><a class="view phone" href="phone/01-language.webp" aria-label="Увеличить. Открытки на обложке урока" ><img src="phone/01-language.webp" alt="Открытки на обложке урока" loading="lazy" decoding="async"><span aria-hidden="true"></span></a><a class="view phone" href="phone/01-language-alt.webp" aria-label="Увеличить. Выбор ответа в уличном диалоге" ><img src="phone/01-language-alt.webp" alt="Выбор ответа в уличном диалоге" loading="lazy" decoding="async"><span aria-hidden="true"></span></a></div>
     </section>
+    <section class="live" data-src="../projects/web/01-language.html" data-title="Bonjour!, рабочая версия">
+      <div class="live-head">
+        <div>
+          <div class="tag">Потрогать</div>
+          <h2>Сайт <em>вживую</em></h2>
+          <p>Это сам сайт, а не снимок. Измените ширину экрана, и всё внутри перестроится.</p>
+        </div>
+        <div class="sizes" role="group" aria-label="Ширина экрана"><button type="button">Компьютер</button><button type="button">Планшет</button><button type="button">Телефон</button></div>
+      </div>
+      <div class="rig">
+        <div class="device">
+          <div class="pane" style="background-image:url(../projects/medium/01-language.webp)"></div>
+          <button class="enter" type="button"><span>Попробовать здесь</span></button>
+          <div class="grip" role="slider" tabindex="0" aria-label="Ширина экрана" aria-valuemin="360" aria-valuemax="1280" aria-valuenow="1280"></div>
+        </div>
+      </div>
+      <div class="live-foot"><output aria-live="off">1280 px</output><button class="leave" type="button">Вернуться к кейсу</button><a href="../projects/web/01-language.html">Открыть отдельно</a></div>
+    </section>
+    <section class="trial" style="background-color:#e2ecfc;color:#ae301f">
+      <div class="trial-head">
+        <h2>Примерьте <em>на себя</em></h2>
+        <p>Наберите своё имя или название и выберите цвет из палитры проекта.</p>
+      </div>
+      <label class="name"><span class="sr-only">Ваше имя или название</span><input class="display" type="text" value="Bonjour!" placeholder="Ваше имя" maxlength="22" autocomplete="off" spellcheck="false" enterkeyhint="done" style="color:inherit"></label>
+      <div class="swatches" role="group" aria-label="Палитра проекта"><button type="button" style="background-color:#e2ecfc;color:#ae301f" aria-pressed="true" aria-label="Цвет #e2ecfc">#e2ecfc</button><button type="button" style="background-color:#142e5a;color:#ffdf94" aria-pressed="false" aria-label="Цвет #142e5a">#142e5a</button><button type="button" style="background-color:#ae301f;color:#fffaf0" aria-pressed="false" aria-label="Цвет #ae301f">#ae301f</button><button type="button" style="background-color:#f5ce78;color:#142e5a" aria-pressed="false" aria-label="Цвет #f5ce78">#f5ce78</button><button type="button" style="background-color:#fffaf0;color:#142e5a" aria-pressed="false" aria-label="Цвет #fffaf0">#fffaf0</button></div>
+      <p class="fonts">Playfair Display и Onest</p>
+    </section>
     <section class="order">
       <h2>Есть <em>задача?</em></h2>
       <div>
@@ -85,10 +121,12 @@
         </div>
       </div>
     </section>
-    <a class="next" href="04-ceramics.html">
-      <img src="../projects/medium/04-ceramics.webp" width="1080" height="608" loading="lazy" alt="">
-      <div><span>Следующий кейс · 09</span><h2>Тёплая <em>глина</em></h2></div>
-      <svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <a class="next door w-04-ceramics" href="04-ceramics.html">
+      <div class="door-title">
+        <div><span>Следующий кейс · 09</span><h2 class="display">Тёплая <br><em>глина</em></h2></div>
+        <svg class="arrow" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor"/></svg>
+      </div>
+      <div class="door-eye"><div><img src="../projects/medium/04-ceramics.webp" width="1080" height="608" loading="lazy" alt=""></div><svg class="film-lid" aria-hidden="true"><path/></svg></div>
     </a>
   </main>
   <footer>
