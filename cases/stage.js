@@ -206,3 +206,30 @@
     });
   }
 })();
+
+/* Leafing through the cases */
+(() => {
+  'use strict';
+  const dock=document.querySelector('.dock'),sheet=document.querySelector('.sheet'),all=dock.querySelector('.dock-all');
+  const live=document.querySelector('.live'),door=document.querySelector('.door');
+  if(typeof sheet.showModal==='function')all.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();sheet.showModal();
+    sheet.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+  });
+  sheet.addEventListener('click',e=>{
+    if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)sheet.close()}
+    if(e.target.closest('[aria-current]')){e.preventDefault();sheet.close()}
+  });
+  // Step aside where the page already offers the next case, and while the demo is in use.
+  let atDoor=false,atDemo=false;
+  const tidy=()=>dock.classList.toggle('away',atDoor||atDemo);
+  new IntersectionObserver(([e])=>{atDoor=e.isIntersecting||e.boundingClientRect.top<0;tidy()},{rootMargin:'0px 0px -35% 0px'}).observe(door);
+  if(live)new IntersectionObserver(([e])=>{atDemo=e.isIntersecting;tidy()},{rootMargin:'-45% 0px -45% 0px'}).observe(live.querySelector('.rig'));
+  addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||document.querySelector('dialog[open]'))return;
+    if(e.target.closest?.('input,textarea,select,[role=slider],video'))return;
+    if(e.key==='ArrowLeft')dock.querySelector('.dock-prev').click();
+    if(e.key==='ArrowRight')dock.querySelector('.dock-next').click();
+  });
+})();

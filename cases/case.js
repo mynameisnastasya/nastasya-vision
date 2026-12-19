@@ -43,7 +43,7 @@
     select(0);
   }
 
-  const dialog=document.querySelector('dialog');
+  const dialog=document.querySelector('.zoom');
   if(typeof dialog.showModal!=='function')return;
   const inner=dialog.querySelector('.inner');
   document.querySelectorAll('.view').forEach(view=>{

@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="case.css">
   <link rel="stylesheet" href="worlds.css">
   <link rel="stylesheet" href="stage.css">
+  <link rel="stylesheet" href="../browse.css">
   <script>document.documentElement.classList.add('js');addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.classList.add('arrived')})</script>
   <script defer src="case.js"></script>
   <script defer src="stage.js"></script>
@@ -92,16 +93,18 @@
       <div class="swatches" role="group" aria-label="Палитра проекта"><button type="button" style="background-color:#0b080b;color:#f4ece5" aria-pressed="true" aria-label="Цвет #0b080b">#0b080b</button><button type="button" style="background-color:#511422;color:#f4ece5" aria-pressed="false" aria-label="Цвет #511422">#511422</button><button type="button" style="background-color:#ba1f3c;color:#ffffff" aria-pressed="false" aria-label="Цвет #ba1f3c">#ba1f3c</button><button type="button" style="background-color:#f16b86;color:#1a0a0f" aria-pressed="false" aria-label="Цвет #f16b86">#f16b86</button><button type="button" style="background-color:#eee8e1;color:#8c1c34" aria-pressed="false" aria-label="Цвет #eee8e1">#eee8e1</button></div>
     </section>
     <section class="order">
-      <h2>Есть <em>задача?</em></h2>
+      <h2>Хочу <em>похожий</em></h2>
       <div>
-        <p>Расскажите, что нужно сделать. Предложу решение и назову стоимость.</p>
+        <p class="order-price"><span>Многостраничный сайт</span><b>от 65 000 ₽</b></p>
+        <p>Расскажите, что нужно сделать. Предложу решение и назову точную стоимость.</p>
         <div class="order-links">
-          <a class="pill write" href="https://t.me/April1Joke" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram Настасье, @April1Joke" title="Настасья · @April1Joke">
+          <a class="pill write" href="https://t.me/April1Joke?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9C%D0%BD%D0%B5%20%D0%BF%D0%BE%D0%BD%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%81%D1%8F%20%D0%BA%D0%B5%D0%B9%D1%81%20%C2%AB%D0%9B%D0%B8%D0%B7%D0%B0%2C%20%D1%87%D1%82%D0%BE%20%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%3F%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D1%85%D0%BE%D0%B6%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram Настасье, @April1Joke" title="Настасья · @April1Joke">
             Написать в Telegram
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 3.4c-.35-.29-.92-.29-1.64-.01L2.85 10.1c-1.96.76-1.94 1.67-.12 2.23l4.43 1.38L17.6 7.19c.53-.32.93-.15.46.27l-8.39 7.53-.24 4.07c.4 0 .63-.17.93-.46l2.19-2.12 4.59 3.39c1.1.6 1.89.28 2.18-1.07l2.83-13.35c.22-.99.05-1.72-.35-2.05Z"/></svg>
           </a>
           <a class="to-rates" href="https://kwork.ru/user/nastasyabaklykova" target="_blank" rel="noopener noreferrer">Kwork ↗</a>
-          <a class="to-rates" href="../index.html#prices">Услуги и цены</a>
+          <a class="to-rates" href="../index.html#brief">Собрать заявку</a>
+          <a class="to-rates" href="../index.html#prices">Что входит в цену</a>
         </div>
       </div>
     </section>
@@ -121,7 +124,32 @@
       <a href="#top">Наверх ↑</a>
     </nav>
   </footer>
-  <dialog aria-label="Увеличенный экран">
+  <nav class="dock" aria-label="Листать кейсы">
+    <a class="dock-turn dock-prev" href="02-grooming.html" aria-label="Предыдущий кейс, Лапки" title="Лапки"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="dock-all" href="../index.html#case-liza" aria-haspopup="dialog"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.35" d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg><span><b>Лиза, что делать?</b><i>1 из 11</i></span></a>
+    <a class="dock-turn dock-next" href="astroday.html" aria-label="Следующий кейс, ASTRODAY" title="ASTRODAY"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="dock-write" href="https://t.me/April1Joke?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9C%D0%BD%D0%B5%20%D0%BF%D0%BE%D0%BD%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%81%D1%8F%20%D0%BA%D0%B5%D0%B9%D1%81%20%C2%AB%D0%9B%D0%B8%D0%B7%D0%B0%2C%20%D1%87%D1%82%D0%BE%20%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%3F%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D1%85%D0%BE%D0%B6%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.8 3.4c-.35-.29-.92-.29-1.64-.01L2.85 10.1c-1.96.76-1.94 1.67-.12 2.23l4.43 1.38L17.6 7.19c.53-.32.93-.15.46.27l-8.39 7.53-.24 4.07c.4 0 .63-.17.93-.46l2.19-2.12 4.59 3.39c1.1.6 1.89.28 2.18-1.07l2.83-13.35c.22-.99.05-1.72-.35-2.05Z"/></svg><span>Обсудить</span></a>
+  </nav>
+  <dialog class="sheet" aria-labelledby="sheet-title">
+    <div class="catalog-top">
+      <h2 id="sheet-title">Все <em>кейсы</em></h2>
+      <form method="dialog"><button autofocus aria-label="Закрыть список">×</button></form>
+    </div>
+    <div class="directory">
+      <a href="liza.html" data-kind="site" aria-current="page"><img loading="lazy" src="../projects/small/liza.webp" alt="" width="400" height="225"><span>Лиза, что делать?<small>Сайт астролога и академии</small></span></a>
+      <a href="astroday.html" data-kind="bot"><img loading="lazy" src="../projects/small/astroday.webp" alt="" width="400" height="225"><span>ASTRODAY<small>Telegram-бот и мини-приложение</small></span></a>
+      <a href="valeria.html" data-kind="site"><img loading="lazy" src="../projects/small/valeria.webp" alt="" width="400" height="225"><span>Валерия<small>Сайт карьерного коуча</small></span></a>
+      <a href="lepestok.html" data-kind="bot"><img loading="lazy" src="../projects/small/lepestok.webp" alt="" width="400" height="225"><span>Лепесток<small>Бот для подбора букета</small></span></a>
+      <a href="kadr.html" data-kind="bot"><img loading="lazy" src="../projects/small/kadr.webp" alt="" width="400" height="225"><span>Кадр за кадром<small>Бот для съёмки Reels</small></span></a>
+      <a href="05-photo.html" data-kind="site"><img loading="lazy" src="../projects/small/05-photo.webp" alt="" width="400" height="225"><span>Свет и тень<small>Портфолио фотографа</small></span></a>
+      <a href="interior.html" data-kind="site"><img loading="lazy" src="../projects/small/interior.webp" alt="" width="400" height="225"><span>Форма<small>Студия интерьера</small></span></a>
+      <a href="01-language.html" data-kind="site"><img loading="lazy" src="../projects/small/01-language.webp" alt="" width="400" height="225"><span>Bonjour!<small>Школа французского</small></span></a>
+      <a href="04-ceramics.html" data-kind="site"><img loading="lazy" src="../projects/small/04-ceramics.webp" alt="" width="400" height="225"><span>Тёплая глина<small>Гончарная мастерская</small></span></a>
+      <a href="03-bicycle.html" data-kind="site"><img loading="lazy" src="../projects/small/03-bicycle.webp" alt="" width="400" height="225"><span>Спица<small>Веломастерская</small></span></a>
+      <a href="02-grooming.html" data-kind="site"><img loading="lazy" src="../projects/small/02-grooming.webp" alt="" width="400" height="225"><span>Лапки<small>Студия груминга</small></span></a>
+    </div>
+  </dialog>
+  <dialog class="zoom" aria-label="Увеличенный экран">
     <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>
     <div class="inner"></div>
   </dialog>
