@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4e8">
+  <meta name="description" content="Соберите букет под настроение, сохраните пожелания для флориста и открытку с личной подписью.">
+  <title>Лепесток — бот-флорист</title>
+  <link rel="icon" type="image/svg+xml" href="bud.svg">
+  <link rel="stylesheet" href="../../fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="../../fonts/onest.css">
+  <link rel="preload" as="image" href="coral.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-tone="coral">
+  <aside class="photo" aria-label="Палитра букета">
+    <img class="flowers" data-photo="coral" src="coral.webp" alt="Коралловые пионы и огненные маки" fetchpriority="high">
+    <img class="flowers muted" data-photo="milk" src="milk.webp" alt="Белые ранункулюсы и розы цвета пудры" aria-hidden="true">
+    <img class="flowers muted" data-photo="lilac" src="lilac.webp" alt="Лиловый дельфиниум и сиреневые розы" aria-hidden="true">
+    <div class="wordmark">Лепесток</div>
+    <div class="caption">
+      <span class="stem" aria-hidden="true"></span>
+      <span id="palette-name">Коралл и персик</span>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <div class="brand"><img src="bud.svg" width="38" height="38" alt=""><span>Бот-флорист</span></div>
+      <nav aria-label="Портфолио">
+        <a href="../../../cases/lepestok.html">О проекте</a>
+        <a class="back" href="../../../index.html#case-lepestok">К портфолио</a>
+      </nav>
+    </header>
+    <section class="consultation" aria-label="Подбор букета">
+      <div id="scene"></div>
+      <noscript>Чтобы подобрать букет, включите JavaScript.</noscript>
+    </section>
+    <div class="track">
+      <div class="label">Ваш букет</div>
+      <div class="meter" role="progressbar" aria-label="Подбор букета" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

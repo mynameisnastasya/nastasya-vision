@@ -11,6 +11,9 @@
   const cases=[
     ["Лиза, <em>что делать?</em>","Сайт астролога и академии","Как выбрать разбор, найти курс или задать вопрос Лизе? На одном сайте собрала три пути для людей с разными запросами.","https://liz-ty666-academy.floot.app/"],
     ["Astro<em>day</em>","Telegram-бот и мини-приложение","Утром в чат приходит личный прогноз. Из бота можно перейти в кабинет, посмотреть календарь и открыть свою натальную карту.","https://t.me/Lizty666bot"],
+    ["Валерия","Сайт карьерного коуча","Две языковые версии и шесть карьерных целей. На сайте можно выбрать формат встречи и подготовить письмо Валерии."],
+    ["Лепесток","Telegram-бот для подбора букета","Кому дарим цветы и что хочется сказать? Бот подберёт палитру, предложит подпись для открытки и соберёт пожелания для флориста."],
+    ["Кадр <em>за</em> кадром","Telegram-бот для съёмки Reels","Из четырёх ответов бот собирает съёмочный лист с ракурсами и титрами. В веб-версии можно прорепетировать ролик с таймером."],
     ["Свет <em>и</em> тень","Портфолио фотографа","Серию из пяти портретов можно листать как фотокнигу. Встроенный редактор позволяет выбрать кадр, изменить композицию и скачать снимок."],
     ["Форма","Студия интерьера","Через план квартиры можно заглянуть в каждую комнату, рассмотреть материалы, а затем рассчитать стоимость своего проекта."],
     ["Bonjour<em>!</em>","Школа французского","Закажите кофе в парижском кафе или спросите дорогу к метро. Первый урок проходит прямо на сайте, а разговорник можно взять в поездку."],
@@ -73,12 +76,13 @@
     $('.folio').textContent=String(index+1).padStart(2,'0')+' / '+String(thumbs.length).padStart(2,'0');
     $('h2').innerHTML=heading;$('.category').textContent=type;$('.summary').textContent=description;
     read.href='cases/'+id+'.html';
-    screen.href=open.href=external||'projects/web/'+id+'.html';
+    const bot=id==='kadr'||id==='lepestok';
+    screen.href=open.href=external||(bot?'projects/bots/'+id+'/index.html':id==='valeria'?'projects/valeria/index.html':'projects/web/'+id+'.html');
     for(const a of [screen,open]){
       if(external){a.target='_blank';a.rel='noopener noreferrer'}
       else {a.removeAttribute('target');a.removeAttribute('rel')}
     }
-    open.textContent=id==='astroday'?'Открыть бота':'Открыть сайт';
+    open.textContent=bot?'Попробовать':id==='astroday'?'Открыть бота':'Открыть сайт';
     screen.setAttribute('aria-label',open.textContent+' «'+title+'»');
     const strip=btn.parentElement;
     strip.scrollTo({left:btn.offsetLeft+(btn.offsetWidth-strip.clientWidth)/2,behavior:animate?'smooth':'instant'});
@@ -230,7 +234,12 @@
     const n=thumbs.findIndex(el=>el.dataset.id===id);
     if(n!==-1)select(n,false);
     if(!auto)changeHash(hash==='#work'&&current!==0?'#case-'+thumbs[current].dataset.id:hash);
-    if(hash==='#about')move(about.offsetTop,auto||scrollY<run*.92?0:720,about);
+    if(hash==='#prices'){
+      const rates=$('#prices');
+      const where=Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+rates.getBoundingClientRect().top-nav.offsetHeight);
+      move(where,auto||scrollY<run*.92?0:720,rates);
+    }
+    else if(hash==='#about')move(about.offsetTop,auto||scrollY<run*.92?0:720,about);
     else if(hash==='#work'||n!==-1)move(run,auto?0:scrollY>run?740:Math.max(320,3650*(1-progress)),work);
     else if(hash==='#top')move(0,auto||scrollY>run+120?0:2330,$('.brand'));
   }
@@ -256,6 +265,6 @@
   reduce.addEventListener('change',()=>{manuallyPaused=reduce.matches;resize();syncVideo()});
   select(0,false);resize();
   if(location.hash)go(location.hash,true);
-  document.fonts.ready.then(resize);
+  document.fonts.ready.then(()=>{resize();if(location.hash==='#prices')go('#prices',true)});
   addEventListener('pageshow',e=>{resize();if(e.persisted)syncVideo()});
 })();

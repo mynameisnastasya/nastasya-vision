@@ -165,3 +165,12 @@ html:has(dialog[open]){overflow:hidden}
  .kicker{font-size:.81rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.to-chat{display:inline-flex;gap:6px;align-items:center;min-height:44px;margin-top:1em;font-size:clamp(1rem,1.1vw,1.4rem);text-decoration:underline;text-underline-offset:5px}
+.to-chat svg{transform:rotate(-45deg);width:1.22em;height:1.22em}
+.to-chat:hover{color:var(--accent)}
+.mobile .to-chat{margin:0 0 0 1em;vertical-align:middle}
+.mobile .pill{vertical-align:middle}
+.case-kadr h1{font-size:clamp(4rem,7vw,9.2rem)}
+@media(max-width:800px){.case-kadr h1{font-size:12vw}}
+@media(max-width:370px){.mobile .to-chat{margin-left:.5em;font-size:.9rem}}

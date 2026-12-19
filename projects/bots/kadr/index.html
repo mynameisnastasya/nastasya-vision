@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101013">
+  <title>Кадр за кадром · Бот-режиссёр Reels</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234459ff'/%3E%3Cpath d='M12 8L24 16L12 24Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../fonts/onest.css">
+  <link rel="stylesheet" href="../../fonts/oswald.css">
+  <link rel="stylesheet" href="../../fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="kadr.css">
+  <script type="module" src="./studio.mjs"></script>
+</head>
+<body>
+<main>
+  <section class="monitor" aria-label="Режиссёрский монитор">
+    <div class="still">
+      <img id="hero" src="../../web/film0.webp" alt="">
+      <div class="top">
+        <a class="back" href="../../../index.html#case-kadr"><span data-icon="left"></span> К портфолио</a>
+        <span class="mono format">REELS &nbsp; / &nbsp; 9:16</span>
+      </div>
+      <div class="cover">
+        <h1>Кадр <em>за</em> <span>кадром</span></h1>
+      </div>
+      <section class="player" aria-label="Таймер сцен" hidden>
+        <p class="mono" id="take"></p>
+        <h2 id="cue" aria-live="polite"></h2>
+        <div class="time"><strong id="counter">00:00</strong> <span id="total"></span></div>
+        <div class="rail"><div id="cuts"></div><input type="range" id="progress" min="0" max="30" step=".1" value="0" aria-label="Перейти к моменту"></div>
+        <div class="transport">
+          <button id="prev" data-icon="prev" aria-label="Предыдущая сцена"></button>
+          <button id="play"><span data-icon="play"></span> Начать репетицию</button>
+          <button id="next" data-icon="next" aria-label="Следующая сцена"></button>
+        </div>
+      </section>
+    </div>
+    <div class="film">
+      <div class="reel" aria-label="Выбрать фото для обложки" role="group"></div>
+    </div>
+  </section>
+  <section class="desk" aria-label="Чат с режиссёром">
+    <div class="head">
+      <div class="mark"><span data-icon="clap"></span> Бот-режиссёр</div>
+      <a href="../../../cases/kadr.html">О кейсе <span data-icon="out"></span></a>
+    </div>
+    <div class="work">
+      <div id="thread" tabindex="-1"></div>
+    </div>
+    <div class="status" role="status"></div>
+  </section>
+</main>
+</body>
+</html>

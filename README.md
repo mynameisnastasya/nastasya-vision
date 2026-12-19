@@ -1,6 +1,6 @@
 # Настасья · Веб-дизайнер
 
-[Открыть портфолио](https://mynameisnastasya.github.io/nastasya-vision/) · [Сразу к работам](https://mynameisnastasya.github.io/nastasya-vision/#work)
+[Открыть портфолио](https://mynameisnastasya.github.io/nastasya-vision/) · [Сразу к работам](https://mynameisnastasya.github.io/nastasya-vision/#work) · [Услуги и цены](https://mynameisnastasya.github.io/nastasya-vision/#prices)
 
 Прокрутка приближает портрет и открывает галерею через зелёную радужку. Нажатие на глаз запускает пролёт автоматически. При системной настройке уменьшения движения сайт пропускает анимацию и оставляет запуск видео посетителю.
 
@@ -10,6 +10,9 @@
 
 - [Лиза, что делать?](https://mynameisnastasya.github.io/nastasya-vision/cases/liza.html) · [Сайт астролога и академии](https://liz-ty666-academy.floot.app/)
 - [ASTRODAY](https://mynameisnastasya.github.io/nastasya-vision/cases/astroday.html) · [Telegram-бот и мини-приложение](https://t.me/Lizty666bot)
+- [Валерия](https://mynameisnastasya.github.io/nastasya-vision/cases/valeria.html) · [Сайт карьерного коуча](https://mynameisnastasya.github.io/nastasya-vision/projects/valeria/)
+- [Лепесток](https://mynameisnastasya.github.io/nastasya-vision/cases/lepestok.html) · [Подобрать букет в Telegram](https://t.me/LepestokSelectBot) · [Веб-версия](https://mynameisnastasya.github.io/nastasya-vision/projects/bots/lepestok/)
+- [Кадр за кадром](https://mynameisnastasya.github.io/nastasya-vision/cases/kadr.html) · [Собрать сценарий в Telegram](https://t.me/KadrReelsBot) · [Веб-версия](https://mynameisnastasya.github.io/nastasya-vision/projects/bots/kadr/)
 - [Свет и тень](https://mynameisnastasya.github.io/nastasya-vision/cases/05-photo.html) · [Портфолио фотографа](https://mynameisnastasya.github.io/nastasya-vision/projects/web/05-photo.html)
 - [Форма](https://mynameisnastasya.github.io/nastasya-vision/cases/interior.html) · [Студия интерьера](https://mynameisnastasya.github.io/nastasya-vision/projects/web/interior.html)
 - [Bonjour!](https://mynameisnastasya.github.io/nastasya-vision/cases/01-language.html) · [Школа французского](https://mynameisnastasya.github.io/nastasya-vision/projects/web/01-language.html)
@@ -31,8 +34,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 - `index.html`, `style.css` и `site.js` отвечают за портфолио и галерею.
 - `lens.js` совмещает портрет, макрокадр глаза и текстуру радужки.
-- `cases/` содержит восемь историй проектов и снимки интерфейсов.
+- `cases/` содержит одиннадцать историй проектов и снимки интерфейсов.
 - `projects/` содержит обложки, видеопревью, локальные шрифты с лицензиями и общие стили.
 - `projects/web/` содержит шесть интерактивных сайтов.
+- `projects/valeria/` содержит сайт коуча на русском и английском.
+- `projects/bots/` содержит веб-версии двух ботов и логику диалогов.
 
 GitHub Pages публикует корень ветки `main`.

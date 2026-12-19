@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#460d1a">
+<title>Валерия — карьерный консультант и коуч в Париже</title>
+<meta name="description" content="Индивидуальные консультации, коучинг и малые группы для женщин. Париж и онлайн. Выберите цель и подготовьте вопросы для первой встречи.">
+<link rel="icon" href="valeria.svg">
+<link rel="stylesheet" href="../fonts/cormorant-garamond.css">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="hero.webp" as="image">
+<script defer src="script.js"></script>
+<script defer src="silk.js"></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <g id="arrow" stroke="currentColor" stroke-width="1.2" fill="none"><path d="M1 12h29m-9-9 9 9-9 9"/></g>
+ <g id="star" stroke="currentColor" fill="none" stroke-width="1.1">
+  <path d="M16 0q0 16 16 16-16 0-16 16Q16 16 0 16 16 16 16 0Z"/>
+  <path d="M5 5q11 11 22 0-11 11 0 22-11-11-22 0Q16 16 5 5Z"/>
+ </g>
+ <g id="signature" stroke="currentColor" stroke-width="2.15" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 55C18 32 83-4 72 32 68 47 30 135 54 105 69 84 123 19 159 7 190-3 141 36 121 45"/>
+  <path d="M75 84Q110 65 105 68C98 63 83 90 107 69c-6 14 10 4 27-10 36-29 25-39 4-15-42 47 8 20 10 15 3-9-21 9-1 6q10-2 18-13l-5 10q12-13 15-9c5 4 7 3 11-3-12 14 4 9 13 1 6-5 10-7 12-4-6-3-15 9-11 9q6-1 13-10c-11 16 31 1 48-4"/>
+  <path d="M191 38l2-2M75 104c47-18 138-37 174-36 14 0-10 5-10 5"/>
+ </g>
+</defs>
+</svg>
+<a class="skip" href="#start" data-en="Skip to goals">К выбору цели</a>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top" aria-label="Valeria">
+   <svg viewBox="0 0 124 112" aria-hidden="true"><path d="M7 55C18 32 83-4 72 32 68 47 30 135 54 105 69 84 103 25 123 17M10 94Q65 69 105 65" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.4"/></svg>
+  </a>
+  <nav id="nav"><a href="#start" data-en="Your goals">С чего начать</a><a href="#formats" data-en="Formats">Форматы</a><a href="#about" data-en="About me">Обо мне</a><a href="#letter" data-en="Write a message">Составить письмо</a></nav>
+  <div class="lang"><button lang="ru" aria-pressed="true" id="ru">RU</button><span>/</span><button lang="en" aria-pressed="false" id="en">EN</button></div>
+  <a class="back" href="../../index.html#case-valeria"><span data-en="Portfolio">К портфолио</span> <svg viewBox="0 0 32 24"><use href="#arrow"/></svg></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i></i><i></i></button>
+ </div>
+</header>
+<main>
+ <section class="hero">
+  <canvas id="silk" aria-hidden="true"></canvas>
+  <div class="wrap cover">
+   <div class="intro">
+    <p class="label"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#star"/></svg><span data-en="Paris &amp; online">Париж и онлайн</span></p>
+    <h1 data-en="Valeria">Валерия</h1>
+    <p class="role" data-en="Career coach &amp; consultant">Карьерный консультант и коуч</p>
+   </div>
+   <figure class="hero-img">
+    <img src="hero.webp" alt="Валерия" width="900" height="1200" fetchpriority="high">
+    <svg class="sign" viewBox="0 0 270 120" aria-hidden="true"><use href="#signature"/></svg>
+   </figure>
+   <div class="invitation">
+    <p data-en="I help women change careers, talk about their achievements with confidence and ask for a promotion.">Помогаю женщинам сменить профессию, уверенно говорить о своём опыте и просить о повышении.</p>
+    <a href="#start" class="button light"><span data-en="Find your format">Подобрать формат</span><svg viewBox="0 0 32 24"><use href="#arrow"/></svg></a>
+   </div>
+   <button class="silk-toggle" aria-label="Остановить анимацию"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 4v12M13 4v12" stroke="currentColor" stroke-width="1.6"/><path class="play" fill="currentColor" d="M6 4v12l10-6Z"/></svg></button>
+  </div>
+ </section>
+
+ <section class="wrap part" id="start">
+  <p class="label"><svg viewBox="0 0 32 32"><use href="#star"/></svg><span data-en="Your starting point">С чего начать</span></p>
+  <h2 data-en="What would you &lt;em&gt;like to change?&lt;/em&gt;">Чего бы вам <em>хотелось?</em></h2>
+  <div class="grid">
+   <div class="topics" role="group" aria-label="Цель встречи"></div>
+   <article class="paper" aria-live="polite">
+    <div class="mini" data-en="A question to start with">Первый вопрос к себе</div>
+    <h3 id="question"></h3>
+    <p id="exercise"></p>
+    <a href="#letter" class="line" id="recommend"><span></span><svg viewBox="0 0 32 24"><use href="#arrow"/></svg></a>
+   </article>
+  </div>
+ </section>
+
+ <section id="formats">
+  <div class="wrap part">
+   <p class="label"><svg viewBox="0 0 32 32"><use href="#star"/></svg><span data-en="Formats">Форматы</span></p>
+   <h2 data-en="How we can &lt;em&gt;work together&lt;/em&gt;">Как мы можем <em>работать</em></h2>
+   <details open>
+    <summary><small>01</small><h3 data-en="Career consulting">Карьерная консультация</h3><i></i></summary>
+    <div class="inside">
+     <p data-en="Bring a role you have in mind, a draft CV or a conversation you want to prepare for. We’ll work on it together.">Принесите на встречу вакансию, черновик резюме или вопрос к руководителю. Поработаем над ним вместе.</p>
+     <ul><li data-en="Changing industries or finding work abroad">Поиск работы за рубежом и смена сферы</li><li data-en="CV, cover letter and LinkedIn profile">Резюме, сопроводительное письмо и LinkedIn</li><li data-en="Mock interviews and salary negotiations">Репетиция собеседования и переговоров о зарплате</li><li data-en="University applications, grants and scholarships">Поступление в университет, гранты и стипендии</li></ul>
+     <a href="#letter" class="line"><span data-en="Prepare for a consultation">Подготовиться к консультации</span><svg viewBox="0 0 32 24"><use href="#arrow"/></svg></a>
+    </div>
+   </details>
+   <details>
+    <summary><small>02</small><h3 data-en="One-to-one coaching">Индивидуальный коучинг</h3><i></i></summary>
+    <div class="inside">
+     <p data-en="We’ll look at a decision you keep putting off. I use cognitive behavioural tools to help you notice the assumptions behind it.">Разберём решение, которое вы откладываете. С помощью элементов когнитивно-поведенческого подхода исследуем, какие убеждения мешают его принять.</p>
+     <ul><li data-en="Choosing between career paths">Выбор между несколькими направлениями</li><li data-en="Fear of failure and speaking up">Страх неудачи и сомнения в себе</li><li data-en="Conflict, boundaries and taking on a leadership role">Конфликты, личные границы и новая роль руководителя</li><li data-en="Launching a project while making room for life outside work">Запуск проекта и баланс между работой и личной жизнью</li></ul>
+     <a href="#letter" class="line"><span data-en="Prepare for coaching">Подготовиться к сессии</span><svg viewBox="0 0 32 24"><use href="#arrow"/></svg></a>
+    </div>
+   </details>
+   <details>
+    <summary><small>03</small><h3 data-en="Small groups">Малые группы</h3><i></i></summary>
+    <div class="inside">
+     <p data-en="Up to eight women meet once a week. Each participant brings her own goal and learns from the experience of the others.">Встречаемся раз в неделю в группе до восьми участниц. Каждая работает над своей целью, опираясь на опыт и поддержку других.</p>
+     <ul><li data-en="A choice of career development or group coaching">Два направления на выбор — карьерное развитие и коучинг</li><li data-en="Exercises, discussions and peer feedback">Практические упражнения, обсуждения и обратная связь</li><li data-en="A private club and extra learning materials">Закрытый клуб и материалы между встречами</li></ul>
+     <a href="#letter" class="line"><span data-en="Prepare a group enquiry">Составить запрос на группу</span><svg viewBox="0 0 32 24"><use href="#arrow"/></svg></a>
+    </div>
+   </details>
+  </div>
+ </section>
+
+ <section id="about" class="wrap part grid">
+  <figure><img src="about.webp" alt="Валерия у окна" width="900" height="1200" loading="lazy"></figure>
+  <div>
+   <p class="label"><svg viewBox="0 0 32 32"><use href="#star"/></svg><span data-en="About me">Обо мне</span></p>
+   <h2 data-en="I’m &lt;em&gt;Valeria&lt;/em&gt;">Я — <em>Валерия</em></h2>
+   <p data-en="I live in Paris. I’ve changed careers and roles myself. I know how hard it is to walk away from a familiar path and explain to a new team what you can bring.">Я живу в Париже. Сама меняла профессию и роли. Знаю, как непросто уйти с привычного пути и объяснить новой команде, чем вы можете быть полезны.</p>
+   <p data-en="I have over five years of experience in international B2B sales and business development in tech. In our sessions, we’ll look at what you want from work and what employers look for in a candidate.">Больше пяти лет я работаю в международных B2B-продажах и занимаюсь развитием бизнеса в сфере технологий. На встречах мы разберём, чего вы хотите от работы и что работодатели ищут в кандидатах.</p>
+   <details class="education">
+    <summary><span data-en="Education and training">Образование и подготовка</span><i></i></summary>
+    <ul>
+     <li data-en="Conflict Studies, bachelor’s degree with honours, Saint Petersburg State University">Конфликтология, бакалавриат с отличием, Санкт-Петербургский государственный университет</li>
+     <li data-en="Professional coach training, Erickson">Профессиональная подготовка коучей, Erickson</li>
+     <li data-en="Currently studying the cognitive behavioural approach at the Association for Cognitive Behavioural Psychotherapy">Изучаю когнитивно-поведенческий подход в Ассоциации когнитивно-поведенческой психотерапии</li>
+    </ul>
+   </details>
+  </div>
+ </section>
+
+ <section id="letter">
+  <div class="wrap part">
+   <p class="label"><svg viewBox="0 0 32 32"><use href="#star"/></svg><span data-en="Before we meet">До встречи</span></p>
+   <h2 data-en="A note &lt;em&gt;to Valeria&lt;/em&gt;">Письмо <em>Валерии</em></h2>
+   <div class="grid">
+    <div class="fields">
+     <label for="goal" data-en="I’d like to">Хочу</label><select id="goal"></select>
+     <label for="format" data-en="Format">Формат</label><select id="format"></select>
+     <label for="notes" data-en="More about my situation (optional)">О моей ситуации (по желанию)</label>
+     <textarea rows="3" id="notes" maxlength="600" placeholder="Например, мне предложили возглавить команду"></textarea>
+     <p class="hint" data-en="This is your draft. Nothing is sent automatically. You decide when and how to share it.">Это ваш черновик. Ничего не отправляется автоматически. Вы сами решаете, когда и с кем поделиться письмом.</p>
+    </div>
+    <div class="draft">
+     <div id="message"></div>
+     <div class="actions">
+      <button id="copy" class="button" data-en="Copy">Скопировать</button>
+      <button id="save" class="line" data-en="Save .txt">Сохранить .txt</button>
+      <button id="share" class="line" hidden data-en="Share">Поделиться</button>
+     </div>
+     <div role="status"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="ending"><span>Valeria</span><a class="line" href="#top"><span data-en="Back to top">Наверх</span><svg viewBox="0 0 32 24"><use href="#arrow"/></svg></a></div>
+  <div class="credits"><span data-en="Career coaching · Paris &amp; online">Карьерный коучинг · Париж и онлайн</span><a href="../../cases/valeria.html" data-en="View case study">Читать кейс</a><a href="../../index.html#case-valeria" data-en="Back to portfolio">К портфолио</a></div>
+ </div>
+</footer>
+</body>
+</html>

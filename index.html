@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f7f7f5">
   <title>Настасья — веб-дизайнер</title>
-  <meta name="description" content="Настасья, веб-дизайнер. Восемь кейсов с видео и разбором решений — от сайта академии и Telegram-бота до фотогалереи с редактором.">
+  <meta name="description" content="Настасья, веб-дизайнер. 11 кейсов с видео, сайты и Telegram-боты. От сайта академии до бота-режиссёра. Примеры и стоимость работ.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/studio.webp" fetchpriority="high">
   <link rel="stylesheet" href="projects/fonts/onest.css">
   <link rel="stylesheet" href="projects/fonts/cormorant-garamond.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rates.css">
   <script>document.documentElement.classList.add('js')</script>
   <script defer src="lens.js"></script>
   <script defer src="site.js"></script>
@@ -32,8 +33,9 @@
       <span>Веб-дизайнер</span>
     </a>
     <nav aria-label="Меню">
-      <a href="#work">Работы<sup>08</sup></a>
+      <a href="#work">Работы<sup>11</sup></a>
       <a href="#about">Обо мне</a>
+      <a href="#prices">Цены</a>
     </nav>
     <a class="talk" href="https://kwork.ru/user/nastasyabaklykova" target="_blank" rel="noopener noreferrer" title="Обсудить проект на Kwork, откроется в новой вкладке"><span class="long">Обсудить проект</span><span class="short">Связаться</span></a>
   </header>
@@ -85,7 +87,7 @@
           <div class="gallery-inner">
             <div class="spread">
               <div class="caption">
-                <div class="overline"><button class="catalog" aria-haspopup="dialog" aria-controls="works-list" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.35" d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>Все кейсы</button> <span class="folio">01 / 08</span></div>
+                <div class="overline"><button class="catalog" aria-haspopup="dialog" aria-controls="works-list" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.35" d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>Все кейсы</button> <span class="folio">01 / 11</span></div>
                 <div aria-live="polite" aria-atomic="true" class="case-copy">
                   <h2>Лиза, <em>что делать?</em></h2>
                   <p class="category">Сайт астролога и академии</p>
@@ -110,6 +112,9 @@
               <div class="thumbs" role="group" aria-label="Выбрать проект">
                 <button aria-label="Лиза, что делать?" aria-pressed="true" data-id="liza"><img src="projects/liza.webp" width="1920" height="1080" alt=""></button>
                 <button aria-label="ASTRODAY" data-id="astroday"><img src="projects/astroday.webp" width="1920" height="1080" alt=""></button>
+                <button aria-label="Валерия" data-id="valeria"><img src="projects/valeria.webp" width="1920" height="1080" alt=""></button>
+                <button aria-label="Лепесток" data-id="lepestok"><img src="projects/lepestok.webp" width="1920" height="1080" alt=""></button>
+                <button aria-label="Кадр за кадром" data-id="kadr"><img src="projects/kadr.webp" width="1920" height="1080" alt=""></button>
                 <button aria-label="Свет и тень" data-id="05-photo"><img src="projects/05-photo.webp" width="1920" height="1080" alt=""></button>
                 <button aria-label="Форма" data-id="interior"><img src="projects/interior.webp" width="1920" height="1080" alt=""></button>
                 <button aria-label="Bonjour!" data-id="01-language"><img src="projects/01-language.webp" width="1920" height="1080" alt=""></button>
@@ -119,7 +124,7 @@
               </div>
               <button class="turn next" type="button" aria-label="Дальше, следующий проект">Дальше</button>
             </div>
-            <noscript><a href="cases/liza.html">Лиза, что делать?</a> · <a href="cases/astroday.html">ASTRODAY</a> · <a href="cases/05-photo.html">Свет и тень</a> · <a href="cases/interior.html">Форма</a> · <a href="cases/01-language.html">Bonjour!</a> · <a href="cases/04-ceramics.html">Тёплая глина</a> · <a href="cases/03-bicycle.html">Спица</a> · <a href="cases/02-grooming.html">Лапки</a></noscript>
+            <noscript><a href="cases/liza.html">Лиза, что делать?</a> · <a href="cases/astroday.html">ASTRODAY</a> · <a href="cases/valeria.html">Валерия</a> · <a href="cases/lepestok.html">Лепесток</a> · <a href="cases/kadr.html">Кадр за кадром</a> · <a href="cases/05-photo.html">Свет и тень</a> · <a href="cases/interior.html">Форма</a> · <a href="cases/01-language.html">Bonjour!</a> · <a href="cases/04-ceramics.html">Тёплая глина</a> · <a href="cases/03-bicycle.html">Спица</a> · <a href="cases/02-grooming.html">Лапки</a></noscript>
           </div>
         </section>
       </div>
@@ -129,11 +134,54 @@
         <div class="text">
           <h2>Я <em>Настасья</em></h2>
           <p>Проектирую сайты и приложения для Telegram. Начинаю с вопроса, который приведёт человека на страницу. Что он хочет узнать? Что ему нужно сделать?</p>
-          <p>Для Лизы я собрала сайт с разборами и курсами и сделала бота ASTRODAY. На сайте можно выбрать, с чего начать, а в Telegram — получать личный прогноз каждое утро.</p>
+          <p>Для Лизы я собрала сайт с курсами и бот ASTRODAY. Для Валерии — двуязычный сайт с подбором консультации. А в «Кадре за кадром» можно за четыре шага составить план съёмки Reels.</p>
           <a href="https://kwork.ru/user/nastasyabaklykova" target="_blank" rel="noopener noreferrer" class="contact">Написать на Kwork</a>
         </div>
         <div class="detail"><img src="assets/look.jpg" alt="Портрет Настасьи крупным планом" loading="lazy" width="1227" height="1280"></div>
       </div>
+      <section id="prices" class="rates" tabindex="-1">
+        <h2>Услуги <em>и цены</em></h2>
+        <div class="rates-list">
+          <details>
+            <summary><span>Лендинг</span><span class="rates-fee">от 30 000 ₽</span><span class="rates-toggle"><span class="sr-only">Что входит</span></span></summary>
+            <div class="rates-scope">
+              <p>Спроектирую и соберу одну страницу до семи блоков. Адаптирую дизайн для телефона и опубликую сайт.</p>
+              <a href="cases/valeria.html"><img src="projects/valeria.webp" alt="" width="1920" height="1080" loading="lazy"><span>Кейс «Валерия»</span></a>
+            </div>
+          </details>
+          <details>
+            <summary><span>Многостраничный сайт</span><span class="rates-fee">от 65 000 ₽</span><span class="rates-toggle"><span class="sr-only">Что входит</span></span></summary>
+            <div class="rates-scope">
+              <p>Продумаю структуру и навигацию, разработаю дизайн и соберу до пяти основных страниц. Адаптирую сайт под разные экраны и запущу его. Сложный каталог в эту стоимость не входит.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>Telegram-бот</span><span class="rates-fee">от 15 000 ₽</span><span class="rates-toggle"><span class="sr-only">Что входит</span></span></summary>
+            <div class="rates-scope">
+              <p>Соберу и запущу бота с одним диалогом. Человек выбирает ответы по кнопкам, а в конце получает результат или оставляет заявку.</p>
+              <a href="cases/lepestok.html"><img src="projects/lepestok.webp" alt="" width="1920" height="1080" loading="lazy"><span>Кейс «Лепесток»</span></a>
+            </div>
+          </details>
+          <details>
+            <summary><span>Бот с интеграциями</span><span class="rates-fee">от 40 000 ₽</span><span class="rates-toggle"><span class="sr-only">Что входит</span></span></summary>
+            <div class="rates-scope">
+              <p>Настрою разные ветки диалога в зависимости от выбора человека. Бот сохранит ответы и передаст их в таблицу или CRM.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>Telegram Mini App</span><span class="rates-fee">от 80 000 ₽</span><span class="rates-toggle"><span class="sr-only">Что входит</span></span></summary>
+            <div class="rates-scope">
+              <p>Спроектирую и соберу мини-приложение до трёх экранов. Настрою вход через Telegram и один основной сценарий, например просмотр личного прогноза.</p>
+              <a href="cases/astroday.html"><img src="projects/astroday.webp" alt="" width="1920" height="1080" loading="lazy"><span>Кейс ASTRODAY</span></a>
+            </div>
+          </details>
+        </div>
+        <div class="rates-note">
+          <p>Это стартовые цены. Точную стоимость назову, когда познакомлюсь с вашей задачей.</p>
+          <p>Домен, хостинг и платные сервисы оплачиваются отдельно.</p>
+          <a class="contact" href="https://kwork.ru/user/nastasyabaklykova" target="_blank" rel="noopener noreferrer">Обсудить проект на Kwork</a>
+        </div>
+      </section>
       <footer>
         <a href="#top" class="end-logo" aria-label="Настасья, к началу сайта"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg> Настасья</a>
         <a href="#work">Все работы</a>
@@ -149,6 +197,9 @@
     <div class="directory">
       <a href="cases/liza.html"><img src="projects/liza.webp" alt="" width="1920" height="1080"><span>Лиза, что делать?<small>Сайт астролога и академии</small></span></a>
       <a href="cases/astroday.html"><img src="projects/astroday.webp" alt="" width="1920" height="1080"><span>ASTRODAY<small>Telegram-бот и мини-приложение</small></span></a>
+      <a href="cases/valeria.html"><img src="projects/valeria.webp" alt="" width="1920" height="1080"><span>Валерия<small>Сайт карьерного коуча</small></span></a>
+      <a href="cases/lepestok.html"><img src="projects/lepestok.webp" alt="" width="1920" height="1080"><span>Лепесток<small>Telegram-бот для подбора букета</small></span></a>
+      <a href="cases/kadr.html"><img src="projects/kadr.webp" alt="" width="1920" height="1080"><span>Кадр за кадром<small>Telegram-бот для съёмки Reels</small></span></a>
       <a href="cases/05-photo.html"><img src="projects/05-photo.webp" alt="" width="1920" height="1080"><span>Свет и тень<small>Портфолио фотографа</small></span></a>
       <a href="cases/interior.html"><img src="projects/interior.webp" alt="" width="1920" height="1080"><span>Форма<small>Студия интерьера</small></span></a>
       <a href="cases/01-language.html"><img src="projects/01-language.webp" alt="" width="1920" height="1080"><span>Bonjour!<small>Школа французского</small></span></a>
