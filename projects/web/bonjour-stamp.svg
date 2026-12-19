@@ -1,0 +1,9 @@
+<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#ad321f">
+  <circle cx="70" cy="70" r="68" fill="#fffaf0" stroke-width="2"/>
+  <circle cx="70" cy="70" r="62" stroke-width="1.5"/>
+  <circle cx="70" cy="70" r="56" stroke-dasharray="1 3" stroke-width="3"/>
+  <path d="M70 21V31M68 31H72C73 48 76 67 94 89H83Q70 64 57 89H46C64 67 67 48 68 31ZM52 81H88M55 72H85M60 58H80M67 64H73L70 51Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m39 52 2 6 6 1-5 4 1 6-4-4-5 4 1-6-5-4 6-1Zm62 0 2 6 6 1-5 4 1 6-4-4-5 4 1-6-5-4 6-1Z" stroke="none" fill="#ad321f"/>
+  <path id="arc" d="M25 70A45 45 0 1 0 115 70" stroke="none"/>
+  <text stroke="none" fill="#ad321f" font-family="Georgia,serif" font-weight="bold" font-size="16" letter-spacing="5"><textPath href="#arc" startOffset="50%" text-anchor="middle">PARIS</textPath></text>
+</svg>

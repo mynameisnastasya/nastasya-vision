@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f7f7f5">
   <title>Настасья — веб-дизайнер</title>
-  <meta name="description" content="Портфолио Настасьи. От портфолио фотографа до интерактивного урока французского. Шесть работ, которые можно посмотреть в действии.">
+  <meta name="description" content="Настасья, веб-дизайнер. Восемь кейсов с видео и разбором решений — от сайта академии и Telegram-бота до фотогалереи с редактором.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/studio.webp" fetchpriority="high">
-  <link rel="stylesheet" href="demos/fonts/onest.css">
-  <link rel="stylesheet" href="demos/fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="projects/fonts/onest.css">
+  <link rel="stylesheet" href="projects/fonts/cormorant-garamond.css">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
   <script defer src="lens.js"></script>
@@ -32,7 +32,7 @@
       <span>Веб-дизайнер</span>
     </a>
     <nav aria-label="Меню">
-      <a href="#work">Работы<sup>06</sup></a>
+      <a href="#work">Работы<sup>08</sup></a>
       <a href="#about">Обо мне</a>
     </nav>
     <a class="talk" href="https://kwork.ru/user/nastasyabaklykova" target="_blank" rel="noopener noreferrer" title="Обсудить проект на Kwork, откроется в новой вкладке"><span class="long">Обсудить проект</span><span class="short">Связаться</span></a>
@@ -85,20 +85,21 @@
           <div class="gallery-inner">
             <div class="spread">
               <div class="caption">
-                <div class="overline"><span>Избранные работы</span> <span class="folio">01 / 06</span></div>
+                <div class="overline"><button class="catalog" aria-haspopup="dialog" aria-controls="works-list" type="button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.35" d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>Все кейсы</button> <span class="folio">01 / 08</span></div>
                 <div aria-live="polite" aria-atomic="true" class="case-copy">
-                  <h2>Свет <em>и</em> тень</h2>
-                  <p class="category">Портфолио фотографа</p>
-                  <p class="summary">В галерее можно выбрать фотографию и сразу примерить её к обложке сайта или фото профиля.</p>
+                  <h2>Лиза, <em>что делать?</em></h2>
+                  <p class="category">Сайт астролога и академии</p>
+                  <p class="summary">Как выбрать разбор, найти курс или задать вопрос Лизе? На одном сайте собрала три пути для людей с разными запросами.</p>
                 </div>
                 <div class="actions">
-                  <a class="open-site" href="demos/work/05-photo.html">Открыть демосайт</a>
+                  <a class="open-site" href="cases/liza.html">Читать кейс</a>
+                  <a class="visit" href="https://liz-ty666-academy.floot.app/" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
                   <button class="pause" type="button" aria-label="Приостановить показ" hidden><span></span></button>
                 </div>
               </div>
               <div class="reel">
-                <a class="screen" href="demos/work/05-photo.html" aria-label="Открыть демосайт «Свет и тень»">
-                  <img id="still" width="1920" height="1080" src="projects/05-photo.webp" alt="Свет и тень">
+                <a class="screen" href="https://liz-ty666-academy.floot.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт «Лиза, что делать?»">
+                  <img id="still" width="1920" height="1080" src="projects/liza.webp" alt="Лиза, что делать?">
                   <video id="loop-video" preload="none" playsinline muted loop aria-hidden="true"></video>
                 </a>
 
@@ -107,18 +108,18 @@
             <div class="picker">
               <button class="turn prev" type="button" aria-label="Назад, предыдущий проект">Назад</button>
               <div class="thumbs" role="group" aria-label="Выбрать проект">
-                <button aria-label="Свет и тень" aria-pressed="true" data-id="05-photo"><img src="projects/05-photo.webp" alt=""></button>
-                <button aria-label="Форма" data-id="interior"><img src="projects/interior.webp" alt=""></button>
-                <button aria-label="Bonjour!" data-id="01-language"><img src="projects/01-language.webp" alt=""></button>
-                <button aria-label="Тёплая глина" data-id="04-ceramics"><img src="projects/04-ceramics.webp" alt=""></button>
-                <button aria-label="Спица" data-id="03-bicycle"><img src="projects/03-bicycle.webp" alt=""></button>
-                <button aria-label="Лапки" data-id="02-grooming"><img src="projects/02-grooming.webp" alt=""></button>
+                <button aria-label="Лиза, что делать?" aria-pressed="true" data-id="liza"><img src="projects/liza.webp" width="1920" height="1080" alt=""></button>
+                <button aria-label="ASTRODAY" data-id="astroday"><img src="projects/astroday.webp" width="1920" height="1080" alt=""></button>
+                <button aria-label="Свет и тень" data-id="05-photo"><img src="projects/05-photo.webp" width="1920" height="1080" alt=""></button>
+                <button aria-label="Форма" data-id="interior"><img src="projects/interior.webp" width="1920" height="1080" alt=""></button>
+                <button aria-label="Bonjour!" data-id="01-language"><img src="projects/01-language.webp" width="1920" height="1080" alt=""></button>
+                <button aria-label="Тёплая глина" data-id="04-ceramics"><img src="projects/04-ceramics.webp" width="1920" height="1080" alt=""></button>
+                <button aria-label="Спица" data-id="03-bicycle"><img src="projects/03-bicycle.webp" width="1920" height="1080" alt=""></button>
+                <button aria-label="Лапки" data-id="02-grooming"><img src="projects/02-grooming.webp" width="1920" height="1080" alt=""></button>
               </div>
               <button class="turn next" type="button" aria-label="Дальше, следующий проект">Дальше</button>
             </div>
-            <noscript>
-              <a href="demos/work/interior.html">Форма</a> · <a href="demos/work/01-language.html">Bonjour!</a> · <a href="demos/work/04-ceramics.html">Тёплая глина</a> · <a href="demos/work/03-bicycle.html">Спица</a> · <a href="demos/work/02-grooming.html">Лапки</a>
-            </noscript>
+            <noscript><a href="cases/liza.html">Лиза, что делать?</a> · <a href="cases/astroday.html">ASTRODAY</a> · <a href="cases/05-photo.html">Свет и тень</a> · <a href="cases/interior.html">Форма</a> · <a href="cases/01-language.html">Bonjour!</a> · <a href="cases/04-ceramics.html">Тёплая глина</a> · <a href="cases/03-bicycle.html">Спица</a> · <a href="cases/02-grooming.html">Лапки</a></noscript>
           </div>
         </section>
       </div>
@@ -127,8 +128,8 @@
       <div class="bio">
         <div class="text">
           <h2>Я <em>Настасья</em></h2>
-          <p>Проектирую и собираю сайты. Мне нравится искать в каждом проекте деталь, ради которой хочется задержаться.</p>
-          <p>На сайте фотографа можно самому кадрировать снимок. На сайте студии интерьера — пройтись по квартире и выбрать любимую комнату.</p>
+          <p>Проектирую сайты и приложения для Telegram. Начинаю с вопроса, который приведёт человека на страницу. Что он хочет узнать? Что ему нужно сделать?</p>
+          <p>Для Лизы я собрала сайт с разборами и курсами и сделала бота ASTRODAY. На сайте можно выбрать, с чего начать, а в Telegram — получать личный прогноз каждое утро.</p>
           <a href="https://kwork.ru/user/nastasyabaklykova" target="_blank" rel="noopener noreferrer" class="contact">Написать на Kwork</a>
         </div>
         <div class="detail"><img src="assets/look.jpg" alt="Портрет Настасьи крупным планом" loading="lazy" width="1227" height="1280"></div>
@@ -140,5 +141,21 @@
       </footer>
     </section>
   </main>
+  <dialog id="works-list" aria-labelledby="catalog-title">
+    <div class="catalog-top">
+      <h2 id="catalog-title">Все <em>кейсы</em></h2>
+      <form method="dialog"><button autofocus aria-label="Закрыть список">×</button></form>
+    </div>
+    <div class="directory">
+      <a href="cases/liza.html"><img src="projects/liza.webp" alt="" width="1920" height="1080"><span>Лиза, что делать?<small>Сайт астролога и академии</small></span></a>
+      <a href="cases/astroday.html"><img src="projects/astroday.webp" alt="" width="1920" height="1080"><span>ASTRODAY<small>Telegram-бот и мини-приложение</small></span></a>
+      <a href="cases/05-photo.html"><img src="projects/05-photo.webp" alt="" width="1920" height="1080"><span>Свет и тень<small>Портфолио фотографа</small></span></a>
+      <a href="cases/interior.html"><img src="projects/interior.webp" alt="" width="1920" height="1080"><span>Форма<small>Студия интерьера</small></span></a>
+      <a href="cases/01-language.html"><img src="projects/01-language.webp" alt="" width="1920" height="1080"><span>Bonjour!<small>Школа французского</small></span></a>
+      <a href="cases/04-ceramics.html"><img src="projects/04-ceramics.webp" alt="" width="1920" height="1080"><span>Тёплая глина<small>Гончарная мастерская</small></span></a>
+      <a href="cases/03-bicycle.html"><img src="projects/03-bicycle.webp" alt="" width="1920" height="1080"><span>Спица<small>Веломастерская</small></span></a>
+      <a href="cases/02-grooming.html"><img src="projects/02-grooming.webp" alt="" width="1920" height="1080"><span>Лапки<small>Студия груминга</small></span></a>
+    </div>
+  </dialog>
 </body>
 </html>

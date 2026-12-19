@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <link rel="icon" href="../icon.svg" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>СПИЦА — веломастерская</title>
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../fonts/oswald.css" />
+    <link rel="stylesheet" href="../fonts/unbounded.css" />
+    <link rel="stylesheet" href="sites.css" />
+    <link rel="stylesheet" href="spoke.css" />
+    <script defer src="../motion.js"></script>
+    <script defer src="sites.js"></script>
+  </head>
+  <body class="spoke" id="home">
+    <header>
+      <a class="brand" href="#home">
+        <b aria-hidden="true"></b>
+        Спица
+      </a>
+      <nav aria-label="Разделы">
+        <a href="#booking">Диагностика</a>
+        <a href="#service">Сервис</a>
+        <a class="back" href="../../index.html#case-03-bicycle">К портфолио</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero origin">
+        <div class="copy">
+          <p class="label">Веломастерская</p>
+          <h1>
+            Вернём
+            <br />
+            <span>в строй</span>
+          </h1>
+          <a class="cta" href="#booking">Собрать план осмотра</a>
+        </div>
+        <figure>
+          <img
+            src="cycle.webp"
+            width="1254"
+            height="1254"
+            alt="Трансмиссия велосипеда с неоновой рамой"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+      <div class="race" aria-hidden="true">
+        <span>Город</span>
+        <span>Шоссе</span>
+        <span>Гравий</span>
+        <span>Горы</span>
+      </div>
+      <section id="booking">
+        <div class="head">
+          <h2>Что мешает ехать?</h2>
+          <p>Отметьте всё, что заметили. На схеме подсветятся детали для проверки.</p>
+        </div>
+        <div class="checkup">
+          <div class="symptoms" role="group" aria-label="Признаки неисправности">
+            <label>
+              <input type="checkbox" checked />
+              Скрипят тормоза
+            </label>
+            <label>
+              <input type="checkbox" />
+              Проскакивает цепь
+            </label>
+            <label>
+              <input type="checkbox" />
+              Колесо виляет
+            </label>
+            <label>
+              <input type="checkbox" />
+              Щёлкают педали
+            </label>
+            <label>
+              <input type="checkbox" />
+              Шатается руль
+            </label>
+          </div>
+          <div class="blueprint">
+            <svg
+              viewBox="0 0 554 320"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-label="Схема велосипеда"
+              role="img"
+            >
+              <defs>
+                <g id="tire">
+                  <circle r="104" stroke-width="10" />
+                  <circle r="96" stroke-width="3" />
+                  <path d="M-96 0H96" transform="rotate(0)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(12)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(24)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(36)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(48)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(60)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(72)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(84)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(96)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(108)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(120)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(132)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(144)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(156)" stroke-width=".9" />
+                  <path d="M-96 0H96" transform="rotate(168)" stroke-width=".9" />
+                  <circle r="9" stroke-width="4" fill="#141414" />
+                </g>
+              </defs>
+              <use href="#tire" x="116" y="205" />
+              <use href="#tire" x="438" y="205" />
+              <g stroke="#f3f3f2" stroke-width="9">
+                <path
+                  d="M184 20L250 222L376 100L358 47L202 68L116 205L250 222M359 49L387 40H423Q464 41 449 70Q444 83 419 83"
+                />
+                <path d="M144 18H215M373 88L438 205" stroke-width="12" />
+              </g>
+              <circle cx="252" cy="221" r="27" stroke-width="4" />
+              <path
+                d="M253 221L280 257H295M250 219L222 187H208M114 193L250 194M114 217L250 248"
+                stroke-width="4"
+              />
+              <g stroke-width="7">
+                <g class="part">
+                  <circle cx="438" cy="205" r="29" />
+                  <path d="M415 182l8 18" stroke-width="13" />
+                </g>
+                <g class="part">
+                  <path d="M114 193L250 194A27 27 0 0 1 250 248L114 217A12 12 0 0 1 114 193Z" />
+                </g>
+                <g class="part">
+                  <circle cx="116" cy="205" r="101" />
+                  <circle cx="438" cy="205" r="101" />
+                </g>
+                <g class="part">
+                  <circle cx="252" cy="221" r="34" />
+                  <path d="M252 221L281 257H296M250 219L222 187H208" />
+                </g>
+                <g class="part">
+                  <path
+                    d="M358 47L387 40H423Q464 41 449 70Q444 83 419 83M358 47L376 100L438 205"
+                    stroke-width="12"
+                  />
+                </g>
+              </g>
+            </svg>
+            <p id="status" aria-live="polite"></p>
+          </div>
+          <div class="controls">
+            <button class="cta" id="plan" type="button" aria-controls="brief" aria-expanded="false">
+              План осмотра
+            </button>
+            <button class="reset" type="button">Сбросить</button>
+          </div>
+        </div>
+        <div id="brief" class="list">
+          <div class="brief-title">
+            <h3>Для механика</h3>
+            <p>Покажите список в мастерской. Состав работ определим после проверки.</p>
+          </div>
+          <div class="brief-body">
+            <ul aria-live="polite"></ul>
+            <div class="buttons">
+              <button class="cta" type="button" id="save">Сохранить список</button>
+              <button class="edit" type="button">Изменить</button>
+            </div>
+            <p id="saved" role="status"></p>
+          </div>
+        </div>
+      </section>
+      <section class="workshop" id="service">
+        <figure data-wipe>
+          <img src="street2.webp" alt="Мастер настраивает задний переключатель" width="617" height="617" />
+        </figure>
+        <div class="guide" data-lift>
+          <p class="label">Сервис</p>
+          <h2>В мастерской</h2>
+          <p>Начнём с осмотра на стенде. До ремонта согласуем с вами детали и стоимость работ.</p>
+          <details open>
+            <summary>Что взять с собой?</summary>
+            <p>
+              Если колёса на замках, привезите ключ. Вспомните, в какой момент появляется звук. Для механика
+              важна разница между щелчком на подъёме и скрипом на спуске.
+            </p>
+          </details>
+          <details>
+            <summary>Что входит в настройку?</summary>
+            <p>
+              Проверим переключение передач, работу тормозов и состояние колёс. Если понадобятся новые детали,
+              покажем износ и подберём варианты замены.
+            </p>
+          </details>
+          <details>
+            <summary>Как проходит выдача?</summary>
+            <p>Покажем, что изменилось, вернём снятые детали и вместе проверим работу велосипеда.</p>
+          </details>
+        </div>
+      </section>
+      <section class="road">
+        <img src="street3.webp" alt="Велосипедист на городской улице" width="617" height="617" />
+        <div data-lift>
+          <h2>
+            Дальше —
+            <br />
+            ваш маршрут
+          </h2>
+          <a href="#booking" class="cta">К диагностике</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#home">
+        <b aria-hidden="true"></b>
+        Спица
+      </a>
+      <a href="../../cases/03-bicycle.html">О проекте</a>
+      <a href="../../index.html#case-03-bicycle">К портфолио</a>
+    </footer>
+    <script>
+      const checks = [
+        ["Тормоза", "Проверить износ и положение колодок, осмотреть тормозную поверхность."],
+        ["Трансмиссия", "Измерить износ цепи, осмотреть звёзды кассеты и проверить настройку переключателя."],
+        ["Колёса", "Проверить биение обода на стенде, натяжение спиц и люфт втулки."],
+        ["Педали", "Проверить подшипники педалей, крепление шатунов и люфт каретки."],
+        ["Рулевое управление", "Осмотреть крепления выноса и руля, проверить люфт рулевой колонки."],
+      ];
+      const boxes = [...document.querySelectorAll(".symptoms input")];
+      const parts = [...document.querySelectorAll(".part")];
+      const brief = document.querySelector("#brief"),
+        plan = document.querySelector("#plan");
+      const list = brief.querySelector("ul"),
+        saved = document.getElementById("saved");
+      const chosen = () => boxes.flatMap((b, i) => (b.checked ? [i] : []));
+      function refresh() {
+        const ids = chosen();
+        parts.forEach((el, i) => el.classList.toggle("on", boxes[i].checked));
+        const caption = ids.map((i) => checks[i][0]).join(" / ");
+        document.querySelector("#status").textContent = caption || "Выберите хотя бы один признак";
+        document
+          .querySelector(".blueprint svg")
+          .setAttribute("aria-label", caption ? "Проверить узлы. " + caption : "Велосипед");
+        plan.disabled = !ids.length;
+        brief.hidden = true;
+        plan.setAttribute("aria-expanded", "false");
+        list.replaceChildren();
+        saved.textContent = "";
+        ids.forEach((i) => {
+          const li = document.createElement("li"),
+            heading = document.createElement("strong");
+          heading.textContent = boxes[i].parentElement.textContent.trim();
+          li.append(heading, checks[i][1]);
+          list.append(li);
+        });
+      }
+      boxes.forEach((input) => input.addEventListener("change", refresh));
+      plan.onclick = () => {
+        if (!chosen().length) return;
+        brief.hidden = false;
+        plan.setAttribute("aria-expanded", "true");
+        brief.scrollIntoView({ block: "nearest" });
+        brief.querySelector("#save").focus({ preventScroll: true });
+      };
+      document.querySelector(".reset").onclick = () => {
+        boxes.forEach((input) => (input.checked = false));
+        refresh();
+        boxes[0].focus({ preventScroll: true });
+      };
+      document.querySelector(".edit").onclick = () => {
+        document.querySelector("#booking").scrollIntoView();
+        boxes[0].focus({ preventScroll: true });
+      };
+      document.getElementById("save").onclick = () => {
+        const content = [
+          "СПИЦА · План осмотра",
+          ...chosen().map((i) => boxes[i].parentElement.textContent.trim() + "\n" + checks[i][1]),
+        ].join("\n\n");
+        const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Спица — план осмотра.txt";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        saved.textContent = "План подготовлен в формате TXT.";
+      };
+      refresh();
+    </script>
+  </body>
+</html>

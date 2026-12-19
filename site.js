@@ -9,15 +9,17 @@
         word=$('.word'), extras=$('.extras'), portrait=$('.portrait'), canvas=$('#flight'),
         skip=$('.in-frame'), work=$('#work'), inside=$('.gallery-inner'), about=$('#about');
   const cases=[
-    ['Свет <em>и</em> тень','Портфолио фотографа','Выберите снимок из серии и попробуйте кадрировать его для обложки сайта или фото профиля.'],
-    ['Форма','Студия интерьера','Загляните в комнаты на плане квартиры. В конце маршрута можно выбрать услуги и рассчитать стоимость проекта.'],
-    ['Bonjour!','Школа французского','Первый урок проходит в парижском кафе. Закажите завтрак по-французски и повторите диалог с помощью разговорника.'],
-    ['Тёплая <em>глина</em>','Гончарная мастерская','Что слепим на занятии? Выберите изделие и укажите число гостей, чтобы увидеть билет на всю компанию.'],
-    ['Спица','Веломастерская','Выберите, что мешает ехать. На схеме велосипеда подсветятся узлы, которые стоит проверить в мастерской.'],
-    ['Лапки','Студия груминга','Подберите уход для собаки и удобное время. Сайт покажет, как пройдёт первый визит и сколько времени он займёт.']
+    ["Лиза, <em>что делать?</em>","Сайт астролога и академии","Как выбрать разбор, найти курс или задать вопрос Лизе? На одном сайте собрала три пути для людей с разными запросами.","https://liz-ty666-academy.floot.app/"],
+    ["Astro<em>day</em>","Telegram-бот и мини-приложение","Утром в чат приходит личный прогноз. Из бота можно перейти в кабинет, посмотреть календарь и открыть свою натальную карту.","https://t.me/Lizty666bot"],
+    ["Свет <em>и</em> тень","Портфолио фотографа","Серию из пяти портретов можно листать как фотокнигу. Встроенный редактор позволяет выбрать кадр, изменить композицию и скачать снимок."],
+    ["Форма","Студия интерьера","Через план квартиры можно заглянуть в каждую комнату, рассмотреть материалы, а затем рассчитать стоимость своего проекта."],
+    ["Bonjour<em>!</em>","Школа французского","Закажите кофе в парижском кафе или спросите дорогу к метро. Первый урок проходит прямо на сайте, а разговорник можно взять в поездку."],
+    ["Тёплая <em>глина</em>","Гончарная мастерская","Сначала выбираете, что слепить, примеряете глазурь и собираете компанию. В конце можно сохранить план занятия в виде билета."],
+    ["Спица","Веломастерская","Выберите, что мешает ехать. На схеме подсветятся детали велосипеда, а из ответов сложится список для механика."],
+    ["Лапки","Студия груминга","Выберите уход и размер собаки. Сайт покажет, сколько времени займёт визит, и подготовит памятку с именем питомца."]
   ];
   const thumbs=$$('.thumbs button'), video=$('#loop-video'), still=$('#still'), screen=$('.screen'),
-    pause=$('.pause'),open=$('.open-site'),copy=$('.case-copy'),reel=$('.reel');
+    pause=$('.pause'),read=$('.open-site'),open=$('.visit'),copy=$('.case-copy'),reel=$('.reel');
   let current=0,shown=false,manuallyPaused=reduce.matches,loadingId='';
   let W,H,run,frame,prevTime=0,progress=0,target=0,dirty=true,contact=false;
   let motion, raf, focusDest;
@@ -41,7 +43,7 @@
     pause.setAttribute('aria-label',value?'Воспроизвести показ':'Приостановить показ');
   }
   function syncVideo(){
-    const active=shown && !contact && !document.hidden;
+    const active=shown && !contact && !document.hidden && !catalog.open;
     if(!active){video.pause();return}
     const id=thumbs[current].dataset.id;
     if(manuallyPaused){
@@ -64,14 +66,22 @@
     const index=(n+thumbs.length)%thumbs.length;
     const direction=(index===current-1 || (current===0 && index===thumbs.length-1))?-1:1;
     const btn=thumbs[index],id=btn.dataset.id,title=btn.getAttribute('aria-label');
-    const [heading,type,description]=cases[index];
+    const [heading,type,description,external]=cases[index];
     const animate=shown && current!==index && !reduce.matches;
     current=index;
     thumbs.forEach(t=>t.setAttribute('aria-pressed',t===btn?'true':'false'));
-    $('.folio').textContent=String(index+1).padStart(2,'0')+' / 06';
+    $('.folio').textContent=String(index+1).padStart(2,'0')+' / '+String(thumbs.length).padStart(2,'0');
     $('h2').innerHTML=heading;$('.category').textContent=type;$('.summary').textContent=description;
-    screen.href=open.href='demos/work/'+id+'.html';
-    screen.setAttribute('aria-label','Открыть демосайт «'+title+'»');
+    read.href='cases/'+id+'.html';
+    screen.href=open.href=external||'projects/web/'+id+'.html';
+    for(const a of [screen,open]){
+      if(external){a.target='_blank';a.rel='noopener noreferrer'}
+      else {a.removeAttribute('target');a.removeAttribute('rel')}
+    }
+    open.textContent=id==='astroday'?'Открыть бота':'Открыть сайт';
+    screen.setAttribute('aria-label',open.textContent+' «'+title+'»');
+    const strip=btn.parentElement;
+    strip.scrollTo({left:btn.offsetLeft+(btn.offsetWidth-strip.clientWidth)/2,behavior:animate?'smooth':'instant'});
     if(index!==Number(still.dataset.num)){
       still.src=btn.querySelector('img').src;still.alt=title;still.dataset.num=index;
       video.pause();video.classList.remove('loaded');pause.hidden=true;
@@ -91,6 +101,7 @@
   thumbs.forEach((b,i)=>b.onclick=()=>select(i));
   let startPoint=null;
   work.addEventListener('touchstart',e=>{
+    if(e.target.closest('.thumbs')){startPoint=null;return}
     if(e.touches.length===1)startPoint={x:e.touches[0].clientX,y:e.touches[0].clientY}
   },{passive:true});
   work.addEventListener('touchend',e=>{
@@ -99,10 +110,25 @@
     if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.65)select(current+(dx<0?1:-1));
     startPoint=null;
   },{passive:true});
-  for(const link of [screen,open])link.addEventListener('click',()=>{
+  for(const link of [screen,open,read])link.addEventListener('click',()=>{
     changeHash('#case-'+thumbs[current].dataset.id);
   });
   screen.addEventListener('dragstart',e=>e.preventDefault());
+  const catalog=$('#works-list');
+  $('.catalog').onclick=()=>{
+    catalog.showModal();
+    syncVideo();
+  };
+  catalog.addEventListener('close',syncVideo);
+  catalog.addEventListener('click',e=>{
+    if(e.target.closest('a')){
+      const idx=Array.from(catalog.querySelectorAll('a')).indexOf(e.target.closest('a'));
+      if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&idx!==-1){select(idx);catalog.close()}
+    }else if(e.target===catalog){
+      const r=catalog.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)catalog.close();
+    }
+  });
   const gaze=$('.gaze');
   addEventListener('pointermove',e=>{
     if(progress>.12 || reduce.matches || e.pointerType!=='mouse')return;
@@ -215,7 +241,7 @@
     else go(a.getAttribute('href'));
   }));
   addEventListener('keydown',e=>{
-    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.ctrlKey||e.metaKey||e.altKey||catalog.open)return;
     if(['PageDown','PageUp','ArrowDown','ArrowUp','Home','End',' '].includes(e.key))cancel();
     if(e.key==='Escape' && progress>0 && progress<.96){cancel();move(0,0,$('.brand'))}
     if(shown && !contact && ['ArrowLeft','ArrowRight'].includes(e.key)){

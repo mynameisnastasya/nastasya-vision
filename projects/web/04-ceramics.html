@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <link rel="icon" href="earthen-mark.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#faf3e6">
+  <title>Тёплая глина — гончарная мастерская</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="sites.css">
+  <link rel="stylesheet" href="earth.css">
+  <script defer src="../motion.js"></script>
+  <script defer src="sites.js"></script>
+</head>
+<body class="earth" id="start">
+  <header>
+    <a href="#start" class="brand"><img src="earthen-mark.svg" alt="">Гончарная<br>мастерская</a>
+    <nav aria-label="Разделы">
+      <a href="#studio">Мастерская</a>
+      <a href="#booking">Расписание</a>
+      <a class="back" href="../../index.html#case-04-ceramics">К портфолио</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero origin">
+      <div class="copy">
+        <h1>Тёплая <i>глина</i></h1>
+        <p>Два часа за гончарным кругом или ручной лепкой. <br>Каждую субботу, в группе до шести человек.</p>
+        <a class="cta" href="#booking">Выбрать занятие</a>
+      </div>
+      <div class="panorama">
+        <figure class="drift"><img src="clay.webp" alt="Мастер вытягивает стенки чаши на гончарном круге" fetchpriority="high"></figure>
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 160 160" fill="currentColor">
+            <defs><path id="round" d="M80 80m-60 0a60 60 0 1 1 120 0a60 60 0 1 1 -120 0"/></defs>
+            <text><textPath href="#round" textLength="376">РУЧНАЯ ЛЕПКА ✳ ГОНЧАРНЫЙ КРУГ ✳ </textPath></text>
+          </svg>
+          <img src="earthen-mark.svg" alt="">
+        </div>
+      </div>
+    </section>
+    <section id="booking">
+      <div class="schedule">
+        <h2>Что будем <i>лепить?</i></h2>
+        <p>Выберите одну из трёх субботних встреч. Для каждого занятия мы подготовим глину, инструменты и фартук.</p>
+      </div>
+      <div class="sessions" role="group" aria-label="Занятие в субботу">
+        <button aria-pressed="true" data-lift>
+          <span class="arch"><img src="shelf0.webp" alt=""></span>
+          <span class="hours"><time>11:00</time> <small>Ручная лепка</small></span>
+          <span class="name">Чашка с ручкой</span>
+        </button>
+        <button aria-pressed="false" data-lift>
+          <span class="arch"><img src="shelf1.webp" alt=""></span>
+          <span class="hours"><time>14:00</time> <small>Гончарный круг</small></span>
+          <span class="name">Пиала на круге</span>
+        </button>
+        <button aria-pressed="false" data-lift>
+          <span class="arch"><img src="shelf2.webp" alt=""></span>
+          <span class="hours"><time>17:00</time> <small>Ручная лепка</small></span>
+          <span class="name">Блюдо с листьями</span>
+        </button>
+      </div>
+      <div class="booking">
+        <div class="preview">
+          <div class="sketch" aria-hidden="true"></div>
+          <div>
+            <h3>Цвет глазури</h3>
+            <div class="paints" role="group" aria-label="Цвет глазури">
+              <button aria-pressed="true" aria-label="Кобальт" style="--color:#3a5496"></button>
+              <button aria-pressed="false" aria-label="Шалфей" style="--color:#76825e"></button>
+              <button aria-pressed="false" aria-label="Рябина" style="--color:#a3462c"></button>
+              <button aria-pressed="false" aria-label="Топлёное молоко" style="--color:#dfc599"></button>
+            </div>
+            <span class="colour" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="choice">
+          <h3 id="option">Чашка с ручкой</h3>
+          <p class="method"></p>
+          <div class="count">
+            <div><strong>Сколько вас будет?</strong><small>От 1 до 6 человек</small></div>
+            <div class="stepper">
+              <button aria-label="Уменьшить группу">−</button><output>1</output><button aria-label="Увеличить группу">+</button>
+            </div>
+          </div>
+          <div class="total" role="status"><span></span><strong></strong></div>
+          <button class="submit" aria-haspopup="dialog">Посмотреть билет</button>
+          <small>Можно сохранить план занятия. Билет не бронирует места.</small>
+        </div>
+      </div>
+    </section>
+    <section class="clayroom" id="studio">
+      <figure class="drift"><img src="shelf3.webp" alt="Деревянный стол у окна и полка с керамикой в мастерской"></figure>
+      <div data-lift>
+        <h2>От глины <br><i>до обжига</i></h2>
+        <p>Сначала выбираем форму. Учимся держать глину влажной, вытягиваем стенки и сглаживаем края. В конце оставляем на донышке подпись и выбираем глазурь.</p>
+        <details><summary>С чего начать новичку?</summary><p>Попробуйте чашку. Скатаем пласт глины, вырежем донышко и соединим края. В конце вылепим ручку под вашу ладонь.</p></details>
+        <details><summary>Что взять с собой?</summary><p>Наденьте одежду с рукавами, которые легко закатать. Для блюда захватите пару листьев с рельефными прожилками. Остальное найдётся в мастерской.</p></details>
+        <details><summary>Что будет после занятия?</summary><p>Изделие медленно высохнет, затем мастер обожжёт его, покроет глазурью выбранного цвета и снова отправит в печь. Обычно весь процесс занимает около трёх недель.</p></details>
+        <a href="#booking" class="again">Выбрать занятие</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="#start" class="brand"><img src="earthen-mark.svg" alt="">Тёплая глина</a>
+    <a href="../../cases/04-ceramics.html">О проекте</a>
+    <a href="../../index.html#case-04-ceramics">К портфолио</a>
+  </footer>
+  <dialog id="receipt" aria-labelledby="ticket-title">
+    <button class="close" aria-label="Закрыть билет" autofocus>×</button>
+    <div class="ticket">
+      <div class="cut">Тёплая глина</div>
+      <div class="drawing" aria-hidden="true"></div>
+      <h3 id="ticket-title"></h3>
+      <p id="when"></p>
+      <p id="glaze"></p>
+      <p id="sum"></p>
+      <small>План занятия без бронирования</small>
+    </div>
+    <button class="save">Сохранить билет</button>
+    <span role="status" class="notice"></span>
+  </dialog>
+  <script>
+  (() => {
+    const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+    const sessions=$$('.sessions button'), controls=$$('.stepper button'), colours=$$('.paints button'), dialog=$('#receipt');
+    const lessons=[
+      {start:11,price:2600,technique:'Раскатаем глину в пласт, соберём чашку и сделаем ручку, за которую удобно держаться.'},
+      {start:14,price:3200,technique:'Поставим глину в центр круга. Двумя ладонями вытянем стенки и раскроем края пиалы.'},
+      {start:17,price:2800,technique:'Отпечатаем в глине прожилки настоящих листьев и поднимем бортики блюда.'}
+    ];
+    const shapes=[
+      '<path fill="none" stroke="currentColor" stroke-width="16" d="M181 67C264 36 249 150 179 143"/><path d="M48 47Q110 22 190 46L183 148Q175 173 120 172Q54 174 52 148Z"/><path fill="#241207" opacity=".32" d="M54 48Q119 30 185 47Q125 72 54 48Z"/><path fill="none" stroke="#fff" opacity=".45" stroke-width="3" d="M56 52Q123 75 185 50M64 66L68 140"/>',
+      '<path d="M18 67Q112 42 242 66Q226 152 168 160L165 171Q130 179 95 171L92 160Q34 152 18 67Z"/><ellipse cx="130" cy="68" rx="107" ry="15" fill="#241207" opacity=".35"/><path d="M24 70Q112 99 236 71M43 89Q52 111 65 120" fill="none" stroke="#fff" stroke-width="3" opacity=".44"/>',
+      '<path d="M16 117Q15 42 131 24Q246 20 244 89Q239 164 118 175Q10 175 16 117Z"/><ellipse cx="130" cy="100" rx="99" ry="56" fill="#321708" opacity=".14" transform="rotate(-13 130 100)"/><path fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".72" stroke-width="2" d="M72 139L180 58M136 91Q141 61 180 58Q179 85 136 91ZM94 122Q117 97 153 119Q119 137 94 122ZM103 115Q76 102 96 75Q115 93 103 115Z"/>'
+    ];
+    const draw=()=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" width="520" height="400" color="'+colours[glaze].style.getPropertyValue('--color')+'" fill="currentColor"><ellipse cx="132" cy="171" rx="89" ry="8" fill="#4f1c08" opacity=".09"/>'+shapes[index]+'</svg>';
+    let index=0,n=1,glaze=0;
+    const name=()=>sessions[index].querySelector('.name').textContent;
+    const shade=()=>colours[glaze].getAttribute('aria-label');
+    const cost=()=> (lessons[index].price*n).toLocaleString('ru-RU')+' ₽';
+    const time=()=> lessons[index].start+':00–'+(lessons[index].start+2)+':00';
+    const place=()=>n+' '+(n===1?'место':n<5?'места':'мест');
+    function colour(){
+      colours.forEach((button,i)=>button.setAttribute('aria-pressed',glaze===i));
+      $('.colour').textContent=shade();$('.sketch').innerHTML=draw()
+    }
+    function count(){
+      $('output').value=n;
+      controls[0].disabled=n<=1;controls[1].disabled=n>=6;
+      $('.total span').textContent=time()+' · '+place();
+      $('.total strong').textContent=cost()
+    }
+    function select(i){
+      index=i;
+      sessions.forEach((button,j)=>button.setAttribute('aria-pressed',j===index));
+      $('#option').textContent=name();$('.method').textContent=lessons[i].technique;
+      colour();count();
+    }
+    sessions.forEach((b,i)=>b.onclick=()=>select(i));
+    colours.forEach((b,i)=>b.onclick=()=>{glaze=i;colour()});
+    controls[0].onclick=()=>{n=Math.max(1,n-1);count()};
+    controls[1].onclick=()=>{n=Math.min(6,n+1);count()};
+    select(0);
+    $('.submit').onclick=()=>{
+      $('.drawing').innerHTML=draw();
+      $('#ticket-title').textContent=name();
+      $('#when').textContent='Суббота, '+time();
+      $('#glaze').textContent='Глазурь «'+shade()+'»';
+      $('#sum').textContent=place()+' · '+cost();
+      $('.notice').textContent='';
+      dialog.showModal();
+    };
+    $('.close').onclick=()=>dialog.close();
+    dialog.addEventListener('click',e=>{if(e.target===dialog){
+      const r=dialog.getBoundingClientRect();
+      if(e.clientX<r.x||e.clientX>r.right||e.clientY<r.y||e.clientY>r.bottom)dialog.close()
+    }});
+    $('.save').onclick=()=>{
+      const art=new Image();
+      art.onload=()=>{
+        const canvas=document.createElement('canvas');
+        canvas.width=1080;canvas.height=1320;
+        const g=canvas.getContext('2d');
+        g.fillStyle='#f9f1e2'; g.fillRect(0,0,1080,1320);
+        g.strokeStyle='#874328';g.lineWidth=2;
+        g.strokeRect(32,32,1016,1256);
+        g.fillStyle='#572817';g.textAlign='center';
+        g.font='italic 600 115px cormorant-garamond, Georgia, serif';
+        g.fillText('Тёплая глина',540,197,930);
+        g.drawImage(art,246,240,588,452);
+        g.font='600 91px cormorant-garamond, Georgia, serif';
+        g.fillText(name(),540,780,935);
+        g.font='500 48px Manrope, Arial, sans-serif';
+        ['#when','#glaze','#sum'].forEach((id,i)=>g.fillText($(id).textContent,540,893+78*i,925));
+        g.font='500 35px Manrope, Arial, sans-serif';
+        g.fillText('План занятия без бронирования',540,1210,930);
+        const link=document.createElement('a');
+        link.href=canvas.toDataURL('image/png');link.download='Тёплая глина — '+name()+'.png';link.click();
+      };
+      art.onerror=()=>$('.notice').textContent='Не удалось создать картинку. Попробуйте сохранить скриншот.';
+      art.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(draw());
+    }
+  })();
+  </script>
+</body>
+</html>

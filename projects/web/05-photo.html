@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Свет и тень — портретная серия</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle fill='white' stroke='black' cx='15' cy='15' r='14'/%3E%3Cpath fill='black' d='M15 1A14 14 0 0 0 15 29Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="sites.css">
+  <link rel="stylesheet" href="film.css">
+  <script defer src="../motion.js"></script>
+  <script defer src="sites.js"></script>
+</head>
+<body class="film">
+<header>
+  <a href="#series" class="sign">Портретная серия</a>
+  <nav aria-label="Меню">
+    <a href="#booking">Кадрирование</a>
+    <a href="#before">Перед съёмкой</a>
+    <a class="back" href="../../index.html#case-05-photo">К портфолио</a>
+  </nav>
+</header>
+<main>
+  <section class="hero origin" id="series" aria-label="Пять чёрно-белых портретов">
+    <button class="cover" aria-label="Увеличить выбранный снимок"><img src="portrait.webp" alt="Боковой свет" fetchpriority="high"><span></span></button>
+    <h1>Свет <i>и тень</i></h1>
+    <div class="selection">
+      <div class="index"><span>Серия</span><span class="counter">02 / 05</span></div>
+      <div class="negatives" role="group" aria-label="Выбрать фотографию">
+        <button class="print" aria-pressed="false"><img src="film0.webp" alt="Профиль"></button>
+        <button class="print" aria-pressed="true"><img src="portrait.webp" alt="Боковой свет"></button>
+        <button class="print" aria-pressed="false"><img src="film1.webp" alt="Смех"></button>
+        <button class="print" aria-pressed="false"><img src="film2.webp" alt="У окна"></button>
+        <button class="print" aria-pressed="false"><img src="film3.webp" alt="Ветер"></button>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="annotation" aria-live="polite" aria-atomic="true">
+        <h2>Боковой свет</h2>
+        <p>Полоса солнца пересекла стену. Поворот головы — и один глаз оказался в тени.</p>
+      </div>
+      <a class="cta" href="#booking">Примерить формат</a>
+    </div>
+    <div class="turn"><button class="previous">Назад</button><span></span><button class="next">Дальше</button></div>
+  </section>
+  <dialog aria-label="Увеличенный снимок">
+    <div class="view">
+      <div class="dialog-top"><span></span><button class="close" autofocus>Закрыть</button></div>
+      <img alt="Боковой свет" src="portrait.webp">
+      <div class="controls"><button>Назад</button><span aria-live="polite"></span><button>Дальше</button></div>
+      <button class="use">Кадрировать этот снимок</button>
+    </div>
+  </dialog>
+  <section id="booking">
+    <div class="brief">
+      <h2>В границах <i>кадра</i></h2>
+      <p>Выберите снимок и формат. Перетащите фотографию внутри рамки или подвиньте её ползунками.</p>
+    </div>
+    <div class="crop">
+      <div class="canvas">
+        <div class="frame"><img src="portrait.webp" draggable="false" alt="Боковой свет"></div>
+        <div class="canvas-note"><span id="caption">Боковой свет</span><span id="dimensions"></span></div>
+      </div>
+      <div class="selector">
+        <div class="roll" role="group" aria-label="Кадрировать фотографию"></div>
+        <div class="options" role="group" aria-label="Пропорции">
+          <button aria-pressed="true">Портрет <span>4 × 5</span></button>
+          <button aria-pressed="false">Профиль <span>1 × 1</span></button>
+          <button aria-pressed="false">Обложка сайта <span>16 × 9</span></button>
+          <button aria-pressed="false">История <span>9 × 16</span></button>
+        </div>
+        <div class="sliders">
+          <label>Масштаб <input type="range" min="100" max="250" id="zoom" value="115"></label>
+          <label>По вертикали <input type="range" min="0" max="100" id="shift" value="35"></label>
+          <label>По горизонтали <input type="range" min="0" max="100" id="pan" value="50"></label>
+        </div>
+        <div class="actions"><button id="save">Скачать фото</button><button id="reset">Сбросить</button></div>
+        <p id="status" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <section class="end" id="before">
+    <figure class="drift"><img src="film3.webp" alt="Девушка на каменистом берегу моря"></figure>
+    <div data-lift>
+      <h2>Перед <i>съёмкой</i></h2>
+      <details open><summary>Студия или улица?</summary><p>Для портрета с чистым фоном хватит комнаты с большим окном. Если хочется больше движения, выберем знакомый маршрут и пройдём его пешком.</p></details>
+      <details><summary>Какую одежду взять?</summary><p>Светлую рубашку и тёмный пиджак или свитер. В монохроме хорошо видна разница между гладким хлопком и крупной вязкой. Принты и надписи лучше оставить дома.</p></details>
+      <details><summary>Что делать, если я не умею позировать?</summary><p>Сначала поговорим, пройдёмся, найдём удобное положение рук. Покажу первые кадры сразу, чтобы вместе выбрать ракурс для продолжения.</p></details>
+      <details><summary>Как подготовить портрет для сайта?</summary><p>Принесите макет первой страницы. Оставим свободное пространство под заголовок и снимем вертикальный вариант для телефона.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="sign" href="#series">Свет и тень</a>
+  <a href="../../cases/05-photo.html">О кейсе</a>
+  <a href="../../index.html#case-05-photo">К портфолио</a>
+</footer>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const all = s => [...document.querySelectorAll(s)];
+  const still = $('.cover img'), modal = $('dialog'), view = $('.view img'), prints = all('.print');
+  const photos = prints.map(b => b.querySelector('img'));
+  const notes = [
+    'Линия лица повторяет тень на стене. Ещё шаг к окну — и силуэт стал бы совсем другим.',
+    $('.annotation p').textContent,
+    'Мы уже закончили съёмку. Этот кадр появился между последней репликой и прощанием.',
+    'Кисть руки вышла на свет, плечо почти растворилось в темноте. Взгляд остался в центре.',
+    'У моря лицо можно оставить за кадром. Здесь за него говорят ветер и линия плеч.'
+  ];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mark = (buttons,i) => buttons.forEach((button,j) => button.setAttribute('aria-pressed',i===j));
+  let current = 1;
+  function show(value) {
+    current = (value+photos.length)%photos.length;
+    const photo = photos[current], count = '0'+(current+1)+' / 05';
+    mark(prints,current);
+    for(const el of [still,view]) {el.src=photo.src;el.alt=photo.alt}
+    $('.annotation h2').textContent = $('.controls span').textContent = photo.alt;
+    $('.annotation p').textContent = notes[current];
+    $('.counter').textContent=$('.dialog-top span').textContent=count;
+    if(!reduced.matches) {
+      (modal.open ? view : still).animate([{filter:'brightness(1.65)',opacity:.3,transform:'scale(1.045)'},{filter:'brightness(1)',opacity:1,transform:'scale(1)'}],{duration:580,easing:'ease-out'});
+      $('.annotation').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:410,easing:'ease-out'});
+    }
+    useImage(current);
+  }
+  $('.previous').onclick=$('.controls button').onclick=()=>show(current-1);
+  $('.next').onclick=$('.controls button:last-child').onclick=()=>show(current+1);
+  function enlarge(){
+    $('.dialog-top span').textContent=$('.counter').textContent;
+    $('.controls span').textContent=still.alt;
+    modal.showModal();
+  }
+  prints.forEach((print,i)=>print.onclick=()=>i===current?enlarge():show(i));
+  $('.cover').onclick=enlarge;
+  $('.close').onclick=()=>modal.close();
+  modal.onclick=e=>{if(e.target===modal)modal.close()};
+  $('.use').onclick=()=>{
+    modal.close();
+    useImage(current);
+    $('#booking').scrollIntoView();
+    rolls[current].focus({preventScroll:true});
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||(!modal.open && (!e.target.closest('#series') && (e.target!==document.body||scrollY>innerHeight*.4))))return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      show(current+(e.key==='ArrowRight'?1:-1));
+      if(prints.includes(e.target))prints[current].focus({preventScroll:true});
+    }
+  });
+  for(const element of [view,still]){
+    let swipe;
+    element.addEventListener('touchstart',e=>swipe=e.touches.length===1?e.touches[0]:null,{passive:true});
+    element.addEventListener('touchend',e=>{
+      if(!swipe)return;
+      const dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY;
+      if(Math.abs(dx)>48&&Math.abs(dx)>1.4*Math.abs(dy)){if(e.cancelable)e.preventDefault();show(current+(dx<0?1:-1))}
+      swipe=null;
+    },{passive:false});
+  }
+
+  const rolls=prints.map(b=>$('.roll').appendChild(b.cloneNode(true)));
+  const frame=$('.frame'), img=$('.frame img'), shift=$('#shift'), pan=$('#pan'), zoom=$('#zoom');
+  const formats=all('.options button'), ratios=[[4,5],[1,1],[16,9],[9,16]];
+  let chosen=1,format=0,drag=null;
+  function crop() {
+    const [a,b]=ratios[format], w=img.naturalWidth,h=img.naturalHeight;
+    const unit=Math.min(w/a,h/b)*100/zoom.value;
+    const width=a*unit,height=b*unit;
+    return {x:(w-width)*pan.value/100,y:(h-height)*shift.value/100,width,height};
+  }
+  function draw() {
+    if(!img.naturalWidth)return;
+    const {x,y,width,height}=crop();
+    Object.assign(img.style,{width:100*img.naturalWidth/width+'%',height:100*img.naturalHeight/height+'%',left:-100*x/width+'%',top:-100*y/height+'%'});
+    shift.disabled=Math.abs(height-img.naturalHeight)<.01;
+    pan.disabled=Math.abs(width-img.naturalWidth)<.01;
+    $('#dimensions').textContent=Math.round(width)+' × '+Math.round(height)+' px';
+    $('#status').textContent='';
+  }
+  function reset(){
+    zoom.value=115;pan.value=50;shift.value=[32,35,0,0,32][chosen];draw();
+  }
+  function useImage(i){
+    chosen=i;mark(rolls,i);
+    img.src=photos[i].src;img.alt=$('#caption').textContent=photos[i].alt;
+    reset();
+  }
+  function chooseFormat(i){
+    format=i;mark(formats,i);
+    const [a,b]=ratios[i];frame.style.setProperty('--ratio',a/b);
+    draw();
+  }
+  img.onload=draw;
+  rolls.forEach((b,i)=>b.onclick=()=>useImage(i));
+  formats.forEach((b,i)=>b.onclick=()=>chooseFormat(i));
+  for(const input of [shift,pan,zoom])input.oninput=draw;
+  $('#reset').onclick=()=>{chooseFormat(0);reset()};
+  frame.onpointerdown=e=>{
+    if(e.button!==0||!img.naturalWidth)return;
+    frame.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,h:+pan.value,v:+shift.value};
+  };
+  frame.onpointermove=e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const dx=img.clientWidth-frame.clientWidth,dy=img.clientHeight-frame.clientHeight;
+    if(dx>0)pan.value=drag.h-(e.clientX-drag.x)*100/dx;
+    if(dy>0)shift.value=drag.v-(e.clientY-drag.y)*100/dy;
+    draw();
+  };
+  frame.onlostpointercapture=()=>drag=null;
+  $('#save').onclick=async()=>{
+    try {
+      await img.decode();
+      const box=crop(), c=document.createElement('canvas');
+      c.width=Math.round(box.width);c.height=Math.round(box.height);
+      c.getContext('2d').drawImage(img,box.x,box.y,box.width,box.height,0,0,c.width,c.height);
+      const link=document.createElement('a');
+      link.href=c.toDataURL('image/jpeg',.97);link.download='svet-i-ten-'+(chosen+1)+'-'+ratios[format].join('x')+'.jpg';
+      link.click();
+    }catch{
+      $('#status').textContent='Браузер не дал сохранить кадр. Откройте онлайн-версию сайта и повторите.';
+    }
+  };
+  useImage(1);
+})();
+</script>
+</body>
+</html>

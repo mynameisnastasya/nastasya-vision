@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <link rel="icon" href="bonjour-stamp.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#e2ecfc">
+  <title>Bonjour! — французский в Париже</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../fonts/onest.css">
+  <link rel="stylesheet" href="../fonts/playfair-display.css">
+  <link rel="stylesheet" href="sites.css">
+  <link rel="stylesheet" href="french.css">
+  <script defer src="../motion.js"></script>
+  <script defer src="sites.js"></script>
+</head>
+<body class="french" id="start">
+  <header>
+    <a class="bonjour" href="#start" lang="fr">Bonjour!</a>
+    <nav aria-label="Разделы">
+      <a href="#booking">Мини-урок</a><a href="#phrases">Разговорник</a>
+      <a class="back" href="../../index.html#case-01-language">К портфолио</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero origin">
+      <div class="copy">
+        <div class="kicker"><span class="flag"></span> Французский с нуля</div>
+        <h1>Французский<br><i>в Париже<svg viewBox="0 0 430 25" aria-hidden="true"><path d="M4 21C123 5 268 3 425 13M115 22Q232 8 326 16"/></svg></i></h1>
+        <p>Закажите кофе с круассаном и узнайте дорогу к метро. Два коротких диалога для первой поездки во Францию.</p>
+        <a class="cta" href="#booking">Начать мини-урок</a>
+      </div>
+      <div class="cards">
+        <figure class="postcard">
+          <img src="paris.webp" alt="Уличное кафе в Париже с видом на Эйфелеву башню" fetchpriority="high">
+          <figcaption lang="fr">Paris</figcaption>
+        </figure>
+        <div class="espresso"><img src="street0.webp" alt="Кофе и круассан на мраморном столике"></div>
+        <img src="bonjour-stamp.svg" alt="" class="cachet">
+        <svg class="postmark" viewBox="0 0 196 52" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path id="wave" d="M2 14 Q32 -1 67 12 T135 12 T194 12"/>
+          <use href="#wave" y="9"/><use href="#wave" y="18"/><use href="#wave" y="27"/>
+        </svg>
+      </div>
+    </section>
+    <section id="booking">
+      <div class="scene">
+        <h2>Ваш первый <i>диалог</i></h2>
+        <div class="tabs" role="group" aria-label="Где проходит беседа">
+          <button aria-pressed="true">В кафе</button>
+          <button aria-pressed="false">На улице</button>
+        </div>
+      </div>
+      <div class="dialogue">
+        <div class="tutor">
+          <img src="street0.webp" alt="Кофе и круассан">
+          <div class="question">
+            <span class="kicker">Официант</span>
+            <p lang="fr">Bonjour ! Vous désirez ?</p>
+            <details>
+              <summary>Перевод</summary>
+              <p>Добрый день! Что будете заказывать?</p>
+            </details>
+          </div>
+        </div>
+        <div class="exercise">
+          <div class="meter"><span class="kicker">Реплика 1 из 3</span><span class="progress" aria-hidden="true"><span></span><span></span><span></span></span></div>
+          <h3 tabindex="-1">Закажите кофе у официанта.</h3>
+          <div class="answers"></div>
+          <p class="feedback" role="status"></p>
+          <div class="turns">
+            <button class="next" hidden>Продолжить</button>
+            <button class="restart" hidden>Ещё раз</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="book" id="phrases">
+      <div class="intro" data-lift>
+        <div class="kicker"><span class="flag"></span> В дорогу</div>
+        <h2>Карманный<br><i>разговорник</i></h2>
+        <p>Как сказать это по-французски? Попробуйте вспомнить фразу и раскройте строку, чтобы проверить себя.</p>
+        <a class="download" href="bonjour-paris.txt" download="Bonjour-Paris.txt">Скачать все фразы <span>TXT</span></a>
+      </div>
+      <div class="lexicon" data-lift>
+        <details><summary>Добрый день!</summary><p lang="fr">Bonjour !</p></details>
+        <details><summary>Пожалуйста</summary><p lang="fr">S’il vous plaît.</p></details>
+        <details><summary>Мне кофе, пожалуйста.</summary><p lang="fr">Un café, s’il vous plaît.</p></details>
+        <details><summary>Без молока, спасибо.</summary><p lang="fr">Sans lait, merci.</p></details>
+        <details><summary>И круассан, пожалуйста.</summary><p lang="fr">Et un croissant, s’il vous plaît.</p></details>
+        <details><summary>Можно счёт?</summary><p lang="fr">L’addition, s’il vous plaît.</p></details>
+        <details><summary>Где метро?</summary><p lang="fr">Où est le métro ?</p></details>
+        <details><summary>Прямо, затем налево.</summary><p lang="fr">Tout droit, puis à gauche.</p></details>
+        <details><summary>Спасибо, хорошего дня!</summary><p lang="fr">Merci, bonne journée !</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="bonjour" href="#start" lang="fr">Bonjour!</a>
+    <a href="#booking">К уроку</a>
+    <a href="../../cases/01-language.html">О проекте</a>
+    <a href="../../index.html#case-01-language">К портфолио</a>
+  </footer>
+  <script>
+  (() => {
+      const cafe = [
+        {
+          line: "Bonjour ! Vous désirez ?",
+          translation: "Добрый день! Что будете заказывать?",
+          task: "Закажите кофе у официанта.",
+          phrases: ["Un thé, s’il vous plaît.", "Un café, s’il vous plaît.", "L’addition, s’il vous plaît."],
+          reply: [
+            "Это чай. Посмотрите, в какой фразе есть слово «café».",
+            "Верно! Вы заказали кофе.",
+            "Вы попросили счёт. Попробуйте ещё раз.",
+          ],
+          right: 1,
+        },
+        {
+          line: "Avec du lait ?",
+          translation: "С молоком?",
+          task: "Попросите чёрный кофе без молока.",
+          phrases: ["Non merci, sans lait.", "Oui, avec du lait."],
+          reply: [
+            "Верно. Вы попросили кофе без молока.",
+            "Так вы соглашаетесь на молоко. Слово «sans» означает «без».",
+          ],
+          right: 0,
+        },
+        {
+          line: "Et avec ça ?",
+          translation: "А к этому ещё что-нибудь?",
+          task: "Закажите к кофе круассан.",
+          phrases: ["C’est tout, merci.", "Un verre d’eau.", "Un croissant, s’il vous plaît."],
+          reply: [
+            "Так вы завершите заказ. Попробуйте ещё.",
+            "Это стакан воды. Попробуйте ещё.",
+            "Готово! Вы заказали чёрный кофе и круассан.",
+          ],
+          right: 2,
+        },
+      ];
+      const street = [
+        {
+          line: "Bonjour ! Je peux vous aider ?",
+          translation: "Здравствуйте! Вам помочь?",
+          task: "Узнайте, где вход в метро.",
+          phrases: ["Où est le métro ?", "Où est le musée ?"],
+          reply: ["Верно! Métro — это метро.", "Вы спросили про музей. Вспомните слово métro."],
+          right: 0,
+        },
+        {
+          line: "Tout droit, puis à gauche.",
+          translation: "Прямо, затем налево.",
+          task: "Уточните, правильно ли вы поняли поворот налево.",
+          phrases: ["À droite ?", "À gauche ?"],
+          reply: ["Droite означает «направо». Попробуйте иначе.", "Именно так. Gauche означает «налево»."],
+          right: 1,
+        },
+        {
+          line: "Oui, juste après la poste.",
+          translation: "Да, сразу за почтой.",
+          task: "Поблагодарите прохожего и пожелайте ему хорошего дня.",
+          phrases: ["Merci, bonne journée !", "Bonsoir !"],
+          reply: [
+            "Готово! Теперь вы знаете путь до метро.",
+            "Так можно поздороваться вечером. Как сказать «спасибо»?",
+          ],
+          right: 0,
+        },
+      ];
+
+    const $ = selector => document.querySelector(selector);
+    const tabs = [...document.querySelectorAll('.tabs button')];
+    const answers = $('.answers'), next = $('.next'), feedback = $('.feedback'), restart = $('.restart');
+    const tasks = [cafe,street], complete = [false,false];
+    let scene = 0, stage = 0;
+    const show = (focus = false) => {
+      const r = tasks[scene][stage];
+      $('.tutor img').src = 'street'+scene+'.webp';
+      $('.tutor img').alt = scene ? 'Вход в парижское метро' : 'Кофе и круассан';
+      $('.question .kicker').textContent = scene ? 'Прохожий' : 'Официант';
+      $('.question [lang]').textContent = r.line;
+      $('.question details').open = false;
+      $('.question details p').textContent = r.translation;
+      $('.meter .kicker').textContent = 'Реплика '+(stage+1)+' из 3';
+      [...$('.progress').children].forEach((s,i)=>s.className = i===stage?'now':i<stage?'done':'');
+      $('h3').textContent=r.task;
+      answers.replaceChildren();
+      feedback.textContent='';
+      feedback.classList.remove('right');
+      next.hidden = restart.hidden = true;
+      next.textContent=stage===2?'Завершить диалог':'Продолжить';
+      r.phrases.forEach((phrase,i)=>{
+        const b=document.createElement('button');
+        b.lang='fr'; b.textContent=phrase;
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',()=>{
+          const good = i===r.right;
+          feedback.textContent=r.reply[i];
+          feedback.classList.toggle('right',good);
+          [...answers.children].forEach(el=>el.setAttribute('aria-pressed',el===b?'true':'false'));
+          answers.classList.toggle('right',good);
+          next.hidden=!good;
+          $('.progress .now').classList.toggle('done',good);
+          (good?next:feedback).scrollIntoView({block:'nearest'});
+        });
+        answers.append(b);
+      });
+      if(focus){
+        $('h3').focus({preventScroll:true});
+        const target=matchMedia('(max-width:740px)').matches ? $('.question') : $('.dialogue');
+        target.scrollIntoView({block:'nearest'});
+      }
+    };
+    function choose(i) {
+      tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j?'true':'false'));
+      scene=i; stage=0; show(true);
+    }
+    tabs.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
+    restart.onclick=()=>choose(scene);
+    next.onclick=()=>{
+      if(stage<2){ stage++;show(true);return }
+      if(stage===2){
+        stage++;
+        complete[scene]=true;
+        tabs[scene].classList.add('finished');
+        const done=complete.every(Boolean);
+        $('h3').textContent=done?'Оба диалога пройдены!':scene?'Вы нашли метро!':'Завтрак заказан!';
+        $('.meter .kicker').textContent='Диалог завершён';
+        $('.progress .now').classList.add('done');
+        feedback.textContent=done?'Скачайте разговорник, чтобы повторить фразы в дороге.':'Попробуйте второй диалог или повторите этот.';
+        answers.replaceChildren();
+        const recap=document.createElement('ol');
+        recap.lang='fr';
+        for(const r of tasks[scene]){
+          const li=document.createElement('li');
+          li.textContent=r.phrases[r.right];recap.append(li);
+        }
+        answers.append(recap);
+        next.textContent=done?'К разговорнику':scene?'В кафе':'На улицу';
+        restart.hidden=false;
+        $('h3').focus({preventScroll:true});
+        next.scrollIntoView({block:'nearest'});
+      }else if(complete.every(Boolean)){
+        $('#phrases').scrollIntoView();
+        $('.download').focus({preventScroll:true});
+      }else choose(1-scene);
+    };
+    // The offline copy needs a same-origin download when opened directly from disk.
+    if(location.protocol==='file:'){
+      const pairs=[...document.querySelectorAll('.lexicon details')].map(row=>
+        row.querySelector('summary').textContent+'\n'+row.querySelector('p').textContent
+      );
+      const text='Bonjour! — Париж\n\n'+pairs.join('\n\n');
+      $('.download').href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+    }
+    show();
+  })();
+  </script>
+</body>
+</html>

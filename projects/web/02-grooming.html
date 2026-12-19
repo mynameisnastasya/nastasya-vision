@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <link rel="icon" href="../icon.svg" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Лапки — студия груминга</title>
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../fonts/onest.css" />
+    <link rel="stylesheet" href="../fonts/unbounded.css" />
+    <link rel="stylesheet" href="sites.css" />
+    <link rel="stylesheet" href="pets.css" />
+    <script defer src="../motion.js"></script>
+    <script defer src="sites.js"></script>
+  </head>
+  <body class="pets" id="home">
+    <header>
+      <a class="logo" href="#home">
+        <svg id="paw" aria-hidden="true" viewBox="0 0 48 48" width="36" height="36" fill="currentColor">
+          <ellipse cx="16" cy="10" rx="5" ry="8" />
+          <ellipse cx="31" cy="10" rx="5" ry="8" />
+          <ellipse cx="6" cy="23" rx="5" ry="7" />
+          <ellipse cx="41" cy="23" rx="5" ry="7" />
+          <path d="M24 20C14 20 3 40 12 43C17 45 20 41 24 41C28 41 32 45 37 43C46 39 34 20 24 20Z" />
+        </svg>
+        Лапки
+      </a>
+      <nav aria-label="Разделы">
+        <a href="#booking">Уход</a>
+        <a href="#time">План визита</a>
+        <a href="#faq">Вопросы</a>
+        <a class="back" href="../../index.html#case-02-grooming">К портфолио</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero origin">
+        <div class="copy">
+          <h1>
+            Груминг
+            <br />
+            <span>
+              с заботой
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 500 42"
+                fill="none"
+                stroke="#fc5b33"
+                stroke-width="9"
+                stroke-linecap="round"
+              >
+                <path d="M7 34 Q234 -5 493 17" pathLength="1" />
+              </svg>
+            </span>
+          </h1>
+          <p>Знакомимся, даём обнюхать щётку и делаем перерывы на игры. Всё в ритме вашей собаки.</p>
+          <a href="#booking" class="cta">Подобрать уход</a>
+        </div>
+        <div class="puppy">
+          <img
+            src="dog.webp"
+            alt="Пудель с шапочкой пены в ванне"
+            width="1254"
+            height="1254"
+            fetchpriority="high"
+          />
+          <svg class="doodle" viewBox="0 0 550 500" fill="none" aria-hidden="true">
+            <path
+              d="M70 100l-30-26M93 77l-11-39M54 125L18 118M482 370l39 10M465 399l28 31"
+              stroke-linecap="round"
+              stroke-width="9"
+              stroke="#43268a"
+            />
+            <path class="heart" fill="#fc5b33" d="M446 100C399 8 471 8 479 48C533 5 563 76 446 100Z" />
+            <path fill="#fc5b33" d="M443 25C410 -3 442 -7 445 10C462 -3 469 19 443 25Z" />
+          </svg>
+          <b aria-hidden="true"></b>
+          <b aria-hidden="true"></b>
+          <b aria-hidden="true"></b>
+        </div>
+        <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#fffcf4" d="M0 38Q90 0 200 32T400 32T600 32T800 32T1000 32T1200 32V60H0Z" />
+        </svg>
+      </section>
+      <section id="booking">
+        <h2>Какой уход нужен?</h2>
+        <div class="picker">
+          <div class="choices" role="group" aria-label="Цель визита">
+            <button type="button" aria-pressed="true" aria-controls="result">
+              <img src="pets0.webp" width="72" height="72" alt="" />
+              <strong>Впервые в салоне</strong>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="result">
+              <img src="pets1.webp" width="72" height="72" alt="" />
+              <strong>Пора купаться</strong>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="result">
+              <img src="pets2.webp" width="72" height="72" alt="" />
+              <strong>Стучат коготки</strong>
+            </button>
+          </div>
+          <div id="result">
+            <div class="headshot"><img src="pets0.webp" width="617" height="617" alt="Корги" /></div>
+            <div class="description">
+              <div role="status" aria-live="polite" aria-atomic="true">
+                <h3>Знакомство</h3>
+                <p>
+                  Покажем стол, ванну и щётки. С феном познакомимся на расстоянии. Для первого раза этого
+                  хватит.
+                </p>
+              </div>
+              <fieldset>
+                <legend>Размер собаки</legend>
+                <div class="sizes">
+                  <button aria-pressed="true" type="button">Маленькая</button>
+                  <button aria-pressed="false" type="button">Средняя</button>
+                  <button aria-pressed="false" type="button">Крупная</button>
+                </div>
+              </fieldset>
+              <div class="estimate">
+                <a class="cta" href="#time">Выбрать время</a>
+                <span role="status" id="duration"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="time">
+        <div class="planner">
+          <h2>
+            Время
+            <br />
+            для лапок
+          </h2>
+          <p>Выберите удобный день и соберите памятку. Время визита нужно согласовать с мастером отдельно.</p>
+          <form id="plan">
+            <label for="name">Как зовут собаку?</label>
+            <input id="name" type="text" maxlength="28" placeholder="Например, Булочка" autocomplete="off" />
+            <fieldset>
+              <legend>
+                День
+                <span id="month"></span>
+              </legend>
+              <div class="days"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Желаемое время</legend>
+              <div class="times">
+                <button type="button" aria-pressed="true">10:00</button>
+                <button type="button" aria-pressed="false">12:00</button>
+                <button type="button" aria-pressed="false">15:00</button>
+                <button type="button" aria-pressed="false">17:00</button>
+              </div>
+            </fieldset>
+            <button class="submit" type="submit">Собрать план визита</button>
+          </form>
+        </div>
+        <div class="preview">
+          <figure data-wipe>
+            <img src="pets3.webp" alt="Мастер расчёсывает белого терьера" width="617" height="617" />
+            <svg class="stamp" aria-hidden="true" viewBox="0 0 48 48">
+              <use href="#paw" width="48" height="48" />
+            </svg>
+          </figure>
+          <div id="visit" hidden tabindex="-1">
+            <div class="guest">
+              <img src="pets0.webp" width="92" height="92" alt="" />
+              <div>
+                <p>План визита</p>
+                <h3></h3>
+              </div>
+            </div>
+            <p class="appointment"></p>
+            <p class="procedure"></p>
+            <hr />
+            <strong>Как подготовиться</strong>
+            <p class="packing"></p>
+            <p>Согласуйте время со студией до визита.</p>
+            <button class="cta" type="button" id="calendar">Добавить в календарь</button>
+            <button class="edit" type="button">Изменить план</button>
+          </div>
+        </div>
+      </section>
+      <section class="faq" id="faq">
+        <div data-lift>
+          <h2>Перед визитом</h2>
+          <svg viewBox="0 0 155 110" aria-hidden="true">
+            <use href="#paw" x="20" y="55" width="40" height="40" transform="rotate(27 40 75)" />
+            <use href="#paw" x="83" y="10" width="56" height="56" transform="rotate(48 110 38)" />
+          </svg>
+        </div>
+        <div>
+          <details>
+            <summary>Можно остаться рядом?</summary>
+            <p>
+              На знакомстве можно побыть вместе, пока собака осваивается. Заранее расскажите, как она ведёт
+              себя с незнакомыми людьми.
+            </p>
+          </details>
+          <details>
+            <summary>Что взять с собой?</summary>
+            <p>Поводок, любимое лакомство и игрушку. Если хотите повторить стрижку, сохраните фотографию.</p>
+          </details>
+          <details>
+            <summary>А если собака боится фена?</summary>
+            <p>
+              Расскажите об этом мастеру до визита. Можно начать с короткого знакомства без купания и сушки.
+            </p>
+          </details>
+          <details>
+            <summary>Сколько займёт уход?</summary>
+            <p>
+              В разделе «Уход» вы увидите примерную длительность процедуры для собаки вашего размера. Точное
+              время зависит от шерсти и от того, как часто захочется отдохнуть.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="logo" href="#home">
+        <svg aria-hidden="true" viewBox="0 0 48 48" width="38" height="38">
+          <use href="#paw" width="48" height="48" />
+        </svg>
+        Лапки
+      </a>
+      <a href="../../cases/02-grooming.html">О проекте</a>
+      <a href="../../index.html#case-02-grooming">К портфолио</a>
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const options = [
+        {
+          title: "Знакомство",
+          alt: "Корги",
+          minutes: [20, 25, 30],
+          copy: "Покажем стол, ванну и щётки. С феном познакомимся на расстоянии. Для первого раза этого хватит.",
+          tip: "Захватите любимую игрушку и лакомство. Расскажите мастеру, как собака знакомится с новыми людьми.",
+        },
+        {
+          title: "Купание и сушка",
+          alt: "Белый самоед в полотенце",
+          minutes: [60, 90, 120],
+          copy: "Подберём шампунь по типу шерсти, вымоем, высушим и аккуратно расчешем. Оставим время на передышку.",
+          tip: "Возьмите поводок и привычное лакомство. Вспомните, как питомец реагирует на шум воды и фена.",
+        },
+        {
+          title: "Уход за лапами",
+          alt: "Подушечки лапы",
+          minutes: [15, 20, 25],
+          copy: "Познакомимся и посмотрим лапы. Укоротим когти, подровняем шерсть между подушечками и отвлечёмся на игру.",
+          tip: "Возьмите поводок и любимую игрушку. Скажите мастеру, спокойно ли собака даёт лапы.",
+        },
+      ];
+      const labels = ["Маленькая", "Средняя", "Крупная"];
+      const state = { care: 0, size: 0, day: 0, time: 0 };
+      const visit = $("#visit"),
+        card = $("#result"),
+        planner = $("#plan"),
+        preview = $(".preview figure");
+      const duration = () => options[state.care].minutes[state.size];
+      const timeLabel = (n) =>
+        n < 60 ? n + " мин" : Math.floor(n / 60) + " ч" + (n % 60 ? " " + (n % 60) + " мин" : "");
+      const fmt = (d, format) => d.toLocaleDateString("ru-RU", format);
+      const stamp = (d) => fmt(d, { day: "numeric", month: "long" });
+      function getDates() {
+        const now = new Date();
+        return Array.from(
+          { length: 7 },
+          (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + i + 1, 12),
+        );
+      }
+      const days = getDates();
+      days.forEach((d, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", fmt(d, { weekday: "short" }) + " " + stamp(d));
+        btn.setAttribute("aria-pressed", i === 0);
+        const day = document.createElement("span");
+        day.textContent = fmt(d, { weekday: "short" });
+        btn.append(day, " " + d.getDate());
+        $(".days").append(btn);
+      });
+      function reset() {
+        visit.hidden = true;
+        preview.hidden = false;
+        $("#month").textContent = stamp(days[state.day]);
+      }
+      function choose(selector, field, cb) {
+        const items = document.querySelectorAll(selector + " button");
+        items.forEach((button, i) =>
+          button.addEventListener("click", () => {
+            if (state[field] === i) return;
+            state[field] = i;
+            items.forEach((item, j) => item.setAttribute("aria-pressed", j === i));
+            reset();
+            if (cb) cb();
+          }),
+        );
+      }
+      function estimate() {
+        $("#duration").textContent = "Около " + timeLabel(duration());
+      }
+      choose(".choices", "care", () => {
+        const option = options[state.care];
+        card.querySelector("img").src = "pets" + state.care + ".webp";
+        card.querySelector("img").alt = option.alt;
+        card.querySelector("h3").textContent = option.title;
+        card.querySelector("p").textContent = option.copy;
+        estimate();
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          card.getAnimations().forEach((a) => a.cancel());
+          card.animate(
+            [
+              { transform: "translateY(14px)", opacity: 0.35 },
+              { transform: "none", opacity: 1 },
+            ],
+            { duration: 430, easing: "cubic-bezier(.22,1,.36,1)" },
+          );
+        }
+        if (card.getBoundingClientRect().top > innerHeight * 0.7) card.scrollIntoView({ block: "start" });
+      });
+      choose(".sizes", "size", estimate);
+      choose(".days", "day");
+      choose(".times", "time");
+      $("#name").addEventListener("input", reset);
+      const slot = () => $(".times [aria-pressed=true]").textContent;
+      const guest = () => $("#name").value.trim();
+      const when = () => {
+        const start = new Date(days[state.day]);
+        start.setHours(...slot().split(":").map(Number), 0, 0);
+        return [start, new Date(start.getTime() + duration() * 60000)];
+      };
+      const clock = (d) => d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      planner.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const [start, end] = when();
+        const option = options[state.care];
+        preview.hidden = true;
+        visit.hidden = false;
+        $(".guest img").src = "pets" + state.care + ".webp";
+        $(".guest h3").textContent = guest() || "Ваша собака";
+        $(".appointment").textContent = stamp(start) + " · " + clock(start) + "–" + clock(end);
+        $(".procedure").textContent =
+          option.title +
+          " · " +
+          labels[state.size].toLowerCase() +
+          " собака · около " +
+          timeLabel(duration());
+        $(".packing").textContent = option.tip;
+        visit.focus({ preventScroll: true });
+        visit.scrollIntoView({ block: "nearest" });
+      });
+      $(".edit").onclick = () => {
+        reset();
+        $("#name").focus({ preventScroll: true });
+        planner.scrollIntoView({ block: "nearest" });
+      };
+      $("#calendar").onclick = () => {
+        const [start, end] = when();
+        const date = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+        const escapeText = (s) => s.replace(/[\\,;]/g, (v) => "\\" + v).replace(/\r?\n/g, "\\n");
+        const fold = (line) => {
+          let bytes = 0,
+            out = "";
+          for (const ch of line) {
+            const len = new TextEncoder().encode(ch).length;
+            if (bytes + len > 74) {
+              out += "\r\n ";
+              bytes = 1;
+            }
+            out += ch;
+            bytes += len;
+          }
+          return out;
+        };
+        const title = ["Груминг", guest(), options[state.care].title].filter(Boolean).join(" · ");
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Lapki//Grooming//RU",
+          "BEGIN:VEVENT",
+          "UID:" + Date.now() + "@lapki",
+          "DTSTAMP:" + date(new Date()),
+          "DTSTART:" + date(start),
+          "DTEND:" + date(end),
+          "STATUS:TENTATIVE",
+          "SUMMARY:" + escapeText(title + " (согласовать время)"),
+          "DESCRIPTION:" + escapeText("Время нужно согласовать с мастером. " + options[state.care].tip),
+          "END:VEVENT",
+          "END:VCALENDAR",
+          "",
+        ]
+          .map(fold)
+          .join("\r\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+        a.download = "Лапки — план визита.ics";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      };
+      reset();
+      estimate();
+    </script>
+  </body>
+</html>
