@@ -84,7 +84,13 @@ p+p{margin-top:.93em}
 .next h2{margin:.32em 0 0}
 .next>svg{margin-left:auto;flex-shrink:0;width:6vw;height:6vw;transition:transform .3s;stroke-width:1}
 .next:hover svg{transform:translateX(10%)}
-footer{min-height:108px}
+footer{min-height:108px;gap:1em}
+.finale,footer nav{display:flex;align-items:center;gap:.65em}
+footer nav{gap:3vw}
+.finale svg{width:2em;transition:transform .6s cubic-bezier(.25,.75,.2,1)}
+.finale:hover svg{transform:rotate(135deg)}
+.write svg{transform:none;width:1.23em;height:1.23em;transition:transform .3s}
+.write:hover svg{transform:translate(2px,-2px)}
 footer a{display:flex;align-items:center;min-height:44px}
 dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;color:white;background:transparent}
 dialog::backdrop{background:#0a0a09ed}
@@ -129,7 +135,9 @@ html:has(dialog[open]){overflow:hidden}
  .next span{font-size:.9rem}
  .next svg{width:7vw;height:7vw}
  .view span{width:28px;height:28px;right:7px;bottom:7px}
- footer{min-height:84px}
+ footer{flex-direction:column;padding-block:1.2rem .8rem}
+ footer nav{justify-content:space-between;width:100%;border-top:1px solid #191a162b;padding-top:1rem}
+ .order-links{column-gap:1em}
 }
 @media (max-width:560px){
  .logo span{display:none}
