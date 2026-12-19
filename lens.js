@@ -24,6 +24,7 @@ function createLens(canvas, portrait, redraw) {
   eye.onload=()=>{macro=feather(eye,767,529,764,492,.56);redraw()};
   iris.onload=()=>{texture=feather(iris,622,600,616,590,.55);redraw()};
   portrait.addEventListener("load",redraw);
+  eye.fetchPriority=iris.fetchPriority='low';
   eye.src="assets/eye.webp";iris.src="assets/iris.webp";
   const pupil=[704.2,373.5], nativeDiameter=37.8;
   function resize(){

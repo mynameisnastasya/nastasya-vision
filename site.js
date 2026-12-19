@@ -9,21 +9,22 @@
         word=$('.word'), extras=$('.extras'), portrait=$('.portrait'), canvas=$('#flight'),
         skip=$('.in-frame'), work=$('#work'), inside=$('.gallery-inner'), about=$('#about');
   const cases=[
-    ["Лиза, <em>что делать?</em>","Сайт астролога и академии","Как выбрать разбор, найти курс или задать вопрос Лизе? На одном сайте собрала три пути для людей с разными запросами.","https://liz-ty666-academy.floot.app/"],
-    ["Astro<em>day</em>","Telegram-бот и мини-приложение","Утром в чат приходит личный прогноз. Из бота можно перейти в кабинет, посмотреть календарь и открыть свою натальную карту.","https://t.me/Lizty666bot"],
-    ["Валерия","Сайт карьерного коуча","Две языковые версии и шесть карьерных целей. На сайте можно выбрать формат встречи и подготовить письмо Валерии."],
-    ["Лепесток","Telegram-бот для подбора букета","Кому дарим цветы и что хочется сказать? Бот подберёт палитру, предложит подпись для открытки и соберёт пожелания для флориста."],
-    ["Кадр <em>за</em> кадром","Telegram-бот для съёмки Reels","Из четырёх ответов бот собирает съёмочный лист с ракурсами и титрами. В веб-версии можно прорепетировать ролик с таймером."],
-    ["Свет <em>и</em> тень","Портфолио фотографа","Серию из пяти портретов можно листать как фотокнигу. Встроенный редактор позволяет выбрать кадр, изменить композицию и скачать снимок."],
-    ["Форма","Студия интерьера","Через план квартиры можно заглянуть в каждую комнату, рассмотреть материалы, а затем рассчитать стоимость своего проекта."],
-    ["Bonjour<em>!</em>","Школа французского","Закажите кофе в парижском кафе или спросите дорогу к метро. Первый урок проходит прямо на сайте, а разговорник можно взять в поездку."],
-    ["Тёплая <em>глина</em>","Гончарная мастерская","Сначала выбираете, что слепить, примеряете глазурь и собираете компанию. В конце можно сохранить план занятия в виде билета."],
-    ["Спица","Веломастерская","Выберите, что мешает ехать. На схеме подсветятся детали велосипеда, а из ответов сложится список для механика."],
-    ["Лапки","Студия груминга","Выберите уход и размер собаки. Сайт покажет, сколько времени займёт визит, и подготовит памятку с именем питомца."]
+    ["Лиза, <em>что делать?</em>","Сайт астролога и академии","Как выбрать разбор, найти курс или задать вопрос Лизе? На одном сайте собрала три пути для людей с разными запросами.","https://liz-ty666-academy.floot.app/"],
+    ["Astro<em>day</em>","Telegram-бот и мини-приложение","Утром в чат приходит личный прогноз. Из бота можно перейти в кабинет, посмотреть календарь и открыть свою натальную карту.","https://t.me/Lizty666bot"],
+    ["Валерия","Сайт карьерного коуча","Две языковые версии и шесть карьерных целей. На сайте можно выбрать формат встречи и подготовить письмо Валерии."],
+    ["Лепесток","Telegram-бот для подбора букета","Кому дарим цветы и что хочется сказать? Бот подберёт палитру, предложит подпись для открытки и соберёт пожелания для флориста."],
+    ["Кадр <em>за</em> кадром","Telegram-бот для съёмки Reels","Из четырёх ответов бот собирает съёмочный лист с ракурсами и титрами. В веб-версии можно прорепетировать ролик с таймером."],
+    ["Свет <em>и</em> тень","Портфолио фотографа","Серию из пяти портретов можно листать как фотокнигу. Встроенный редактор позволяет выбрать кадр, изменить композицию и скачать снимок."],
+    ["Форма","Студия интерьера","Через план квартиры можно заглянуть в каждую комнату, рассмотреть материалы, а затем рассчитать стоимость своего проекта."],
+    ["Bonjour<em>!</em>","Школа французского","Закажите кофе в парижском кафе или спросите дорогу к метро. Первый урок проходит прямо на сайте, а разговорник можно взять в поездку."],
+    ["Тёплая <em>глина</em>","Гончарная мастерская","Сначала выбираете, что слепить, примеряете глазурь и собираете компанию. В конце можно сохранить план занятия в виде билета."],
+    ["Спица","Веломастерская","Выберите, что мешает ехать. На схеме подсветятся детали велосипеда, а из ответов сложится список для механика."],
+    ["Лапки","Студия груминга","Выберите уход и размер собаки. Сайт покажет, сколько времени займёт визит, и подготовит памятку с именем питомца."]
   ];
   const thumbs=$$('.thumbs button'), video=$('#loop-video'), still=$('#still'), screen=$('.screen'),
     pause=$('.pause'),read=$('.open-site'),open=$('.visit'),copy=$('.case-copy'),reel=$('.reel');
-  let current=0,shown=false,manuallyPaused=reduce.matches,loadingId='';
+  const thrifty=!!navigator.connection?.saveData;
+  let current=0,shown=false,manuallyPaused=reduce.matches||thrifty,loadingId='';
   let W,H,run,frame,prevTime=0,progress=0,target=0,dirty=true,contact=false;
   let motion, raf, focusDest;
   const lens=createLens(canvas,portrait,invalidate);
@@ -65,6 +66,12 @@
   video.addEventListener('error',()=>{video.classList.remove('loaded');pause.hidden=true});
   document.addEventListener('visibilitychange',syncVideo);
   pause.onclick=()=>{manuallyPaused=!video.paused;syncVideo()};
+  // Show the cached thumbnail at once, then swap in a cover sized for the screen.
+  const cover=id=>'projects/'+(screen.clientWidth*Math.min(devicePixelRatio||1,2)>1240?'':'medium/')+id+'.webp';
+  function sharpen(id){
+    const image=new Image();image.src=cover(id);
+    image.decode().then(()=>{if(thumbs[current].dataset.id===id)still.src=image.src}).catch(()=>{});
+  }
   function select(n,update=true){
     const index=(n+thumbs.length)%thumbs.length;
     const direction=(index===current-1 || (current===0 && index===thumbs.length-1))?-1:1;
@@ -87,7 +94,9 @@
     const strip=btn.parentElement;
     strip.scrollTo({left:btn.offsetLeft+(btn.offsetWidth-strip.clientWidth)/2,behavior:animate?'smooth':'instant'});
     if(index!==Number(still.dataset.num)){
+      still.removeAttribute('srcset');
       still.src=btn.querySelector('img').src;still.alt=title;still.dataset.num=index;
+      sharpen(id);
       video.pause();video.classList.remove('loaded');pause.hidden=true;
       video.removeAttribute('src');video.load();loadingId='';
     }
@@ -97,6 +106,9 @@
       copy.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],timing);
     }
     if(update)changeHash('#case-'+id);
+    if(shown && !thrifty)for(const step of [1,-1]){
+      new Image().src=cover(thumbs[(index+step+thumbs.length)%thumbs.length].dataset.id);
+    }
     if(run!=null)resize();
     syncVideo();
   }
@@ -179,7 +191,8 @@
       work.style.visibility=emerging?'visible':'hidden';
       work.inert=p<.96;
       work.style.clipPath=simple||p>=.97?'none':'circle('+radius.toFixed(2)+'px at '+W/2+'px '+H/2+'px)';
-      work.style.opacity=simple?ease(.05,.95,p):1;
+      // Let the opening appear out of the black pupil instead of popping in as a dot.
+      work.style.opacity=simple?ease(.05,.95,p):ease(.69,.79,p);
       const enter=simple?1:ease(.676,.973,p);
       inside.style.transform=enter===1?'none':'scale('+(0.23+enter*.77)+')';
       inside.style.opacity=simple?1:ease(.674,.8,p);
@@ -262,7 +275,7 @@
   addEventListener('hashchange',()=>go(location.hash,true));
   addEventListener('scroll',queue,{passive:true});
   addEventListener('resize',resize,{passive:true});
-  reduce.addEventListener('change',()=>{manuallyPaused=reduce.matches;resize();syncVideo()});
+  reduce.addEventListener('change',()=>{manuallyPaused=reduce.matches||thrifty;resize();syncVideo()});
   select(0,false);resize();
   if(location.hash)go(location.hash,true);
   document.fonts.ready.then(()=>{resize();if(location.hash==='#prices')go('#prices',true)});
