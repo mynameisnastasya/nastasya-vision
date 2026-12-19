@@ -45,6 +45,8 @@ html{scrollbar-gutter:stable}
 
 /* Project covers. The stage always keeps its height while artwork is loading. */
 .work-feed{--accent:var(--leaf)}
+/* Keep the magnified preview out of the mobile layout viewport. */
+.work-feed.entering{overflow:hidden;overflow:clip}
 .work-heading{align-items:baseline;margin-bottom:clamp(26px,3vw,66px);gap:1.15em}
 .work-heading h2{font-size:min(6.75vw,11svh,9rem)}
 .work-grid{--col:clamp(24px,3.4vw,65px);--gap:clamp(54px,5.9vw,110px);gap:0 var(--col);align-items:stretch}

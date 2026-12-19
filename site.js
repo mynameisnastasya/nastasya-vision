@@ -101,7 +101,7 @@
     const r = flow.getBoundingClientRect();
     if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) flow.close();
   });
-  let height, run, closeStart, closeEnd, head, pageBottom, priceTop;
+  let width, height, run, closeStart, closeEnd, head, pageBottom, priceTop;
   let frame, animation, focusOnArrival, progress = 0, closing = 0, dirty = true;
   let category = 'all', showing, selected, returnTo;
   function invalidate() {
@@ -115,6 +115,7 @@
   // Use the actual boundaries of the two scenes. No wheel, touch or scroll
   // handlers advance the gallery or convert vertical movement to slides.
   function measure() {
+    width = work.clientWidth;
     height = intro.clientHeight;
     run = work.offsetTop;
     closeStart = outro.offsetTop;
@@ -172,8 +173,8 @@
     const reveal = simple || p < .67 ? 1 : ease(.75,.98,p);
     if (introDest && reveal < 1) {
       const k = 1-reveal;
-      const zoom = 1 + k * (innerWidth > 740 ? 1.07 : .59);
-      const x = (innerWidth/2 - introDest.cx)*k*zoom;
+      const zoom = 1 + k * (width > 740 ? 1.07 : .59);
+      const x = (width/2 - introDest.cx)*k*zoom;
       const y = (height/2 - introDest.cy)*k*zoom;
       inner.style.transform = 'translate3d('+x+'px,'+y+'px,0) scale('+zoom+')';
       featureCaption.style.opacity = ease(.844,.98,p);
