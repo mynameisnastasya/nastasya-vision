@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <link rel="icon" href="../icon.svg" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Форма — дизайн интерьера квартир</title>
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../fonts/cormorant-garamond.css" />
+    <link rel="stylesheet" href="sites.css" />
+    <link rel="stylesheet" href="forma.css" />
+    <script defer src="../motion.js"></script>
+    <script defer src="sites.js"></script>
+  </head>
+  <body class="forma">
+    <header>
+      <strong
+        ><svg
+          viewBox="0 0 52 40"
+          width="51"
+          height="40"
+          aria-hidden="true"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="2"
+        >
+          <path d="M4 36V4H48V36ZM4 36L17 23V17L4 4M48 36L35 23V17L48 4M17 17H35V23H17Z" /></svg
+        >ФОРМА</strong
+      >
+      <nav aria-label="Разделы">
+        <a href="#rooms">Квартира</a><a href="#formats">Услуги</a><a href="#pick">Подбор проекта</a
+        ><a class="back" href="../../index.html#case-interior">К портфолио</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero origin">
+        <img
+          src="interior.webp"
+          alt="Гостиная с большим бумажным светильником и панелями из ореха"
+          fetchpriority="high"
+        />
+        <div class="copy">
+          <p>Студия дизайна интерьера</p>
+          <h1>Интерьеры<br />для жизни</h1>
+          <a class="cta" href="#formats">Сравнить услуги</a>
+        </div>
+        <a href="#rooms" class="visit">Квартира в ореховых тонах</a>
+      </section>
+      <section id="rooms" class="rooms">
+        <div>
+          <h2>Одна квартира,<br />три комнаты</h2>
+          <p>
+            Светлый камень, орех и лён переходят из комнаты в комнату. Посмотрите, как меняется свет и где мы
+            спрятали шкафы.
+          </p>
+          <svg
+            viewBox="0 0 310 160"
+            class="plan"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <rect x="4" y="4" width="124" height="152" />
+            <rect x="128" y="4" width="75" height="152" />
+            <rect x="203" y="4" width="103" height="152" />
+            <path
+              d="M16 25H43V98H17ZM16 60H43M22 25V98M85 23V95M89 23V95M139 13V127H191V113H152V13ZM156 52H183V86H156ZM214 42H294V111H214ZM274 46H290V72H274ZM274 78H290V107H274ZM278 18H294V34H278ZM278 118H294V134H278ZM221 15V137M10 119H86V146H10Z"
+              stroke-width="1.3"
+            />
+            <circle cx="65" cy="61" r="13" />
+            <circle cx="67" cy="20" r="7" />
+            <path d="M128 117V146M203 94V120M166 156H197" stroke="#f5f3ec" stroke-width="5" />
+          </svg>
+          <div class="room-list">
+            <button data-room="interior" aria-pressed="true">Гостиная</button>
+            <button data-room="kitchen" aria-pressed="false">Кухня</button>
+            <button data-room="bedroom" aria-pressed="false">Спальня</button>
+          </div>
+          <p id="detail" role="status">
+            Низкая мебель оставляет открытым вид из окна. Светильник над столиком собирает зону отдыха вокруг
+            дивана.
+          </p>
+        </div>
+        <div class="tour">
+          <img src="interior.webp" alt="Гостиная с деревянными панелями" /><img
+            hidden
+            src="kitchen.webp"
+            alt="Кухня с островом из светлого камня"
+          /><img hidden src="bedroom.webp" alt="Спальня с ореховым изголовьем и льняными шторами" />
+        </div>
+      </section>
+      <section id="formats">
+        <h2>Что входит в проект</h2>
+        <div class="offers">
+          <article>
+            <h3>Планировка</h3>
+            <p>
+              Для тех, кто выбирает, где поставить мебель и как разделить комнаты. Вы получите два варианта
+              плана с размерами.
+            </p>
+            <a href="#pick">Выбрать планировку</a>
+          </article>
+          <article>
+            <h3>Концепция</h3>
+            <p>
+              К планировке добавим палитру, коллажи и список материалов. Вы увидите, как сочетаются отделка,
+              свет и мебель.
+            </p>
+            <a href="#pick">Выбрать концепцию</a>
+          </article>
+          <article>
+            <h3>Полный проект</h3>
+            <p>
+              Подготовим всё для ремонта. Помимо концепции вы получите визуализации, чертежи для бригады и
+              список закупок.
+            </p>
+            <a href="#pick">Выбрать полный проект</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="pick">
+        <div>
+          <h2>Ваш проект</h2>
+          <p>Выберите помещение и формат. Получите состав работ и примерный бюджет.</p>
+          <p class="fine">Расценки условные. Расчёт остаётся на странице.</p>
+        </div>
+        <form>
+          <label for="format">Формат работы</label
+          ><select id="format">
+            <option>Планировка</option>
+            <option>Концепция</option>
+            <option>Полный проект</option>
+          </select>
+          <label for="space">Помещение</label
+          ><select id="space">
+            <option>Квартира целиком</option>
+            <option>Одна комната</option>
+          </select>
+          <label for="area">Площадь, м²</label
+          ><input id="area" type="number" value="56" min="1" max="1000" required inputmode="numeric" /><button>
+            Рассчитать проект
+          </button>
+          <p role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <a href="../../index.html#case-interior">К портфолио</a>
+      <p>Самостоятельная работа. Иллюстрации созданы с помощью ИИ.</p>
+      <a href="https://kwork.ru/user/nastasyabaklykova" target="_blank" rel="noopener noreferrer"
+        >Связь на Kwork</a
+      >
+    </footer>
+    <script>
+      const list = [...document.querySelectorAll("[data-room]")],
+        pictures = document.querySelectorAll(".tour img"),
+        detail = document.querySelector("#detail");
+      const descriptions = [
+        detail.textContent,
+        "За фасадами из ореха скрыты шкафы и техника. К острову можно подойти с двух сторон, чтобы готовить вместе.",
+        "Широкое изголовье объединяет кровать и тумбы. Мягкий свет на уровне подушки не мешает тому, кто уже спит.",
+      ];
+      let room = -1;
+      list.forEach(
+        (button, i) =>
+          (button.onclick = () => {
+            if (i === room) return;
+            document.querySelectorAll(".plan rect").forEach((r, j) => r.classList.toggle("lit", j === i));
+            const prev = room < 0 ? 0 : room;
+            room = i;
+            list.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+            detail.textContent = descriptions[i];
+            pictures.forEach((img, j) => {
+              img.getAnimations().forEach((a) => a.cancel());
+              img.hidden = j !== prev && i !== j;
+              img.style.zIndex = i === j ? 1 : 0;
+            });
+            const finish = () => {
+              if (i === room) pictures.forEach((img, j) => (img.hidden = j !== i));
+            };
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              finish();
+              return;
+            }
+            const options = { duration: 700, easing: "cubic-bezier(.22,1,.36,1)" };
+            pictures[i].animate(
+              [
+                { clipPath: i > prev ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)", transform: "scale(1.12)" },
+                { clipPath: "inset(0 0 0 0)", transform: "scale(1)" },
+              ],
+              options,
+            ).onfinish = finish;
+            detail.animate(
+              [
+                { opacity: 0, transform: "translateY(12px)" },
+                { opacity: 1, transform: "none" },
+              ],
+              options,
+            );
+          }),
+      );
+      list[2].click();
+      const map = document.querySelector(".plan");
+      map.addEventListener("click", (e) => {
+        const x = ((e.clientX - map.getBoundingClientRect().left) * 310) / map.getBoundingClientRect().width;
+        list[x < 128 ? 0 : x < 203 ? 1 : 2].click();
+      });
+      const format = document.querySelector("#format"),
+        space = document.querySelector("#space"),
+        result = document.querySelector("form [role=status]");
+      document.querySelectorAll(".offers a").forEach(
+        (link, i) =>
+          (link.onclick = () => {
+            format.selectedIndex = i;
+            result.textContent = "";
+          }),
+      );
+      document.querySelector("form").oninput = () => (result.textContent = "");
+      document.querySelector("form").onsubmit = (e) => {
+        e.preventDefault();
+        result.textContent =
+          space.value +
+          " · " +
+          format.value +
+          ". " +
+          [
+            "Два плана расстановки мебели с размерами.",
+            "Планировка, палитра, коллажи и список отделочных материалов.",
+            "Планировка, концепция, визуализации, комплект чертежей и список закупок.",
+          ][format.selectedIndex];
+        const total = document.querySelector("#area").valueAsNumber * [900, 2400, 4200][format.selectedIndex];
+        const cost = document.createElement("strong");
+        cost.textContent = total.toLocaleString("ru-RU") + " ₽";
+        result.append(cost);
+        result.scrollIntoView({ block: "nearest" });
+      };
+    </script>
+  </body>
+</html>

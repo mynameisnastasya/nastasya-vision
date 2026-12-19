@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <link rel="icon" href="../icon.svg" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Лапки — студия груминга</title>
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../fonts/onest.css" />
+    <link rel="stylesheet" href="../fonts/unbounded.css" />
+    <link rel="stylesheet" href="sites.css" />
+    <link rel="stylesheet" href="pets.css" />
+    <script defer src="../motion.js"></script>
+    <script defer src="sites.js"></script>
+  </head>
+  <body class="pets">
+    <header>
+      <div class="logo">
+        <svg aria-hidden="true" viewBox="0 0 48 48" width="36" height="36" fill="currentColor">
+          <ellipse cx="16" cy="10" rx="5" ry="8" />
+          <ellipse cx="31" cy="10" rx="5" ry="8" />
+          <ellipse cx="6" cy="23" rx="5" ry="7" />
+          <ellipse cx="41" cy="23" rx="5" ry="7" />
+          <path d="M24 20C14 20 3 40 12 43C17 45 20 41 24 41C28 41 32 45 37 43C46 39 34 20 24 20Z" /></svg
+        >Лапки
+      </div>
+      <nav aria-label="Разделы">
+        <a href="#booking">Уход</a><a href="#time">Запись</a><a href="#faq">Вопросы</a
+        ><a class="back" href="../../index.html#case-02-grooming">К портфолио</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero origin">
+        <div class="copy">
+          <h1>Груминг<br />с заботой</h1>
+          <p>Знакомим собаку с мастером, даём привыкнуть к звуку фена и делаем паузы для игр.</p>
+          <a href="#booking" class="cta">Подобрать уход</a>
+        </div>
+        <div class="puppy">
+          <img src="dog.webp" alt="Пудель с шапочкой пены в ванне" /><svg
+            viewBox="0 0 550 450"
+            fill="none"
+            aria-hidden="true"
+          >
+            <g stroke-linecap="round" stroke-width="9" stroke="#43268a">
+              <path d="M60 87l-30-26M83 64l-11-39M44 112L8 105M491 313l40 9M482 340l28 31" />
+            </g>
+            <path fill="#fc6336" d="M447 101Q445 8 490 66C539 16 555 78 447 101Z" />
+          </svg>
+        </div>
+        <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#fffcf4" d="M0 38Q90 0 200 32T400 32T600 32T800 32T1000 32T1200 32V60H0Z" />
+        </svg>
+      </section>
+      <section id="booking">
+        <h2>Какой уход нужен?</h2>
+        <p>Выберите, что сейчас нужно вашему питомцу.</p>
+        <div class="picker">
+          <div class="choices">
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-controls="result"
+              data-title="Знакомство"
+              data-copy="Начнём с короткого визита. Покажем стол и ванну, дадим привыкнуть к звуку фена. Возьмите любимое лакомство."
+            >
+              <strong>Впервые в салоне</strong><span>Хочу познакомить щенка с мастером</span></button
+            ><button
+              type="button"
+              aria-pressed="false"
+              aria-controls="result"
+              data-title="Уход за шерстью"
+              data-copy="Подберём шампунь по типу шерсти, вымоем, высушим и аккуратно расчешем. Расскажите мастеру, как собака реагирует на фен."
+            >
+              <strong>Пора купаться</strong><span>Нужно вымыть и вычесать шерсть</span></button
+            ><button
+              type="button"
+              aria-pressed="false"
+              aria-controls="result"
+              data-title="Уход за лапами"
+              data-copy="Осмотрим лапы, укоротим когти и подровняем шерсть между подушечками. Сделаем перерыв, если питомец устанет."
+            >
+              <strong>Стучат коготки</strong><span>Нужно привести в порядок лапы</span>
+            </button>
+          </div>
+
+          <div id="result" role="status" aria-live="polite" aria-atomic="true">
+            <img src="pets0.webp" alt="" />
+            <div>
+              <h3></h3>
+              <p></p>
+              <a href="#time">Выбрать время</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="time">
+        <figure data-wipe><img src="pets3.webp" alt="Мастер расчёсывает белого терьера" /></figure>
+        <div data-lift>
+          <h2>Время для лапок</h2>
+          <p>Тестовая запись. Выберите удобное время, чтобы посмотреть план визита.</p>
+          <div class="times">
+            <button aria-pressed="true">Сб, 10:00</button><button aria-pressed="false">Сб, 15:00</button
+            ><button aria-pressed="false">Вс, 12:00</button>
+          </div>
+          <button class="submit">Собрать план визита</button>
+          <p role="status" id="visit"></p>
+        </div>
+      </section>
+      <section class="faq" id="faq" data-lift>
+        <h2>Перед визитом</h2>
+        <details>
+          <summary>Можно остаться рядом?</summary>
+          <p>
+            На знакомстве можно побыть вместе, пока собака осваивается. Заранее расскажите, как она ведёт себя с
+            незнакомыми людьми.
+          </p>
+        </details>
+        <details>
+          <summary>Что взять с собой?</summary>
+          <p>Поводок, любимое лакомство и игрушку. Если хотите повторить стрижку, сохраните фотографию.</p>
+        </details>
+        <details>
+          <summary>Что делать, если собака боится фена?</summary>
+          <p>
+            Скажите об этом мастеру. Для первого визита можно выбрать короткое знакомство без купания и сушки.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a href="../../index.html#case-02-grooming">К портфолио</a>
+      <p>Самостоятельная работа. Иллюстрации созданы с помощью ИИ.</p>
+      <a href="https://kwork.ru/user/nastasyabaklykova" target="_blank" rel="noopener noreferrer"
+        >Связь на Kwork</a
+      >
+    </footer>
+    <script>
+      const buttons = document.querySelectorAll(".choices button");
+      function pick(button) {
+        document.getElementById("visit").textContent = "";
+        document.querySelector("#result img").src = "pets" + Array.from(buttons).indexOf(button) + ".webp";
+        const card = document.querySelector("#result");
+        if (card.textContent.trim() && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          card.getAnimations().forEach((a) => a.cancel());
+          card.animate(
+            [
+              { transform: "translateY(14px)", opacity: 0.2 },
+              { transform: "none", opacity: 1 },
+            ],
+            { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" },
+          );
+        }
+        for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+        document.querySelector("#result h3").textContent = button.dataset.title;
+        document.querySelector("#result p").textContent = button.dataset.copy;
+      }
+      buttons.forEach((button) => (button.onclick = () => pick(button)));
+      pick(buttons[0]);
+      for (const button of buttons)
+        button.addEventListener("click", () => {
+          const result = document.querySelector("#result");
+          if (result.getBoundingClientRect().bottom > innerHeight) result.scrollIntoView({ block: "nearest" });
+        });
+
+      const slots = document.querySelectorAll(".times button"),
+        visit = document.querySelector("#visit");
+      slots.forEach(
+        (b) =>
+          (b.onclick = () => {
+            slots.forEach((e) => e.setAttribute("aria-pressed", e === b));
+            visit.textContent = "";
+          }),
+      );
+      document.querySelector(".submit").onclick = () => {
+        visit.textContent =
+          document.querySelector(".times [aria-pressed=true]").textContent +
+          " · " +
+          document.querySelector("#result h3").textContent +
+          ". " +
+          document.querySelector("#result p").textContent +
+          " Это пример, время не забронировано.";
+        visit.scrollIntoView({ block: "nearest" });
+      };
+    </script>
+  </body>
+</html>
