@@ -1,55 +1,4 @@
-/* ---------- Covers you can swipe ---------- */
-.reel{min-width:0}
-.rail{display:flex;gap:clamp(10px,1.2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:calc(var(--pad)*-1);padding-right:var(--pad);cursor:grab}
-.rail::-webkit-scrollbar{display:none}
-.rail.pulling{scroll-snap-type:none;cursor:grabbing}
-.rail.pulling *{pointer-events:none}
-.slide{position:relative;flex:0 0 calc(100% - clamp(40px,7vw,130px));aspect-ratio:16/9;overflow:hidden;background:#232420;scroll-snap-align:start;opacity:.42;transition:opacity .4s}
-.slide.active{opacity:1}
-.slide:not(.active):hover{opacity:.7}
-.slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
-.slide video,.reel>video{opacity:0;pointer-events:none;transition:opacity .35s}
-.slide video.loaded{opacity:1}
-.reel>video{display:none}
-.slide:focus-visible{outline-offset:-4px}
-html:not(.js) .slide{opacity:1}
-
-.picker{display:none}
-.js .picker{display:flex;align-items:center;gap:clamp(8px,.9vw,18px);padding-top:2.2svh;border-top:1px solid #ffffff33}
-.turn{flex:none;width:clamp(48px,3.9vw,72px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff66;transition:background .22s,color .22s,border-color .22s}
-.turn svg{width:42%;height:auto;transition:transform .3s}
-.turn.prev svg{transform:rotate(180deg)}
-.turn.last svg{transform:rotate(90deg)}
-.thumbs{order:-1;margin-right:auto}
-.picker .folio,.picker .all{display:none}
-.catalog{display:none}
-.js .catalog{display:inline-flex;gap:.63em;align-items:center;min-height:44px;margin-block:-11px}
-.js .picker .all{display:none}
-.js .overline .catalog{padding:0 1.1em;border:1px solid #ffffff5c;border-radius:3em;color:#f7f7f5;transition:background .22s,color .22s}
-@media(hover:hover){
-  .turn:hover,.js .overline .catalog:hover,.js .picker .all:hover{background:#c3da9a;color:#161615;border-color:#c3da9a}
-}
-@media(max-aspect-ratio:1/1){
-  .reel{width:100vw;max-width:none;margin-inline:calc(var(--pad)*-1)}
-  .rail{margin:0;padding-inline:calc((100vw - min(86vw,74svh))/2);gap:12px}
-  .slide{flex-basis:min(86vw,74svh);scroll-snap-align:center}
-}
-@media(max-width:680px){
-  .js .picker{padding-top:1.5svh;gap:10px}
-  .thumbs{display:none}
-  .js .overline .catalog{display:none}
-  .overline{justify-content:flex-start}
-  .overline .folio{display:none}
-  .picker .folio{display:block;margin-left:6px;font-size:.95rem;font-variant-numeric:tabular-nums}
-  .js .picker .all{display:inline-flex;margin:0 0 0 auto;min-height:50px;padding:0 1.25em;border:1px solid #ffffff66;border-radius:3em}
-  .turn{width:50px}
-  .overline{display:none}
-  .case-copy{margin-top:0}
-}
-@media(max-height:610px) and (max-width:680px){.slide{flex-basis:min(86vw,62svh)}.rail{padding-inline:calc((100vw - min(86vw,62svh))/2)}}
-@media(max-height:550px) and (orientation:landscape){.turn{width:42px}.js .picker{padding-top:1svh}}
-
-/* ---------- The list of every case ---------- */
+/* The list of every case */
 #works-list,.sheet{color:#161615;background:#f7f7f5;border:0;width:min(96vw,1240px);max-width:96vw;max-height:92svh;padding:clamp(18px,2.8vw,42px);overscroll-behavior:contain;overflow:auto}
 #works-list::backdrop,.sheet::backdrop{background:#0c0d0bcf}
 html:has(#works-list[open]),html:has(.sheet[open]){overflow:hidden}
@@ -77,8 +26,9 @@ html:has(#works-list[open]),html:has(.sheet[open]){overflow:hidden}
 }
 
 /* ---------- Cases: a bar for leafing through ---------- */
-.dock{position:fixed;z-index:20;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:40px;background:#1b1c18;color:#f7f7f5;box-shadow:0 10px 40px #0006,0 0 0 1px #ffffff2b;font-size:1rem;letter-spacing:-.025em;width:max-content;max-width:calc(100vw - 20px);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
-.dock.away{transform:translate(-50%,calc(100% + 30px));visibility:hidden}
+.dock{position:sticky;z-index:20;top:max(12px,env(safe-area-inset-top));margin:24px auto 0;display:flex;align-items:center;gap:4px;padding:5px;border-radius:40px;background:#1b1c18;color:#f7f7f5;box-shadow:0 6px 22px #0002,0 0 0 1px #ffffff2b;font-size:1rem;letter-spacing:-.025em;width:max-content;max-width:calc(100vw - 20px);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+.dock.away:not(:focus-within){transform:translateY(calc(-100% - max(24px,env(safe-area-inset-top))));visibility:hidden}
+.dock+.brief{padding-top:calc(var(--space) * .66)}
 .dock a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:30px;transition:background .2s,color .2s}
 .dock a:focus-visible{outline-offset:-3px}
 .dock-turn{width:48px;flex:none}
@@ -100,6 +50,3 @@ html:has(#works-list[open]),html:has(.sheet[open]){overflow:hidden}
 }
 @media(max-width:350px){.dock-all svg{display:none}}
 @media print{.dock{display:none}}
-.catalog,.folio{white-space:nowrap}
-@media(max-width:350px){.picker .folio,.js .picker .all svg{display:none}.js .picker .all{flex:1;justify-content:center;margin-left:4px}}
-@media(max-height:550px) and (orientation:landscape){.js .overline .catalog{border:0;padding:0}}

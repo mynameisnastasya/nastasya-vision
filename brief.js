@@ -1,5 +1,3 @@
-/* The request writes itself. Nothing is sent until the visitor presses send
-   inside Telegram, and nothing typed here leaves the page before that. */
 (() => {
   'use strict';
   const form=document.querySelector('.brief-form');
@@ -11,6 +9,15 @@
   const branch={'Сайт':'site','Бот в Telegram':'bot','Mini App':'app'};
   const base={site:30000,bot:15000,app:80000};
   const names={site:'Сайт',bot:'Telegram-бот',app:'Telegram Mini App'};
+  const descriptions={
+    'Одна страница':['Лендинг','Нужен сайт на одной странице.'],
+    'До пяти страниц':['Сайт до пяти страниц','Нужен сайт до пяти страниц.'],
+    'Больше или с каталогом':['Сайт с каталогом или от шести страниц','Хочу обсудить большой сайт или каталог.'],
+    'Один диалог':['Telegram-бот с одним диалогом','Нужен Telegram-бот с одним диалогом.'],
+    'Записывать ответы в таблицу или CRM':['Бот с интеграциями','Нужен Telegram-бот, который передаёт ответы в таблицу или CRM.'],
+    'До трёх':['Mini App до трёх экранов','Интересует мини-приложение в Telegram до трёх экранов.'],
+    'Больше трёх':['Mini App от четырёх экранов','Интересует мини-приложение в Telegram на четыре экрана или больше.']
+  };
   const one=name=>$(`input[name="${name}"]:checked`);
   const money=n=>'от '+n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
   const low=s=>s[0].toLowerCase()+s.slice(1);
@@ -19,16 +26,17 @@
     const chosen=one('kind')?.value,type=branch[chosen];
     for(const t of ['site','bot','app'])$('.when-'+t).hidden=t!==type;
     const detail=type&&one(type);
-    kind.textContent=type?names[type]+(detail?', '+low(detail.value):''):chosen?'Подберём вместе':'Новый проект';
+    const wording=descriptions[detail?.value];
+    kind.textContent=wording?.[0]||names[type]||(chosen?'Подберём вместе':'Новый проект');
     fee.textContent=money(Number(detail?.dataset.fee)||base[type]||15000);
     peekKind.textContent=kind.textContent;peekFee.textContent=fee.textContent;
     const have=$$('input[name="have"]:checked').map(i=>low(i.value)),time=one('time')?.value,about=$('textarea').value.trim().replace(/\s+/g,' ');
     const lines=['Здравствуйте! Хочу обсудить проект.'];
-    if(type)lines.push('Нужен: '+(type==='site'?'сайт':names[type])+(detail?', '+low(detail.value):'')+'.');
+    if(type)lines.push(wording?.[1]||{site:'Нужен сайт.',bot:'Нужен Telegram-бот.',app:'Интересует мини-приложение в Telegram.'}[type]);
     else if(chosen)lines.push('Пока не знаю, что подойдёт, сайт или бот.');
-    if(about)lines.push('Чем занимаюсь: '+about+(/[.!?…]$/.test(about)?'':'.'));
-    if(have.length)lines.push('Уже есть: '+have.join(', ')+'.');
-    if(time)lines.push('Запуск: '+low(time)+'.');
+    if(about)lines.push(about+(/[.!?…]$/.test(about)?'':'.'));
+    if(have.length)lines.push('Уже есть '+have.join(', ')+'.');
+    if(time)lines.push(time==='Не спешу'?'Со сроками не спешу.':'Хотелось бы запустить '+low(time)+'.');
     message=lines.join('\n');
     text.textContent=message;
     send.href=address+'?text='+encodeURIComponent(message);

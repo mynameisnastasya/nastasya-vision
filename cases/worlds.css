@@ -2,12 +2,14 @@
    project stylesheets. A world can be set on a whole case or on one link. */
 @font-face{font-family:manrope;src:url(../projects/fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:manrope;src:url(../projects/fonts/manrope-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-.w-liza,.w-astroday,.w-valeria,.w-lepestok,.w-kadr,.w-05-photo,.w-interior,.w-01-language,.w-04-ceramics,.w-03-bicycle,.w-02-grooming{
+.w-liza,.w-astroday,.w-yulia,.w-valeria,.w-lepestok,.w-kadr,.w-05-photo,.w-interior,.w-01-language,.w-04-ceramics,.w-03-bicycle,.w-02-grooming{
   --face:cormorant-garamond,Georgia,serif;--weight:500;--style:normal;--case:none;--track:-.065em;--lead:.7;--skew:0deg;--size:13vw;--phone-size:22vw;
   --em-face:cormorant-garamond,Georgia,serif;--em-weight:500;--em-size:1em;--em-case:none;--em:currentColor;--title:var(--fg)
 }
 .w-liza{--bg:#0b080b;--fg:#f4ece5;--em:#f16b86;--face:onest,Arial,sans-serif;--weight:800;--case:uppercase;--em-case:uppercase;--em-size:1.06em;--lead:.98;--size:8.6vw;--phone-size:14.6vw}
 .w-astroday{--bg:#1c080d;--fg:#f6f0e9;--em:#f3a8b8;--size:14.5vw;--phone-size:25vw}
+.w-yulia{--bg:#101010;--fg:#faf9f6;--face:oswald,Impact,sans-serif;--weight:700;--case:uppercase;--track:-.045em;--lead:1.06;--skew:-7deg;--size:9.5vw;--phone-size:16vw;--em-face:var(--face);--em-weight:700;--em-case:uppercase;--em:#ff7444}
+.w-yulia .display em{font-style:normal}
 .w-valeria{--bg:#460d1a;--fg:#fff5ea;--size:15vw;--phone-size:25vw}
 .w-lepestok{--bg:#fff4e8;--fg:#411c16;--face:cormorant-garamond,Georgia,serif;--style:italic;--weight:550;--size:14.5vw;--phone-size:25vw;--title:#b72f1c}
 .w-kadr{--bg:#101013;--fg:#fafafa;--em:#8b96ff;--face:oswald,Impact,sans-serif;--weight:700;--case:uppercase;--track:-.045em;--lead:1.02;--size:8.2vw;--phone-size:20vw;--em-size:1.12em;--em-weight:600}

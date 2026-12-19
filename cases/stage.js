@@ -222,8 +222,18 @@
     if(e.target.closest('[aria-current]')){e.preventDefault();sheet.close()}
   });
   // Step aside where the page already offers the next case, and while the demo is in use.
-  let atDoor=false,atDemo=false;
-  const tidy=()=>dock.classList.toggle('away',atDoor||atDemo);
+  const opening=document.querySelector('.opening');
+  let atDoor=false,atDemo=false,reading=false,last=scrollY;
+  const tidy=()=>dock.classList.toggle('away',atDoor||atDemo||reading);
+  // The switcher has its own row. Once pinned, tuck it away when reading
+  // down the page and recall it with a small scroll in the other direction.
+  addEventListener('scroll',()=>{
+    const delta=scrollY-last;
+    if(Math.abs(delta)<12)return;
+    last=scrollY;
+    reading=delta>0 && opening.getBoundingClientRect().bottom < -48;
+    tidy();
+  },{passive:true});
   new IntersectionObserver(([e])=>{atDoor=e.isIntersecting||e.boundingClientRect.top<0;tidy()},{rootMargin:'0px 0px -35% 0px'}).observe(door);
   if(live)new IntersectionObserver(([e])=>{atDemo=e.isIntersecting;tidy()},{rootMargin:'-45% 0px -45% 0px'}).observe(live.querySelector('.rig'));
   addEventListener('keydown',e=>{
