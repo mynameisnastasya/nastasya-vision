@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Miette — конструктор мини-торта в Telegram · Настасья Далматова</title>
+  <meta name="description" content="Кейс Miette. Напишите пару слов на торте, выберите начинку и проверьте заказ в интерактивном прототипе кондитерской для Telegram.">
+  <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/lab/miette.html">
+  <meta property="og:title" content="Miette — конструктор мини-торта в Telegram · Настасья Далматова">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mynameisnastasya.github.io/nastasya-vision/lab/art/miette-cover.webp">
+  <meta name="theme-color" content="#ffd9e3">
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="miette.css">
+  <script defer src="miette.js"></script>
+</head>
+<body class="mi-page" style="--base:#92112e;--hi:#ffd9e3;--paper:#fff9f4;--face:Cormorant;--w:600;--rad:32px;--tone:#92112e">
+  <nav><a class="back" href="../#case-miette">←　Все работы</a><a href="../#work" class="who">Настасья Далматова</a><a href="../?from=miette#brief-app">Обсудить проект ↗</a></nav>
+  <main>
+    <header>
+      <div class="copy">
+        <span class="eyebrow">Telegram Mini App　 /　 Концепция</span>
+        <h1 lang="fr">Miette<svg aria-hidden="true" viewBox="0 0 100 92" fill="none">
+          <g stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
+            <path d="M31 63Q57 40 64 8Q60 34 74 48M63 12Q57 5 41 7Q23 9 9 23Q45 28 63 12Z"/>
+          </g>
+          <path fill="currentColor" d="M65 6Q44 1 12 22Q40 25 65 6M23 50C6 46 -3 68 11 81C26 96 47 86 49 69Q52 51 34 52L30 53ZM74 41C59 39 49 56 59 69C73 87 98 78 97 57C96 43 85 38 74 41Z"/>
+          <path stroke="var(--hi)" stroke-width="3.3" stroke-linecap="round" d="M13 69Q12 61 18 59M63 59Q62 53 68 50M19 55Q30 63 36 56M66 45Q76 52 82 44"/>
+        </svg></h1>
+        <p>Мини-торт с личным посланием. Слова появляются прямо на креме, пока вы их набираете.</p>
+        <a class="go" href="#demo">Подписать торт　↓</a>
+      </div>
+      <figure><img alt="Мини-торт с воздушными оборками из крема и красными вишнями" src="art/miette-hero.webp" width="1500" height="1000" fetchpriority="high"></figure>
+    </header>
+    <section class="idea">
+      <h2>Поместится ли <em>«Моей музе»?</em></h2>
+      <div><small>Задача</small><p>На маленьком торте мало места. Хочется заранее увидеть, как ляжет надпись и где кондитер перенесёт слово.</p></div>
+      <div><small>Решение</small><p>Я разместила текст поверх фотографии. Фразу можно примерить, поправить и вместе с начинкой проверить перед заказом.</p></div>
+    </section>
+    <section class="sample" id="demo">
+      <div class="hint">
+        <span class="eyebrow">Демо интерфейса</span>
+        <h2>Что напишем <em>на торте?</em></h2>
+        <p>Введите свою фразу, выберите начинку и проверьте, как меняется цена.</p>
+        <span class="tip">Это пример заказа. Данные остаются на странице, в кондитерскую ничего не отправляется.</span>
+      </div>
+      <div class="play">
+        <div class="device miette" role="group" aria-label="Конструктор торта Miette">
+          <div class="mi-shell">
+            <div class="mi-visual" role="img" aria-label="Мини-торт в форме сердца">
+              <div class="mi-photo">
+                <svg class="mi-writer" aria-hidden="true" viewBox="0 0 500 500">
+                  <g transform="translate(250,0) rotate(-5 0 218)">
+                    <text y="209" text-anchor="middle">Моей</text>
+                    <text y="262" text-anchor="middle">музе</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="mi-panel">
+              <div class="mi-brand"><strong lang="fr">Miette</strong><span>Мини-торт　·　450 г</span></div>
+              <div class="mi-builder">
+                <label class="mi-label" for="mi-note">Надпись <span class="mi-count" aria-hidden="true">9 / 16</span></label>
+                <input class="mi-input" id="mi-note" type="text" maxlength="16" autocomplete="off" spellcheck="false" value="Моей музе" placeholder="Можно без надписи" aria-describedby="mi-limit" enterkeyhint="done">
+                <span id="mi-limit" class="mi-sr">До 16 знаков. Если надпись не нужна, оставьте поле пустым.</span>
+                <div class="mi-label">Начинка</div>
+                <div class="answers" role="group" aria-label="Начинка">
+                  <button type="button" data-i="0" data-info="Сливочный сыр и вишнёвое конфи" data-price="1 690 ₽" aria-pressed="true">Вишня</button>
+                  <button type="button" data-i="1" data-info="Фисташковый крем и малина" data-price="1 890 ₽" aria-pressed="false">Фисташка</button>
+                  <button type="button" data-i="2" data-info="Тёмный ганаш и карамель" data-price="1 790 ₽" aria-pressed="false">Шоколад</button>
+                </div>
+                <div class="mi-info" aria-live="polite" aria-atomic="true">
+                  <p class="mi-flavor">Сливочный сыр и вишнёвое конфи</p>
+                  <span class="mi-sr mi-cost">1 690 ₽</span>
+                </div>
+                <button type="button" class="mi-submit"><span>Проверить заказ</span><b class="mi-cost">1 690 ₽</b></button>
+              </div>
+              <div class="mi-review" hidden>
+                <h3 tabindex="-1">Ваш заказ</h3>
+                <dl>
+                  <div><dt>Начинка</dt><dd class="mi-order-flavor"></dd></div>
+                  <div><dt>Надпись</dt><dd class="mi-order-text"></dd></div>
+                  <div><dt>Итого</dt><dd class="mi-cost"></dd></div>
+                </dl>
+                <button type="button" class="mi-edit">←　Изменить заказ</button>
+                <p>Демоверсия. Заказ не отправлен.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="board">
+      <div class="bar"><h2>Экраны проекта</h2><button id="zoom" type="button" aria-haspopup="dialog">Увеличить　＋</button></div>
+      <img class="long" width="1440" height="5400" src="art/miette-case.webp" loading="lazy" alt="Презентация Miette с экранами конструктора торта, выбором начинки и проверкой заказа">
+      <div class="note">Концепция Telegram Mini App　 /　 Изображения тортов созданы с помощью ImageGen.</div>
+    </section>
+    <footer>
+      <a class="go" href="../?from=miette#brief-app">Обсудить похожий проект ↗</a>
+      <div class="arrows"><a href="pelago.html" aria-label="Предыдущий проект Pelago">← Pelago</a><a href="../#work">Все работы</a><a href="grip.html" aria-label="Следующий проект Зацеп">Зацеп →</a></div>
+    </footer>
+  </main>
+  <dialog aria-label="Экраны крупно"><button aria-label="Закрыть" type="button">×</button><img loading="lazy" src="art/miette-case.webp" alt="Экраны мини-приложения Miette"></dialog>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PELAGO — аудиогид по океанариуму · Настасья Далматова</title>
+  <meta name="description" content="Концепция мобильного аудиогида PELAGO. Послушайте три коротких рассказа о медузах и попробуйте плеер с расшифровкой.">
+  <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/lab/pelago.html">
+  <meta property="og:title" content="PELAGO — аудиогид по океанариуму · Настасья Далматова">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mynameisnastasya.github.io/nastasya-vision/lab/art/pelago-cover.webp">
+  <meta name="theme-color" content="#040b1d">
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pelago.css">
+  <script defer src="pelago.js"></script>
+</head>
+<body class="pelago-case" style="--paper:#040b1d;--base:#e2f4ff;--hi:#ffb389;--face:Onest;--w:490;--rad:34px">
+<nav>
+  <a class="back" href="../#case-pelago">←　Все работы</a>
+  <a href="../#work" class="who">Настасья Далматова</a>
+  <a href="../?from=pelago#brief-app">Обсудить проект ↗</a>
+</nav>
+<main>
+  <header>
+    <figure><img alt="В синей воде парят медузы с подсвеченными куполами" src="art/pelago.webp" fetchpriority="high"></figure>
+    <div class="copy">
+      <span class="eyebrow">Мобильное приложение　 /　 Концепция</span>
+      <h1>PELAGO</h1>
+      <p>Аудиогид для тех, кто хочет дольше смотреть на медуз.</p>
+      <a class="go" href="#demo">Послушать гид　↓</a>
+    </div>
+  </header>
+  <section class="idea">
+    <h2>Слушать, глядя в воду</h2>
+    <div><small>Задача</small><p>Пока посетитель читает табличку, медуза успевает уплыть. Как подсказать, за чем понаблюдать прямо сейчас?</p></div>
+    <div><small>Решение</small><p>Я разделила рассказ на три короткие записи. В каждой голос подсказывает, куда смотреть, и замолкает на несколько секунд. За это время можно заметить движение.</p></div>
+  </section>
+  <section class="sample" id="demo">
+    <div class="hint">
+      <span class="eyebrow">Демо интерфейса</span>
+      <h2>Зал медуз</h2>
+      <p>Включите звук или откройте текст. Чтобы вернуться к нужной фразе, коснитесь звуковой волны.</p>
+      <div class="pl-index" aria-label="Записи зала"></div>
+    </div>
+    <div class="play">
+      <div class="device pelago" role="group" aria-label="Аудиогид PELAGO">
+        <pelago-player>
+          <noscript><audio controls src="art/pelago-1.mp3"></audio>
+          <p>Выберите одну медузу и проследите за краем её купола. Видите, как он собирается в складки, а потом плавно расправляется? Попробуйте поймать ритм. Сосчитайте три таких движения. А теперь переведите взгляд на соседнюю медузу. У неё тот же темп?</p></noscript>
+        </pelago-player>
+      </div>
+    </div>
+  </section>
+  <section class="board">
+    <div class="bar"><h2>Экраны проекта</h2><button id="zoom" type="button" aria-haspopup="dialog">Увеличить　＋</button></div>
+    <img class="long" width="1440" height="5400" src="art/pelago-case.webp" loading="lazy" alt="Экраны PELAGO, оформление плеера, палитра и типографика аудиогида">
+    <div class="note">Концепция интерфейса. Визуал создан в ImageGen, голос синтезирован в Supertonic. Для каждой истории написана отдельная звуковая дорожка.</div>
+  </section>
+  <footer>
+    <a class="go" href="../?from=pelago#brief-app">Обсудить похожий проект ↗</a>
+    <div class="arrows"><a href="soku.html" aria-label="Предыдущий проект SOKU 08">← SOKU 08</a><a href="../#work">Все работы</a><a href="miette.html" aria-label="Следующий проект Miette">Miette →</a></div>
+  </footer>
+</main>
+<dialog aria-label="Экраны крупно"><button aria-label="Закрыть" type="button">×</button><img loading="lazy" src="art/pelago-case.webp" alt="Мобильные экраны аудиогида PELAGO"></dialog>
+</body>
+</html>

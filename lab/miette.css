@@ -1,0 +1,89 @@
+.mi-page nav{background:var(--hi)}
+.mi-page header{background:var(--hi);color:var(--base);min-height:clamp(485px,44vw,940px);grid-template-columns:44% 56%}
+.mi-page h1{font:600 italic 34cqw/1 Cormorant,Georgia,serif;letter-spacing:-.07em;margin:.08em 0 .2em -.05em}
+.mi-page h1 svg{width:.51em;margin:0 0 .24em .07em;transform:rotate(7deg)}
+.mi-page figure img{object-position:center}
+.mi-page .copy p{max-width:18.8em;text-wrap:pretty}
+.mi-page header .go{background:var(--base);color:var(--paper)}
+.mi-page :is(.hint,.idea) h2,.mi-page .bar h2{font:540 clamp(42px,4.8vw,108px)/.96 Cormorant,Georgia,serif;letter-spacing:-.05em}
+.mi-page :is(.hint,.idea) em{display:block;letter-spacing:-.06em}
+.mi-page .sample{grid-template-columns:25fr 71fr;gap:4%}
+.mi-page .play{min-width:0}
+.mi-page .idea p{font-size:clamp(17px,1.4vw,26px)}
+.mi-page .board .long{border:0}
+.mi-page footer .go{background:var(--hi)}
+.mi-page .hint p{max-width:36em}
+.mi-page .hint h2{font-size:clamp(41px,4.3vw,100px)}
+.mi-page .hint .tip{font-size:clamp(14px,1.1vw,17px)}
+.mi-page .eyebrow,.mi-page .idea small{font-weight:560}
+.mi-page .sample,.mi-page .device{scroll-margin-top:0}
+.mi-page .device.miette,#tryout .live-stage .device.miette{padding:0;border:0;margin:0;min-height:0;background:#fff4f4;color:#861530;container:mi / inline-size;display:block;font:480 16px/1.32 Onest,Arial,sans-serif;letter-spacing:-.025em}
+.mi-page .device.miette{border-radius:23px;box-shadow:0 14px 65px #96274a16}
+.miette .mi-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(323px,.99fr);align-items:stretch}
+.miette [hidden]{display:none!important}
+.miette .mi-visual{position:relative;display:grid;place-items:center;overflow:hidden;background:#ffc6d1}
+.miette .mi-photo{position:relative;width:100%;aspect-ratio:1;background:center/cover url(art/miette.webp);mask-image:linear-gradient(180deg,transparent,#000 2%,#000 98%,transparent)}
+.miette .mi-writer{display:block;width:100%;height:auto;overflow:visible;fill:#8a1425;font:italic 700 49px/1 Cormorant,Georgia,serif;letter-spacing:-1px;filter:drop-shadow(.3px 1px .3px #6a270342)}
+.miette .mi-panel{display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,3.4cqw,42px);width:100%;min-width:0}
+.miette .mi-brand,.miette .mi-label,.miette .mi-submit,.miette .mi-review dl div{display:flex;align-items:center;justify-content:space-between;gap:.6em}
+.miette .mi-brand{border-bottom:1px solid #92112e33;padding-bottom:16px;margin-bottom:18px;font-size:14px}
+.miette .mi-brand strong{font:italic 650 clamp(35px,5.3cqw,64px)/.97 Cormorant,Georgia,serif;letter-spacing:-.065em}
+.miette .mi-brand span{white-space:nowrap;font-size:.95em;font-weight:530}
+.miette .mi-label{font-weight:600;font-size:15px;line-height:1.27;margin-bottom:8px}
+.miette .mi-count{font-size:13px;font-weight:470;font-variant-numeric:tabular-nums}
+.miette .mi-input{width:100%;box-sizing:border-box;font:500 17px/1.25 Onest,Arial,sans-serif;letter-spacing:-.02em;border:1px solid #92112e6b;border-radius:12px;background:#fff;display:block;color:inherit;padding:13px 15px;margin:0 0 20px}
+.miette .mi-input::placeholder{color:#9a5969}
+.miette .mi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:is(.mi-page,#tryout .live-stage) .device.miette .answers{gap:6px}
+:is(.mi-page,#tryout .live-stage) .device.miette .answers button{font:500 clamp(13px,1.85cqw,18px)/1.13 Onest,Arial,sans-serif;padding:10px 3px;letter-spacing:-.036em;border-radius:99px;min-height:44px;flex:1 1 auto;border:1px solid #92112e65;transition:color .2s,background .2s}
+:is(.mi-page,#tryout .live-stage) .device.miette .answers button[aria-pressed=true]{background:#ffd9e3;color:#7a1630;border-color:#a10f36;box-shadow:inset 0 0 0 .6px #a10f36}
+.miette .mi-flavor,.miette .mi-review p{margin:0;line-height:1.36;font-size:14px;letter-spacing:-.012em}
+.miette .mi-review p{text-align:center;margin-top:11px;font-size:13px}
+.miette .mi-info{margin:10px 0 22px;min-height:2.35em}
+.miette :is(.mi-submit,.mi-edit){width:100%;padding:14px 17px;color:#fff;background:var(--base);font:510 clamp(15px,1.95cqw,19px)/1.25 Onest,Arial,sans-serif;letter-spacing:-.025em;border-radius:40px;border:0;min-height:48px;transition:background .2s}
+.miette .mi-cost{font-weight:610;white-space:nowrap;font-variant-numeric:tabular-nums}
+.miette .mi-review h3{margin:0;font:600 italic clamp(32px,4.3cqw,52px)/1 Cormorant,Georgia,serif;letter-spacing:-.04em}
+.miette .mi-review h3:focus{outline:none}
+.miette .mi-review dl{margin:16px 0 24px;font-size:16px}
+.miette .mi-review dl div{border-bottom:1px dashed #92112e45;padding:13px 0}
+.miette .mi-review dd{font-weight:580;margin:0;text-align:right;overflow-wrap:anywhere}
+.miette .mi-review dt{flex-shrink:0}
+.miette .mi-review dl div:last-child{font-weight:640;font-size:19px;border-bottom:0}
+:is(.mi-page,#tryout .live-stage) .device.miette :is(button,input):focus-visible{outline:2px solid #881631;outline-offset:3px}
+@media(hover:hover){
+  :is(.mi-page,#tryout .live-stage) .device.miette .answers button:not([aria-pressed=true]):hover{background:#ffe7ef}
+  .miette :is(.mi-submit,.mi-edit):hover{background:#700f28}
+}
+@container mi (max-width:686px){
+  .miette .mi-shell{display:flex;flex-direction:column}
+  .miette .mi-photo{width:min(100%,310px);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+  .miette .mi-brand{padding:0 0 12px;margin-bottom:14px}
+  .miette .mi-panel{width:100%;max-width:490px;margin:0 auto;padding:18px clamp(15px,5.2cqw,28px) 20px}
+  .miette .mi-info{margin:9px 0 17px;min-height:1.28em}
+  .miette .mi-input{padding:12px;margin-bottom:16px}
+  .miette .mi-label{font-size:14px}
+  :is(.mi-page,#tryout .live-stage) .device.miette .answers button{font-size:clamp(13px,4.2cqw,16px)}
+}
+@container mi (max-width:300px){
+  .miette .mi-panel{padding-inline:12px}
+  .miette :is(.mi-submit,.mi-edit){padding-inline:13px}
+  .miette .mi-brand span{font-size:12px}
+}
+@media (max-width:960px){
+  .mi-page .sample{gap:24px}
+  .mi-page :is(.hint,.idea) em{display:inline}
+}
+@media (max-width:680px){
+  .mi-page header{min-height:0}
+  .mi-page .copy{padding-block:28px 36px}
+  .mi-page .copy p{font-size:18px;max-width:23em}
+  .mi-page figure{aspect-ratio:1.43}
+  .mi-page h1{font-size:min(30cqw,120px);margin-bottom:.15em}
+  .mi-page .idea{padding-block:36px}
+  .mi-page .hint p{font-size:17px}
+  .mi-page .bar h2{font-size:30px}
+  .mi-page .play{margin-inline:-10px}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(.mi-page,#tryout .live-stage) .device.miette button{transition:none}
+}

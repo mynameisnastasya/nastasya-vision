@@ -25,6 +25,8 @@ function createPreviews({cards, remember, reduce}) {
     tree.innerHTML = (await response.text()).replace(/^[\s\S]*?<body\b/,'<div').replace(/<\/body>[\s\S]*$/,'</div>');
     const sample = tree.content.querySelector('.device');
     if (!sample) throw new Error('Missing demo');
+    // The standalone fallback may reference media relative to the case.
+    sample.querySelectorAll("noscript").forEach(el => el.remove());
     sample.style.cssText = tree.content.firstElementChild.style.cssText;
     const data = {
       view: sample.cloneNode(true),
@@ -35,6 +37,9 @@ function createPreviews({cards, remember, reduce}) {
     return data;
   }
   function playSample(widget) {
+    if (widget.classList.contains('pelago')) return;
+    if (widget.classList.contains('soku')) return window.initSoku(widget);
+    if (widget.classList.contains('miette')) return window.initMiette(widget);
     const options = Array.from(widget.querySelectorAll('.answers button'));
     const panels = Array.from(widget.querySelectorAll('.result'));
     let selected = 0;
@@ -63,6 +68,8 @@ function createPreviews({cards, remember, reduce}) {
     const id = ++run;
     const url = card.querySelector('.project-link').href;
     const name = card.querySelector('h3').textContent;
+    const hints = {soku:"Выбор размера и корзина работают в деморежиме.",pelago:"Три короткие истории. Звук включается по нажатию.",miette:"Посмотрите, как выглядит надпись. Заказ не отправляется."};
+    get(".live-label").textContent = hints[card.dataset.id] || "Выберите вариант в демо. Данные условные.";
     const pos = pool.indexOf(card);
     get('.live-num').textContent = [pos+1,pool.length].map(n=>String(n).padStart(2,'0')).join(' / ');
     full.href = url;
@@ -108,7 +115,7 @@ function createPreviews({cards, remember, reduce}) {
   get('.live-prev').onclick = () => move(-1);
   get('.live-exit').onclick = () => panel.close();
   panel.addEventListener('keydown', e=>{
-    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest("input,textarea,select") || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key==='ArrowRight' || e.key==='ArrowLeft') {
       e.preventDefault();
       move(e.key==='ArrowRight'?1:-1);
@@ -120,7 +127,7 @@ function createPreviews({cards, remember, reduce}) {
     if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom) panel.close();
   });
   panel.addEventListener('touchstart',e=>{
-    pointer = e.touches.length === 1 && !e.target.closest('button,a') ? e.touches[0] : null;
+    pointer = e.touches.length === 1 && !e.target.closest('button,a,input,textarea,select') ? e.touches[0] : null;
   }, {passive:true});
   panel.addEventListener('touchend',e=>{
     if(!pointer) return;
