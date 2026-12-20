@@ -7,7 +7,8 @@
   const copy=$('.ticket-copy'), hint=$('.ticket-hint'), reset=$('.ticket-reset');
   const peekKind=$('.peek-kind'), peekFee=$('.peek-fee'), about=$('#about-you');
   const one=name=>$('input[name="'+name+'"]:checked');
-  const money=n=>'от '+n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
+  const rubles=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
+  const money=n=>'от '+rubles(n);
   const low=s=>s[0].toLowerCase()+s.slice(1);
   const branch={'Сайт':'site','Бот в Telegram':'bot','Mini App':'app','Сайт + бот':'duo'};
   const base={site:30000,bot:15000,app:80000};
@@ -15,7 +16,7 @@
   const descriptions={
     'Одна страница':['Лендинг','Нужен сайт на одной странице.'],
     'До пяти страниц':['Сайт до пяти страниц','Нужен сайт до пяти страниц.'],
-    'Больше или с каталогом':['Сайт с каталогом или от шести страниц','Хочу обсудить большой сайт или каталог.'],
+    'Больше пяти страниц':['Сайт от шести страниц','Нужен сайт на шесть страниц или больше.'],
     'Один диалог':['Telegram-бот с одним диалогом','Нужен Telegram-бот с одним диалогом.'],
     'Записывать ответы в таблицу или CRM':['Бот с интеграциями','Нужен Telegram-бот, который передаёт ответы в таблицу или CRM.'],
     'До трёх':['Mini App до трёх экранов','Интересует мини-приложение в Telegram до трёх экранов.'],
@@ -24,7 +25,7 @@
   const services={
     landing:['Сайт','Одна страница'],
     website:['Сайт','До пяти страниц'],
-    catalog:['Сайт','Больше или с каталогом'],
+    catalog:['Сайт','Каталог товаров'],
     bot:['Бот в Telegram','Один диалог'],
     crm:['Бот в Telegram','Записывать ответы в таблицу или CRM'],
     app:['Mini App','До трёх'],
@@ -55,12 +56,14 @@
   send.append(link.querySelector('svg'),'Открыть черновик в Telegram');
   const privacy=document.createElement('p');
   privacy.className=privacy.id='ticket-privacy';
-  privacy.textContent='Сайт не сохраняет ответы. Текст откроется черновиком в чате с @April1Joke, отправить его сможете только вы.';
+  privacy.textContent='Сайт не сохраняет ответы. Telegram получит текст при открытии черновика. Вы сами отправите его в чате с @April1Joke.';
   send.setAttribute('aria-describedby',privacy.id);
   link.replaceWith(privacy,send);
   const basis=document.createElement('p');
   basis.className='ticket-basis';
-  fee.after(basis);
+  const terms=document.createElement('p');
+  terms.className='ticket-terms';
+  fee.after(basis,terms);
   const unknown=$('input[value="Пока не знаю"]').parentElement;
   const duo=unknown.cloneNode(true);
   duo.querySelector('input').value=duo.querySelector('span').textContent=names.duo;
@@ -68,10 +71,11 @@
 
   // Only a known case paired with its own service can supply a reference.
   const ids=new URLSearchParams(location.search).getAll('from');
-  const id=ids.length===1?ids[0]:null;
-  const project=projects.get(id);
-  let example=null, catalog=false;
-  if(project && location.hash==='#brief-'+project[0]){
+  let example=null;
+  function attachExample(id,route){
+    const project=projects.get(id);
+    if(!project || route!=='#brief-'+project[0])return;
+    example?.banner.remove();
     const title=document.querySelector('.project[data-id="'+id+'"] h3').textContent.trim();
     const [service,task]=project;
     const [choice,detail]=services[id==='lyub'?'catalog':service];
@@ -89,13 +93,32 @@
     remove.setAttribute('aria-describedby',label.id);
     banner.append(cover,label,remove);
     $('.asks').prepend(banner);
-    example={service,task,title,choice,detail,banner};
+    example={id,service,task,title,choice,detail,banner};
     remove.onclick=()=>{
       clearExample();
       update();
       one('kind')?.focus();
     };
   }
+  if(ids.length===1)attachExample(ids[0],location.hash);
+  const brief=document.getElementById('brief');
+  // The gallery can reference a project directly, without leaving the page or
+  // replacing a draft the visitor has already written.
+  document.querySelectorAll('.project').forEach(card=>{
+    const info=projects.get(card.dataset.id);
+    if(info)card.dataset.service=info[0];
+  });
+  brief.addEventListener('pickexample',e=>{
+    const id=e.detail;
+    if(!projects.has(id))return;
+    const hash='#brief-'+projects.get(id)[0];
+    attachExample(id,hash);
+    const url=new URL(location.href);
+    url.hash=hash;
+    url.searchParams.set('from',id);
+    history.replaceState(history.state,'',url);
+    choose(example.service);
+  });
   function clearExample(){
     if(!example)return;
     example.banner.remove();
@@ -124,17 +147,23 @@
     }
     const detail=type && one(type);
     if(example && (chosen!==example.choice || detail?.value!==example.detail))clearExample();
-    if(type!=='site' || detail?.value!==services.catalog[1])catalog=false;
+    const catalog=type==='site' && detail?.value===services.catalog[1];
     const wording=descriptions[detail?.value];
     const label=catalog?'Каталог с заказом в Telegram':wording?.[0]||names[type]||(chosen?'Подберём вместе':'Новый проект');
-    const price=base[type] && !catalog?money(Number(detail?.dataset.fee)||base[type]):chosen?'По задаче':'Выберите задачу';
+    const amount=Number(detail?.dataset.fee)||base[type];
+    const price=amount && !catalog?money(amount):chosen?'По задаче':'Выберите задачу';
+    const duration=detail?.dataset.duration;
+    const timeline=duration?duration+' рабочих дней':'Срок после обсуждения';
+    const conditions=detail&&!catalog
+      ? timeline+' · 2 круга правок\nПри цене '+rubles(amount)+' предоплата '+rubles(amount/2)+'.'
+      : '';
     const note=type==='duo'?'Лендинг '+money(base.site)+'\nTelegram-бот '+money(base.bot):
       catalog?'Многостраничный сайт '+money(Number(detail.dataset.fee))+'. Стоимость каталога уточним отдельно.':'';
     // Keep the live regions quiet while the visitor types.
     if(peekKind.textContent!==label)kind.textContent=peekKind.textContent=label;
     if(peekFee.textContent!==price)fee.textContent=peekFee.textContent=price;
     if(basis.textContent!==note)basis.textContent=note;
-    $('.peek').setAttribute('aria-label',label+' '+price+', к черновику');
+    if(terms.textContent!==conditions)terms.textContent=conditions;
 
     const have=$$('input[name="have"]:checked').map(i=>low(i.value)), time=one('time')?.value;
     const lines=[example?'Здравствуйте, Настасья! Мне понравился проект «'+example.title+'».':'Здравствуйте, Настасья! Хочу обсудить проект.'];
@@ -193,7 +222,7 @@
     const selection=services[service];
     if(!selection)return;
     if(example && example.service!==service)clearExample();
-    catalog=service==='catalog' || (example!==null && id==='lyub');
+    const catalog=service==='catalog' || example?.id==='lyub';
     const [choice,detail]=catalog?services.catalog:selection;
     for(const input of $$('input[type="radio"]')){
       if(input.value===choice || input.value===detail)input.checked=true;

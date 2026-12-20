@@ -319,7 +319,7 @@
     });
   }
   $('.open-list').onclick = () => {
-    showKind({all:'',sites:'site',telegram:'bot'}[category]);
+    showKind({all:'',sites:'site',telegram:'bot',clients:'client'}[category]);
     catalogue.showModal();
     catalogue.scrollTop = 0;
   };
@@ -345,7 +345,7 @@
     const reel = hasFilm && vertical;
     cinema.classList.toggle('vertical',reel);
     filmMode.textContent = reel ? 'Обзор сайта · 0:12' : 'Фильм · 0:23';
-    filmMode.setAttribute('aria-label',reel?'Смотреть обзор сайта, 12 секунд':'Смотреть презентацию, 23 секунды');
+    filmMode.setAttribute('aria-label',filmMode.textContent+' — переключить видео');
     $('.film-error').hidden = true;
     showing = card;
     const visible = cards.filter(c => !c.hidden);
@@ -357,7 +357,8 @@
     $('.player-demo').href = demo.href;
     $('.player-demo span').textContent = demo.textContent;
     video.setAttribute('aria-label', 'Видео проекта «' + title.textContent + '»');
-    video.poster = card.querySelector('img').currentSrc || card.querySelector('img').src;
+    const poster=card.querySelector(reel?'.home-shot img':'.screen img');
+    video.poster = poster.currentSrc || poster.src;
     video.src = 'projects/' + card.dataset.id + (reel ? '-film' : '') + '.mp4';
     video.muted = !reel;
     video.play().catch(() => {
@@ -391,7 +392,7 @@
     video.pause();
     video.removeAttribute('src');
     video.load();
-    returnTo?.focus({preventScroll:true});
+    if(!document.querySelector('dialog[open]'))returnTo?.focus({preventScroll:true});
   });
   function mark(card) {
     if (selected) selected.querySelector('.cover').style.viewTransitionName = '';
@@ -471,11 +472,11 @@
       // Offset within the grid is independent of the clip and scale of the intro.
       const where = run + card.offsetTop - head - 18;
       move(Math.max(run, where), 0, card);
-    } else if (hash === '#sites' || hash === '#telegram') {
+    } else if (['#sites','#telegram','#clients'].includes(hash)) {
       filter(hash.slice(1));
       move(run, 0, work);
     } else if (hash === '#work') {
-      if (initial && ['sites','telegram'].includes(history.state?.category)) filter(history.state.category);
+      if (initial && ['sites','telegram','clients'].includes(history.state?.category)) filter(history.state.category);
       else if (category !== 'all') filter('all');
       const duration = !fly || initial || scrollY >= run ? 0 : Math.max(280, 1780*(1-progress));
       move(run, duration, work);
@@ -513,7 +514,7 @@
   }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click',navigate));
   addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || catalogue.open || guide.open || flow.open || e.target.closest('input,textarea,select')) return;
+    if (e.defaultPrevented || $('#show').open || e.ctrlKey || e.metaKey || e.altKey || catalogue.open || guide.open || flow.open || e.target.closest('input,textarea,select')) return;
     if (cinema.open) {
       if (e.target !== video && ['ArrowLeft','ArrowRight'].includes(e.key)) {
         e.preventDefault();
@@ -537,6 +538,18 @@
     const observe = new ResizeObserver(measure);
     observe.observe(work);
     observe.observe(about);
+  }
+  if (typeof createShowcase==='function') {
+    createShowcase({
+      cards, reduce, remember,
+      current:()=>showing,
+      request(card){
+        const brief=$('#brief');
+        brief.dispatchEvent(new CustomEvent('pickexample',{detail:card.dataset.id}));
+        measure();
+        move(scrollY+brief.getBoundingClientRect().top-head,0,brief);
+      }
+    });
   }
   document.documentElement.classList.add('js');
   galleryOpen = !!history.state?.galleryOpen;

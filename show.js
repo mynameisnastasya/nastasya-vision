@@ -1,0 +1,236 @@
+/* A short tour uses the same real screens and destinations as the gallery.
+   Full-size images are fetched only for the open viewer. */
+function createShowcase(options){
+  'use strict';
+  const {cards,reduce,remember,current,request}=options;
+  const show=document.getElementById('show'),zoom=document.getElementById('inspect');
+  if(!show?.showModal||!zoom?.showModal)return;
+  const find=s=>show.querySelector(s);
+  const featured=['lyub','astroday','yulia','lepestok','liza'];
+  const stories={
+    lyub:['Каталог украшений','Покупательница ищет кольцо по цвету камня.','Выбирает размер и добавляет кольцо в корзину.'],
+    liza:['Сайт астролога','На главной можно выбрать консультацию или обучение.','На странице курса уже есть цена и запись.'],
+    astroday:['Мини-приложение в Telegram','На первом экране — прогноз на сегодня.','В календаре можно выбрать дату и открыть прогноз.'],
+    yulia:['Сайт и бот для тренера','Сайт помогает выбрать формат тренировок.','Бот объясняет условия и готовит заявку для Юли.'],
+    valeria:['Сайт карьерного коуча','Посетитель выбирает, с чем хочет разобраться.','Сайт готовит сообщение коучу на основе ответов.'],
+    lepestok:['Бот цветочного магазина','Бот спрашивает, для кого нужен букет.','Предлагает цветы и даёт сохранить карточку букета.'],
+    kadr:['Бот для авторов Reels','Автор выбирает тему ролика.','Получает план съёмки и таймер для каждого кадра.'],
+    '05-photo':['Сайт фотографа','Снимки листаются как страницы фотокниги.','В редакторе можно примерить свет и кадрирование.'],
+    interior:['Студия интерьера','На обложке можно пролистать комнаты квартиры.','На плане — материалы и детали каждой комнаты.'],
+    '01-language':['Школа французского','Пробный урок начинается с прогулки по Парижу.','Прочитайте диалог и выберите перевод реплики.'],
+    '04-ceramics':['Гончарная мастерская','Посетитель выбирает, что хочет слепить.','В конце можно сохранить билет с выбранной глазурью.'],
+    '03-bicycle':['Веломастерская','Путь к записи начинается с осмотра велосипеда.','На схеме подсвечиваются узлы для проверки.'],
+    '02-grooming':['Студия груминга','Хозяин подбирает уход для питомца.','В памятке — время визита и советы по подготовке.']
+  };
+  const teaser=document.querySelector('.teaser'),cinema=document.getElementById('cinema');
+  const rail=find('.show-progress'),title=find('h2'),label=find('.show-kind');
+  const phone=find('.show-phone'),stage=find('.show-stage'),caption=find('.show-detail p');
+  const controls=[...show.querySelectorAll('.show-duo button')],timer=find('.show-play');
+  const read=find('.show-read'),quote=find('.show-quote'),announce=find('.show-alert');
+  const duration=3000;
+  let list=[],frame=0,segments=[],elapsed=0,auto=false,finished=false,ready=false;
+  let raf=0,stamp=0,revision=0,origin,visitedLink=false;
+  const card=()=>list[Math.floor(frame/2)];
+  const source=n=>list[Math.floor(n/2)].querySelector(n%2?'.action-shot img':'.home-shot img');
+  const name=c=>c.querySelector('h3').textContent.replace(/\s+/g,' ').trim();
+  const pad=n=>String(n).padStart(2,'0');
+  const simple=e=>e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey;
+  function paintProgress(){
+    segments[Math.floor(frame/2)].style.setProperty('--pct',((frame%2)+elapsed/duration)/2);
+  }
+  function tick(time){
+    raf=0;
+    if(!auto||!ready||!show.open||document.hidden||zoom.open)return;
+    if(stamp)elapsed=Math.min(duration,elapsed+time-stamp);
+    stamp=time;
+    paintProgress();
+    if(elapsed>=duration){
+      if(frame+1<list.length*2)draw(frame+1);
+      else{finished=true;playing(false)}
+    }else raf=requestAnimationFrame(tick);
+  }
+  function playing(value){
+    cancelAnimationFrame(raf);
+    stamp=0;
+    auto=value;
+    timer.dataset.state=finished?'repeat':auto?'pause':'play';
+    const action=finished?'Повторить подборку':auto?'Пауза':'Продолжить показ';
+    timer.setAttribute('aria-label',action);
+    timer.title=action;
+    if(auto&&ready)raf=requestAnimationFrame(tick);
+  }
+  async function draw(number){
+    const token=++revision;
+    const direction=number<frame?-1:1;
+    frame=(number+list.length*2)%(list.length*2);
+    elapsed=0;ready=false;finished=false;
+    playing(auto);
+    const item=card(),id=item.dataset.id,detail=stories[id],side=frame%2;
+    const project=Math.floor(frame/2),projectTitle=name(item);
+    const alt=detail[1+side];
+    const src=source(frame);
+    const image=new Image(src.width||780,src.height||1688);
+    image.alt=projectTitle+'. '+alt;
+    image.decoding='async';
+    image.src=src.src;
+    show.classList.add('pending');
+    try{await image.decode()}catch{
+      if(!image.naturalWidth&&src.currentSrc&&src.currentSrc!==image.src){
+        image.src=src.currentSrc;
+        try{await image.decode()}catch{}
+      }
+    }
+    if(token!==revision||!show.open)return;
+    show.classList.remove('pending');
+    show.style.setProperty('--dye',item.style.getPropertyValue('--tint'));
+    show.classList.toggle('missing',!image.naturalWidth);
+    title.replaceChildren(...Array.from(item.querySelector('h3').childNodes,n=>n.cloneNode(true)));
+    label.textContent=detail[0];
+    find('.show-counter').textContent=pad(project+1)+' / '+pad(list.length);
+    caption.textContent=image.naturalWidth?alt:'Экран не загрузился. Попробуйте открыть кейс.';
+    read.href=item.querySelector('.project-link').href;
+    quote.firstElementChild.textContent=id==='lyub'?'Хочу каталог':
+      ({app:'Хочу Mini App',bot:'Хочу такого бота',duo:'Хочу сайт и бота'})[item.dataset.service]||'Хочу такой сайт';
+    quote.href='?from='+id+'#brief-'+item.dataset.service;
+    const old=phone.querySelector('img');
+    old.replaceWith(image);
+    phone.disabled=!image.naturalWidth;
+    phone.title='Увеличить экран';
+    if(!image.naturalWidth)playing(false);
+    if(!reduce.matches&&image.naturalWidth){
+      image.animate([{opacity:.45,transform:'translateX('+direction*5+'%) scale(1.035)'},{opacity:1,transform:'none'}],
+        {duration:340,easing:'cubic-bezier(.2,.75,.16,1)'});
+      caption.animate([{opacity:.12,translate:'0 6px'},{opacity:1,translate:'none'}],{duration:240});
+    }
+    controls.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===side)));
+    segments.forEach((b,i)=>{
+      b.toggleAttribute('data-current',i===project);
+      if(i===project)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+      b.style.setProperty('--pct',i<project?1:0);
+    });
+    if(!auto)announce.textContent=projectTitle+'. '+caption.textContent;
+    paintProgress();
+    ready=true;
+    if(auto&&frame+1<list.length*2&&!navigator.connection?.saveData){
+      const next=new Image();
+      next.src=source(frame+1).src;
+    }
+    playing(auto);
+  }
+  function select(number){
+    playing(false);
+    draw(number);
+  }
+  function open(entry,trigger,quick=false){
+    if(show.open)return;
+    list=quick?featured.map(id=>cards.find(c=>c.dataset.id===id)).filter(Boolean):cards.filter(c=>!c.hidden);
+    if(!list.length)return;
+    origin=trigger;
+    visitedLink=false;
+    segments=list.map((item,i)=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.setAttribute('aria-label',name(item));
+      b.title=name(item);
+      b.onclick=()=>select(2*i);
+      return b;
+    });
+    rail.replaceChildren(...segments);
+    auto=quick&&!reduce.matches&&!document.hidden;
+    announce.textContent='';
+    show.showModal();
+    draw(Math.max(0,list.indexOf(entry))*2);
+  }
+  const fullLink=()=>location.hash==='#show';
+  function close(){
+    if(zoom.open)zoom.close();
+    show.close();
+  }
+  show.addEventListener('close',()=>{
+    revision++;
+    playing(false);
+    ready=false;
+    phone.querySelector('img').removeAttribute('src');
+    if(fullLink())history.replaceState(history.state,'',location.pathname+location.search);
+    if(!visitedLink&&origin?.isConnected)origin.focus({preventScroll:true});
+    origin=null;
+  });
+  timer.onclick=()=>{
+    if(finished){auto=true;draw(0)}
+    else playing(!auto);
+  };
+  find('.show-back').onclick=()=>select(frame-1);
+  find('.show-forward').onclick=()=>select(frame+1);
+  find('.show-close').onclick=close;
+  controls.forEach((btn,i)=>btn.onclick=()=>select(frame-frame%2+i));
+  quote.onclick=e=>{
+    if(!simple(e))return;
+    e.preventDefault();
+    visitedLink=true;
+    close();
+    request(card());
+  };
+  read.onclick=e=>{
+    if(!simple(e))return;
+    visitedLink=true;
+    remember(e,card());
+    close();
+  };
+  show.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    select(e.key==='Home'?0:e.key==='End'?list.length*2-1:frame+(e.key==='ArrowRight'?1:-1));
+  });
+  let down=null,dragged=false;
+  stage.addEventListener('touchcancel',()=>{down=null});
+  stage.addEventListener('touchstart',e=>{dragged=false;down=e.touches.length===1?e.touches[0]:null},{passive:true});
+  stage.addEventListener('touchend',e=>{
+    if(!down)return;
+    const x=e.changedTouches[0].clientX-down.clientX,y=e.changedTouches[0].clientY-down.clientY;
+    down=null;
+    if(Math.abs(x)>40&&Math.abs(x)>1.35*Math.abs(y)){
+      dragged=true;
+      if(e.cancelable)e.preventDefault();
+      select(frame+(x<0?1:-1));
+    }
+  },{passive:false});
+  phone.onclick=e=>{
+    if(dragged&&e.detail){dragged=false;return}
+    if(!ready)return;
+    playing(false);
+    const large=zoom.querySelector('img');
+    large.alt=phone.querySelector('img').alt;
+    large.src=phone.querySelector('img').src;
+    zoom.showModal();
+    zoom.scrollTop=0;
+  };
+  zoom.onclick=e=>{if(e.target===zoom||e.target.tagName==='IMG')zoom.close()};
+  zoom.onclose=()=>zoom.querySelector('img').removeAttribute('src');
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&show.open)playing(false)});
+  reduce.addEventListener('change',()=>{if(reduce.matches&&show.open)playing(false)});
+  cards.forEach(item=>{
+    const b=document.createElement('button');
+    b.className='inspect';
+    b.type='button';
+    b.setAttribute('aria-haspopup','dialog');
+    b.setAttribute('aria-controls','show');
+    b.setAttribute('aria-label','Посмотреть экраны проекта «'+name(item)+'»');
+    b.title='Увеличить мобильные экраны';
+    b.append(find('.enlarge-sign svg').cloneNode(true));
+    b.onclick=()=>open(item,b);
+    item.querySelector('.project-art').append(b);
+  });
+  const mobile=cinema.querySelector('.player-phone');
+  mobile.hidden=false;
+  mobile.onclick=()=>{
+    const item=current();
+    cinema.close();
+    open(item,item.querySelector('.watch'));
+  };
+  teaser.hidden=false;
+  teaser.onclick=()=>open(null,teaser,true);
+  const checkLink=()=>{if(fullLink())open(null,teaser,true)};
+  window.addEventListener('hashchange',checkLink);
+  checkLink();
+}

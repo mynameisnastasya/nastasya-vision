@@ -30,14 +30,16 @@
   <link rel="stylesheet" href="rates.css?v=nv3">
   <link rel="stylesheet" href="closing.css?v=nv3">
   <link rel="stylesheet" href="browse.css">
-  <link rel="stylesheet" href="brief.css?v=nv5">
+  <link rel="stylesheet" href="brief.css?v=nv6">
   <link rel="stylesheet" href="work.css?v=nv3">
-  <link rel="stylesheet" href="vision.css?v=nv4">
+  <link rel="stylesheet" href="vision.css?v=nv6">
+  <link rel="stylesheet" href="show.css?v=1">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Настасья", "jobTitle": "Маркетолог и веб-дизайнер", "url": "https://mynameisnastasya.github.io/nastasya-vision/", "image": "https://mynameisnastasya.github.io/nastasya-vision/assets/look.jpg", "sameAs": ["https://t.me/April1Joke", "https://kwork.ru/user/nastasyabaklykova"], "knowsAbout": ["Маркетинг", "Веб-дизайн", "Разработка сайтов", "Telegram-боты", "Telegram Mini Apps"]}</script>
   <script defer src="lens.js?v=nv3"></script>
   <script defer src="closing.js?v=nv3"></script>
-  <script defer src="brief.js?v=nv5"></script>
-  <script defer src="site.js?v=nv4"></script>
+  <script defer src="brief.js?v=nv6"></script>
+  <script defer src="show.js?v=1"></script>
+  <script defer src="site.js?v=nv6"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -82,8 +84,14 @@
             <a class="pupil-target" href="#work" tabindex="-1" aria-label="Пролететь через глаз к работам"><i></i></a>
             <span class="mobile-role">Маркетолог и веб‑дизайнер</span>
             <div class="lead">
-              <p><span>Сайты и Telegram-боты,</span><span>в которых клиенту</span><em>легко выбрать</em></p>
-              <a class="choose" href="#prices" data-guide>Узнать стоимость</a>
+              <p><span>Сайты и Telegram-боты,</span><span>где легко выбрать</span><em>и оставить заявку</em></p>
+              <div class="intro-actions">
+                <button type="button" class="teaser" aria-label="5 работ 0:30. Смотреть мобильные экраны" aria-controls="show" aria-haspopup="dialog" hidden>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.5 14 8 3 14.5z"/></svg>
+                  <span>5 работ</span> <small>0:30</small>
+                </button>
+                <a class="choose" href="#prices" data-guide>Узнать стоимость</a>
+              </div>
             </div>
             <a class="seal" href="#work" aria-label="Смотреть работы">
               <svg class="round-type" viewBox="0 0 180 180" aria-hidden="true">
@@ -131,6 +139,7 @@
             <button type="button" data-filter="all" aria-pressed="true">Все<sup>13</sup></button>
             <button type="button" data-filter="sites" aria-pressed="false">Сайты<sup>10</sup></button>
             <button type="button" data-filter="telegram" aria-pressed="false">Telegram<sup>4</sup></button>
+            <button type="button" data-filter="clients" aria-pressed="false">Клиентские<sup>3</sup></button>
             <button class="open-list" type="button" aria-controls="works-list" aria-haspopup="dialog" aria-label="Все кейсы миниатюрами" title="Все кейсы миниатюрами">
               <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.25" d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>
             </button>
@@ -158,7 +167,7 @@
               <button class="presentation" type="button" aria-label="Ролик для Reels 0:23, L’YUB" aria-haspopup="dialog" aria-controls="cinema"><span class="play-spot"></span>Ролик для Reels <small>0:23</small></button>
             </div>
           </article>
-          <article class="project" data-id="liza" data-group="sites" style="--tint:#721a29" tabindex="-1">
+          <article class="project" data-id="liza" data-group="sites clients" style="--tint:#721a29" tabindex="-1">
             <div class="project-art">
               <div class="cover">
                 <div class="screen"><img loading="lazy" decoding="async" width="1920" height="1080" src="projects/liza.webp" srcset="projects/medium/liza.webp 1080w, projects/liza.webp 1920w" sizes="(max-width:740px) 90vw, 44vw" alt=""></div>
@@ -178,7 +187,7 @@
 
             </div>
           </article>
-          <article class="project" data-id="astroday" data-group="telegram" style="--tint:#512839" tabindex="-1">
+          <article class="project" data-id="astroday" data-group="telegram clients" style="--tint:#512839" tabindex="-1">
             <div class="project-art">
               <div class="cover">
                 <div class="screen"><img loading="lazy" decoding="async" width="1920" height="1080" src="projects/astroday.webp" srcset="projects/medium/astroday.webp 1080w, projects/astroday.webp 1920w" sizes="(max-width:740px) 90vw, 44vw" alt=""></div>
@@ -198,7 +207,7 @@
 
             </div>
           </article>
-          <article class="project" data-id="yulia" data-group="sites telegram" style="--tint:#a65124" tabindex="-1">
+          <article class="project" data-id="yulia" data-group="sites telegram clients" style="--tint:#a65124" tabindex="-1">
             <div class="project-art">
               <div class="cover">
                 <div class="screen"><img loading="lazy" decoding="async" width="1920" height="1080" src="projects/yulia.webp" srcset="projects/medium/yulia.webp 1080w, projects/yulia.webp 1920w" sizes="(max-width:740px) 90vw, 44vw" alt=""></div>
@@ -479,18 +488,18 @@
         <noscript><span id="brief-landing"></span><span id="brief-website"></span><span id="brief-bot"></span><span id="brief-app"></span><span id="brief-crm"></span><span id="brief-duo"></span><span id="brief-catalog"></span></noscript>
         <div class="brief-head">
           <h2 id="brief-title">Заявка <em>за минуту</em></h2>
-          <p>Выберите задачу, чтобы узнать стартовую цену. Сообщение можно изменить перед отправкой в Telegram.</p>
+          <p>Выберите задачу, чтобы узнать цену и условия. Черновик можно отредактировать перед отправкой в Telegram.</p>
         </div>
         <form class="brief-form" autocomplete="off" novalidate>
           <div class="asks">
             <fieldset class="ask" data-name="kind"><legend>Что нужно сделать?</legend><div class="chips"><label><input type="radio" name="kind" value="Сайт"><span>Сайт</span></label><label><input type="radio" name="kind" value="Бот в Telegram"><span>Бот в Telegram</span></label><label><input type="radio" name="kind" value="Mini App"><span>Mini App</span></label><label><input type="radio" name="kind" value="Пока не знаю"><span>Пока не знаю</span></label></div></fieldset>
-            <fieldset class="ask when-site" data-name="site"><legend>Какого размера сайт?</legend><div class="chips"><label><input type="radio" name="site" value="Одна страница" data-fee="30000"><span>Одна страница</span></label><label><input type="radio" name="site" value="До пяти страниц" data-fee="65000"><span>До пяти страниц</span></label><label><input type="radio" name="site" value="Больше или с каталогом" data-fee="65000"><span>Больше или с каталогом</span></label></div></fieldset>
-            <fieldset class="ask when-bot" data-name="bot"><legend>Что должен уметь бот?</legend><div class="chips"><label><input type="radio" name="bot" value="Один диалог" data-fee="15000"><span>Один диалог</span></label><label><input type="radio" name="bot" value="Записывать ответы в таблицу или CRM" data-fee="40000"><span>Записывать ответы в таблицу или CRM</span></label></div></fieldset>
+            <fieldset class="ask when-site" data-name="site"><legend>Какой сайт нужен?</legend><div class="chips"><label><input type="radio" name="site" value="Одна страница" data-fee="30000" data-duration="7–10"><span>Одна страница</span></label><label><input type="radio" name="site" value="До пяти страниц" data-fee="65000"><span>До пяти страниц</span></label><label><input type="radio" name="site" value="Больше пяти страниц" data-fee="65000"><span>Больше пяти страниц</span></label><label><input type="radio" name="site" value="Каталог товаров" data-fee="65000"><span>Каталог товаров</span></label></div></fieldset>
+            <fieldset class="ask when-bot" data-name="bot"><legend>Что должен уметь бот?</legend><div class="chips"><label><input type="radio" name="bot" value="Один диалог" data-fee="15000" data-duration="5–7"><span>Один диалог</span></label><label><input type="radio" name="bot" value="Записывать ответы в таблицу или CRM" data-fee="40000"><span>Записывать ответы в таблицу или CRM</span></label></div></fieldset>
             <fieldset class="ask when-app" data-name="app"><legend>Сколько экранов?</legend><div class="chips"><label><input type="radio" name="app" value="До трёх" data-fee="80000"><span>До трёх</span></label><label><input type="radio" name="app" value="Больше трёх" data-fee="80000"><span>Больше трёх</span></label></div></fieldset>
             <fieldset class="ask" data-name="have"><legend>Что уже есть?</legend><div class="chips"><label><input type="checkbox" name="have" value="Тексты"><span>Тексты</span></label><label><input type="checkbox" name="have" value="Фотографии"><span>Фотографии</span></label><label><input type="checkbox" name="have" value="Логотип"><span>Логотип</span></label><label><input type="checkbox" name="have" value="Пример, который нравится"><span>Пример, который нравится</span></label></div></fieldset>
             <fieldset class="ask" data-name="time"><legend>Когда хочется запустить?</legend><div class="chips"><label><input type="radio" name="time" value="Как можно скорее"><span>Как можно скорее</span></label><label><input type="radio" name="time" value="В течение месяца"><span>В течение месяца</span></label><label><input type="radio" name="time" value="Не спешу"><span>Не спешу</span></label></div></fieldset>
             <div class="ask"><label class="ask-title" for="about-you">Что вы предлагаете и какой результат хотите получить?</label><textarea id="about-you" name="about" rows="2" maxlength="280" placeholder="Например, веду йогу онлайн и хочу собирать группы"></textarea></div>
-            <a class="peek" href="#ticket"><span class="peek-kind"></span><b class="peek-fee"></b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            <a class="peek" href="#ticket"><span class="peek-kind"></span> <b class="peek-fee"></b><span class="sr-only">К черновику заявки</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
           </div>
           <div class="ticket" id="ticket" tabindex="-1">
             <div class="ticket-top"><span>Ваша заявка</span><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg></div>
@@ -588,12 +597,12 @@
       <h2 id="catalog-title">Все <em>кейсы</em></h2>
       <form method="dialog"><button autofocus aria-label="Закрыть список">×</button></form>
     </div>
-    <div class="kinds" role="group" aria-label="Показать"><button type="button" data-show="" aria-pressed="true">Все 13</button><button type="button" data-show="site" aria-pressed="false">Сайты 10</button><button type="button" data-show="bot" aria-pressed="false">Telegram 4</button></div>
+    <div class="kinds" role="group" aria-label="Показать"><button type="button" data-show="" aria-pressed="true">Все 13</button><button type="button" data-show="site" aria-pressed="false">Сайты 10</button><button type="button" data-show="bot" aria-pressed="false">Telegram 4</button><button type="button" data-show="client" aria-pressed="false">Клиентские 3</button></div>
     <div class="directory">
       <a href="cases/lyub.html" data-kind="site"><img loading="lazy" src="projects/small/lyub.webp" alt="" width="400" height="225"><span>L’YUB<small>Каталог украшений</small></span></a>
-      <a href="cases/liza.html" data-kind="site"><img loading="lazy" src="projects/small/liza.webp" alt="" width="400" height="225"><span>Лиза, что делать?<small>Сайт астролога и академии</small></span></a>
-      <a href="cases/astroday.html" data-kind="bot"><img loading="lazy" src="projects/small/astroday.webp" alt="" width="400" height="225"><span>ASTRODAY<small>Telegram-бот и мини-приложение</small></span></a>
-      <a href="cases/yulia.html" data-kind="site bot"><img loading="lazy" src="projects/small/yulia.webp" alt="" width="400" height="225"><span>Юля онлайн<small>Сайт и Telegram-бот для тренера</small></span></a>
+      <a href="cases/liza.html" data-kind="site client"><img loading="lazy" src="projects/small/liza.webp" alt="" width="400" height="225"><span>Лиза, что делать?<small>Сайт астролога и академии</small></span></a>
+      <a href="cases/astroday.html" data-kind="bot client"><img loading="lazy" src="projects/small/astroday.webp" alt="" width="400" height="225"><span>ASTRODAY<small>Telegram-бот и мини-приложение</small></span></a>
+      <a href="cases/yulia.html" data-kind="site bot client"><img loading="lazy" src="projects/small/yulia.webp" alt="" width="400" height="225"><span>Юля онлайн<small>Сайт и Telegram-бот для тренера</small></span></a>
       <a href="cases/valeria.html" data-kind="site"><img loading="lazy" src="projects/small/valeria.webp" alt="" width="400" height="225"><span>Валерия<small>Сайт карьерного коуча</small></span></a>
       <a href="cases/lepestok.html" data-kind="bot"><img loading="lazy" src="projects/small/lepestok.webp" alt="" width="400" height="225"><span>Лепесток<small>Бот для подбора букета</small></span></a>
       <a href="cases/kadr.html" data-kind="bot"><img loading="lazy" src="projects/small/kadr.webp" alt="" width="400" height="225"><span>Кадр за кадром<small>Бот для съёмки Reels</small></span></a>
@@ -642,6 +651,9 @@
         <form method="dialog"><button aria-label="Закрыть видео" autofocus>×</button></form>
       </div>
       <video id="showreel" controls loop playsinline muted preload="none"></video>
+      <button class="player-phone" type="button" aria-controls="show" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 20 24" width="18" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.55"><rect x="3.5" y="1.5" width="13" height="21" rx="3"/><path d="M8 19.5h4"/></g></svg>Мобильная версия
+      </button>
       <p role="status" class="film-error" hidden>Видео не загрузилось. Откройте кейс или попробуйте следующий ролик.</p>
       <div class="player-tools">
         <div class="player-turns">
@@ -652,6 +664,52 @@
         <a class="player-demo" target="_blank" rel="noopener noreferrer"><span></span><span class="outbound" aria-hidden="true"></span></a>
       </div>
     </div>
+  </dialog>
+  <dialog id="show" aria-label="Мобильные версии проектов">
+    <div class="viewer">
+      <div class="show-progress" role="group" aria-label="Выберите проект"></div>
+      <div class="show-top">
+        <span class="show-label"><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg> <span class="show-counter"></span></span>
+        <button type="button" class="show-play" aria-label="Пауза">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-shape" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play-shape" d="M6 3l15 9-15 9z"/><path class="repeat-shape" d="M4 3v7h7M4 10a8 8 0 1 1 2 8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+        </button>
+        <button class="show-close" type="button" aria-label="Закрыть просмотр" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.65"/></svg>
+        </button>
+      </div>
+      <div class="show-copy">
+        <span class="show-kind"></span>
+        <h2 id="show-title"></h2>
+      </div>
+      <div class="show-stage">
+        <button type="button" class="show-back" aria-label="Предыдущий экран">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.65" d="M15 4 7 12l8 8"/></svg>
+        </button>
+        <button type="button" class="show-phone" aria-label="Увеличить экран" aria-haspopup="dialog">
+          <img alt="" width="780" height="1688" decoding="async">
+          <span aria-hidden="true" class="enlarge-sign"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+        </button>
+        <button type="button" class="show-forward" aria-label="Следующий экран">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.65" d="m9 4 8 8-8 8"/></svg>
+        </button>
+      </div>
+      <div class="show-detail">
+        <p></p>
+        <div class="show-duo" role="group" aria-label="Экраны проекта">
+          <button type="button" aria-label="Первый экран"></button>
+          <button type="button" aria-label="Второй экран"></button>
+        </div>
+      </div>
+      <div class="show-actions">
+        <a class="show-quote"><span>Хочу такой сайт</span> <span class="outbound" aria-hidden="true"></span></a>
+        <a class="show-read">Читать кейс <span class="outbound" aria-hidden="true"></span></a>
+      </div>
+      <span role="status" class="show-alert sr-only"></span>
+    </div>
+  </dialog>
+  <dialog id="inspect" aria-label="Увеличенный экран">
+    <form method="dialog"><button type="submit" aria-label="Закрыть увеличение" autofocus>×</button></form>
+    <img alt="">
   </dialog>
 </body>
 </html>

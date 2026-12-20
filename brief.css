@@ -92,3 +92,13 @@ html:not(.js) .brief-form .ticket-send{width:auto;margin-top:0}
   .js .peek{gap:.6em;padding-inline:1em}
   .peek-fee{font-size:1rem}
 }
+.ticket-terms:not(:empty){color:#dcebc4;font-size:clamp(.91rem,.945em,1.24rem);line-height:1.45;margin-top:.8em;white-space:pre-line;text-wrap:pretty}
+.ticket-terms:empty{display:none}
+.ticket:has(.ticket-terms:not(:empty)){position:relative;top:auto}
+.ask textarea,.ticket-text,.chips label{scroll-margin-block:calc(var(--head) + 18px) 90px}
+@media(max-width:980px){
+ .asks:has(textarea:focus) .peek{position:static}
+ .peek svg{border-radius:50%;padding:3px;width:29px;height:29px;color:var(--ink);background:var(--leaf)}
+ .peek-kind,.peek-fee{letter-spacing:-.027em}
+ .ticket-send,.ticket-copy{touch-action:manipulation}
+}
