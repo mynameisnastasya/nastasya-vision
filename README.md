@@ -38,7 +38,7 @@
 - [Спица](https://mynameisnastasya.github.io/nastasya-vision/cases/03-bicycle.html) · [Веломастерская](https://mynameisnastasya.github.io/nastasya-vision/projects/web/03-bicycle.html)
 - [Лапки](https://mynameisnastasya.github.io/nastasya-vision/cases/02-grooming.html) · [Студия груминга](https://mynameisnastasya.github.io/nastasya-vision/projects/web/02-grooming.html)
 
-Десять проектов с вымышленными брендами. Изображения сделаны в 3D, код лежит в `projects/lab/`. Оформление длинных кейсов задаёт `cases/boards.css`.
+Десять проектов с вымышленными брендами. Часть изображений сделана в 3D, фотографии сгенерированы нейросетью. Код лежит в `projects/lab/`. Оформление длинных кейсов задаёт `cases/boards.css`.
 
 - [Второй крек](https://mynameisnastasya.github.io/nastasya-vision/cases/crack.html) · [Обжарочная кофе](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/crack.html)
 - [Слой за слоем](https://mynameisnastasya.github.io/nastasya-vision/cases/layer.html) · [Мини-приложение кондитера](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/layer.html)
