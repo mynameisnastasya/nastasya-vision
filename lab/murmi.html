@@ -1,0 +1,77 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MURMI — дневник настроения с персонажами · Настасья Далматова</title><meta name="description" content="MURMI — концепция мобильного дневника. Попробуйте выбрать настроение, добавить пару слов и открыть свою неделю в картинках.">
+<link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/lab/murmi.html"><meta property="og:title" content="MURMI — дневник настроения с персонажами · Настасья Далматова"><meta property="og:type" content="website"><meta property="og:image" content="https://mynameisnastasya.github.io/nastasya-vision/lab/art/murmi.webp"><meta name="theme-color" content="#eeedfb">
+<link rel="icon" href="../icon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="murmi.css">
+<script defer src="live.js"></script><script defer src="murmi.js"></script></head>
+<body style="--base:#151419;--hi:#ff625f;--paper:#eeedfb;--face:Onest;--w:790;--rad:45px;--tone:#ff625f">
+<nav><a class="back" href="../#case-murmi">←　Все работы</a><a href="../#work" class="who">Настасья Далматова</a><a href="../?from=murmi#brief-app">Обсудить проект ↗</a></nav>
+<main><header>
+<div class="copy"><span class="eyebrow">Мобильное приложение　 /　 Концепция</span><h1>MURMI</h1><p>Дневник настроения с тремя героями. Один взгляд на неделю, семь маленьких историй.</p><a class="go" href="#demo">Попробовать демо　↓</a></div>
+<figure><img alt="Коралловый кот на экране телефона в деревянной руке на фоне логотипа MURMI" src="art/murmi.webp" fetchpriority="high" width="1440" height="1126"></figure></header>
+<section class="idea"><h2>Если нет сил на длинную запись</h2><div><small>Задача</small><p>Перед сном хочется запомнить что-то хорошее. Но стоит открыть пустую страницу, и слова куда-то пропадают.</p></div><div><small>Решение</small><p>Я заменила пустую страницу тремя персонажами. Можно выбрать одного, оставить пару слов по желанию и вернуться к этому дню в календаре.</p></div></section>
+<section class="sample" id="demo">
+ <div class="hint"><span class="eyebrow">Демо интерфейса</span><h2>Как прошёл день?</h2><p>Смените настроение. Огонёк, Росток и Облачко меняют выражение лица и вопрос, который поможет начать запись.</p><span class="tip">В календаре показана неделя для примера. Правки видны только в этой вкладке до перезагрузки страницы.</span></div>
+ <div class="play"><div class="device t2 app murmi" aria-label="Как ты сегодня?"><div class="top"><b>MURMI ✳</b><span>Дневник настроения</span></div><h2>Как ты сегодня?</h2><div class="answers"><button type="button" data-i="0" aria-pressed="true">Радость</button><button type="button" data-i="1" aria-pressed="false">Покой</button><button type="button" data-i="2" aria-pressed="false">Усталость</button></div><div class="panels" aria-live="polite"><div class="result" aria-hidden="false"><div class="vec"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#ff625f" d="M 16,159 C 14,128 30,98 53,82 C49,47 55,12 74,11 C91,10 105,37 116,56 Q141,51 166,56 C178,34 199,12 214,17 C229,22 230,54 224,85 C246,101 269,133 265,171 C262,228 211,251 136,249 C55,247 16,224 16,159 Z"/>
+  <g class="m-eyes"><ellipse fill="#141116" cx="104" cy="146" rx="14" ry="17"/><circle cx="100" cy="141" r="4" fill="white"/><ellipse fill="#141116" cx="176" cy="146" rx="14" ry="17"/><circle cx="172" cy="141" r="4" fill="white"/></g>
+  <path d="M126 167Q140 183 154 167" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <path d="M56 153L80 160M55 175L80 173M225 153L201 160M226 175L201 173" stroke="#141116" stroke-width="4.2" stroke-linecap="round"/>
+</svg></div><div class="txt"><strong>Много сил</strong><p>Что тебя порадовало?</p></div></div><div class="result" aria-hidden="true"><div class="vec"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#9aced0" d="M34,91 Q56,64 84,67 C76,22 98,4 121,26 Q131,36 136,54 C147,22 176,4 191,29 Q199,41 193,66 C249,61 278,123 260,147 C291,211 221,251 181,244 C140,269 102,242 98,245 C38,256 0,210 20,157 C5,127 15,103 34,91Z"/>
+  <path d="M89 141q13 -18 26 0m51 0q13 -18 26 0m-62 18q10 12 21 0" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#fa897c"><ellipse cx="85" cy="164" rx="11" ry="6"/><ellipse cx="196" cy="164" rx="11" ry="6"/></g>
+</svg></div><div class="txt"><strong>Тихий день</strong><p>Какой момент запомнился?</p></div></div><div class="result" aria-hidden="true"><div class="vec"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#aaa7ef" d="M18,176 C14,145 29,116 52,113 C32,58 98,25 135,72 C155,46 206,44 221,101 Q276,107 263,164 C291,204 245,245 195,239 Q155,251 119,242 C75,257 5,238 18,176Z"/>
+  <g stroke="#151318" stroke-linecap="round" stroke-width="6"><path d="M91 157q12 14 24 0m50 0q12 14 24 0"/><path d="M130 182h20"/></g>
+  <path d="M182 48h21l-21 23h21M215 20h31l-30 34h31" stroke="#171719" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg></div><div class="txt"><strong>Хочется отдохнуть</strong><p>Что сегодня забрало силы?</p></div></div></div></div>
+ <div class="memo"><label for="memo">Заметка на <span id="picked">20 декабря</span> <small>По желанию</small></label><textarea id="memo" maxlength="160" rows="3" autocomplete="off" placeholder="Что стоит запомнить?"></textarea>
+ <div class="save-row"><button type="button" id="keep">Сохранить в календаре　↘</button><span id="saved" role="status"></span></div></div></div>
+</section>
+<section class="diary" id="week">
+<div class="week-heading"><h2>Неделя в картинках</h2><button type="button" id="restart">Сбросить демо</button></div>
+<div class="days" role="group" aria-label="Неделя с 14 по 20 декабря"><button type="button" aria-label="Пн, 14 декабря, Покой" data-day="0" aria-pressed="false"><small>Пн</small><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#9aced0" d="M34,91 Q56,64 84,67 C76,22 98,4 121,26 Q131,36 136,54 C147,22 176,4 191,29 Q199,41 193,66 C249,61 278,123 260,147 C291,211 221,251 181,244 C140,269 102,242 98,245 C38,256 0,210 20,157 C5,127 15,103 34,91Z"/>
+  <path d="M89 141q13 -18 26 0m51 0q13 -18 26 0m-62 18q10 12 21 0" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#fa897c"><ellipse cx="85" cy="164" rx="11" ry="6"/><ellipse cx="196" cy="164" rx="11" ry="6"/></g>
+</svg><strong>14</strong></button><button type="button" aria-label="Вт, 15 декабря, Усталость" data-day="1" aria-pressed="false"><small>Вт</small><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#aaa7ef" d="M18,176 C14,145 29,116 52,113 C32,58 98,25 135,72 C155,46 206,44 221,101 Q276,107 263,164 C291,204 245,245 195,239 Q155,251 119,242 C75,257 5,238 18,176Z"/>
+  <g stroke="#151318" stroke-linecap="round" stroke-width="6"><path d="M91 157q12 14 24 0m50 0q12 14 24 0"/><path d="M130 182h20"/></g>
+  <path d="M182 48h21l-21 23h21M215 20h31l-30 34h31" stroke="#171719" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg><strong>15</strong></button><button type="button" aria-label="Ср, 16 декабря, Радость" data-day="2" aria-pressed="false"><small>Ср</small><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#ff625f" d="M 16,159 C 14,128 30,98 53,82 C49,47 55,12 74,11 C91,10 105,37 116,56 Q141,51 166,56 C178,34 199,12 214,17 C229,22 230,54 224,85 C246,101 269,133 265,171 C262,228 211,251 136,249 C55,247 16,224 16,159 Z"/>
+  <g class="m-eyes"><ellipse fill="#141116" cx="104" cy="146" rx="14" ry="17"/><circle cx="100" cy="141" r="4" fill="white"/><ellipse fill="#141116" cx="176" cy="146" rx="14" ry="17"/><circle cx="172" cy="141" r="4" fill="white"/></g>
+  <path d="M126 167Q140 183 154 167" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <path d="M56 153L80 160M55 175L80 173M225 153L201 160M226 175L201 173" stroke="#141116" stroke-width="4.2" stroke-linecap="round"/>
+</svg><strong>16</strong></button><button type="button" aria-label="Чт, 17 декабря, Радость" data-day="3" aria-pressed="false"><small>Чт</small><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#ff625f" d="M 16,159 C 14,128 30,98 53,82 C49,47 55,12 74,11 C91,10 105,37 116,56 Q141,51 166,56 C178,34 199,12 214,17 C229,22 230,54 224,85 C246,101 269,133 265,171 C262,228 211,251 136,249 C55,247 16,224 16,159 Z"/>
+  <g class="m-eyes"><ellipse fill="#141116" cx="104" cy="146" rx="14" ry="17"/><circle cx="100" cy="141" r="4" fill="white"/><ellipse fill="#141116" cx="176" cy="146" rx="14" ry="17"/><circle cx="172" cy="141" r="4" fill="white"/></g>
+  <path d="M126 167Q140 183 154 167" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <path d="M56 153L80 160M55 175L80 173M225 153L201 160M226 175L201 173" stroke="#141116" stroke-width="4.2" stroke-linecap="round"/>
+</svg><strong>17</strong></button><button type="button" aria-label="Пт, 18 декабря, Покой" data-day="4" aria-pressed="false"><small>Пт</small><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#9aced0" d="M34,91 Q56,64 84,67 C76,22 98,4 121,26 Q131,36 136,54 C147,22 176,4 191,29 Q199,41 193,66 C249,61 278,123 260,147 C291,211 221,251 181,244 C140,269 102,242 98,245 C38,256 0,210 20,157 C5,127 15,103 34,91Z"/>
+  <path d="M89 141q13 -18 26 0m51 0q13 -18 26 0m-62 18q10 12 21 0" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#fa897c"><ellipse cx="85" cy="164" rx="11" ry="6"/><ellipse cx="196" cy="164" rx="11" ry="6"/></g>
+</svg><strong>18</strong></button><button type="button" aria-label="Сб, 19 декабря, Усталость" data-day="5" aria-pressed="false"><small>Сб</small><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#aaa7ef" d="M18,176 C14,145 29,116 52,113 C32,58 98,25 135,72 C155,46 206,44 221,101 Q276,107 263,164 C291,204 245,245 195,239 Q155,251 119,242 C75,257 5,238 18,176Z"/>
+  <g stroke="#151318" stroke-linecap="round" stroke-width="6"><path d="M91 157q12 14 24 0m50 0q12 14 24 0"/><path d="M130 182h20"/></g>
+  <path d="M182 48h21l-21 23h21M215 20h31l-30 34h31" stroke="#171719" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg><strong>19</strong></button><button type="button" aria-label="Вс, 20 декабря, Радость" data-day="6" aria-pressed="true"><small>Вс</small><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#ff625f" d="M 16,159 C 14,128 30,98 53,82 C49,47 55,12 74,11 C91,10 105,37 116,56 Q141,51 166,56 C178,34 199,12 214,17 C229,22 230,54 224,85 C246,101 269,133 265,171 C262,228 211,251 136,249 C55,247 16,224 16,159 Z"/>
+  <g class="m-eyes"><ellipse fill="#141116" cx="104" cy="146" rx="14" ry="17"/><circle cx="100" cy="141" r="4" fill="white"/><ellipse fill="#141116" cx="176" cy="146" rx="14" ry="17"/><circle cx="172" cy="141" r="4" fill="white"/></g>
+  <path d="M126 167Q140 183 154 167" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <path d="M56 153L80 160M55 175L80 173M225 153L201 160M226 175L201 173" stroke="#141116" stroke-width="4.2" stroke-linecap="round"/>
+</svg><strong>20</strong></button></div>
+<div class="moment"><div class="text-moment" aria-live="polite"><span class="eyebrow" id="day-title">20 декабря　 /　 Радость</span><p id="memory">Пошли за хлебом и встретили кота из соседнего двора.</p><a id="edit" href="#demo">Изменить запись ↑</a></div><div id="character"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#ff625f" d="M 16,159 C 14,128 30,98 53,82 C49,47 55,12 74,11 C91,10 105,37 116,56 Q141,51 166,56 C178,34 199,12 214,17 C229,22 230,54 224,85 C246,101 269,133 265,171 C262,228 211,251 136,249 C55,247 16,224 16,159 Z"/>
+  <g class="m-eyes"><ellipse fill="#141116" cx="104" cy="146" rx="14" ry="17"/><circle cx="100" cy="141" r="4" fill="white"/><ellipse fill="#141116" cx="176" cy="146" rx="14" ry="17"/><circle cx="172" cy="141" r="4" fill="white"/></g>
+  <path d="M126 167Q140 183 154 167" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <path d="M56 153L80 160M55 175L80 173M225 153L201 160M226 175L201 173" stroke="#141116" stroke-width="4.2" stroke-linecap="round"/>
+</svg></div></div>
+</section>
+<section class="board"><div class="bar"><h2>Экраны проекта</h2><button id="zoom" type="button" aria-haspopup="dialog">Увеличить　＋</button></div>
+<img class="long" src="art/murmi-case.webp" width="1440" height="7052" loading="lazy" alt="Презентация приложения MURMI. Персонажи, три мобильных экрана, недельная история, цвета и типографика">
+<div class="note">Концепция интерфейса　 /　 Персонажи нарисованы в SVG. Мокап телефона создан с помощью ImageGen.</div></section>
+<footer><a class="go" href="../?from=murmi#brief-app">Обсудить похожий проект ↗</a><div class="arrows"><a href="negativ.html" aria-label="Предыдущий проект Кадр 17">← Кадр 17</a><a href="../#work">Все работы</a><a href="grip.html" aria-label="Следующий проект Зацеп">Зацеп →</a></div></footer>
+</main><dialog aria-label="Экраны крупно"><button aria-label="Закрыть" type="button">×</button><img loading="lazy" src="art/murmi-case.webp" alt="Мобильные экраны дневника MURMI"></dialog></body></html>
