@@ -4,11 +4,26 @@
 
 Прокрутка приближает портрет и открывает галерею через зелёную радужку. Нажатие на глаз запускает пролёт автоматически. При системной настройке уменьшения движения сайт пропускает анимацию и оставляет запуск видео посетителю.
 
-В галерее 64 работы. В 44 концепциях интерактивный пример находится внутри разбора. Для 20 прежних проектов остались видео и мобильные экраны. Доступны семь фильтров и поиск по теме через значок сетки. Сначала показаны девять работ, затем по двенадцать за раз. Ссылки на старые страницы «После дождя», «Дом потише» и Bonjour! сохранены для посетителей со старыми закладками.
+В галерее 74 работы. В 54 концепциях интерактивный пример находится внутри разбора. Для 20 прежних проектов остались видео и мобильные экраны. Доступны семь фильтров и поиск по теме через значок сетки. Сначала показаны девять работ, затем по двенадцать за раз. Ссылки на старые страницы «После дождя», «Дом потише» и Bonjour! сохранены для посетителей со старыми закладками.
 
 После разделов «Обо мне», цен, заявки и ответов на вопросы прокрутка отдаляет камеру от крышки ноутбука. Настасья закрывает его, и появляется кнопка [«Написать в Telegram»](https://t.me/April1Joke). [Смотреть финал](https://mynameisnastasya.github.io/nastasya-vision/#finale) · [Сразу к контактам](https://mynameisnastasya.github.io/nastasya-vision/#contact)
 
 ## Новые демо
+
+- [NOCTIL — ночной музей бабочек](https://mynameisnastasya.github.io/nastasya-vision/lab/noctil.html#demo)
+- [RYTM 08 — карманная драм-машина](https://mynameisnastasya.github.io/nastasya-vision/lab/rytm.html#demo)
+- [PONZU — раменная в Telegram](https://mynameisnastasya.github.io/nastasya-vision/lab/ponzu.html#demo)
+- [SIRRA — бронирование риада](https://mynameisnastasya.github.io/nastasya-vision/lab/sirra.html#demo)
+- [FLUX — билет на фестиваль](https://mynameisnastasya.github.io/nastasya-vision/lab/flux.html#demo)
+- [Puff — таймер концентрации](https://mynameisnastasya.github.io/nastasya-vision/lab/puff.html#demo)
+- [KROMA — конфигуратор кресла](https://mynameisnastasya.github.io/nastasya-vision/lab/kroma.html#demo)
+- [TYPEPLAY — редактор кинетических плакатов](https://mynameisnastasya.github.io/nastasya-vision/lab/typeplay.html#demo)
+- [HØYDE — профиль горного маршрута](https://mynameisnastasya.github.io/nastasya-vision/lab/hoyde.html#demo)
+- [ORFÉ — примерка гравировки](https://mynameisnastasya.github.io/nastasya-vision/lab/orfe.html#demo)
+
+Эти десять концепций работают на клиенте. Оформление заказа, брони и билетов показано в демонстрационном режиме. Изображения созданы с помощью ImageGen. В TYPEPLAY используется Canvas.
+
+## Предыдущая серия
 
 [Подбор размера SOKU 08](https://mynameisnastasya.github.io/nastasya-vision/lab/soku.html#demo) · [Аудиогид PELAGO](https://mynameisnastasya.github.io/nastasya-vision/lab/pelago.html#demo) · [Открытка на торте Miette](https://mynameisnastasya.github.io/nastasya-vision/lab/miette.html#demo)
 

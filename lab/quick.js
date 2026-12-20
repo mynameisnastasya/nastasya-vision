@@ -68,7 +68,7 @@ function createPreviews({cards, remember, reduce}) {
     const id = ++run;
     const url = card.querySelector('.project-link').href;
     const name = card.querySelector('h3').textContent;
-    const hints = {soku:"Выбор размера и корзина работают в деморежиме.",pelago:"Три короткие истории. Звук включается по нажатию.",miette:"Посмотрите, как выглядит надпись. Заказ не отправляется."};
+    const hints = {noctil:"Лупой можно управлять мышью, пальцем или стрелками.",rytm:"Нажмите «Играть», чтобы включить звук.",ponzu:"Демо заказа. Данные остаются в браузере.",flux:"Демобилет без права входа.",sirra:"Расчёт для двоих. Бронирование не отправляется.",puff:"Таймер работает, пока открыто демо.",kroma:"Пример цветов обивки.",typeplay:"Сохраните свой постер в PNG.",hoyde:"Маршрут создан для демонстрации.",orfe:"Пример гравировки на обеих сторонах.",soku:"Выбор размера и корзина работают в деморежиме.",pelago:"Три короткие истории. Звук включается по нажатию.",miette:"Посмотрите, как выглядит надпись. Заказ не отправляется."};
     get(".live-label").textContent = hints[card.dataset.id] || "Выберите вариант в демо. Данные условные.";
     const pos = pool.indexOf(card);
     get('.live-num').textContent = [pos+1,pool.length].map(n=>String(n).padStart(2,'0')).join(' / ');
