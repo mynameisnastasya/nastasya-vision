@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#1d3234">
+  <title>После дождя — ароматы</title>
+  <meta name="description" content="Выберите дождь, который помните, и узнайте, как он пахнет.">
+  <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/projects/lab/rain.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="После дождя — ароматы">
+  <meta property="og:description" content="Выберите дождь, который помните, и узнайте, как он пахнет.">
+  <meta property="og:url" content="https://mynameisnastasya.github.io/nastasya-vision/projects/lab/rain.html">
+  <meta property="og:image" content="https://mynameisnastasya.github.io/nastasya-vision/assets/og/rain.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/forum.css">
+  <link rel="stylesheet" href="../fonts/geologica.css">
+  <link rel="stylesheet" href="lab.css">
+  <style>
+:root{--bg:#1d3234;--fg:#eaf1e6;--mist:#9db8ac}
+body{background:var(--bg);color:var(--fg);font:400 1.1rem/1.55 "Geologica",Arial,sans-serif;font-weight:300}
+h1,h2,h3,.f{font-family:Forum,Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.02em;margin:0}
+.hero{position:relative;height:min(100svh,1100px);min-height:640px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:filter 1s}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#1d323400 60%,var(--bg)),linear-gradient(90deg,#10202299,#10202200 46%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.bar{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;padding:1.5rem 4vw}.bar a{text-decoration:none;min-height:44px;display:flex;align-items:center}.bar nav{display:flex;gap:2rem}
+.hero h1{position:absolute;z-index:2;left:4vw;bottom:13%;font-size:clamp(4rem,10.6vw,11.5rem);line-height:.82}
+.hero p{position:absolute;z-index:2;right:4vw;bottom:13%;width:17.5rem;margin:0;font-size:1.16rem}
+#kind{padding:5vw 4vw 2vw}#kind h2{font-size:clamp(2.7rem,5.8vw,6.4rem);max-width:11em}
+.rains{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #eaf1e655;margin-top:3.4vw}
+.rains button{background:none;border:0;border-right:1px solid #eaf1e630;color:inherit;text-align:left;padding:1.4rem 1.4rem 1.6rem;min-height:15rem;display:flex;flex-direction:column;justify-content:space-between;font:inherit;transition:background .3s}.rains button:last-child{border:0}.rains b{font:400 2.1rem/1 Forum,serif}.rains button:hover{background:#ffffff0b}.rains [aria-pressed=true]{background:var(--fg);color:#16211f}
+.open{display:grid;grid-template-columns:1fr 1.15fr;gap:6vw;padding:4vw;align-items:start}
+.open h3{font-size:clamp(2.6rem,5vw,5.2rem)}.open p{max-width:30rem}
+.time{position:relative;padding-top:1rem}.time input{width:100%;accent-color:var(--fg);height:40px}.ticks{display:flex;justify-content:space-between;color:var(--mist)}
+.notes{list-style:none;padding:0;margin:2rem 0 0}.notes li{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid #eaf1e630;padding:.9rem 0;position:relative;font:400 1.75rem/1.1 Forum,serif;transition:opacity .4s}.notes small{font:300 1rem "Geologica",sans-serif;color:var(--mist)}.notes li:after{content:"";position:absolute;left:0;top:-1px;height:2px;width:var(--w);background:var(--fg);transition:width .5s}
+.set{margin:3vw 4vw 5vw;background:var(--fg);color:#16211f;display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;padding:4vw;border-radius:2px}
+.set h2{font-size:clamp(2.4rem,4.6vw,4.8rem)}.vials{display:flex;gap:1rem;margin:1.6rem 0}.vials span{flex:1;height:10.5rem;border:1px solid #16211f66;border-radius:.5rem .5rem 1.2rem 1.2rem;display:flex;align-items:end;justify-content:center;text-align:center;padding:.8rem .4rem;font:400 1.12rem/1.05 Forum,serif;position:relative;overflow:hidden}.vials span:before{content:"";position:absolute;inset:auto 0 0;height:var(--h,0);background:var(--c);opacity:.5;transition:height .6s}.vials em{position:relative;font-style:normal}
+.btn{border:0;background:#16211f;color:var(--fg);min-height:58px;padding:.6rem 1.8rem;border-radius:4rem;font:400 1.06rem "Geologica",sans-serif}.btn:hover{background:#35524d}.btn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.set .row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+@media(max-width:800px){.bar{padding:.9rem 1.2rem}.bar nav a:first-child{display:none}.hero{min-height:600px;height:min(100svh,844px)}.hero>img{object-position:50% 50%}.hero h1{left:1.2rem;bottom:8.4rem;font-size:22vw}.hero p{left:1.2rem;bottom:2rem;right:auto;width:19rem;font-size:1.06rem}#kind{padding:3rem 1.2rem 1rem}.rains{grid-template-columns:1fr 1fr}.rains button{min-height:10.5rem;padding:1rem;border-bottom:1px solid #eaf1e630}.rains b{font-size:1.6rem}.open{grid-template-columns:1fr;gap:2rem;padding:2.4rem 1.2rem}.set{grid-template-columns:1fr;margin:1rem 0 0;padding:3rem 1.2rem}.notes li{font-size:1.45rem}}
+  </style>
+</head>
+<body id="top">
+<header class="bar"><a class="f" style="font-size:1.6rem" href="#top">После дождя</a><nav aria-label="Разделы"><a href="#kind">Ароматы</a><a href="#set">Набор</a><a href="../../index.html#case-rain">К портфолио</a></nav></header>
+<main>
+<section class="hero"><img src="img/rain.webp" alt="Флакон духов на мокром камне" fetchpriority="high"><canvas aria-hidden="true"></canvas><h1>После<br>дождя</h1><p>Четыре аромата о&nbsp;том, как пахнет воздух, когда гроза уже прошла.</p></section>
+<section id="kind"><h2>Какой дождь вы&nbsp;помните?</h2><div class="rains" role="group" aria-label="Какой дождь вы помните"></div></section>
+<section class="open" aria-live="polite"><div><h3 id="name"></h3><p id="about"></p><button class="btn ghost" id="add" style="color:var(--fg)"></button></div>
+<div class="time"><label for="t">Как он раскроется на&nbsp;коже</label><input id="t" type="range" min="0" max="100" value="0" aria-valuetext="сразу"><div class="ticks"><span>сразу</span><span>через час</span><span>вечером</span></div><ul class="notes"></ul></div></section>
+<section class="set" id="set"><div><h2>Три пробника, чтобы пожить с&nbsp;ними</h2><p>Носите каждый хотя бы день. Стоимость набора вычтем из&nbsp;большого флакона.</p></div><div><div class="vials"><span><em></em></span><span><em></em></span><span><em></em></span></div><div class="row"><b class="f" style="font-size:2.4rem">1 800 ₽</b><button class="btn" id="buy">Заказать набор</button></div><p role="status" id="st"></p></div></section>
+</main>
+<footer class="made"><span>Вымышленный бренд. Проект для портфолио.</span><a href="../../cases/rain.html">Как это сделано</a></footer>
+<script>
+const S=[['Июльский ливень','По горячему асфальту, без зонта.','Короткий летний дождь. Сначала пыль и тёплый камень, потом мокрая трава во дворе.','#7fa36a',1.6,.05,[['Мокрый асфальт','Гальбанум'],['Скошенная трава','Фиалковый лист'],['Тёплая кожа','Мускус']]],['Туман в сосняке','Утро, роса, никого вокруг.','Прохладный и хвойный. Запах раннего утра, когда вода ещё висит между деревьями.','#3f6f66',.45,0,[['Роса','Эвкалипт'],['Сосновая смола','Пихта'],['Мох','Дубовый мох']]],['Гроза над сиренью','Окно настежь, вот-вот начнётся.','Электричество в воздухе и охапка сирени на подоконнике. Самый яркий из четырёх.','#8a78b8',2.4,.32,[['Озон','Розовый перец'],['Сирень','Гелиотроп'],['Мокрое дерево','Кедр']]],['Осенняя морось','Чай с дымом и шерстяной плед.','Мелкий дождь на весь день. Дымный чай, старые книги и яблоко на кухонном столе.','#b07a4a',.8,-.12,[['Яблочная кожура','Бергамот'],['Дымный чай','Гваяк'],['Шерсть и бумага','Сандал']]]];
+const $=s=>document.querySelector(s),R=$('.rains');let cur=0,set=[0];
+S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${s[0]}</b><span>${s[1]}</span>`;b.onclick=()=>{cur=i;$('#t').value=0;draw()};R.append(b)});
+function time(){const t=+$('#t').value/100;$('#t').setAttribute('aria-valuetext',t<.25?'сразу':t<.75?'через час':'вечером');document.querySelectorAll('.notes li').forEach((li,i)=>{const v=Math.max(.06,1-Math.abs(t-i/2)*1.9);li.style.setProperty('--w',v*100+'%');li.style.opacity=.8+v*.2})}
+function draw(){const s=S[cur];[...R.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));$('#name').textContent=s[0];$('#about').textContent=s[2];$('.notes').innerHTML=s[6].map(n=>`<li>${n[0]}<small>${n[1]}</small></li>`).join('');$('.hero>img').style.filter=['none','saturate(.8) brightness(1.06)','hue-rotate(70deg) saturate(.9)','hue-rotate(-95deg) saturate(.8)'][cur];const has=set.includes(cur);$('#add').textContent=has?'Убрать из набора':set.length<3?'Добавить пробник в набор':'Набор уже собран';$('#add').disabled=!has&&set.length>2;document.querySelectorAll('.vials span').forEach((v,i)=>{const k=set[i],o=k!==undefined;v.style.setProperty('--h',o?'62%':0);if(o)v.style.setProperty('--c',S[k][3]);v.firstChild.textContent=o?S[k][0]:'пусто'});$('#buy').disabled=set.length<3;$('#st').textContent=set.length<3?'Осталось выбрать: '+(3-set.length):'';time()}
+$('#add').onclick=()=>{set=set.includes(cur)?set.filter(x=>x!==cur):[...set,cur];draw()};$('#t').oninput=time;$('#buy').onclick=()=>$('#st').textContent='Набор собран: '+set.map(i=>S[i][0]).join(', ')+'. Это демо, заказ не отправляется.';draw();
+const cv=$('canvas'),g=cv.getContext('2d');let W,H,D=[];const size=()=>{const q=Math.min(devicePixelRatio,1.5);W=cv.width=cv.clientWidth*q;H=cv.height=cv.clientHeight*q;D=Array.from({length:260},()=>({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7}))};size();addEventListener('resize',size);
+let vis=true;new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!still)requestAnimationFrame(fall)}).observe(cv);const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fall(){if(!vis)return;const s=S[cur];g.clearRect(0,0,W,H);g.strokeStyle='#eaf6f0';D.forEach((d,i)=>{if(i>110*s[4])return;d.y+=.013*d.z*(.6+s[4]*.5);d.x+=s[5]*.006*d.z;if(d.y>1){d.y=-.06;d.x=Math.random()}if(d.x>1.05)d.x=-.05;if(d.x<-.05)d.x=1.05;g.globalAlpha=.1+.25*d.z;g.lineWidth=d.z*1.5;g.beginPath();g.moveTo(d.x*W,d.y*H);g.lineTo(d.x*W-s[5]*H*.05*d.z,d.y*H-H*.05*d.z);g.stroke()});still||requestAnimationFrame(fall)}fall();
+</script>
+</body>
+</html>

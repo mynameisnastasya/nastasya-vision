@@ -1,0 +1,77 @@
+/* Long-form cases: full-width boards, one idea per board.
+   Colours and lettering come from the project world in worlds.css. */
+.b{padding:calc(var(--space)*.86) var(--edge);position:relative}
+.b.ink{background:var(--bg);color:var(--fg)}
+.b.flip{background:var(--fg);color:var(--bg)}
+.b h2{margin:0}
+.b .tag:before,.b.ink .tag:before,.b.flip .tag:before{background:currentColor}
+.b-shot{margin:0;background:var(--bg);overflow:hidden}
+.b-shot img{width:100%;height:auto;aspect-ratio:1.6;max-height:min(100svh,1180px);object-fit:cover}
+
+.b-idea{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(30px,4vw,78px) 2vw}
+.b-idea .tag{grid-column:1/-1}
+.b-idea h2{grid-column:1/-1;font-family:var(--face);font-weight:var(--weight);letter-spacing:calc(var(--track)*.72);line-height:1.02;font-size:clamp(2.5rem,var(--idea,7vw),9.6rem);text-wrap:balance;overflow-wrap:break-word}
+.b-idea h2 em{font:inherit;font-style:normal;letter-spacing:inherit;color:var(--accent-ink,var(--em))}
+.w-quiet .b-idea h2 em{font-style:italic}
+.b-idea p{grid-column:7/-1;font-size:clamp(1.15rem,1.62vw,2rem);line-height:1.42;max-width:30em}
+
+.b-asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(44px,5vw,90px) clamp(24px,5.6vw,118px);padding-inline:max(var(--edge),calc((100vw - 1380px)/2))}
+.b-asks figure{display:flex;flex-direction:column;min-width:0}
+.b-asks figure:nth-child(2){margin-top:clamp(40px,6vw,120px)}
+.b-asks figure:nth-child(3){margin-top:clamp(80px,12vw,240px)}
+.b-asks .phone{width:100%;max-width:400px;margin:0 auto;outline-color:#111;box-shadow:0 2vw 5vw #0003}
+.b-asks figcaption{order:-1;text-align:left;margin:0 auto clamp(24px,2.2vw,44px);max-width:400px;width:100%;font-size:clamp(1rem,1.18vw,1.4rem);line-height:1.4;letter-spacing:-.024em}
+.b-asks figcaption b{display:block;font-family:var(--face);font-weight:var(--weight);letter-spacing:calc(var(--track)*.6);font-size:clamp(1.7rem,2.6vw,3.2rem);line-height:1.02;margin-bottom:.42em;text-wrap:balance}
+.w-beat .b-asks figcaption b,.w-beat .b-vs h2{font-size:clamp(2.4rem,3.9vw,4.8rem);line-height:.86;letter-spacing:-.015em}
+
+.b-vs{display:grid;grid-template-columns:1fr 1fr;padding:0}
+.b-vs>div{padding:calc(var(--space)*.8) var(--edge)}
+.b-vs>div:first-child{background:#ecece7;color:#4b4d48}
+.b-vs>div:last-child{background:var(--bg);color:var(--fg)}
+.b-vs h2{font-family:var(--face);font-weight:var(--weight);letter-spacing:calc(var(--track)*.7);font-size:clamp(2.2rem,4vw,5rem);line-height:1;margin-bottom:1.05em}
+.b-vs>div:first-child h2{font-family:Onest,Arial,sans-serif;font-weight:430;letter-spacing:-.06em}
+.b-vs ul{list-style:none;margin:0;padding:0}
+.b-vs li{font-size:clamp(1.15rem,1.68vw,2.05rem);line-height:1.32;letter-spacing:-.032em;padding:1.05em 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);min-height:4.9em;text-wrap:balance}
+
+.b-type{display:grid;grid-template-columns:.95fr 1fr;gap:6vw;align-items:end;overflow:hidden}
+.b-type .glyph{font-family:var(--face);font-weight:var(--weight);font-size:clamp(13rem,35vw,44rem);line-height:.74;letter-spacing:-.05em;margin:0 0 .04em -.04em;white-space:nowrap;max-width:none}
+.b-type h2{font-size:clamp(2.1rem,4vw,5rem);font-family:var(--face);font-weight:var(--weight);letter-spacing:calc(var(--track)*.6);line-height:1.02;margin-bottom:.5em}
+.b-type .set{font-family:var(--face);font-weight:var(--weight);letter-spacing:0;font-size:clamp(1.3rem,2.15vw,2.7rem);line-height:1.3;margin:1.3em 0 0;overflow-wrap:anywhere;max-width:none}
+.b-type p{max-width:27em}
+.b-pal{display:flex;height:clamp(210px,25vw,470px)}
+.b-pal span{flex:1;display:flex;align-items:end;padding:clamp(12px,1.4vw,28px);font-size:clamp(.82rem,1.02vw,1.25rem);letter-spacing:-.01em;min-width:0}
+.b-pal span:first-child{flex:2.3}
+.board .solution{grid-template-columns:.8fr 1.5fr}
+.board .live{--bg:#f7f7f5;--fg:#161615}
+.made-up{margin:0 var(--edge);padding:1.4em 0;font-size:clamp(.95rem,1.05vw,1.24rem);color:#5f625c;max-width:none;border-top:1px solid #191a162b}
+@media(max-width:800px){
+ .b{padding-block:68px}
+ .b-shot img{aspect-ratio:.82}
+ .b-idea h2{font-size:clamp(2.3rem,var(--idea-phone,11.4vw),5rem)}
+ .b-idea p{grid-column:1/-1;font-size:1.12rem}
+ .b-asks{grid-template-columns:1fr;gap:64px}
+ .b-asks figure:nth-child(n){margin-top:0}
+ .b-asks .phone{width:min(76%,300px)}
+ .b-asks figcaption{font-size:1.08rem;margin-bottom:26px;max-width:none}
+ .b-asks figcaption b{font-size:2.1rem}
+ .b-vs{grid-template-columns:1fr;padding:0}
+ .b-vs>div{padding-block:56px}
+ .b-vs h2{margin-bottom:.8em}
+ .b-vs li{min-height:0}
+ .b-type{grid-template-columns:1fr;gap:34px}
+ .b-type .glyph{font-size:62vw}
+ .b-pal{height:auto;flex-direction:column}
+ .b-pal span,.b-pal span:first-child{flex:none;height:72px}
+ .b-pal span:first-child{height:150px}
+ .board .solution{grid-template-columns:1fr}
+}
+.board .opening .kicker span{opacity:1}
+/* The earlier cases share the statement, lettering and palette boards. */
+.b-text{grid-column:7/-1}
+.b-text p{font-size:clamp(1.06rem,1.42vw,1.72rem)}
+.b-text p+p{margin-top:1em}
+.lite h2{font-style:var(--style);text-transform:var(--case);--idea:7.4vw;--idea-phone:12vw}
+.lite h2 em{font-family:var(--em-face,inherit);font-weight:var(--em-weight,inherit);font-style:italic}
+.w-yulia .lite h2 em,.w-02-grooming .lite h2 em,.w-03-bicycle .lite h2 em{font-style:normal}
+.b-type .glyph,.b-type .set,.b-type h2{font-style:var(--style)}
+@media(max-width:800px){.b-text{grid-column:1/-1}}

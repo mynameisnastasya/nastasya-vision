@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0a0216">
+  <title>128 — ночь электроники</title>
+  <meta name="description" content="Выберите артистов и нарисуйте билет со своим именем.">
+  <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/projects/lab/beat.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="128 — ночь электроники">
+  <meta property="og:description" content="Выберите артистов и нарисуйте билет со своим именем.">
+  <meta property="og:url" content="https://mynameisnastasya.github.io/nastasya-vision/projects/lab/beat.html">
+  <meta property="og:image" content="https://mynameisnastasya.github.io/nastasya-vision/assets/og/beat.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/sofia-sans-extra-condensed.css">
+  <link rel="stylesheet" href="lab.css">
+  <style>
+:root{--k:#0a0216;--p:#ff2e88;--l:#c9ff3d;--v:#8d7bff}
+body{background:var(--k);color:#f2edff;font:600 1.3rem/1.35 "Sofia Sans Extra Condensed",Impact,sans-serif;letter-spacing:.005em}
+h1,h2,h3{font-weight:900;line-height:.8;letter-spacing:-.02em;margin:0;text-transform:uppercase}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;padding:1rem 2.4vw}header a{text-decoration:none;min-height:44px;display:flex;align-items:center}header nav{display:flex;gap:1.6rem}
+.hero{position:relative;height:min(100svh,1080px);min-height:620px;overflow:hidden}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0a021600 60%,var(--k))}
+.hero p{position:absolute;z-index:2;margin:0}.hero .a{left:2.4vw;bottom:7%;font-size:clamp(2.2rem,5vw,5.4rem);font-weight:900;line-height:.86;text-transform:uppercase}.hero .b{right:2.4vw;bottom:7%}
+.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--l);color:#0a0216;border:0;min-height:62px;padding:.2rem 1.7rem;font:800 1.55rem "Sofia Sans Extra Condensed",sans-serif;text-decoration:none}.cta:hover{background:#fff}
+.tick{overflow:hidden;background:var(--p);color:#0a0216;font-weight:900;font-size:2.3rem;text-transform:uppercase;white-space:nowrap;line-height:1;padding:.55rem 0}.tick div{display:inline-block;animation:run 26s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
+#line{padding:6vw 2.4vw 4vw}#line h2{font-size:clamp(5rem,15vw,17rem)}
+.rooms{display:flex;gap:.5rem;margin:1.6rem 0}.rooms button{background:none;border:2px solid #f2edff;color:inherit;min-height:50px;padding:.1rem 1.2rem;font:700 1.35rem "Sofia Sans Extra Condensed"}.rooms [aria-pressed=true]{background:#f2edff;color:var(--k)}
+.acts button{width:100%;display:grid;grid-template-columns:7rem 1fr auto;align-items:center;gap:1rem;background:none;border:0;border-top:2px solid #f2edff44;color:inherit;text-align:left;padding:.5rem 0;font:inherit;position:relative}.acts b{font-weight:900;font-size:clamp(2.7rem,7.4vw,8rem);line-height:.86;text-transform:uppercase;transition:translate .3s}.acts button:hover b{translate:1.2rem}.acts [aria-pressed=true]{color:var(--l)}.acts time{font-size:1.6rem}.acts span{font-size:1.4rem;white-space:nowrap}
+#ticket{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;padding:4vw 2.4vw 6vw;align-items:center}#ticket h2{font-size:clamp(4rem,9vw,10rem)}#ticket canvas{width:min(100%,480px);aspect-ratio:.72;justify-self:center;display:block;box-shadow:0 0 90px #8d7bff55}
+#ticket label{display:block}#ticket div>label{margin:1.6rem 0 1rem}#ticket input{display:block;width:100%;max-width:30rem;background:none;border:0;border-bottom:3px solid var(--l);color:inherit;font:900 3.3rem/1 "Sofia Sans Extra Condensed";text-transform:uppercase;padding:.3rem 0;border-radius:0}
+.kinds{border:0;padding:0;margin:0 0 1.4rem;display:grid;gap:.4rem;max-width:30rem}.kinds label{margin:0!important;display:flex!important;justify-content:space-between;border:2px solid #f2edff55;padding:.75rem 1rem;cursor:pointer;font-size:1.5rem}#ticket .kinds input{position:absolute;opacity:0;width:1px;height:1px;padding:0}.kinds label:has(:checked){border-color:var(--l);color:var(--l)}.kinds label:has(:focus-visible){outline:3px solid var(--v)}
+@media(max-width:800px){header{padding:.5rem 1rem}header nav a:first-child{display:none}.hero{height:min(100svh,844px)}.hero img{width:164%;height:auto;max-width:none;inset:13% auto auto -25%;mask:linear-gradient(transparent,#000 16%,#000 74%,transparent)}.tick div{font-size:1.9rem}.hero .a{left:1rem;bottom:8.4rem;font-size:3.5rem}.hero .b{left:1rem;right:1rem;bottom:2.4rem}.hero .b a{width:100%}#line{padding:3.4rem 1rem 2rem}#line h2{font-size:33vw}.acts button{grid-template-columns:3.6rem 1fr;gap:.4rem}.acts span{display:none}.acts b{font-size:14.5vw}#ticket{grid-template-columns:1fr;padding:2rem 1rem 3rem}#ticket h2{font-size:27vw}}
+  </style>
+</head>
+<body id="top">
+<header><a href="#top">Ночь электроники</a><nav aria-label="Разделы"><a href="#line">Кто играет</a><a href="#ticket">Билет</a><a href="../../index.html#case-beat">К портфолио</a></nav></header>
+<main>
+<section class="hero"><h1 class="sr">128, ночь электроники</h1><img src="img/beat.webp" alt="Хромированные цифры 128 в цветном свете" fetchpriority="high"><p class="a">Одна ночь.<br>Три зала.<br>128 ударов.</p><p class="b"><a class="cta" href="#ticket">Нарисовать билет</a></p></section>
+<div class="tick" aria-hidden="true"><div></div></div>
+<section id="line"><h2>Кто играет</h2><div class="rooms" role="group" aria-label="Зал"></div><div class="acts" role="group" aria-label="Отметьте, кого хотите услышать"></div><p id="plan" aria-live="polite"></p></section>
+<section id="ticket"><div><h2>Билет с&nbsp;вашим пульсом</h2><label>Имя на билете<input id="nm" maxlength="12" value="Аня" autocomplete="off" spellcheck="false"></label><fieldset class="kinds"><legend class="sr">Тип билета</legend><label><input type="radio" name="k" value="1800" checked>Вся ночь <span>1 800 ₽</span></label><label><input type="radio" name="k" value="1200">После двух <span>1 200 ₽</span></label><label><input type="radio" name="k" value="3000">На двоих <span>3 000 ₽</span></label></fieldset><button class="cta" id="save">Сохранить билет</button> <p role="status" style="min-height:1.4em"></p></div><canvas width="720" height="1000" role="img" aria-label="Ваш билет"></canvas></section>
+</main>
+<footer class="made"><span>Вымышленный бренд. Проект для портфолио.</span><a href="../../cases/beat.html">Как это сделано</a></footer>
+<script>
+const $=s=>document.querySelector(s),A={'Цех':[['23:00','Маша Ток','хаус'],['00:30','Север 9','техно'],['02:00','Низкий Том','техно'],['04:00','Рассвет в четыре','эмбиент']],'Двор':[['22:00','Полина Лампа','диско'],['23:30','Кассетный клуб','электро'],['01:30','Тётя Бас','брейкбит']],'Крыша':[['21:00','Лёгкий Дым','даунтемпо'],['00:00','Шум Моря','эмбиент'],['03:30','Соня Ноль','дип-хаус']]};let room='Цех',like=new Set(['Север 9']);
+$('.tick div').textContent='128 ударов в минуту / три зала / от заката до рассвета / '.repeat(8);
+Object.keys(A).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{room=k;draw()};$('.rooms').append(b)});
+function draw(f){[...$('.rooms').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===room));const L=$('.acts');L.innerHTML='';A[room].forEach(([t,n,g])=>{const b=document.createElement('button');b.innerHTML=`<time>${t}</time><b>${n}</b><span>${g}</span>`;b.setAttribute('aria-pressed',like.has(n));b.onclick=()=>{like.has(n)?like.delete(n):like.add(n);draw(n);paint(0)};L.append(b);if(f===n)b.focus({preventScroll:true})});$('#plan').textContent=like.size?'Ваша ночь: '+Object.values(A).flat().filter(a=>like.has(a[1])).map(a=>a[0]+' '+a[1]).join(', '):'Отметьте артистов, они появятся на билете.'}
+const cv=$('canvas'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function paint(t){const n=($('#nm').value||'гость').toUpperCase(),s=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=i=>((s>>(i%20))%97)/97,W=720,H=1000;g.fillStyle='#0a0216';g.fillRect(0,0,W,H);const C=['#ff2e88','#c9ff3d','#8d7bff','#ff6a1f'],a=C[s%4],b=C[(s>>3)%4===s%4?(s+1)%4:(s>>3)%4],P=.5+.5*Math.sin(t/60000*128*2*Math.PI);g.lineWidth=7;for(let i=0;i<34;i++){const q=i/34;g.strokeStyle=i%3?a:b;g.globalAlpha=.35+.65*(1-Math.abs(q-.5)*1.6);g.beginPath();for(let x=0;x<=W;x+=12){const e=Math.exp(-(((x-W*(.3+.4*r(2)))/190)**2)),y=210+q*460-e*(60+90*r(i+1))*(1+.35*P*r(i+5))*Math.abs(Math.sin(x*.02*(1+r(4))+i*.35+t/900));x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.globalAlpha=1;g.fillStyle='#f2edff';g.textBaseline='alphabetic';g.font='900 190px "Sofia Sans Extra Condensed"';g.fillText('128',36,168);g.font='700 34px "Sofia Sans Extra Condensed"';g.textAlign='right';g.fillText('ночь электроники',W-36,62);g.fillText($('[name=k]:checked').parentNode.textContent.trim().split(' ').slice(0,2).join(' ').toLowerCase(),W-36,100);g.textAlign='left';let z=230;do{g.font=`900 ${z}px "Sofia Sans Extra Condensed"`;z-=6}while(g.measureText(n).width>W-72);g.fillStyle=b;g.fillText(n,36,900);g.fillStyle='#f2edff';g.font='700 32px "Sofia Sans Extra Condensed"';g.fillText((like.size?[...like].slice(0,3).join(' / '):'три зала до рассвета').slice(0,58),36,956);cv.setAttribute('aria-label','Билет на имя '+n)}
+let vis=false;new IntersectionObserver(([e])=>{vis=e.isIntersecting;vis&&loop(performance.now())}).observe(cv);function loop(t){if(!vis)return;paint(still?0:t);still||requestAnimationFrame(loop)}
+$('#nm').oninput=()=>paint(0);document.querySelectorAll('[name=k]').forEach(i=>i.onchange=()=>paint(0));$('#save').onclick=()=>{paint(400);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bilet-128.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)});$('[role=status]').textContent='Картинка сохранена. Это демо, пройти по ней нельзя.'};document.fonts?.ready.then(()=>paint(0));draw();
+</script>
+</body>
+</html>

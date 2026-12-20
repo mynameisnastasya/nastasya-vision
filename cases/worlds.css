@@ -2,7 +2,7 @@
    project stylesheets. A world can be set on a whole case or on one link. */
 @font-face{font-family:manrope;src:url(../projects/fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:manrope;src:url(../projects/fonts/manrope-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-.w-lyub,.w-liza,.w-astroday,.w-yulia,.w-valeria,.w-lepestok,.w-kadr,.w-05-photo,.w-interior,.w-01-language,.w-04-ceramics,.w-03-bicycle,.w-02-grooming{
+.w-lyub,.w-liza,.w-astroday,.w-yulia,.w-valeria,.w-lepestok,.w-kadr,.w-05-photo,.w-interior,.w-01-language,.w-04-ceramics,.w-03-bicycle,.w-02-grooming,.w-crack,.w-layer,.w-rain,.w-beat,.w-lunka,.w-quiet,.w-vinyl,.w-level,.w-window,.w-points{
   --face:cormorant-garamond,Georgia,serif;--weight:500;--style:normal;--case:none;--track:-.065em;--lead:.7;--skew:0deg;--size:13vw;--phone-size:22vw;
   --em-face:cormorant-garamond,Georgia,serif;--em-weight:500;--em-size:1em;--em-case:none;--em:currentColor;--title:var(--fg)
 }
@@ -28,3 +28,26 @@
 @media(max-width:800px){.display{font-size:var(--phone-size)}}
 
 .w-lyub{--bg:#f9e8eb;--fg:#481328;--em:#80223b;--weight:500;--lead:.93;--size:14vw;--phone-size:24vw;--track:-.04em}
+
+/* Portfolio brands */
+.w-crack{--bg:#ee4a1f;--fg:#2a120a;--face:"Dela Gothic One",Impact,sans-serif;--weight:400;--lead:.98;--track:-.04em;--size:13.4vw;--phone-size:20vw;--title:#f9ead2;--em-face:var(--face);--em-weight:400;--em:#f9ead2}
+.w-layer{--bg:#f3c9cf;--fg:#43121f;--face:"Yeseva One",Georgia,serif;--weight:400;--lead:.95;--track:-.035em;--size:10.4vw;--phone-size:16vw;--em-face:var(--face);--em-weight:400;--em:#b5173f}
+.w-rain{--bg:#1d3234;--fg:#eaf1e6;--face:Forum,Georgia,serif;--weight:400;--lead:.88;--track:-.03em;--size:12.6vw;--phone-size:22vw;--em-face:var(--face);--em-weight:400;--em:#a9c8a0}
+.w-beat{--bg:#0a0216;--fg:#f2edff;--face:"Sofia Sans Extra Condensed",Impact,sans-serif;--weight:900;--lead:.76;--track:-.02em;--size:27vw;--phone-size:52vw;--title:#c9ff3d;--em-face:var(--face);--em-weight:900}
+.w-lunka{--bg:#cdb4f2;--fg:#24122f;--face:Geologica,Arial,sans-serif;--weight:200;--lead:.92;--track:-.08em;--size:17vw;--phone-size:28vw;--em-face:var(--face);--em-weight:200}
+.w-quiet{--bg:#0f1c3a;--fg:#e6edff;--face:Spectral,Georgia,serif;--weight:300;--lead:.95;--track:-.055em;--size:11.4vw;--phone-size:18.5vw;--em-face:var(--face);--em-weight:300;--em:#ffb978}
+.w-vinyl{--bg:#21583f;--fg:#f1e4c8;--face:Unbounded,Arial,sans-serif;--weight:750;--lead:1;--track:-.065em;--size:9vw;--phone-size:14.6vw;--em-face:var(--face);--em-weight:750;--em:#f0a202}
+.w-level{--bg:#f3f1ea;--fg:#14171f;--face:"Wix Madefor Display",Arial,sans-serif;--weight:600;--lead:.96;--track:-.065em;--size:12vw;--phone-size:19vw;--em-face:var(--face);--em-weight:600;--em:#1f46d8}
+.w-window{--bg:#123a2b;--fg:#f6ecd7;--face:Oranienbaum,Georgia,serif;--weight:400;--lead:.92;--track:-.035em;--size:13vw;--phone-size:22vw;--em-face:var(--face);--em-weight:400;--em:#f0b65a}
+.w-points{--bg:#d4dce3;--fg:#1b2026;--face:"Golos Text",Arial,sans-serif;--weight:700;--lead:.98;--track:-.065em;--size:11vw;--phone-size:16.5vw;--em-face:var(--face);--em-weight:700;--em:#d9331a}
+.w-crack .opening .display{font-size:24cqi}
+.w-layer .opening .display{font-size:22.5cqi}
+.w-rain .opening .display{font-size:29cqi}
+.w-beat .opening .display{font-size:84cqi}
+.w-lunka .opening .display{font-size:38cqi}
+.w-quiet .opening .display{font-size:26cqi}
+.w-vinyl .opening .display{font-size:19cqi}
+.w-level .opening .display{font-size:29cqi}
+.w-window .opening .display{font-size:32cqi}
+.w-points .opening .display{font-size:25cqi}
+.w-beat .display em,.w-layer .display em,.w-rain .display em,.w-crack .display em,.w-lunka .display em,.w-vinyl .display em,.w-level .display em,.w-window .display em,.w-points .display em{font-style:normal;line-height:inherit}

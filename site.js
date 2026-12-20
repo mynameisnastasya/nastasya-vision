@@ -254,11 +254,11 @@
   }
   function layoutProjects() {
     const visible = cards.filter(c => !c.hidden);
-    const split = visible.length > 5;
+    const split = visible.length > 9;
     archive.hidden = !split;
     const lead = visible.length % 2 === 1 || split;
-    // Switching the archive view must not move the first five projects.
-    const boundary = 5;
+    // Switching the archive view must not move the first nine projects.
+    const boundary = 9;
     if (split && archive.nextElementSibling !== visible[boundary]) gallery.insertBefore(archive,visible[boundary]);
     visible.forEach((c,i) => {
       const wideEnd = split && galleryOpen && visible.length % 2 === 0 && i === visible.length - 1;

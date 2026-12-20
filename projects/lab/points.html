@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#d4dce3">
+  <title>По пунктам — бот для договоров</title>
+  <meta name="description" content="Ответьте на четыре вопроса и получите список, что проверить в договоре.">
+  <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/projects/lab/points.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="По пунктам — бот для договоров">
+  <meta property="og:description" content="Ответьте на четыре вопроса и получите список, что проверить в договоре.">
+  <meta property="og:url" content="https://mynameisnastasya.github.io/nastasya-vision/projects/lab/points.html">
+  <meta property="og:image" content="https://mynameisnastasya.github.io/nastasya-vision/assets/og/points.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/golos-text.css">
+  <link rel="stylesheet" href="lab.css">
+  <style>
+:root{--bg:#d4dce3;--k:#1b2026;--r:#d9331a;--pa:#fcfbf7}
+html,body{height:100%}body{background:var(--bg);color:var(--k);font:450 1.04rem/1.45 "Golos Text",Arial,sans-serif}
+.wrap{display:grid;grid-template-columns:minmax(360px,1fr) 1.5fr;min-height:100svh}
+.chat{display:flex;flex-direction:column;height:100svh;position:sticky;top:0;background:#eef1f3}
+.chat header{display:flex;align-items:center;gap:.8rem;padding:.7rem 1.1rem;background:var(--pa);border-bottom:1px solid #1b202622}.ava{width:44px;height:44px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.3rem}.chat header b{display:block;line-height:1.2}.chat header small{color:#59636c;font-size:.92rem}.chat header a{margin-left:auto;min-height:44px;display:flex;align-items:center}
+.log{flex:1;overflow:auto;padding:1.1rem;display:flex;flex-direction:column;gap:.5rem}.log p{margin:0;max-width:86%;padding:.65rem .95rem;border-radius:1.1rem 1.1rem 1.1rem .3rem;background:var(--pa);width:fit-content}.log .me{align-self:end;background:var(--k);color:#fff;border-radius:1.1rem 1.1rem .3rem 1.1rem}.log img{width:100%;border-radius:1rem;aspect-ratio:1.9;object-fit:cover;object-position:50% 60%}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;padding:.8rem 1.1rem 1.1rem;background:var(--pa);border-top:1px solid #1b202622}.keys button{min-height:52px;border:0;border-radius:.8rem;background:#dfe5e9;color:inherit;font-weight:600;padding:.4rem .7rem}.keys button:hover{background:var(--k);color:#fff}.keys .w{grid-column:1/-1;background:var(--r);color:#fff}.keys .w:hover{background:#b02511}
+.doc{padding:4.5vw 5vw;display:grid;align-content:start;justify-items:center}.page{background:var(--pa);width:100%;max-width:800px;min-height:calc(100svh - 9vw);padding:clamp(1.4rem,4.4vw,4.4rem);box-shadow:0 26px 60px #1b202626;position:relative}
+.page h1{font-weight:650;font-size:clamp(2.5rem,5vw,4.9rem);line-height:.94;letter-spacing:-.055em;margin:0 0 .5em}.page>p{max-width:31rem;margin:0 0 2rem}
+.page ol{list-style:none;padding:0;margin:0;counter-reset:a}.page li{counter-increment:a;border-top:1px solid #1b202633;padding:1rem 0 1.1rem;display:grid;grid-template-columns:3.4rem 1fr auto;gap:.3rem .6rem;align-items:start}.page li:before{content:counter(a);color:var(--r);font-weight:750;font-size:2rem;line-height:1;letter-spacing:-.05em}.page li b{font-size:1.28rem;line-height:1.2;letter-spacing:-.025em}.page li p{grid-column:2;margin:0;color:#454f58}.page li.off{opacity:.36}.page li.hot b{background:linear-gradient(#ffd9cf,#ffd9cf) 0 88%/100% .5em no-repeat}
+.page input{appearance:none;width:30px;height:30px;border:2px solid var(--k);border-radius:7px;margin:0;cursor:pointer;display:grid;place-items:center}.page input:checked{background:var(--r);border-color:var(--r)}.page input:checked:after{content:"";width:7px;height:14px;border:solid #fff;border-width:0 3px 3px 0;rotate:42deg;translate:0 -2px}
+.foot{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin-top:1.6rem}.foot button{border:0;background:var(--k);color:#fff;border-radius:.8rem;min-height:54px;padding:.4rem 1.4rem;font-weight:600}.foot button:hover{background:var(--r)}.foot small{flex:1 1 15rem;color:#454f58;font-size:.95rem}
+@media(max-width:860px){.wrap{display:block}.chat{height:100svh;position:relative}.doc{padding:0}.page{box-shadow:none;min-height:0;padding:2.6rem 1.1rem 3rem}.page li{grid-template-columns:2.4rem 1fr auto}}
+  </style>
+</head>
+<body id="top">
+<main class="wrap"><section class="chat" aria-label="Чат с ботом"><header><span class="ava" aria-hidden="true">§</span><div><b>По пунктам</b><small>бот для договоров</small></div><a href="../../index.html#case-points">К портфолио</a></header><div class="log" role="log"></div><div class="keys"></div></section>
+<section class="doc" id="doc"><div class="page"><h1>Что проверить в&nbsp;договоре</h1><p id="lead">Ответьте боту на&nbsp;четыре вопроса. Список подстроится под&nbsp;вашу работу.</p><ol></ol><div class="foot"><button id="copy">Скопировать список</button><small role="status">Это подсказка для чтения договора. Она не&nbsp;заменяет консультацию юриста.</small></div></div></section></main>
+<footer class="made"><span>Вымышленный бренд. Проект для портфолио.</span><a href="../../cases/points.html">Как это сделано</a></footer>
+<script>
+const $=s=>document.querySelector(s),Q=[['role','Привет. Вам прислали договор и надо понять, на что смотреть? Кто вы в этой сделке?',['Исполнитель','Заказчик']],['job','Что за работа?',['Дизайн','Тексты','Съёмка','Разработка']],['pay','Как договорились об оплате?',['Есть предоплата','Всё в конце','По этапам','Ещё не обсуждали']],['edit','Последнее. Про количество правок уже говорили?',['Да, есть лимит','Нет, забыли']]];
+const ans={},done=new Set();let k=0;const say=(t,c='')=>{const p=document.createElement('p');p.className=c;p.textContent=t;$('.log').append(p);$('.log').scrollTop=1e6;matchMedia('(prefers-reduced-motion:reduce)').matches||p.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'})};
+function items(){const me=ans.role!=='Заказчик',j=ans.job||'Дизайн',res={'Дизайн':'макеты и исходники','Тексты':'тексты и формат файла','Съёмка':'число кадров и обработку','Разработка':'функции, браузеры и доступы'}[j];return [
+['Предмет','Найдите, что именно сдаёт исполнитель: '+res+'. Слова «и прочие работы» попросите расшифровать.',1],
+['Оплата',{'Есть предоплата':'Проверьте сумму предоплаты, срок перевода и что будет с ней при отмене.','Всё в конце':me?'Вся сумма в конце. Попросите хотя бы часть вперёд или разбейте работу на этапы.':'Вся сумма в конце. Уточните, в какой день после приёмки нужно заплатить.','По этапам':'У каждого этапа должны быть результат, сумма и дата. Иначе это одна оплата в конце.'}[ans.pay]||'Впишите сумму, даты платежей и что входит в стоимость.',ans.pay==='Всё в конце'||ans.pay==='Ещё не обсуждали'],
+['Сроки',me?'Срок должен начинаться, когда вы получили материалы и предоплату, а не с даты подписи.':'Посмотрите, от какого события считается срок и что его сдвигает.',0],
+['Правки',ans.edit==='Да, есть лимит'?'Сверьте число кругов и что считается новой задачей.':'Лимита нет. Договоритесь о числе кругов до подписания.',ans.edit==='Нет, забыли'],
+['Приёмка','Сколько дней есть на ответ и что происходит, если заказчик молчит.',me],
+['Права на результат',me?'Когда права переходят к заказчику: после подписи акта или после полной оплаты.':'Проверьте, что права на '+(j==='Разработка'?'код':'результат')+' переходят к вам, и на каких условиях.',1],
+...(j==='Съёмка'?[['Люди в кадре','Кто берёт согласие на публикацию у тех, кого снимают.',1]]:j==='Разработка'?[['Поддержка','Сколько времени исправляют ошибки после запуска и входит ли это в цену.',0]]:[['Портфолио','Можно ли показывать работу и с какого момента.',me]]),
+['Если передумали','Как расторгнуть договор и что делать с уже готовой частью.',0]]}
+function page(){const L=$('ol');L.innerHTML='';items().forEach(([t,x,h])=>{const li=document.createElement('li');li.className=(Object.keys(ans).length===4&&h?'hot ':'')+(done.has(t)?'off':'');li.innerHTML=`<b>${t}</b><input type="checkbox" aria-label="${t}, проверено"><p>${x}</p>`;const c=li.querySelector('input');c.checked=done.has(t);c.onchange=()=>{c.checked?done.add(t):done.delete(t);li.classList.toggle('off',c.checked)};L.append(li)})}
+function ask(){const z=$('.keys');z.innerHTML='';if(k<4){Q[k][2].forEach(a=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{ans[Q[k][0]]=a;say(a,'me');k++;page();z.innerHTML='';setTimeout(()=>{k<4?say(Q[k][1]):say('Готово. Отметила красным пункты, с которых лучше начать. Проверенное можно вычёркивать.');ask();$('.keys button')?.focus({preventScroll:true})},420)};z.append(b)});return}
+$('#lead').textContent=`${ans.role}, ${ans.job.toLowerCase()}. ${ans.pay}.`;const a=document.createElement('button');a.className='w';a.textContent='Открыть список';a.onclick=()=>$('#doc').scrollIntoView({behavior:'smooth'});const r=document.createElement('button');r.textContent='Другой договор';r.style.gridColumn='1/-1';r.onclick=()=>{k=0;for(const q in ans)delete ans[q];done.clear();$('.log').innerHTML='';hello();page()};z.append(a,r)}
+function hello(){const i=new Image();i.src='img/points-s.webp';i.alt='Договор, печать и красная галочка';$('.log').append(i);say(Q[0][1]);ask()}hello();page();
+$('#copy').onclick=async()=>{const t=items().map((x,i)=>`${i+1}. ${x[0]}. ${x[1]}`).join('\n');try{await navigator.clipboard.writeText(t);$('[role=status]').textContent='Список скопирован. Его можно отправить в переписку.'}catch{$('[role=status]').textContent='Не получилось скопировать. Выделите текст вручную.'}};
+</script>
+</body>
+</html>

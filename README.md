@@ -4,7 +4,7 @@
 
 Прокрутка приближает портрет и открывает галерею через зелёную радужку. Нажатие на глаз запускает пролёт автоматически. При системной настройке уменьшения движения сайт пропускает анимацию и оставляет запуск видео посетителю.
 
-В ленте 13 работ. Первые пять открываются с крупными обложками, остальные можно смотреть списком или развернуть. Для L’YUB доступны короткий обзор интерфейса и вертикальный [ролик для Reels](projects/lyub-film.mp4). У каждого проекта есть разбор, видео и ссылка на сайт или бота. Фильтры показывают сайты и Telegram-проекты, а стрелки и свайп в видеоплеере переключают ролики внутри выбранной категории.
+В ленте 23 работы. Первые девять открываются с крупными обложками, остальные можно смотреть списком или развернуть. Для L’YUB доступны короткий обзор интерфейса и вертикальный [ролик для Reels](projects/lyub-film.mp4). У каждого проекта есть разбор, видео и ссылка на сайт или бота. Фильтры показывают сайты и Telegram-проекты, а стрелки и свайп в видеоплеере переключают ролики внутри выбранной категории.
 
 После разделов «Обо мне», цен, заявки и ответов на вопросы прокрутка отдаляет камеру от крышки ноутбука. Настасья закрывает его, и появляется кнопка [«Написать в Telegram»](https://t.me/April1Joke). [Смотреть финал](https://mynameisnastasya.github.io/nastasya-vision/#finale) · [Сразу к контактам](https://mynameisnastasya.github.io/nastasya-vision/#contact)
 
@@ -38,6 +38,19 @@
 - [Спица](https://mynameisnastasya.github.io/nastasya-vision/cases/03-bicycle.html) · [Веломастерская](https://mynameisnastasya.github.io/nastasya-vision/projects/web/03-bicycle.html)
 - [Лапки](https://mynameisnastasya.github.io/nastasya-vision/cases/02-grooming.html) · [Студия груминга](https://mynameisnastasya.github.io/nastasya-vision/projects/web/02-grooming.html)
 
+Десять проектов с вымышленными брендами. Изображения сделаны в 3D, код лежит в `projects/lab/`. Оформление длинных кейсов задаёт `cases/boards.css`.
+
+- [Второй крек](https://mynameisnastasya.github.io/nastasya-vision/cases/crack.html) · [Обжарочная кофе](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/crack.html)
+- [Слой за слоем](https://mynameisnastasya.github.io/nastasya-vision/cases/layer.html) · [Мини-приложение кондитера](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/layer.html)
+- [После дождя](https://mynameisnastasya.github.io/nastasya-vision/cases/rain.html) · [Сайт ароматов](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/rain.html)
+- [128](https://mynameisnastasya.github.io/nastasya-vision/cases/beat.html) · [Сайт ночи электроники](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/beat.html)
+- [Лунка](https://mynameisnastasya.github.io/nastasya-vision/cases/lunka.html) · [Студия маникюра](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/lunka.html)
+- [Дом потише](https://mynameisnastasya.github.io/nastasya-vision/cases/quiet.html) · [Домики в лесу](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/quiet.html)
+- [33 оборота](https://mynameisnastasya.github.io/nastasya-vision/cases/vinyl.html) · [Магазин пластинок](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/vinyl.html)
+- [По уровню](https://mynameisnastasya.github.io/nastasya-vision/cases/level.html) · [Стеллажи на заказ](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/level.html)
+- [Стол у окна](https://mynameisnastasya.github.io/nastasya-vision/cases/window.html) · [Мини-приложение ресторана](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/window.html)
+- [По пунктам](https://mynameisnastasya.github.io/nastasya-vision/cases/points.html) · [Бот для договоров](https://mynameisnastasya.github.io/nastasya-vision/projects/lab/points.html)
+
 ## Локальный запуск
 
 В корне проекта выполните
@@ -56,7 +69,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - `browse.css` оформляет быстрый выбор кейсов и навигацию между ними.
 - `rates.css` и `brief.css` оформляют прайс, заявку, шаги работы и вопросы. `brief.js` собирает текст заявки. Его можно поправить и отправить в Telegram. На сайте эти данные не сохраняются.
 - `lens.js` совмещает портрет, макрокадр глаза и текстуру радужки.
-- `cases/` содержит тринадцать историй проектов и снимки интерфейсов.
+- `cases/` содержит 23 истории проектов и снимки интерфейсов.
   - В начале каждой истории есть блок `.gist` с четырьмя строками: о проекте (для клиента или для портфолио), кому подойдёт, путь клиента и что внутри.
   - `phone/small/` содержит лёгкие копии снимков телефона.
   - `worlds.css` задаёт цвета и шрифты каждого проекта.

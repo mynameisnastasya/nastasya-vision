@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#123a2b">
+  <title>Стол у окна — бронь столика</title>
+  <meta name="description" content="Выберите стол на плане зала и узнайте, что оттуда видно.">
+  <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/projects/lab/window.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Стол у окна — бронь столика">
+  <meta property="og:description" content="Выберите стол на плане зала и узнайте, что оттуда видно.">
+  <meta property="og:url" content="https://mynameisnastasya.github.io/nastasya-vision/projects/lab/window.html">
+  <meta property="og:image" content="https://mynameisnastasya.github.io/nastasya-vision/assets/og/window.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/oranienbaum.css">
+  <link rel="stylesheet" href="lab.css">
+  <style>
+:root{--g:#123a2b;--c:#f6ecd7;--r:#b8321c;--y:#f0b65a}
+body{background:var(--g);color:var(--c);font:500 1.06rem/1.5 Manrope,Arial,sans-serif}
+h1,h2,h2,.o{font-family:Oranienbaum,Georgia,serif;font-weight:400;line-height:.92;letter-spacing:-.035em;margin:0}
+.app{display:grid;grid-template-columns:1fr 1.15fr;min-height:100svh}
+.view{position:relative;overflow:hidden;min-height:100svh}.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}.view:after{content:"";position:absolute;inset:0;background:linear-gradient(#0c2a1fd9,#0c2a1f55 34%,#0c2a1f00 52%,#0c2a1f00 62%,#0c2a1fee 92%)}.view header{position:absolute;z-index:1;inset:0 0 auto;display:flex;justify-content:space-between;padding:1.1rem 2.4vw}.view a{text-decoration:none;min-height:44px;display:flex;align-items:center}.view h1{position:absolute;z-index:1;left:2.4vw;top:5.4rem;font-size:clamp(4rem,8.4vw,9rem)}.view p{position:absolute;z-index:1;left:2.4vw;right:2.4vw;bottom:1.4rem;margin:0;font-size:1.3rem;line-height:1.35;max-width:27rem}
+.book{padding:2rem clamp(1.1rem,3vw,3.4rem);display:flex;flex-direction:column;gap:1.25rem}.row{display:flex;flex-wrap:wrap;gap:1.1rem 2.4rem}.row>div{flex:1 1 15rem}.row h2{font-size:1.5rem;margin-bottom:.6rem}
+.ch{display:flex;gap:.4rem}.ch button{flex:1;min-width:0;padding:0;min-height:50px;border:1px solid #f6ecd780;border-radius:.4rem;background:none;color:inherit;font-weight:600}.ch button:hover{background:#ffffff17}.ch [aria-pressed=true]{background:var(--c);color:var(--g)}
+.plan{flex:1;min-height:340px;width:100%;max-height:64vh}.plan text{font:400 19px Oranienbaum,serif;fill:var(--c);pointer-events:none}.tb{cursor:pointer}.tb .s{fill:#1f5a43;stroke:#f6ecd7;stroke-width:1.6;transition:fill .2s}.tb:hover .s{fill:#2c7458}.tb .ch1{fill:#f6ecd7;opacity:.4}.tb[aria-disabled=true]{cursor:default}.tb[aria-disabled=true] .s{fill:#0d2c20;stroke-dasharray:4 5;stroke-opacity:.6}.tb[aria-disabled=true] .ch1{opacity:.14}.tb[aria-pressed=true] .s{fill:var(--y);stroke:var(--y)}.tb[aria-pressed=true] text{fill:#123a2b}.tb:focus-visible{outline:none}.tb:focus-visible .s{stroke:#fff;stroke-width:5}
+.go{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid #f6ecd780;padding-top:1.1rem}.go b{font:400 2rem/1 Oranienbaum,serif}.go button{border:0;background:var(--y);color:#123a2b;min-height:60px;padding:.4rem 1.8rem;border-radius:.4rem;font-weight:750;white-space:nowrap}.go button:hover:not(:disabled){background:#ffd08a}.go button:disabled{background:#f6ecd733;color:var(--c)}.say{margin:0;min-height:1.5em}
+@media(max-width:860px){.view h1 br{display:none}.app{grid-template-columns:1fr}.view{min-height:0;height:min(35svh,300px)}.view header{padding:.4rem 1.1rem}.view h1{left:1.1rem;top:3.3rem;font-size:14.4vw;white-space:nowrap}.view p{left:1.1rem;bottom:.9rem;font-size:1.06rem}.book{padding:1.3rem 1.1rem;gap:1rem}.row{gap:.9rem}.row>div{flex-basis:100%}.row h2{display:none}.plan{min-height:0;height:300px;flex:none}.go{position:sticky;bottom:0;background:var(--g);padding-block:.8rem}.go b{font-size:1.5rem}.go button{padding-inline:1.2rem}}
+  </style>
+</head>
+<body id="top">
+<main class="app"><section class="view"><img src="img/window.webp" alt="Накрытый стол у большого окна на закате" fetchpriority="high"><header><a class="o" style="font-size:1.5rem" href="#top">Стол у окна</a><a href="../../index.html#case-window">К портфолио</a></header><h1>Где вам <br>сесть?</h1><p id="see" aria-live="polite"></p></section>
+<section class="book"><div class="row"><div><h2>Сколько вас?</h2><div class="ch" id="ppl" role="group" aria-label="Сколько гостей"></div></div><div><h2>Во сколько?</h2><div class="ch" id="tm" role="group" aria-label="Время"></div></div></div>
+<svg class="plan" viewBox="0 0 640 470" role="group" aria-label="План зала"></svg>
+<div class="go"><b id="pick" aria-live="polite"></b><button disabled>Занять стол</button></div><p class="say" role="status"></p></section></main>
+<footer class="made"><span>Вымышленный бренд. Проект для портфолио.</span><a href="../../cases/window.html">Как это сделано</a></footer>
+<script>
+const $=s=>document.querySelector(s),T=[[1,90,92,2,'r','У окна. Закат прямо над тарелкой, солнце садится в 18:40.'],[2,222,92,2,'r','У окна. Видно площадь и трамваи.'],[3,354,92,4,'q','У окна, для компании. Лучший свет в зале до семи вечера.'],[4,520,92,4,'q','Угол с двумя окнами. Самый тихий стол.'],[5,110,232,4,'q','В середине зала. Слышно музыку, видно всех.'],[6,262,232,2,'r','Круглый стол на двоих рядом с пианино.'],[7,400,232,6,'l','Длинный стол для шестерых. Можно передавать тарелки.'],[8,104,372,2,'r','Возле книжной полки. Меню можно забыть, книгу нет.'],[9,262,372,4,'q','Рядом с открытой кухней. Видно, как готовят ваш ужин.'],[10,420,372,2,'r','Барная стойка кухни. Повар сам расскажет про блюдо.']],H=['17:00','18:30','20:00','21:30'];let n=2,h='18:30',p=1;
+const free=t=>t[3]>=n&&t[3]<=n+2&&(t[0]*5+H.indexOf(h)*3)%7>1;
+[1,2,3,4,5,6].forEach(i=>{const b=document.createElement('button');b.textContent=i;b.onclick=()=>{n=i;fix();draw()};$('#ppl').append(b)});H.forEach(i=>{const b=document.createElement('button');b.textContent=i;b.onclick=()=>{h=i;fix();draw()};$('#tm').append(b)});const fix=()=>{if(p&&!free(T[p-1]))p=null};
+function draw(f){[...$('#ppl').children].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));[...$('#tm').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===h));let s='<rect x="4" y="20" width="632" height="446" rx="4" fill="none" stroke="#f6ecd7" stroke-opacity=".7" stroke-width="2"/>';[40,172,304,470].forEach((x,i)=>s+=`<path d="M${x} 20h${i>2?130:104}" stroke="#f0b65a" stroke-width="9"/>`);s+='<path d="M636 60v110" stroke="#f0b65a" stroke-width="9"/><path d="M500 330h136v136H500z" fill="#0d2c20" stroke="#f6ecd7" stroke-opacity=".5"/><text x="568" y="405" text-anchor="middle">кухня</text><path d="M590 300v-70" stroke="#123a2b" stroke-width="6"/><text x="606" y="268" transform="rotate(90 606 268)" text-anchor="middle">вход</text><path d="M176 296h70q14 0 14 14v12h-84z" fill="#0d2c20" stroke="#f6ecd7" stroke-opacity=".5" transform="translate(0 -14)"/>';const v=$('.plan');v.innerHTML=s;T.forEach(t=>{const [id,x,y,c,k]=t,ok=free(t),g=document.createElementNS('http://www.w3.org/2000/svg','g');const w=k==='l'?128:k==='q'?76:64,hh=k==='l'?60:k==='q'?64:64;let q='';const seat=(a,b)=>q+=`<circle class="ch1" cx="${a}" cy="${b}" r="9"/>`;if(k==='l')[-40,0,40].forEach(d=>{seat(x+d,y-42);seat(x+d,y+42)});else if(k==='q')[-18,18].forEach(d=>{seat(x+d,y-44);seat(x+d,y+44)});else{seat(x-44,y);seat(x+44,y)}g.innerHTML=q+(k==='r'?`<circle class="s" cx="${x}" cy="${y}" r="31"/>`:`<rect class="s" x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="8"/>`)+`<text x="${x}" y="${y+6}" text-anchor="middle">${id}</text>`;g.setAttribute('class','tb');g.setAttribute('role','button');g.setAttribute('aria-label',`Стол ${id}, мест: ${c}${ok?'':', недоступен'}`);g.setAttribute('aria-disabled',!ok);g.setAttribute('aria-pressed',p===id);if(ok){g.setAttribute('tabindex',0);const go=()=>{p=id;draw(id)};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}v.append(g);if(f===id)g.focus({preventScroll:true})});
+$('#see').textContent=p?T[p-1][5]:'Нажмите на свободный стол, и мы расскажем, что оттуда видно.';$('#pick').textContent=p?`Стол ${p}, сегодня в ${h}`:'Выберите стол';$('.go button').disabled=!p;$('.say').textContent=''}
+$('.go button').onclick=()=>$('.say').textContent=`Стол ${p} ждёт вас в ${h}. Это демо, бронь не создаётся.`;draw();
+</script>
+</body>
+</html>

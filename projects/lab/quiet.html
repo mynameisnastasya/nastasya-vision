@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0f1c3a">
+  <title>Дом потише — домики в лесу</title>
+  <meta name="description" content="Посмотрите, как меняется лес за день, и выберите даты.">
+  <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/projects/lab/quiet.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Дом потише — домики в лесу">
+  <meta property="og:description" content="Посмотрите, как меняется лес за день, и выберите даты.">
+  <meta property="og:url" content="https://mynameisnastasya.github.io/nastasya-vision/projects/lab/quiet.html">
+  <meta property="og:image" content="https://mynameisnastasya.github.io/nastasya-vision/assets/og/quiet.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/spectral.css">
+  <link rel="stylesheet" href="lab.css">
+  <style>
+:root{--n:#0f1c3a;--s:#e6edff;--w:#ffb978}
+body{background:var(--n);color:var(--s);font:300 1.2rem/1.5 Spectral,Georgia,serif}
+h1,h2,h3{font-weight:300;line-height:.95;letter-spacing:-.045em;margin:0}
+.scene{position:relative;height:min(100svh,1100px);min-height:640px;overflow:hidden}.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.sky{position:absolute;inset:0;pointer-events:none;transition:opacity .5s}.sky.d{background:#ffe9cf;mix-blend-mode:soft-light;opacity:var(--day)}.sky.m{background:linear-gradient(#ffc9a0,#ffd9e2);mix-blend-mode:overlay;opacity:var(--morn)}.sky.b{background:#fff;mix-blend-mode:soft-light;opacity:calc(var(--day)*.9)}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(#0f1c3a99,#0f1c3a00 34%,#0f1c3a00 50%,#0f1c3ae0 80%,var(--n))}
+.bar{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;padding:1.3rem 3.6vw}.bar a{text-decoration:none;display:flex;align-items:center;min-height:44px}.bar nav{display:flex;gap:2rem}
+.scene h1{position:absolute;z-index:2;left:0;right:0;top:11%;text-align:center;font-size:clamp(4rem,10.4vw,11.4rem)}.scene h1 i{font-weight:300}
+.hour{position:absolute;z-index:2;left:50%;translate:-50%;bottom:5.5%;width:min(90%,620px);text-align:center}.hour input{width:100%;accent-color:var(--w);height:40px}.hour output{display:block;font-size:1.42rem;min-height:2.9em;line-height:1.35}
+.homes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e6edff33;margin:0 3.6vw;border-block:1px solid #e6edff33}.homes button{background:var(--n);border:0;color:inherit;text-align:left;font:inherit;padding:1.7rem 1.4rem 1.8rem;min-height:14.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}.homes h2{font-size:clamp(2rem,3.7vw,3.8rem)}.homes [aria-pressed=true]{background:var(--s);color:var(--n)}.homes button:not([aria-pressed=true]):hover{background:#1b2c55}
+#stay{padding:6vw 3.6vw;display:grid;grid-template-columns:1fr 1.1fr;gap:6vw}#stay h2{font-size:clamp(2.7rem,5.6vw,6rem)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal span{font-size:1rem;opacity:.75;padding:.3rem}.cal button{aspect-ratio:1.12;border:0;background:#ffffff0f;color:inherit;font:300 1.22rem Spectral,serif;border-radius:.5rem;min-height:40px}.cal button:hover:not(:disabled){background:#ffffff2b}.cal button:disabled{opacity:.4;text-decoration:line-through;background:none;cursor:default}.cal .in{background:#ffb97840}.cal .end{background:var(--w);color:var(--n)}
+.mon{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;font-size:1.5rem}.mon button{width:48px;height:48px;border-radius:50%;border:1px solid #e6edff66;background:none;color:inherit;font-size:1.2rem}.mon button:disabled{opacity:.3}
+.res{border-top:1px solid #e6edff55;margin-top:1.6rem;padding-top:1.2rem;display:flex;justify-content:space-between;align-items:end;gap:1rem}.res b{font-weight:300;font-size:2.7rem;line-height:1;white-space:nowrap}.ask{width:100%;min-height:62px;border:0;border-radius:4rem;background:var(--w);color:var(--n);font:300 1.28rem Spectral,serif;margin-top:1.3rem}.ask:disabled{background:#ffffff22;color:#e6edffbb}.ask:hover:not(:disabled){background:#ffd2a6}
+@media(max-width:800px){.bar{padding:.8rem 1.1rem}.bar nav a:first-child{display:none}.scene{height:min(100svh,844px);min-height:600px}.scene img{object-position:50% 100%}.scene h1{font-size:20vw;top:13%}.homes{grid-template-columns:1fr;margin:0}.homes button{min-height:8.5rem;padding:1.2rem 1.1rem}#stay{grid-template-columns:1fr;padding:3.2rem 1.1rem;gap:1.6rem}}
+  </style>
+</head>
+<body id="top">
+<main>
+<section class="scene"><img src="img/quiet.webp" alt="Домик треугольной формы со светящимся окном в зимнем лесу" fetchpriority="high"><i class="sky b"></i><i class="sky d"></i><i class="sky m"></i><header class="bar"><a href="#top">Дом потише</a><nav aria-label="Разделы"><a href="#stay">Даты</a><a href="../../index.html#case-quiet">К портфолио</a></nav></header><h1>Дом <i>потише</i></h1><div class="hour"><output for="hr"></output><input id="hr" type="range" min="7" max="23" step="1" value="21" aria-label="Время суток"></div></section>
+<section class="homes" role="group" aria-label="Выберите дом"></section>
+<section id="stay"><div><h2>Когда<br>вы <i>сбежите?</i></h2><p>Нажмите на&nbsp;день приезда, потом на&nbsp;день отъезда. Дрова, чай и&nbsp;тишина уже в&nbsp;цене.</p></div><div><div class="mon"><button aria-label="Предыдущий месяц">←</button><span aria-live="polite"></span><button aria-label="Следующий месяц">→</button></div><div class="cal"></div><div class="res"><span id="what" aria-live="polite"></span><b id="sum"></b></div><button class="ask">Выберите даты</button><p role="status"></p></div></section>
+</main>
+<footer class="made"><span>Вымышленный бренд. Проект для портфолио.</span><a href="../../cases/quiet.html">Как это сделано</a></footer>
+<script>
+const $=s=>document.querySelector(s),H=[['Ель','Для двоих. Окно во всю стену и печка.',9800,2],['Мох','Для четверых. Спальня наверху, кухня внизу.',14200,4],['Дым','Для двоих с собакой. Своя баня в десяти шагах.',16900,2]],T={7:'7:00. Снег скрипит, чайник закипает.',9:'9:00. Завтрак привозят на санках.',11:'11:00. Тропа к озеру, два километра.',13:'13:00. Обед, книга, дрова.',15:'15:00. Солнце уже за соснами.',17:'17:00. Растопить печку.',19:'19:00. Баня или кино на простыне.',21:'21:00. В окнах свет, вокруг никого.',23:'23:00. Видно Млечный Путь.'};
+let home=0,a=null,b=null,off=0;const now=new Date();now.setHours(0,0,0,0);
+function hour(){const h=+$('#hr').value,day=Math.max(0,1-Math.abs(h-13)/6.5),m=Math.max(0,1-Math.abs(h-8)/3)+Math.max(0,1-Math.abs(h-17)/2.2);const r=document.documentElement.style;r.setProperty('--day',day*.95);r.setProperty('--morn',Math.min(1,m)*.7);const k=Object.keys(T).map(Number).filter(x=>x<=h).pop(),t=T[k].replace(/^\d+:00/,h+':00');$('.hour output').textContent=t;$('#hr').setAttribute('aria-valuetext',t)}
+$('#hr').oninput=hour;hour();H.forEach((h,i)=>{const q=document.createElement('button');q.innerHTML=`<h2>${h[0]}</h2><span>${h[1]}<br>${h[2].toLocaleString('ru-RU')} ₽ за ночь</span>`;q.onclick=()=>{home=i;a=b=null;draw()};$('.homes').append(q)});
+const busy=d=>{const n=Math.floor(d/864e5);return (n*7+home*5)%13<3},same=(x,y)=>x&&y&&+x===+y,dd=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+function draw(){[...$('.homes').children].forEach((q,i)=>q.setAttribute('aria-pressed',i===home));const f=new Date(now.getFullYear(),now.getMonth()+off,1),c=$('.cal');$('.mon span').textContent=f.toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');$('.mon button').disabled=off===0;c.innerHTML='Пн Вт Ср Чт Пт Сб Вс'.split(' ').map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat((f.getDay()+6)%7);const last=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();for(let i=1;i<=last;i++){const d=new Date(f.getFullYear(),f.getMonth(),i),q=document.createElement('button');q.textContent=i;q.disabled=d<now||busy(d);q.setAttribute('aria-label',dd(d)+(busy(d)?', занято':''));if(same(d,a)||same(d,b)){q.className='end';q.setAttribute('aria-pressed','true')}else if(a&&b&&d>a&&d<b)q.className='in';q.onclick=()=>{if(!a||b||d<=a){a=d;b=null}else{let ok=true;for(let x=new Date(a);x<d;x.setDate(x.getDate()+1))if(busy(x))ok=false;if(ok)b=d;else{a=d;b=null}}draw()};c.append(q)}
+const n=a&&b?Math.round((b-a)/864e5):0,word=n%10===1&&n%100!==11?'ночь':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'ночи':'ночей';$('#what').textContent=n?`${H[home][0]}, ${dd(a)} — ${dd(b)}`:a?dd(a)+', а когда обратно?':'Дом «'+H[home][0]+'»';$('#sum').textContent=n?(n*H[home][2]).toLocaleString('ru-RU')+' ₽':'';const q=$('.ask');q.disabled=!n;q.textContent=n?`Забронировать ${n} ${word}`:'Выберите даты';$('[role=status]').textContent=''}
+const mb=document.querySelectorAll('.mon button');mb[0].onclick=()=>{off--;draw()};mb[1].onclick=()=>{off++;draw()};$('.ask').onclick=()=>$('[role=status]').textContent='Готово, домик ждёт. Это демо, бронь не отправляется.';draw();
+</script>
+</body>
+</html>
