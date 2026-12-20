@@ -158,6 +158,7 @@
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
       const large=view.querySelector('img').cloneNode();
+      large.removeAttribute('srcset');
       large.loading='eager';
       inner.classList.toggle('landscape',view.classList.contains('wide'));
       inner.replaceChildren(large);

@@ -55,7 +55,7 @@
   send.append(link.querySelector('svg'),'Открыть черновик в Telegram');
   const privacy=document.createElement('p');
   privacy.className=privacy.id='ticket-privacy';
-  privacy.textContent='Сайт не сохраняет ответы. Не указывайте пароли и данные клиентов. При открытии черновика Telegram получит текст. Отправить его в чат с @April1Joke сможете только вы.';
+  privacy.textContent='Сайт не сохраняет ответы. Текст откроется черновиком в чате с @April1Joke, отправить его сможете только вы.';
   send.setAttribute('aria-describedby',privacy.id);
   link.replaceWith(privacy,send);
   const basis=document.createElement('p');
@@ -127,14 +127,14 @@
     if(type!=='site' || detail?.value!==services.catalog[1])catalog=false;
     const wording=descriptions[detail?.value];
     const label=catalog?'Каталог с заказом в Telegram':wording?.[0]||names[type]||(chosen?'Подберём вместе':'Новый проект');
-    const price=base[type] && !catalog?money(Number(detail?.dataset.fee)||base[type]):'По задаче';
+    const price=base[type] && !catalog?money(Number(detail?.dataset.fee)||base[type]):chosen?'По задаче':'Выберите задачу';
     const note=type==='duo'?'Лендинг '+money(base.site)+'\nTelegram-бот '+money(base.bot):
       catalog?'Многостраничный сайт '+money(Number(detail.dataset.fee))+'. Стоимость каталога уточним отдельно.':'';
     // Keep the live regions quiet while the visitor types.
     if(peekKind.textContent!==label)kind.textContent=peekKind.textContent=label;
     if(peekFee.textContent!==price)fee.textContent=peekFee.textContent=price;
     if(basis.textContent!==note)basis.textContent=note;
-    $('.peek').setAttribute('aria-label','К черновику. '+label+'. '+price);
+    $('.peek').setAttribute('aria-label',label+' '+price+', к черновику');
 
     const have=$$('input[name="have"]:checked').map(i=>low(i.value)), time=one('time')?.value;
     const lines=[example?'Здравствуйте, Настасья! Мне понравился проект «'+example.title+'».':'Здравствуйте, Настасья! Хочу обсудить проект.'];

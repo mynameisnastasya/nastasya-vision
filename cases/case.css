@@ -174,3 +174,20 @@ html:has(dialog[open]){overflow:hidden}
 .order-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .8em;max-width:none;margin-bottom:.8em}
 .order .order-price{font-size:clamp(1.2rem,1.7vw,2.2rem)}
 .order-price b{font-weight:450;font-size:1.5em;letter-spacing:-.055em}
+
+/* The whole case in three lines, before the story */
+.gist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,64px);margin:clamp(40px,4.4vw,84px) var(--edge) 0;padding-bottom:clamp(36px,3.8vw,72px);border-bottom:1px solid #191a162b}
+.gist dt{color:#5f625c;font-size:clamp(.94rem,1.05vw,1.24rem);line-height:1.3;letter-spacing:-.016em;margin-bottom:.55em}
+.gist dd{margin:0;font-size:clamp(1.12rem,1.46vw,1.8rem);line-height:1.32;letter-spacing:-.032em;text-wrap:pretty;max-width:22em}
+.gist+.brief{padding-top:clamp(48px,5.6vw,108px)}
+@media(max-width:800px){
+ .gist{grid-template-columns:1fr;gap:0;margin-top:26px;padding-bottom:0}
+ .gist div{display:grid;grid-template-columns:minmax(0,7.2em) minmax(0,1fr);gap:14px;align-items:baseline;padding:15px 0;border-top:1px solid #191a162b}
+ .gist div:first-child{border-top:0}
+ .gist dt{margin:0;font-size:.9rem}
+ .gist dd{font-size:1.06rem;line-height:1.34}
+}
+.order-price .to-rates{min-height:44px}
+/* Long descenders need air before the first paragraph */
+:is(.w-valeria,.w-astroday,.w-interior) .opening .display{padding-bottom:.14em}
+.w-valeria .opening .display{padding-bottom:.2em}
