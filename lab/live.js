@@ -16,4 +16,12 @@ let dialog=document.querySelector('dialog'),open=document.querySelector('#zoom')
 open.onclick=()=>{dialog.showModal();dialog.scrollTo(0,0)};
 close.onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-document.querySelector('.back').onclick=e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&document.referrer.split('#')[0]===new URL('../',location.href).href){e.preventDefault();history.back()}};
+const demoJump = document.querySelector('a[href="#demo"]');
+demoJump.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault();
+  history.replaceState(history.state, '', '#demo');
+  document.getElementById('demo').scrollIntoView({block: 'start'});
+  buttons[live].focus({preventScroll: true});
+});
+document.querySelector('.back').onclick=e=>{if(history.length>1&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&document.referrer.split('#')[0]===new URL('../',location.href).href){e.preventDefault();history.back()}};

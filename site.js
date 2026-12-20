@@ -409,6 +409,8 @@
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     mark(card);
     changeHash('#case-' + card.dataset.id);
+    // Restore the chosen card by its key after font loading or a grid resize.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     try { sessionStorage.setItem('folio-back', JSON.stringify({id:card.dataset.id,category,galleryOpen})); } catch {}
     if (cinema.open) cinema.close();
     if (catalogue.open) catalogue.close();
