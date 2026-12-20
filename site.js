@@ -252,36 +252,32 @@
       art.style.removeProperty('--py');
     });
   }
-  function layoutProjects() {
-    const visible = cards.filter(c => !c.hidden);
-    const split = visible.length > 9;
-    archive.hidden = !split;
-    const lead = visible.length % 2 === 1 || split;
-    // Switching the archive view must not move the first nine projects.
-    const boundary = 9;
-    if (split && archive.nextElementSibling !== visible[boundary]) gallery.insertBefore(archive,visible[boundary]);
-    visible.forEach((c,i) => {
-      const wideEnd = split && galleryOpen && visible.length % 2 === 0 && i === visible.length - 1;
-      c.classList.toggle('feature', (lead && i === 0) || wideEnd);
-      const compact = split && !galleryOpen && i >= boundary;
-      c.classList.toggle('compact',compact);
-      const img = c.querySelector('.screen img');
-      const sizes = compact ? '220px' : i===0 && lead ? '(max-width:960px) 90vw, 58vw' : '(max-width:740px) 90vw, 45vw';
-      if(img.sizes!==sizes)img.sizes = sizes;
+  let batch=9;
+  function layoutProjects(){
+    const active=cards.filter(c=>!c.hidden);
+    const count=Math.min(active.length,batch);
+    const remaining=active.length-count;
+    const firstLarge=active.length%2===1||active.length>9;
+    active.forEach((c,i)=>{
+      c.classList.toggle('later',i>=batch);
+      c.classList.toggle('feature',(firstLarge&&i===0)||(firstLarge&&!remaining&&i===count-1&&count%2===0));
+      c.querySelector('.number').textContent=String(i+1).padStart(2,'0');
     });
-    toggleLayout.setAttribute('aria-pressed',String(galleryOpen));
-    toggleLayout.querySelector('span').textContent = galleryOpen ? 'Списком' : 'Крупные обложки';
+    archive.hidden=!remaining;
+    archive.querySelector('.shown').textContent='На экране '+count+' из '+active.length;
+    toggleLayout.querySelector('span').textContent='Показать ещё '+Math.min(12,remaining);
     measure();
   }
-  toggleLayout.onclick = () => {
-    galleryOpen = !galleryOpen;
+  toggleLayout.onclick=()=>{
+    const next=cards.filter(c=>!c.hidden)[batch];
+    batch+=12;
     layoutProjects();
-    changeHash(category === 'all' ? '#work' : '#' + category);
-    const y = archive.getBoundingClientRect().top;
-    if (y < head || y > height*.55) move(scrollY+y-head-12);
+    if(next)next.focus({preventScroll:true});
+    if (next&&!reduce.matches)next.animate([{opacity:.2,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:410});
   };
   function filter(value) {
     category = value;
+    batch=9;
     filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === value)));
     for (const card of cards) card.hidden = value !== 'all' && !card.dataset.group.split(' ').includes(value);
     const offers = $('.work-offer');
@@ -312,14 +308,24 @@
   }));
 
   // The compact index is optional. The main list stays fully scrollable.
+  const findInput=$('#works-list input');
+  let currentKind='';
+  findInput.addEventListener('input',()=>showKind(currentKind));
   function showKind(kind) {
+    currentKind=kind;
+    const query=findInput.value.trim().toLocaleLowerCase('ru').replaceAll('ё','е');
+    let matches=0;
     $$('.kinds button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.show === kind)));
     $$('#works-list .directory a').forEach(a => {
-      a.hidden = !!kind && !a.dataset.kind.split(' ').includes(kind);
+      const needle=a.innerText||a.textContent;
+      a.hidden = (!!kind && !a.dataset.kind.split(' ').includes(kind)) || !needle.toLocaleLowerCase('ru').replaceAll('ё','е').includes(query);
+      if(!a.hidden)matches++;
     });
+    $('#find-status').textContent=matches?'Найдено работ — '+matches:'Совпадений нет. Попробуйте другую тему или категорию.';
   }
   $('.open-list').onclick = () => {
-    showKind({all:'',sites:'site',telegram:'bot',clients:'client'}[category]);
+    $('#works-list input').value='';
+    showKind(category==='all'?'':category);
     catalogue.showModal();
     catalogue.scrollTop = 0;
   };
@@ -348,7 +354,7 @@
     filmMode.setAttribute('aria-label',filmMode.textContent+' — переключить видео');
     $('.film-error').hidden = true;
     showing = card;
-    const visible = cards.filter(c => !c.hidden);
+    const visible = cards.filter(c => !c.hidden && !c.classList.contains('concept'));
     $('#film-index').textContent = (visible.indexOf(card)+1) + ' / ' + visible.length;
     const title = card.querySelector('h3');
     $('#film-name').replaceChildren(...Array.from(title.childNodes, n => n.cloneNode(true)));
@@ -369,7 +375,7 @@
     });
   }
   function step(direction) {
-    const choices = cards.filter(card => !card.hidden);
+    const choices = cards.filter(card => !card.hidden && !card.classList.contains('concept'));
     play(choices[(choices.indexOf(showing)+direction+choices.length)%choices.length]);
   }
   filmMode.onclick = () => play(showing,!cinema.classList.contains('vertical'));
@@ -414,6 +420,7 @@
       play(card,button.classList.contains('presentation'));
     });
     card.querySelector('.project-link').onclick = e => remember(e,card);
+    if(card.classList.contains('concept'))card.querySelector('.demo').onclick=e=>remember(e,card);
   });
   $('.player-case').onclick = e => remember(e, showing);
   $$('.bio .text-link, .rates-examples a:not(.rates-ask)').forEach(a => {
@@ -468,15 +475,17 @@
       const group = history.state?.category || (previous?.id === card.dataset.id && previous.category);
       galleryOpen = history.state?.galleryOpen ?? (previous?.id===card.dataset.id && !!previous?.galleryOpen);
       filter(card.dataset.group.split(' ').includes(group) ? group : 'all');
+      const pos=cards.filter(c=>!c.hidden).indexOf(card);
+      if(pos>=batch){batch+=12*Math.ceil((pos-batch+1)/12);layoutProjects()}
       mark(card);
       // Offset within the grid is independent of the clip and scale of the intro.
       const where = run + card.offsetTop - head - 18;
       move(Math.max(run, where), 0, card);
-    } else if (['#sites','#telegram','#clients'].includes(hash)) {
+    } else if (['#sites','#telegram','#clients','#shop','#apps','#biz'].includes(hash)) {
       filter(hash.slice(1));
       move(run, 0, work);
     } else if (hash === '#work') {
-      if (initial && ['sites','telegram','clients'].includes(history.state?.category)) filter(history.state.category);
+      if (initial && ['sites','telegram','clients','shop','apps','biz'].includes(history.state?.category)) filter(history.state.category);
       else if (category !== 'all') filter('all');
       const duration = !fly || initial || scrollY >= run ? 0 : Math.max(280, 1780*(1-progress));
       move(run, duration, work);
@@ -541,7 +550,7 @@
   }
   if (typeof createShowcase==='function') {
     createShowcase({
-      cards, reduce, remember,
+      cards:cards.filter(c=>!c.classList.contains('concept')), reduce, remember,
       current:()=>showing,
       request(card){
         const brief=$('#brief');
