@@ -252,8 +252,10 @@
       art.style.removeProperty('--py');
     });
   }
+  let updatePreviews;
   let batch=9;
   function layoutProjects(){
+    updatePreviews?.();
     const active=cards.filter(c=>!c.hidden);
     const count=Math.min(active.length,batch);
     const remaining=active.length-count;
@@ -525,7 +527,7 @@
   }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click',navigate));
   addEventListener('keydown', e => {
-    if (e.defaultPrevented || $('#show').open || e.ctrlKey || e.metaKey || e.altKey || catalogue.open || guide.open || flow.open || e.target.closest('input,textarea,select')) return;
+    if (e.defaultPrevented || $('#tryout')?.open || $('#show').open || e.ctrlKey || e.metaKey || e.altKey || catalogue.open || guide.open || flow.open || e.target.closest('input,textarea,select')) return;
     if (cinema.open) {
       if (e.target !== video && ['ArrowLeft','ArrowRight'].includes(e.key)) {
         e.preventDefault();
@@ -562,6 +564,7 @@
       }
     });
   }
+  if (typeof createPreviews === 'function') updatePreviews = createPreviews({cards, remember, reduce});
   document.documentElement.classList.add('js');
   galleryOpen = !!history.state?.galleryOpen;
   layoutProjects();

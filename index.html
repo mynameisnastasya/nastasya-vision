@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f7f7f5">
   <title>Настасья — сайты и Telegram-боты для экспертов и малого бизнеса</title>
-  <meta name="description" content="Проектирую сайты, ботов и мини-приложения в Telegram. Помогаю клиентам выбрать услугу и оставить заявку. 13 проектов с видео, подбор формата и цены.">
+  <meta name="description" content="Проектирую сайты, ботов и мини-приложения в Telegram. Помогаю клиентам выбрать услугу и оставить заявку. 60 работ, 40 интерактивных демо, примеры и цены.">
   <link rel="canonical" href="https://mynameisnastasya.github.io/nastasya-vision/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Настасья · Маркетинг и веб-дизайн">
   <meta property="og:title" content="Настасья — сайты и Telegram-боты для экспертов и малого бизнеса">
-  <meta property="og:description" content="Проектирую сайты, ботов и мини-приложения в Telegram. Помогаю клиентам выбрать услугу и оставить заявку. 13 проектов с видео, подбор формата и цены.">
+  <meta property="og:description" content="Проектирую сайты, ботов и мини-приложения в Telegram. Помогаю клиентам выбрать услугу и оставить заявку. 60 работ, 40 интерактивных демо, примеры и цены.">
   <meta property="og:url" content="https://mynameisnastasya.github.io/nastasya-vision/">
   <meta property="og:image" content="https://mynameisnastasya.github.io/nastasya-vision/assets/og/index.jpg">
   <meta property="og:image:width" content="1200">
@@ -39,8 +39,10 @@
   <script defer src="closing.js?v=nv3"></script>
   <script defer src="brief.js?v=forty2"></script>
   <script defer src="show.js?v=2"></script>
-  <script defer src="site.js?v=forty2"></script>
+  <script defer src="lab/quick.js"></script>
+  <script defer src="site.js?v=forty3"></script>
   <link rel="stylesheet" href="collection.css?v=1">
+  <link rel="stylesheet" href="lab/quick.css">
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -144,6 +146,7 @@
             <button type="button" data-filter="telegram" aria-pressed="false">Telegram<sup>17</sup></button>
             <button type="button" data-filter="biz" aria-pressed="false">Для команд<sup>4</sup></button>
             <button type="button" data-filter="clients" aria-pressed="false">Клиентские<sup>3</sup></button>
+            <button type="button" class="live-start" aria-controls="tryout" aria-haspopup="dialog" aria-label="Интерактивные демо в выбранной категории" hidden>Демо<sup>40</sup></button>
             <button class="open-list" type="button" aria-controls="works-list" aria-haspopup="dialog" aria-label="Все кейсы миниатюрами" title="Все кейсы миниатюрами">
               <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.25" d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>
             </button>
@@ -1459,6 +1462,30 @@
   <dialog id="inspect" aria-label="Увеличенный экран">
     <form method="dialog"><button type="submit" aria-label="Закрыть увеличение" autofocus>×</button></form>
     <img alt="">
+  </dialog>
+  <dialog id="tryout" aria-label="Интерактивные демо">
+    <div class="live-bar">
+      <span class="live-header">Демо интерфейса</span>
+      <span class="live-num"></span>
+      <button class="live-exit" type="button" aria-label="Закрыть демо" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5" fill="none" stroke="currentColor" stroke-width="1.65"/></svg></button>
+    </div>
+    <div class="live-flex">
+      <div class="live-context" aria-live="polite" aria-atomic="true">
+        <img class="live-art" alt="">
+        <span class="live-type"></span>
+        <h2 class="live-name"></h2>
+        <p class="live-why"></p>
+      </div>
+      <div class="live-stage"></div>
+    </div>
+    <div class="live-footer">
+      <a class="live-open">Читать кейс <span aria-hidden="true">↗</span></a>
+      <span class="live-label">Выберите вариант в демо. Данные условные.</span>
+      <div class="live-skip">
+        <button class="live-prev" aria-label="Предыдущее демо" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3L10 5M3 12L10 19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button class="live-next" aria-label="Следующее демо" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21L14 5M21 12L14 19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+    </div>
   </dialog>
 </body>
 </html>
