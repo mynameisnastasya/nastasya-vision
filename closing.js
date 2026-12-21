@@ -2,6 +2,7 @@
    studio coordinates, then project them into the responsive photo frame. */
 function createClosing(section,invalidate){
   'use strict';
+  const english = document.documentElement.lang === 'en';
   const el=sel=>section.querySelector(sel);
   const desk=el('#desk'),ctx=desk.getContext('2d',{alpha:false});
   const photo=el('.studio-desk img'),metal=new Image();
@@ -18,12 +19,12 @@ function createClosing(section,invalidate){
       clearTimeout(timer);
       try{
         await navigator.clipboard.writeText(handle.querySelector('a').textContent);
-        notice.textContent='Скопировано';
+        notice.textContent=(english ? "Copied" : 'Скопировано');
       }catch{
         const range=document.createRange(),selection=getSelection();
         range.selectNodeContents(handle.querySelector('a'));
         selection.removeAllRanges();selection.addRange(range);
-        notice.textContent='Имя выделено';
+        notice.textContent=(english ? "Username selected" : 'Имя выделено');
       }
       timer=setTimeout(()=>notice.textContent='',2000);
     };

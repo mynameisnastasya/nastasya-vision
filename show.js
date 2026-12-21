@@ -2,6 +2,7 @@
    Full-size images are fetched only for the open viewer. */
 function createShowcase(options){
   'use strict';
+  const english = document.documentElement.lang === 'en';
   const {cards,reduce,remember,current,request}=options;
   const show=document.getElementById('show'),zoom=document.getElementById('inspect');
   if(!show?.showModal||!zoom?.showModal)return;
@@ -64,7 +65,7 @@ function createShowcase(options){
     stamp=0;
     auto=value;
     timer.dataset.state=finished?'repeat':auto?'pause':'play';
-    const action=finished?'Повторить подборку':auto?'Пауза':'Продолжить показ';
+    const action=finished?(english ? "Replay" : 'Повторить подборку'):auto?(english ? "Pause" : 'Пауза'):(english ? "Resume" : 'Продолжить показ');
     timer.setAttribute('aria-label',action);
     timer.title=action;
     if(auto&&ready)raf=requestAnimationFrame(tick);
@@ -77,7 +78,7 @@ function createShowcase(options){
     playing(auto);
     const item=card(),id=item.dataset.id,detail=stories[id],side=frame%2;
     const project=Math.floor(frame/2),projectTitle=name(item);
-    const alt=detail[1+side];
+    const alt=english ? (side ? item.querySelector('.description p').textContent : name(item)+' · Mobile preview') : detail[1+side];
     const src=source(frame);
     const image=new Image(src.width||780,src.height||1688);
     image.alt=projectTitle+'. '+alt;
@@ -95,17 +96,17 @@ function createShowcase(options){
     show.style.setProperty('--dye',item.style.getPropertyValue('--tint'));
     show.classList.toggle('missing',!image.naturalWidth);
     title.replaceChildren(...Array.from(item.querySelector('h3').childNodes,n=>n.cloneNode(true)));
-    label.textContent=detail[0];
+    label.textContent=english ? item.querySelector('.kind').lastChild.textContent.trim() : detail[0];
     find('.show-counter').textContent=pad(project+1)+' / '+pad(list.length);
-    caption.textContent=image.naturalWidth?alt:'Экран не загрузился. Попробуйте открыть кейс.';
+    caption.textContent=image.naturalWidth?alt:(english ? "Image unavailable. Try the case study." : 'Экран не загрузился. Попробуйте открыть кейс.');
     read.href=item.querySelector('.project-link').href;
-    quote.firstElementChild.textContent=id==='lyub'?'Хочу каталог':
-      ({app:'Хочу Mini App',bot:'Хочу такого бота',duo:'Хочу сайт и бота'})[item.dataset.service]||'Хочу такой сайт';
+    quote.firstElementChild.textContent=id==='lyub'?(english ? "Request a catalogue" : 'Хочу каталог'):
+      ({app:(english ? "Request a Mini App" : 'Хочу Mini App'),bot:(english ? "Request a bot" : 'Хочу такого бота'),duo:(english ? "Request a website and bot" : 'Хочу сайт и бота')})[item.dataset.service]||(english ? "Request a website" : 'Хочу такой сайт');
     quote.href='?from='+id+'#brief-'+item.dataset.service;
     const old=phone.querySelector('img');
     old.replaceWith(image);
     phone.disabled=!image.naturalWidth;
-    phone.title='Увеличить экран';
+    phone.title=(english ? "Zoom in" : 'Увеличить экран');
     if(!image.naturalWidth)playing(false);
     if(!reduce.matches&&image.naturalWidth){
       image.animate([{opacity:.45,transform:'translateX('+direction*5+'%) scale(1.035)'},{opacity:1,transform:'none'}],
@@ -225,8 +226,8 @@ function createShowcase(options){
     b.type='button';
     b.setAttribute('aria-haspopup','dialog');
     b.setAttribute('aria-controls','show');
-    b.setAttribute('aria-label','Посмотреть экраны проекта «'+name(item)+'»');
-    b.title='Увеличить мобильные экраны';
+    b.setAttribute('aria-label',(english ? "View mobile screens for “" : 'Посмотреть экраны проекта «')+name(item)+(english?'”':'»'));
+    b.title=(english ? "Zoom in on mobile screens" : 'Увеличить мобильные экраны');
     b.append(find('.enlarge-sign svg').cloneNode(true));
     b.onclick=()=>open(item,b);
     item.querySelector('.project-art').append(b);

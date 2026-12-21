@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const english = document.documentElement.lang === 'en';
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,11 +34,11 @@
   const rates = $$('.rates-list details');
   const goals = $$('.goals button');
   const reasons = {
-    landing: 'На одной странице соберём предложение, примеры и цену. Клиент выберет формат консультации и оставит заявку.',
-    website: 'Разделим услуги и обучение. Человек сможет сравнить варианты, найти нужную программу и записаться.',
-    bot: 'Бот задаст несколько вопросов и предложит подходящий вариант. Вы получите запрос с деталями.',
-    crm: 'Бот уточнит задачу и сохранит ответы вместе с контактами в таблице или CRM. Переносить их из чата вручную не придётся.',
-    app: 'Клиент откроет в Telegram личный кабинет с календарём или своими данными. Для повторного входа достаточно вернуться в чат.'
+    landing: (english ? "One page brings your offer, examples and pricing together so visitors can choose a consultation and enquire." : 'На одной странице соберём предложение, примеры и цену. Клиент выберет формат консультации и оставит заявку.'),
+    website: (english ? "Separate services from courses so visitors can compare options and sign up." : 'Разделим услуги и обучение. Человек сможет сравнить варианты, найти нужную программу и записаться.'),
+    bot: (english ? "A few questions lead to a recommendation and a detailed enquiry." : 'Бот задаст несколько вопросов и предложит подходящий вариант. Вы получите запрос с деталями.'),
+    crm: (english ? "The bot sends answers and contact details straight to a spreadsheet or CRM." : 'Бот уточнит задачу и сохранит ответы вместе с контактами в таблице или CRM. Переносить их из чата вручную не придётся.'),
+    app: (english ? "Customers can return to the chat to open a personal calendar or account." : 'Клиент откроет в Telegram личный кабинет с календарём или своими данными. Для повторного входа достаточно вернуться в чат.')
   };
   function suggest(goal) {
     const {rate,example,catalog} = goal.dataset;
@@ -45,16 +46,16 @@
     const offer = document.getElementById('price-' + rate);
     goals.forEach(b => b.setAttribute('aria-pressed', String(b === goal)));
     $('.suggestion h3').textContent = offer.querySelector('.rates-ask').dataset.pick;
-    offerTitle.textContent = catalog ? 'По задаче' : offer.querySelector('.rates-fee').textContent;
-    if (catalog) $('.suggestion h3').textContent = 'Каталог товаров';
-    $('.suggestion p').textContent = catalog ? 'Клиент выберет товары и отправит список в чат. Сайт стоит от 65 000 ₽. Стоимость каталога зависит от фильтров и способа заказа.' : reasons[rate];
+    offerTitle.textContent = catalog ? (english ? "Custom quote" : 'По задаче') : offer.querySelector('.rates-fee').textContent;
+    if (catalog) $('.suggestion h3').textContent = (english ? "Product catalogue" : 'Каталог товаров');
+    $('.suggestion p').textContent = catalog ? (english ? "Customers choose items and send their list in chat. Websites start at 65,000 ₽. Catalogue pricing depends on filters and ordering options." : 'Клиент выберет товары и отправит список в чат. Сайт стоит от 65 000 ₽. Стоимость каталога зависит от фильтров и способа заказа.') : reasons[rate];
     const sample = $('.sample');
     const card = cards.find(c => c.dataset.id === example);
     sample.hidden = !card;
     if (card) {
       sample.href = card.querySelector('.project-link').href;
       sample.querySelector('img').src = 'projects/small/' + example + '.webp';
-      sample.querySelector('span').textContent = 'Кейс «' + card.querySelector('h3').textContent + '»';
+      sample.querySelector('span').textContent = (english ? "Case study (RU) “" : 'Кейс «') + card.querySelector('h3').textContent + (english ? '”' : '»');
     }
     $('.guide-next .contact').href = '#brief-' + (catalog ? 'catalog' : rate);
     $('.guide-next .text-link').href = '#' + offer.id;
@@ -266,8 +267,8 @@
       c.querySelector('.number').textContent=String(i+1).padStart(2,'0');
     });
     archive.hidden=!remaining;
-    archive.querySelector('.shown').textContent='На экране '+count+' из '+active.length;
-    toggleLayout.querySelector('span').textContent='Показать ещё '+Math.min(12,remaining);
+    archive.querySelector('.shown').textContent=(english ? "Showing " : 'На экране ')+count+(english ? " of " : ' из ')+active.length;
+    toggleLayout.querySelector('span').textContent=(english ? "Show more " : 'Показать ещё ')+Math.min(12,remaining);
     measure();
   }
   toggleLayout.onclick=()=>{
@@ -289,7 +290,7 @@
     offers.replaceChildren();
     if (subset.length) {
       const label = document.createElement('strong');
-      label.textContent = 'Сколько стоит';
+      label.textContent = (english ? "Pricing" : 'Сколько стоит');
       offers.append(label);
     }
     for (const id of subset) {
@@ -300,7 +301,7 @@
       link.onclick = navigate;
       offers.append(link);
     }
-    $('#count').textContent = 'Показано работ — ' + cards.filter(card => !card.hidden).length;
+    $('#count').textContent = (english ? "Projects shown — " : 'Показано работ — ') + cards.filter(card => !card.hidden).length;
     layoutProjects();
   }
   filters.forEach(btn => btn.addEventListener('click', () => {
@@ -323,7 +324,7 @@
       a.hidden = (!!kind && !a.dataset.kind.split(' ').includes(kind)) || !needle.toLocaleLowerCase('ru').replaceAll('ё','е').includes(query);
       if(!a.hidden)matches++;
     });
-    $('#find-status').textContent=matches?'Найдено работ — '+matches:'Совпадений нет. Попробуйте другую тему или категорию.';
+    $('#find-status').textContent=matches?(english ? "Projects found — " : 'Найдено работ — ')+matches:(english ? "No matches. Try a different topic or category." : 'Совпадений нет. Попробуйте другую тему или категорию.');
   }
   $('.open-list').onclick = () => {
     $('#works-list input').value='';
@@ -352,8 +353,8 @@
     filmMode.hidden = !hasFilm;
     const reel = hasFilm && vertical;
     cinema.classList.toggle('vertical',reel);
-    filmMode.textContent = reel ? 'Обзор сайта · 0:12' : 'Фильм · 0:23';
-    filmMode.setAttribute('aria-label',filmMode.textContent+' — переключить видео');
+    filmMode.textContent = reel ? (english ? "Site overview · 0:12" : 'Обзор сайта · 0:12') : (english ? "Film · 0:23" : 'Фильм · 0:23');
+    filmMode.setAttribute('aria-label',filmMode.textContent+(english ? " — switch video" : ' — переключить видео'));
     $('.film-error').hidden = true;
     showing = card;
     const visible = cards.filter(c => !c.hidden && !c.classList.contains('concept'));
@@ -364,7 +365,7 @@
     $('.player-case').href = card.querySelector('.project-link').href;
     $('.player-demo').href = demo.href;
     $('.player-demo span').textContent = demo.textContent;
-    video.setAttribute('aria-label', 'Видео проекта «' + title.textContent + '»');
+    video.setAttribute('aria-label', (english ? "Project video “" : 'Видео проекта «') + title.textContent + (english ? '”' : '»'));
     const poster=card.querySelector(reel?'.home-shot img':'.screen img');
     video.poster = poster.currentSrc || poster.src;
     video.src = 'projects/' + card.dataset.id + (reel ? '-film' : '') + '.mp4';

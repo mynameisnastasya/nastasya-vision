@@ -1,0 +1,14 @@
+.nav .language{justify-content:center;min-width:36px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.nav .nav-actions{display:flex;align-items:center;gap:clamp(4px,1vw,18px)}
+.profile-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px clamp(18px,2.5vw,44px);grid-column:1/-1;color:#f7f7f5;font-size:clamp(16px,1.45vw,24px)}
+.profile-links a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.profile-links a::after{content:'↗';font-size:.8em;margin-left:.35em;color:#b6d58c}
+.profile-links a:hover,.profile-links a:focus-visible{color:#c3da9a;text-decoration:underline}
+@media(max-width:1050px){.nav .brand span{display:none}.nav nav{position:static;transform:none}}
+@media(max-width:640px){.nav .talk .long,.nav .talk svg{display:none}.nav .talk .short{display:block}.nav .talk{padding-inline:.6em}.nav nav{gap:2vw}.nav .language{min-width:30px}}
+@media(max-width:420px){.nav nav{font-size:12px;gap:2vw}.nav .nav-actions{gap:1px}.nav .talk{font-size:12px}.nav .brand svg{width:25px}}
+@media(max-width:360px){.nav .brand{display:none}}
+html[lang=en] #work .project .kind::after{content:'Concept'}
+html[lang=en] #work .project:not(.concept) .kind::after{content:'Portfolio study'}
+html[lang=en] #work .project[data-group~=clients] .kind::after{content:'Client work'}
+html[lang=en] .directory [aria-current] small:after{content:' · current project'}

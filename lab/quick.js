@@ -1,6 +1,8 @@
 'use strict';
+
 // Quick previews share the real markup and interactions of each case.
 function createPreviews({cards, remember, reduce}) {
+  const english = document.documentElement.lang === 'en';
   const panel = document.getElementById('tryout');
   if (!panel?.showModal || !window.fetch) return;
   const get = sel => panel.querySelector(sel);
@@ -69,7 +71,7 @@ function createPreviews({cards, remember, reduce}) {
     const url = card.querySelector('.project-link').href;
     const name = card.querySelector('h3').textContent;
     const hints = {noctil:"Лупой можно управлять мышью, пальцем или стрелками.",rytm:"Нажмите «Играть», чтобы включить звук.",ponzu:"Демо заказа. Данные остаются в браузере.",flux:"Демобилет без права входа.",sirra:"Расчёт для двоих. Бронирование не отправляется.",puff:"Таймер работает, пока открыто демо.",kroma:"Пример цветов обивки.",typeplay:"Сохраните свой постер в PNG.",hoyde:"Маршрут создан для демонстрации.",orfe:"Пример гравировки на обеих сторонах.",soku:"Выбор размера и корзина работают в деморежиме.",pelago:"Три короткие истории. Звук включается по нажатию.",miette:"Посмотрите, как выглядит надпись. Заказ не отправляется."};
-    get(".live-label").textContent = hints[card.dataset.id] || "Выберите вариант в демо. Данные условные.";
+    get(".live-label").textContent = english ? "Russian-language demo · Sample data only" : hints[card.dataset.id] || "Выберите вариант в демо. Данные условные.";
     const pos = pool.indexOf(card);
     get('.live-num').textContent = [pos+1,pool.length].map(n=>String(n).padStart(2,'0')).join(' / ');
     full.href = url;
@@ -80,7 +82,7 @@ function createPreviews({cards, remember, reduce}) {
     get('.live-art').src = picture.currentSrc || picture.src;
     get('.live-next').title = pool[(pos+1)%pool.length].querySelector('h3').textContent;
     slot.setAttribute('aria-busy','true');
-    slot.textContent = 'Загружаю демо…';
+    slot.textContent = (english ? "Loading demo…" : 'Загружаю демо…');
     panel.scrollTop = 0;
     try {
       const data = await getSample(url);
@@ -90,12 +92,12 @@ function createPreviews({cards, remember, reduce}) {
       widget.setAttribute('aria-label', data.theme);
       playSample(widget);
       slot.replaceChildren(widget);
-      get('.live-why').textContent = data.explanation;
+      get('.live-why').textContent = english ? card.querySelector('.description p').textContent : data.explanation;
       if (!reduce.matches) {
         widget.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:360,easing:'ease-out'});
       }
     } catch {
-      if (run === id) slot.textContent = 'Этот пример можно открыть на странице кейса.';
+      if (run === id) slot.textContent = (english ? "Open the case study to see this example." : 'Этот пример можно открыть на странице кейса.');
     } finally {
       if (run === id) slot.removeAttribute('aria-busy');
     }

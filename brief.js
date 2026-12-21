@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const english = document.documentElement.lang === 'en';
   const form=document.querySelector('.brief-form');
   if(!form)return;
   const $=q=>form.querySelector(q), $$=q=>Array.from(form.querySelectorAll(q));
@@ -8,30 +9,30 @@
   const peekKind=$('.peek-kind'), peekFee=$('.peek-fee'), about=$('#about-you');
   const one=name=>$('input[name="'+name+'"]:checked');
   const rubles=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
-  const money=n=>'от '+rubles(n);
+  const money=n=>(english ? "from " : 'от ')+rubles(n);
   const low=s=>s[0].toLowerCase()+s.slice(1);
-  const branch={'Сайт':'site','Бот в Telegram':'bot','Mini App':'app','Сайт + бот':'duo'};
+  const branch={[(english ? "Website" : 'Сайт')]:'site',[(english ? "Telegram bot" : 'Бот в Telegram')]:'bot','Mini App':'app',[(english ? "Website + bot" : 'Сайт + бот')]:'duo'};
   const base={site:30000,bot:15000,app:80000};
-  const names={site:'Сайт',bot:'Telegram-бот',app:'Telegram Mini App',duo:'Сайт + бот'};
+  const names={site:(english ? "Website" : 'Сайт'),bot:(english ? "Telegram bot" : 'Telegram-бот'),app:'Telegram Mini App',duo:(english ? "Website + bot" : 'Сайт + бот')};
   const descriptions={
-    'Одна страница':['Лендинг','Нужен сайт на одной странице.'],
-    'До пяти страниц':['Сайт до пяти страниц','Нужен сайт до пяти страниц.'],
-    'Больше пяти страниц':['Сайт от шести страниц','Нужен сайт на шесть страниц или больше.'],
-    'Один диалог':['Telegram-бот с одним диалогом','Нужен Telegram-бот с одним диалогом.'],
-    'Записывать ответы в таблицу или CRM':['Бот с интеграциями','Нужен Telegram-бот, который передаёт ответы в таблицу или CRM.'],
-    'До трёх':['Mini App до трёх экранов','Интересует мини-приложение в Telegram до трёх экранов.'],
-    'Больше трёх':['Mini App от четырёх экранов','Интересует мини-приложение в Telegram на четыре экрана или больше.']
+    [(english ? "One page" : 'Одна страница')]:[(english ? "Landing page" : 'Лендинг'),(english ? "I need a one-page website." : 'Нужен сайт на одной странице.')],
+    [(english ? "Up to five pages" : 'До пяти страниц')]:[(english ? "Website of up to five pages" : 'Сайт до пяти страниц'),(english ? "I need a website with up to five pages." : 'Нужен сайт до пяти страниц.')],
+    [(english ? "More than five pages" : 'Больше пяти страниц')]:[(english ? "Website of six or more pages" : 'Сайт от шести страниц'),(english ? "I need a website with at least six pages." : 'Нужен сайт на шесть страниц или больше.')],
+    [(english ? "One conversation" : 'Один диалог')]:[(english ? "Single-flow Telegram bot" : 'Telegram-бот с одним диалогом'),(english ? "I need a Telegram bot with one conversation flow." : 'Нужен Telegram-бот с одним диалогом.')],
+    [(english ? "Save answers to a spreadsheet or CRM" : 'Записывать ответы в таблицу или CRM')]:[(english ? "Bot with integrations" : 'Бот с интеграциями'),(english ? "I need a bot that sends responses to a spreadsheet or CRM." : 'Нужен Telegram-бот, который передаёт ответы в таблицу или CRM.')],
+    [(english ? "Up to three" : 'До трёх')]:[(english ? "Mini App with up to three screens" : 'Mini App до трёх экранов'),(english ? "I’m interested in a Telegram Mini App with up to three screens." : 'Интересует мини-приложение в Telegram до трёх экранов.')],
+    [(english ? "More than three" : 'Больше трёх')]:[(english ? "Mini App with four or more screens" : 'Mini App от четырёх экранов'),(english ? "I’m interested in a Telegram Mini App with at least four screens." : 'Интересует мини-приложение в Telegram на четыре экрана или больше.')]
   };
   const services={
-    landing:['Сайт','Одна страница'],
-    website:['Сайт','До пяти страниц'],
-    catalog:['Сайт','Каталог товаров'],
-    bot:['Бот в Telegram','Один диалог'],
-    crm:['Бот в Telegram','Записывать ответы в таблицу или CRM'],
-    app:['Mini App','До трёх'],
-    duo:['Сайт + бот']
+    landing:[(english ? "Website" : 'Сайт'),(english ? "One page" : 'Одна страница')],
+    website:[(english ? "Website" : 'Сайт'),(english ? "Up to five pages" : 'До пяти страниц')],
+    catalog:[(english ? "Website" : 'Сайт'),(english ? "Product catalogue" : 'Каталог товаров')],
+    bot:[(english ? "Telegram bot" : 'Бот в Telegram'),(english ? "One conversation" : 'Один диалог')],
+    crm:[(english ? "Telegram bot" : 'Бот в Telegram'),(english ? "Save answers to a spreadsheet or CRM" : 'Записывать ответы в таблицу или CRM')],
+    app:['Mini App',(english ? "Up to three" : 'До трёх')],
+    duo:[(english ? "Website + bot" : 'Сайт + бот')]
   };
-  const catalogTask='Нужен сайт с каталогом товаров и заказом в Telegram.';
+  const catalogTask=(english ? "I need a product catalogue with ordering via Telegram." : 'Нужен сайт с каталогом товаров и заказом в Telegram.');
   const projects=new Map([
     ["soku",["catalog","Хочу обсудить магазин с подбором товара, как в SOKU 08."]],
     ["pelago",["app","Хочу обсудить мобильный аудиогид с озвучкой, как в PELAGO."]],
@@ -112,10 +113,10 @@
   const send=document.createElement('button');
   send.type='button';
   send.className=link.className;
-  send.append(link.querySelector('svg'),'Открыть черновик в Telegram');
+  send.append(link.querySelector('svg'),(english ? "Open draft in Telegram" : 'Открыть черновик в Telegram'));
   const privacy=document.createElement('p');
   privacy.className=privacy.id='ticket-privacy';
-  privacy.textContent='Сайт не сохраняет ответы. Telegram получит текст при открытии черновика. Вы сами отправите его в чате с @April1Joke.';
+  privacy.textContent=(english ? "This site does not store your answers. Opening the draft shares the text with Telegram. You choose when to send it to @April1Joke." : 'Сайт не сохраняет ответы. Telegram получит текст при открытии черновика. Вы сами отправите его в чате с @April1Joke.');
   send.setAttribute('aria-describedby',privacy.id);
   link.replaceWith(privacy,send);
   const basis=document.createElement('p');
@@ -123,7 +124,7 @@
   const terms=document.createElement('p');
   terms.className='ticket-terms';
   fee.after(basis,terms);
-  const unknown=$('input[value="Пока не знаю"]').parentElement;
+  const unknown=$((english ? "input[value=\"Not sure yet\"]" : 'input[value="Пока не знаю"]')).parentElement;
   const duo=unknown.cloneNode(true);
   duo.querySelector('input').value=duo.querySelector('span').textContent=names.duo;
   unknown.before(duo);
@@ -147,10 +148,10 @@
     cover.src=entry.classList.contains('concept')?'lab/art/'+id+'-cover.webp':'projects/small/'+id+'.webp';
     const label=document.createElement('p');
     label.id='brief-example-name';
-    label.textContent='По примеру «'+title+'»';
+    label.textContent=(english ? "Inspired by “" : 'По примеру «')+title+(english?'”':'»');
     const remove=document.createElement('button');
     remove.type='button';
-    remove.textContent='Убрать пример';
+    remove.textContent=(english ? "Remove example" : 'Убрать пример');
     remove.setAttribute('aria-describedby',label.id);
     banner.append(cover,label,remove);
     $('.asks').prepend(banner);
@@ -190,14 +191,14 @@
     history.replaceState(history.state,'',url);
   }
 
-  const customHint='Вы правите текст вручную. Чтобы включить новые ответы, соберите сообщение заново.';
+  const customHint=(english ? "You’re editing the draft. Rebuild it to include new answers." : 'Вы правите текст вручную. Чтобы включить новые ответы, соберите сообщение заново.');
   let generated='', timer;
   function refreshDraft(){
     clearTimeout(timer);
     const empty=!text.value.trim(), edited=text.value!==generated;
     reset.hidden=!edited;
     copy.disabled=send.disabled=empty;
-    const status=empty?'Введите сообщение или соберите его заново из ответов.':edited?customHint:'';
+    const status=empty?(english ? "Write a message or rebuild the draft from your answers." : 'Введите сообщение или соберите его заново из ответов.'):edited?customHint:'';
     if(hint.textContent!==status)hint.textContent=status;
   }
   function update(){
@@ -210,16 +211,16 @@
     if(example && (chosen!==example.choice || detail?.value!==example.detail))clearExample();
     const catalog=type==='site' && detail?.value===services.catalog[1];
     const wording=descriptions[detail?.value];
-    const label=catalog?'Каталог с заказом в Telegram':wording?.[0]||names[type]||(chosen?'Подберём вместе':'Новый проект');
+    const label=catalog?(english ? "Catalogue with Telegram orders" : 'Каталог с заказом в Telegram'):wording?.[0]||names[type]||(chosen?(english ? "Let’s decide together" : 'Подберём вместе'):(english ? "New project" : 'Новый проект'));
     const amount=Number(detail?.dataset.fee)||base[type];
-    const price=amount && !catalog?money(amount):chosen?'По задаче':'Выберите задачу';
+    const price=amount && !catalog?money(amount):chosen?(english ? "Custom quote" : 'По задаче'):(english ? "Choose a project" : 'Выберите задачу');
     const duration=detail?.dataset.duration;
-    const timeline=duration?duration+' рабочих дней':'Срок после обсуждения';
+    const timeline=duration?duration+(english ? " business days" : ' рабочих дней'):(english ? "Timeline on request" : 'Срок после обсуждения');
     const conditions=detail&&!catalog
-      ? timeline+' · 2 круга правок\nПри цене '+rubles(amount)+' предоплата '+rubles(amount/2)+'.'
+      ? timeline+(english ? " · 2 rounds of revisions\nFor a fee of " : ' · 2 круга правок\nПри цене ')+rubles(amount)+(english ? " the deposit is " : ' предоплата ')+rubles(amount/2)+'.'
       : '';
-    const note=type==='duo'?'Лендинг '+money(base.site)+'\nTelegram-бот '+money(base.bot):
-      catalog?'Многостраничный сайт '+money(Number(detail.dataset.fee))+'. Стоимость каталога уточним отдельно.':'';
+    const note=type==='duo'?(english ? "Landing page " : 'Лендинг ')+money(base.site)+(english ? "\nTelegram bot " : '\nTelegram-бот ')+money(base.bot):
+      catalog?(english ? "Multi-page website " : 'Многостраничный сайт ')+money(Number(detail.dataset.fee))+(english ? ". Catalogue features are quoted separately." : '. Стоимость каталога уточним отдельно.'):'';
     // Keep the live regions quiet while the visitor types.
     if(peekKind.textContent!==label)kind.textContent=peekKind.textContent=label;
     if(peekFee.textContent!==price)fee.textContent=peekFee.textContent=price;
@@ -227,17 +228,17 @@
     if(terms.textContent!==conditions)terms.textContent=conditions;
 
     const have=$$('input[name="have"]:checked').map(i=>low(i.value)), time=one('time')?.value;
-    const lines=[example?'Здравствуйте, Настасья! Мне понравился проект «'+example.title+'».':'Здравствуйте, Настасья! Хочу обсудить проект.'];
-    if(example)lines.push(example.task);
+    const lines=[example?(english ? "Hi Nastasya! I liked your project “" : 'Здравствуйте, Настасья! Мне понравился проект «')+example.title+(english?'”.':'».'):(english ? "Hi Nastasya! I’d like to discuss a project." : 'Здравствуйте, Настасья! Хочу обсудить проект.')];
+    if(example)lines.push(english ? 'I’d like to discuss something similar for my business.' : example.task);
     else if(catalog)lines.push(catalogTask);
     else if(type)lines.push(wording?.[1]||{
-      site:'Нужен сайт.',bot:'Нужен Telegram-бот.',app:'Интересует мини-приложение в Telegram.',
-      duo:'Хочу связать сайт и Telegram-бота.'
+      site:(english ? "I need a website." : 'Нужен сайт.'),bot:(english ? "I need a Telegram bot." : 'Нужен Telegram-бот.'),app:(english ? "I’m interested in a Telegram Mini App." : 'Интересует мини-приложение в Telegram.'),
+      duo:(english ? "I’d like a website connected to a Telegram bot." : 'Хочу связать сайт и Telegram-бота.')
     }[type]);
-    else if(chosen)lines.push('Помогите выбрать подходящий формат.');
+    else if(chosen)lines.push((english ? "Please help me choose the right format." : 'Помогите выбрать подходящий формат.'));
     if(about.value.trim())lines.push(about.value.trim());
-    if(have.length)lines.push('Уже есть '+have.join(', ')+'.');
-    if(time)lines.push(time==='Не спешу'?'Со сроками не спешу.':'Хотелось бы запустить '+low(time)+'.');
+    if(have.length)lines.push((english ? "I already have " : 'Уже есть ')+have.join(', ')+'.');
+    if(time)lines.push(time===(english ? "No rush" : 'Не спешу')?(english ? "I’m flexible on timing." : 'Со сроками не спешу.'):(english ? "I’d like to launch " : 'Хотелось бы запустить ')+low(time)+'.');
 
     // A custom draft belongs to the visitor, even after the service changes.
     const custom=text.value!==generated;
@@ -263,17 +264,17 @@
     url.searchParams.set('text',message);
     window.open(url.href,'_blank','noopener,noreferrer');
     clearTimeout(timer);
-    hint.textContent='Если черновик не открылся, скопируйте текст и вставьте его в чат @April1Joke.';
+    hint.textContent=(english ? "If the draft didn’t open, copy the text into your chat with @April1Joke." : 'Если черновик не открылся, скопируйте текст и вставьте его в чат @April1Joke.');
   };
   copy.onclick=async()=>{
     clearTimeout(timer);
     try{
       await navigator.clipboard.writeText(text.value.trim());
-      hint.textContent='Текст скопирован.';
+      hint.textContent=(english ? "Copied." : 'Текст скопирован.');
     }catch{
       text.focus();
       text.select();
-      hint.textContent='Выберите «Копировать» в меню выделенного текста.';
+      hint.textContent=(english ? "Choose Copy from the text selection menu." : 'Выберите «Копировать» в меню выделенного текста.');
     }
     timer=setTimeout(refreshDraft,4000);
   };
