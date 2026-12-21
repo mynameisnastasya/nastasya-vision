@@ -2,3 +2,8 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#work .concept:hover .cover img{transform:scale(1.04)}}
 @media(max-width:760px){#work .work-heading h2{font-size:clamp(43px,11vw,62px)}#work .filters{margin-top:14px;gap:0 16px}#work .filters button{font-size:15px;min-height:37px}#work .layout-toggle{padding:12px 17px;gap:6px}#work .archive-head p{font-size:14px}#works-list .kinds{gap:0 12px}#works-list .kinds button{font-size:14px}.find-label{font-size:15px;gap:12px}#work .project.concept .cover{aspect-ratio:1.52}#work .project-actions{flex-wrap:wrap}#work .open-list{margin-left:0;min-width:34px}}
 #work .concept .cover .screen{display:block}#work .project.concept .cover{aspect-ratio:1.28}#work .project.concept .cover .screen img{object-position:center}#work .concept:has(.demo:hover) .cover .screen{transform:none}#work .concept .cover .screen{translate:none;rotate:none}
+#work .project .kind::after{content:'Концепция';display:inline-block;margin-left:.2em;padding:.18em .7em .22em;border:1px solid #ffffff38;border-radius:99px;font-size:.78em;line-height:1.2;color:#d6d8cf;white-space:nowrap}
+#work .project:not(.concept) .kind::after{content:'Для портфолио'}
+#work .project[data-group~=clients] .kind::after{content:'Для клиента';border-color:var(--leaf);color:var(--leaf)}
+.site-legal{background:#141512;color:#b4b6ac;padding:clamp(28px,3vw,52px) var(--gutter,clamp(20px,4.2vw,61px));font-size:clamp(13px,.95vw,15px);line-height:1.55;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 4vw;border:0}
+.site-legal p{margin:0;max-width:52ch}.site-legal b{color:#f2f2ee;font-weight:500}
