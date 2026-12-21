@@ -120,7 +120,8 @@
     height = intro.clientHeight;
     run = work.offsetTop;
     closeStart = outro.offsetTop;
-    closeEnd = document.documentElement.scrollHeight - innerHeight;
+    // The sticky shot ends before the independent contact and legal footer.
+    closeEnd = closeStart + Math.max(0, outro.offsetHeight - end.offsetHeight);
     head = nav.offsetHeight;
     pageBottom = about.offsetTop;
     priceTop = $('#prices').offsetTop + pageBottom;

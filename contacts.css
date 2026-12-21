@@ -1,14 +1,126 @@
-.nav .language{justify-content:center;min-width:36px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.nav .nav-actions{display:flex;align-items:center;gap:clamp(4px,1vw,18px)}
-.profile-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px clamp(18px,2.5vw,44px);grid-column:1/-1;color:#f7f7f5;font-size:clamp(16px,1.45vw,24px)}
-.profile-links a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
-.profile-links a::after{content:'↗';font-size:.8em;margin-left:.35em;color:#b6d58c}
-.profile-links a:hover,.profile-links a:focus-visible{color:#c3da9a;text-decoration:underline}
-@media(max-width:1050px){.nav .brand span{display:none}.nav nav{position:static;transform:none}}
-@media(max-width:640px){.nav .talk .long,.nav .talk svg{display:none}.nav .talk .short{display:block}.nav .talk{padding-inline:.6em}.nav nav{gap:2vw}.nav .language{min-width:30px}}
-@media(max-width:420px){.nav nav{font-size:12px;gap:2vw}.nav .nav-actions{gap:1px}.nav .talk{font-size:12px}.nav .brand svg{width:25px}}
-@media(max-width:360px){.nav .brand{display:none}}
-html[lang=en] #work .project .kind::after{content:'Concept'}
-html[lang=en] #work .project:not(.concept) .kind::after{content:'Portfolio study'}
-html[lang=en] #work .project[data-group~=clients] .kind::after{content:'Client work'}
-html[lang=en] .directory [aria-current] small:after{content:' · current project'}
+/* Keep navigation targets usable without shrinking labels on phones. */
+.nav .nav-actions {display:flex;align-items:center;gap:clamp(8px,1.2vw,24px)}
+.nav .language {
+  justify-content:center;min-width:44px;min-height:44px;border-radius:50%;
+  font-weight:550;font-size:.88em;letter-spacing:.025em;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 32%,transparent)
+}
+.nav .language:hover,.nav .language:focus-visible {background:var(--leaf);color:var(--ink)}
+.nav .talk .plane {display:none}
+@media(max-width:1100px) {
+  .nav nav {position:static;transform:none}
+  .nav .brand span {display:none}
+  .nav .brand svg {width:34px}
+}
+@media(max-width:680px) {
+  .nav {padding-inline:4vw;font-size:clamp(14px,3.85vw,16px)}
+  .nav .nav-actions {gap:6px}
+  .nav nav {gap:clamp(12px,4vw,26px)}
+  .nav .brand svg {width:30px}
+  .nav .talk {padding:0;width:44px;height:44px;border-radius:50%}
+  .nav .talk :is(.short,.long,svg) {display:none}
+  .nav .talk svg.plane {display:block;width:21px;height:21px}
+  .nav .language {font-size:13px}
+}
+@media(max-width:374px) {
+  .nav {padding-inline:3vw;font-size:13px}
+  .nav nav {gap:10px}
+  .nav .brand svg {width:24px}
+  .nav .nav-actions {gap:3px}
+}
+@media(max-width:329px) {.nav .brand {display:none}}
+
+/* Give the portrait, the rotating seal and the two actions separate space. */
+@media(orientation:portrait) and (max-width:680px) {
+  .intro .lead {bottom:max(10%,66px);width:calc(100% - 2 * var(--pad))}
+  .lead p {font-size:min(5.5vw,3.1svh);line-height:1.1}
+  .lead p em {line-height:1.06}
+  .intro .seal {bottom:calc(max(10%,66px) + 56px);width:min(23vw,12svh)}
+  .lead .intro-actions {gap:clamp(10px,4vw,22px);margin-top:clamp(12px,2svh,22px)}
+  .lead .intro-actions .choose {margin:0;gap:.48em;font-size:clamp(13px,3.8vw,17px)}
+  .intro-actions .teaser:not([hidden]) {padding-inline:.9em;font-size:clamp(13px,3.8vw,17px)}
+  .intro .scroll {bottom:max(1%,env(safe-area-inset-bottom))}
+}
+@media(orientation:portrait) and (max-height:670px) {
+  .intro .mobile-role {display:none}
+  .intro .scroll {display:none}
+  .intro .lead {bottom:max(5%,env(safe-area-inset-bottom))}
+  .intro .seal {bottom:calc(max(5%,env(safe-area-inset-bottom)) + 56px)}
+}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:1.7/1) {
+  .intro-actions {flex-direction:column;align-items:flex-start;gap:4px}
+  .lead .intro-actions .choose {margin-top:0}
+}
+
+/* Portfolio and project briefs */
+html[lang=en] #work .project .kind::after {content:'Concept'}
+html[lang=en] #work .project:not(.concept) .kind::after {content:'Portfolio study'}
+html[lang=en] #work .project[data-group~=clients] .kind::after {content:'Client work'}
+html[lang=en] .directory [aria-current] small:after {content:' · current project'}
+.locale-tag {font:550 11px/1 Onest,Arial,sans-serif;letter-spacing:.04em;padding:.32em .44em;border:1px solid #ffffff45;border-radius:5px}
+.project:not(.compact) :is(.description,.kind,h3,.project-actions) {max-width:100%;min-width:0}
+.project:not(.compact) .kind {flex-wrap:wrap;gap:.55em .8em;line-height:1.35}
+.project:not(.compact) h3 {text-wrap:balance;overflow-wrap:anywhere}
+.project:not(.compact) .project-actions {flex-wrap:wrap;row-gap:0}
+.rates .channels {gap:6px 20px}
+.rates .channels a {display:inline-flex;align-items:center;min-height:44px}
+.brief-form :is(.ticket-kind,.peek-kind,.ticket-fee) {overflow-wrap:anywhere}
+@media(max-width:980px) {
+  .rates .rates-note .channels {grid-column:1/-1}
+  .rates .rates-note {grid-template-columns:1fr}
+}
+@media(max-width:740px) {
+  #work .filters {justify-content:flex-start;gap:0 clamp(14px,4vw,22px)}
+  #work .filters button {min-height:44px;font-size:clamp(14px,3.8vw,16px)}
+  #work .filters .open-list {margin:0}
+  .project:not(.compact) .kind .number {gap:.55em}
+  .project:not(.compact) .kind .number::after {width:1.3em}
+  .project:not(.compact) .description {padding-top:18px}
+  .project:not(.compact) .project-actions {border-top:1px solid #ffffff26;padding-top:5px;margin-top:6px}
+  .project:not(.compact) .project-actions :is(.read,.demo) {font-size:clamp(14px,3.9vw,17px)}
+  .project:not(.compact) h3 {font-size:clamp(32px,9.1vw,52px)}
+  #work .archive-head {flex-wrap:wrap;gap:12px}
+  .rates .channels {margin-top:20px}
+  .rates .channels .contact {margin:0}
+  .brief-form textarea,.find-label input {font-size:16px}
+  .faq h2,.brief-maker h2,.way h2,.rates h2 {text-wrap:balance}
+}
+@media(max-width:420px) {
+  .find-label {display:grid;gap:8px}
+  .find-label input {width:100%}
+  .rates .channels .contact {width:100%;margin-bottom:4px}
+  .brief-form .peek-fee {font-size:1rem}
+}
+
+/* The footer shares the gallery palette and the header's horizontal axis. */
+.site-legal {
+  display:block;background:var(--dark);padding:clamp(36px,5vw,96px) var(--pad) max(26px,env(safe-area-inset-bottom));
+  font-size:clamp(14px,1vw,17px);line-height:1.5;letter-spacing:-.015em
+}
+.profile-links {display:grid;grid-template-columns:minmax(0,2.9fr) 1fr 1fr;gap:4vw;color:var(--paper)}
+.profile-links > div {display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.profile-links span {font-size:13px;letter-spacing:.09em;font-weight:500;text-transform:uppercase;color:var(--leaf);margin-bottom:14px}
+.profile-links a {display:inline-flex;align-items:center;gap:.48em;min-height:44px;max-width:100%;font-size:clamp(18px,1.6vw,30px);letter-spacing:-.04em}
+.profile-links a::after {
+  content:'';position:static;transform:none;flex:none;width:.7em;height:.7em;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14 14 2M3 2h11v11' fill='none' stroke='%23c7e4a5' stroke-width='1.6'/%3E%3C/svg%3E")
+}
+.profile-links .email-link a {font-size:clamp(22px,3vw,62px);letter-spacing:-.06em;line-height:1.16;overflow-wrap:anywhere}
+.profile-links a:hover,.profile-links a:focus-visible,.credits summary:hover {color:var(--leaf)}
+.credits {margin-top:clamp(32px,4vw,78px);padding-top:22px;border-top:1px solid #ffffff36}
+.credits > p {float:left;line-height:44px}
+.credits summary {display:flex;align-items:center;justify-content:flex-end;gap:.8em;cursor:pointer;min-height:44px;list-style:none;color:var(--paper);margin-left:auto;width:fit-content}
+.credits summary::-webkit-details-marker {display:none}
+.credits summary::after {content:'+';color:var(--leaf);font-size:22px}
+.credits details[open] summary::after {content:'−'}
+.terms {clear:both;display:grid;grid-template-columns:1fr 1fr;gap:20px 6vw;padding-top:24px}
+.site-legal .terms p {max-width:64ch}
+@media(max-width:800px) {
+  .profile-links {grid-template-columns:1fr 1fr;gap:28px 5vw}
+  .profile-links .email-link {grid-column:1/-1}
+  .profile-links .email-link a {font-size:clamp(18px,5.8vw,38px)}
+  .profile-links span {margin-bottom:6px;font-size:12px}
+  .credits > p {float:none;line-height:1.45}
+  .credits summary {margin:6px 0 0}
+  .terms {grid-template-columns:1fr;padding-top:12px}
+}
