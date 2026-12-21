@@ -108,17 +108,15 @@
     ['points',['bot','Нужен Telegram-бот, который по ответам собирает личный список для клиента.']]
   ]);
 
-  // Leave the plain chat link intact when JavaScript is unavailable.
-  const link=$('.ticket-send'), address=link.href;
-  const send=document.createElement('button');
-  send.type='button';
-  send.className=link.className;
-  send.append(link.querySelector('svg'),(english ? "Open draft in Telegram" : 'Открыть черновик в Telegram'));
-  const privacy=document.createElement('p');
-  privacy.className=privacy.id='ticket-privacy';
-  privacy.textContent=(english ? "This site does not store your answers. Opening the draft shares the text with Telegram. You choose when to send it to @April1Joke." : 'Сайт не сохраняет ответы. Telegram получит текст при открытии черновика. Вы сами отправите его в чате с @April1Joke.');
-  send.setAttribute('aria-describedby',privacy.id);
-  link.replaceWith(privacy,send);
+  // Use the same recipient links as the contact section, without sending
+  // the visitor's draft anywhere until a channel is explicitly selected.
+  const channels = $$('.draft-channels button');
+  const email = document.querySelector('.email-action a');
+  const recipients = {
+    mail: email.href,
+    wa: document.querySelector('.messengers a[href^="https://wa.me/"]').href,
+    tg: document.querySelector('.messengers a[href^="https://t.me/"]').href
+  };
   const basis=document.createElement('p');
   basis.className='ticket-basis';
   const terms=document.createElement('p');
@@ -197,7 +195,8 @@
     clearTimeout(timer);
     const empty=!text.value.trim(), edited=text.value!==generated;
     reset.hidden=!edited;
-    copy.disabled=send.disabled=empty;
+    copy.disabled=empty;
+    channels.forEach(button => button.disabled=empty);
     const status=empty?(english ? "Write a message or rebuild the draft from your answers." : 'Введите сообщение или соберите его заново из ответов.'):edited?customHint:'';
     if(hint.textContent!==status)hint.textContent=status;
   }
@@ -257,15 +256,33 @@
     text.focus();
     refreshDraft();
   };
-  send.onclick=e=>{
-    const message=text.value.trim();
-    if(!e.isTrusted || !message)return;
-    const url=new URL(address);
-    url.searchParams.set('text',message);
-    window.open(url.href,'_blank','noopener,noreferrer');
-    clearTimeout(timer);
-    hint.textContent=(english ? "If the draft didn’t open, copy the text into your chat with @April1Joke." : 'Если черновик не открылся, скопируйте текст и вставьте его в чат @April1Joke.');
-  };
+  function draftUrl(channel, message) {
+    if (channel === 'mail') {
+      const subject = english ? 'Project enquiry' : 'Обсуждение проекта';
+      const body = message.replace(/\r?\n/g, '\r\n');
+      return recipients.mail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+    return recipients[channel] + '?text=' + encodeURIComponent(message);
+  }
+  channels.forEach(button => {
+    button.onclick = event => {
+      const message = text.value.trim();
+      if (!event.isTrusted || !message) return;
+      const channel = button.dataset.channel;
+      const url = draftUrl(channel, message);
+      clearTimeout(timer);
+      if (channel === 'mail') {
+        hint.textContent = (english ? 'No email app? Copy your message and email ' :
+          'Если почта не открылась, скопируйте текст и напишите на ') + email.textContent.trim();
+        window.location.href = url;
+      } else {
+        const app = button.textContent.trim();
+        hint.textContent = english ? 'If ' + app + ' didn’t open, copy your message or try email.' :
+          'Если ' + app + ' не открылся, скопируйте текст или выберите почту.';
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    };
+  });
   copy.onclick=async()=>{
     clearTimeout(timer);
     try{

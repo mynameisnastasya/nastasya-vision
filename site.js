@@ -524,7 +524,7 @@
     if (flow.open) flow.close();
     if (guide.open) guide.close();
     if (a === skip) {changeHash('#work');move(run, 0, work);}
-    else if (a === jump) {changeHash('#contact');move(closeEnd, 0, end);}
+    else if (a === jump || a.matches('.talk, .bio .contact')) {changeHash('#contact');move(closeEnd, 0, end);}
     else go(a.getAttribute('href'), false, !!a.closest('.extras'));
   }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click',navigate));

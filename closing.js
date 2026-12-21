@@ -6,8 +6,8 @@ function createClosing(section,invalidate){
   const el=sel=>section.querySelector(sel);
   const desk=el('#desk'),ctx=desk.getContext('2d',{alpha:false});
   const photo=el('.studio-desk img'),metal=new Image();
-  const invite=el('.invite'),heading=el('h2'),message=el('.message'),handle=el('.handle');
-  const copy=el('.copy-handle'),notice=el('.copy-state');
+  const invite=el('.invite'),heading=el('h2'),email=el('.email-action'),messengers=el('.messengers');
+  const copy=el('.copy-email'),notice=el('.copy-state');
   const clamp=n=>Math.max(0,Math.min(1,n));
   const lerp=(a,b,t)=>a+(b-a)*t;
   const smooth=(a,b,n)=>{const x=clamp((n-a)/(b-a));return x*x*(3-2*x)};
@@ -18,13 +18,13 @@ function createClosing(section,invalidate){
     copy.onclick=async()=>{
       clearTimeout(timer);
       try{
-        await navigator.clipboard.writeText(handle.querySelector('a').textContent);
+        await navigator.clipboard.writeText(email.querySelector('a span').textContent);
         notice.textContent=(english ? "Copied" : 'Скопировано');
       }catch{
         const range=document.createRange(),selection=getSelection();
-        range.selectNodeContents(handle.querySelector('a'));
+        range.selectNodeContents(email.querySelector('a span'));
         selection.removeAllRanges();selection.addRange(range);
-        notice.textContent=(english ? "Username selected" : 'Имя выделено');
+        notice.textContent=(english ? "Address selected" : 'Адрес выделен');
       }
       timer=setTimeout(()=>notice.textContent='',2000);
     };
@@ -206,8 +206,8 @@ function createClosing(section,invalidate){
     section.classList.toggle('settled',t>.978);
     invite.inert=t<.87;
     reveal(heading,smooth(.742,.886,t));
-    reveal(message,smooth(.802,.945,t));
-    reveal(handle,smooth(.845,.978,t));
+    reveal(email,smooth(.802,.945,t));
+    reveal(messengers,smooth(.845,.978,t));
     if(ctx&&photo.naturalWidth&&finalScale){
       draw(t);section.classList.add('rendered');
     }
