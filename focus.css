@@ -1,0 +1,112 @@
+/* The path from the cover to an estimate. Loaded last, on both home pages. */
+
+/* Cover: one main action, the audience and the starting prices. */
+.lead .lead-facts{max-width:21em;margin-top:.85em;font-size:clamp(1rem,1.16vw,1.4rem);line-height:1.36;letter-spacing:-.025em;font-weight:430;text-wrap:pretty}
+.estimate{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.78em 1.3em;border-radius:3em;background:var(--leaf);color:var(--ink);font-size:clamp(.95rem,1.13vw,1.36rem);font-weight:520;letter-spacing:-.035em;line-height:1.1;white-space:nowrap;transition:background .22s,color .22s}
+.estimate:hover,.estimate:focus-visible{background:var(--ink);color:var(--paper)}
+.intro .lead .intro-actions{flex-flow:row wrap;align-items:center;gap:10px;margin-top:clamp(12px,2.1svh,26px)}
+.intro .teaser:not([hidden]){background:transparent;color:inherit;border-color:currentColor;min-height:48px}
+.intro .teaser small{color:inherit;opacity:.72}
+.intro .teaser:hover,.intro .teaser:focus-visible{background:var(--ink);color:var(--paper)}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:1.7/1){.intro .lead .intro-actions{flex-flow:column;align-items:flex-start;gap:8px}}
+@media(max-aspect-ratio:1/1){
+  .estimate:hover,.estimate:focus-visible,.intro .teaser:hover,.intro .teaser:focus-visible{background:var(--paper);color:var(--ink)}
+}
+@media(orientation:portrait) and (max-width:680px){
+  .extras{background:linear-gradient(transparent 58%,#0e0f0d59 69%,#0e0f0dc7 86%,#0e0f0de0)}
+  .intro .scroll{display:none}
+  .intro .lead{bottom:max(3.4%,calc(env(safe-area-inset-bottom) + 18px))}
+  .lead .lead-facts{font-size:clamp(14px,3.9vw,17px);line-height:1.34;margin-top:.7em;max-width:none}
+  .estimate{font-size:clamp(14px,4vw,17px);padding-inline:1.15em}
+  .intro .seal{bottom:calc(max(3.4%,env(safe-area-inset-bottom) + 18px) + 124px)}
+}
+@media(orientation:portrait) and (max-height:670px){.intro .seal{bottom:calc(max(5%,env(safe-area-inset-bottom)) + 122px)}}
+@media(orientation:portrait) and (max-width:374px),(orientation:portrait) and (max-width:680px) and (max-height:670px){
+  .lead p:first-child{font-size:min(5vw,2.75svh)}
+  .lead .lead-facts{font-size:13px;margin-top:.45em}
+  .intro .teaser small{display:none}
+  .intro .lead .intro-actions{flex-wrap:nowrap;gap:8px;margin-top:10px}
+  .estimate,.intro .teaser:not([hidden]){font-size:14px;min-height:46px;padding-inline:1em}
+  .intro .extras{background:linear-gradient(transparent 60%,#0e0f0d73 71%,#0e0f0dd9 88%)}
+}
+@media(max-height:550px) and (orientation:landscape){
+  .intro .lead .teaser:not([hidden]){display:none}
+  .lead .lead-facts{display:none}
+  .estimate,.intro .teaser:not([hidden]){min-height:40px;font-size:.85rem;padding-block:.5em}
+}
+
+/* Gallery: client work opens it, own ideas follow under their own heading. */
+#work .project p.fit{margin:-.1em 0 1.1em;font-size:clamp(.95rem,1.08vw,1.24rem);line-height:1.38;color:var(--paper)}
+#work .fit span{color:var(--leaf)}
+.own-ideas{display:none}
+#work[data-category=all] .own-ideas{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:14px var(--col);padding:clamp(34px,4vw,76px) 0 clamp(26px,3vw,56px);border-top:1px solid var(--line)}
+.own-ideas h3{margin:0;font-weight:420;font-size:clamp(2.5rem,4.6vw,6rem);line-height:1;letter-spacing:-.07em}
+.own-ideas h3 em{color:var(--leaf);font-size:1.14em;letter-spacing:-.055em}
+.own-ideas p{max-width:31em;font-size:clamp(1rem,1.235vw,1.42rem);line-height:1.43;color:#cdcec6;text-wrap:pretty}
+@media(max-width:740px){
+  #work[data-category=all] .own-ideas{grid-template-columns:1fr;padding:30px 0 28px}
+  #work .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 20px;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  #work .filters::-webkit-scrollbar{display:none}
+  #work .filters button{flex:none;min-height:46px}
+}
+
+/* A question in chat above, the screen that answers it below. */
+.dm{background:var(--leaf);color:var(--ink);padding:clamp(56px,6.25vw,130px) var(--pad)}
+.dm-head{display:grid;grid-template-columns:1fr 1fr;gap:16px 5vw;align-items:end;margin-bottom:clamp(30px,4vw,76px)}
+.dm-head h2{font-size:clamp(3rem,5.96vw,8.6rem);line-height:1;letter-spacing:-.076em;font-weight:425}
+.dm-head h2 em{font-size:1.13em;letter-spacing:-.062em;white-space:nowrap}
+.dm-head p{max-width:24em;font-size:clamp(1.05rem,1.45vw,2rem);line-height:1.38;letter-spacing:-.025em;text-wrap:pretty}
+.dm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.4vw,65px)}
+.dm-list li{display:flex}
+.dm-list a{display:flex;flex-direction:column;align-items:flex-start;width:100%}
+.dm-list q{position:relative;z-index:1;quotes:none;display:flex;align-items:center;min-height:2.75em;max-width:92%;padding:.72em 1.05em;border-radius:1.15em 1.15em 1.15em .2em;background:var(--ink);color:var(--paper);font-size:clamp(1.2rem,1.62vw,2.2rem);line-height:1.16;letter-spacing:-.045em}
+.dm-screen{display:block;align-self:flex-end;width:78%;aspect-ratio:.86;overflow:hidden;margin-top:-1.1em;border-radius:clamp(20px,2vw,38px) clamp(20px,2vw,38px) 0 0;border:clamp(4px,.42vw,8px) solid var(--ink);border-bottom:0;background:var(--ink)}
+.dm-screen img{width:100%;height:auto;transition:transform .6s cubic-bezier(.25,.75,.2,1)}
+.dm-list b{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.4em .7em;padding-top:.9em;border-top:1px solid var(--ink);font-weight:520;font-size:clamp(1.15rem,1.5vw,2rem);letter-spacing:-.045em}
+.dm-list small{padding:.2em .7em .25em;border:1px solid #15171466;border-radius:3em;font-size:clamp(.8rem,.62em,1rem);font-weight:450;letter-spacing:-.01em}
+.dm-text{margin:.6em 0 .8em;font-size:clamp(1rem,1.18vw,1.55rem);line-height:1.42;letter-spacing:-.022em;text-wrap:pretty}
+.dm-read{display:inline-flex;align-items:center;gap:.4em;min-height:44px;margin-top:auto;font-weight:520;font-size:clamp(1rem,1.13vw,1.4rem)}
+.dm-list a:focus-visible{outline-color:var(--ink)}
+@media(hover:hover){
+  .dm-list a:hover .dm-read{text-decoration:underline;text-underline-offset:.25em}
+  .dm-list a:hover img{transform:translateY(-4%)}
+}
+@media(max-width:740px){
+  .dm-head{grid-template-columns:1fr}
+  .dm-head h2{font-size:12.6vw}
+  .dm-list{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .dm-list::-webkit-scrollbar{display:none}
+  .dm-list li{flex:0 0 78vw;min-width:0;scroll-snap-align:start}
+}
+
+html[lang=en] .dm-list q{min-height:3.75em}
+
+/* Price and contact forms ask for less before giving something back. */
+.extra summary{display:flex;align-items:center;gap:.6em;min-height:48px;cursor:pointer;list-style:none;font-size:clamp(1.05rem,1.24vw,1.7rem);font-weight:470;letter-spacing:-.035em}
+.extra summary::-webkit-details-marker{display:none}
+.extra summary::before{content:'';flex:none;width:.8em;height:.8em;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.extra[open] summary::before{background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
+.extra summary small{font-size:.82em;font-weight:430;color:#595c54}
+.extra fieldset{margin-top:18px}
+.js .brief-form:not(.chosen) .peek{display:none}
+
+/* The laptop closes in half the scroll. Telegram leads on the Russian page. */
+.js .outro{height:185svh}
+html[lang=ru] .reach{display:flex;flex-direction:column}
+html[lang=ru] .messengers{order:-1;margin:0 0 12px}
+html[lang=ru] .messengers a:first-child{background:var(--leaf);border-color:var(--leaf)}
+html[lang=ru] .email-action{background:none;color:inherit;box-shadow:inset 0 0 0 1px #17181560}
+html[lang=ru] .email-action a svg{color:inherit}
+html[lang=ru] .email-action a:hover{color:#4d6a26}
+html[lang=ru] .messengers a:first-child:hover{background:var(--ink);color:var(--paper)}
+@media(prefers-reduced-motion:reduce){.js .outro{height:auto}}
+
+/* Phones: a steady way to the estimate through the longest part of the page. */
+.quick-ask{display:none}
+@media(max-width:740px){
+  .js .quick-ask{position:fixed;z-index:9;left:var(--pad);right:var(--pad);bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 1.3em;border-radius:3em;background:var(--paper);color:var(--ink);box-shadow:0 10px 34px #0006;font-size:1.05rem;font-weight:520;letter-spacing:-.035em;transform:translateY(160%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s .34s}
+  .js .quick-ask.on-light{background:var(--ink);color:var(--paper);box-shadow:0 8px 26px #0003}
+  .js .quick-ask.active{transform:none;visibility:visible;transition-delay:0s}
+}
+
+#works-list .kinds{gap:8px}

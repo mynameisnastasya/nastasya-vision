@@ -102,6 +102,8 @@
     const r = flow.getBoundingClientRect();
     if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) flow.close();
   });
+  const dock = $('.quick-ask'), questions = $('#questions');
+  let briefTop = Infinity;
   let width, height, run, closeStart, closeEnd, head, pageBottom, priceTop;
   let frame, animation, focusOnArrival, progress = 0, closing = 0, dirty = true;
   let category = 'all', showing, selected, returnTo;
@@ -125,6 +127,7 @@
     head = nav.offsetHeight;
     pageBottom = about.offsetTop;
     priceTop = $('#prices').offsetTop + pageBottom;
+    briefTop = $('#brief').offsetTop + pageBottom;
     introDest = cards.find(c=>!c.hidden)?.querySelector('.project-art');
     if (introDest) {
       // Offset coordinates stay stable while the portal itself is transformed.
@@ -211,6 +214,12 @@
       if (!active && a.hasAttribute('aria-current')) a.removeAttribute('aria-current');
     }
     document.documentElement.style.setProperty('--position', cap(y/Math.max(1,closeEnd)));
+    // Phones get one steady way to the estimate between the cover and the form.
+    const docked = y > run + height*.6 && y + height*.85 < briefTop;
+    dock.classList.toggle('active', docked);
+    dock.classList.toggle('on-light', y + height - 40 > questions.offsetTop);
+    dock.tabIndex = docked ? 0 : -1;
+    dock.setAttribute('aria-hidden', String(!docked));
     const alpha = reduce.matches ? 1 :
       Math.max(1-ease(.015,.12,p),ease(.95,1,p)) *
       Math.max(1-ease(.15,.172,q),ease(.85,.98,q));
@@ -255,7 +264,8 @@
     });
   }
   let updatePreviews;
-  let batch=9;
+  const firstBatch=()=>matchMedia("(max-width:740px)").matches?7:9;
+  let batch=firstBatch();
   function layoutProjects(){
     updatePreviews?.();
     const active=cards.filter(c=>!c.hidden);
@@ -281,7 +291,8 @@
   };
   function filter(value) {
     category = value;
-    batch=9;
+    batch=firstBatch();
+    work.dataset.category = value;
     filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === value)));
     for (const card of cards) card.hidden = value !== 'all' && !card.dataset.group.split(' ').includes(value);
     const offers = $('.work-offer');
@@ -429,7 +440,7 @@
     if(card.classList.contains('concept'))card.querySelector('.demo').onclick=e=>remember(e,card);
   });
   $('.player-case').onclick = e => remember(e, showing);
-  $$('.bio .text-link, .rates-examples a:not(.rates-ask)').forEach(a => {
+  $$('.dm-list a, .bio .text-link, .rates-examples a:not(.rates-ask)').forEach(a => {
     const card = cards.find(c => c.querySelector('.project-link').href === a.href);
     if (card) a.onclick = e => remember(e,card);
   });
@@ -553,6 +564,7 @@
     const observe = new ResizeObserver(measure);
     observe.observe(work);
     observe.observe(about);
+    observe.observe(questions);
   }
   if (typeof createShowcase==='function') {
     createShowcase({
@@ -569,6 +581,7 @@
   if (typeof createPreviews === 'function') updatePreviews = createPreviews({cards, remember, reduce});
   document.documentElement.classList.add('js');
   galleryOpen = !!history.state?.galleryOpen;
+  work.dataset.category = category;
   layoutProjects();
   resize();
   const route = location.hash;

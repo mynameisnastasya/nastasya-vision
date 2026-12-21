@@ -7,6 +7,8 @@
   const kind=$('.ticket-kind'), fee=$('.ticket-fee'), text=$('.ticket-text');
   const copy=$('.ticket-copy'), hint=$('.ticket-hint'), reset=$('.ticket-reset');
   const peekKind=$('.peek-kind'), peekFee=$('.peek-fee'), about=$('#about-you');
+  // There is room for every question beside the draft on a wide screen.
+  if(matchMedia('(min-width:981px)').matches)$('.extra').open=true;
   const one=name=>$('input[name="'+name+'"]:checked');
   const rubles=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
   const money=n=>(english ? "from " : 'от ')+rubles(n);
@@ -202,6 +204,7 @@
   }
   function update(){
     const chosen=one('kind')?.value, type=branch[chosen];
+    form.classList.toggle('chosen',!!chosen);
     for(const t of Object.keys(base)){
       const field=$('.when-'+t);
       field.hidden=field.disabled=t!==type;
