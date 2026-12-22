@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>Как сделать первый экран сайта для клиента · Урок Настасьи Баклыковой</title>
+  <meta name="description" content="Бесплатный урок веб-дизайна для начинающих. На примере сайта фотографа разберём бриф, напишем текст первого экрана и проверим, что происходит после клика.">
+  <link rel="canonical" href="https://nastasya.space/learn.html">
+  <meta property="og:title" content="Первый экран сайта для клиента · Бесплатный урок">
+  <meta property="og:description" content="За 20 минут разберите задачу фотографа, напишите три строки и сравните их с моим решением.">
+  <meta property="og:image" content="https://nastasya.space/assets/og/05-photo.jpg">
+  <meta property="og:url" content="https://nastasya.space/learn.html">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="projects/fonts/onest.css">
+  <link rel="stylesheet" href="projects/fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="guides/guide.css">
+  <script defer src="source.js?v=1"></script>
+  <style>
+    :root{--wine:#722a40}
+    .brand{display:flex;align-items:center;gap:.34em}
+    .hero em,.section em{color:var(--wine)}
+    .hero .actions{margin-top:1.5em}
+    .hero .actions .btn{background:var(--ink);color:var(--paper)}
+    .hero .actions .btn:hover{background:var(--lime);color:var(--ink)}
+    .hero .actions a{min-height:48px;display:inline-flex;align-items:center}
+    .hero figure{padding:clamp(14px,2.3vw,38px);background:#eae8e1;border-radius:22px}
+    .hero img{display:block;width:100%;height:auto;border-radius:10px}
+    figcaption{font-size:.88rem;line-height:1.4}
+    .section{scroll-margin-top:12px}
+    .workbook{background:#e8eedf;padding:clamp(20px,3vw,45px);border-radius:24px;margin-bottom:clamp(32px,4vw,70px);border:0}
+    #exercise :is(label,summary){font-weight:560}
+    label{display:block;font-size:1rem;letter-spacing:-.02em}
+    label+label{margin-top:18px}
+    textarea,input{display:block;width:100%;font:inherit;font-weight:430;letter-spacing:inherit;color:var(--ink);background:#fff;border:1px solid #70786a;border-radius:13px;margin-top:.45em;padding:.78em 1em;min-height:50px}
+    textarea{resize:vertical}
+    ::placeholder{color:#61635b}
+    .workbook p{font-size:max(.84em,1rem)}
+    .workbook h2+p{margin-top:1.2em;max-width:36ch}
+    button{cursor:pointer;font:inherit;letter-spacing:inherit}
+    button.btn{border:none;background:#1b2116;color:#fff}
+    button.btn:hover{background:var(--wine)}
+    summary{cursor:pointer;padding:15px 0}
+    details{border-block:1px solid var(--rule)}
+    details[open]{padding-bottom:1em}
+    #draft{min-height:12em}
+    #compose[hidden],.workbook[hidden]{display:none}
+    #status{font-size:1rem}
+    #compose>*+*,#answer>p{margin-top:1.1em}
+    #copy{background:none;color:var(--ink);padding:.65em 1.2em;border-radius:32px;border:1px solid #17181580;min-height:46px}
+    #copy:hover{background:white}
+    .actions button:disabled{opacity:.5;cursor:default}
+    .source-note{font-size:.9rem;font-weight:430}
+    .actions button{font-size:1rem}
+    .actions a.btn{font-size:1rem}
+    .small{font-size:.96rem}
+    .label{margin:0}
+    .bar{flex-wrap:nowrap}
+    .more{gap:18px}
+    @media(max-width:540px){.brand img{display:none}.hero .actions{display:grid;gap:4px}.hero figure{padding:12px}.workbook{padding:20px 16px}.hero h1{font-size:clamp(2.28rem,10.9vw,3.65rem)}.bar .btn{font-size:.84rem}}
+  </style>
+</head>
+<body id="top">
+  <header class="bar">
+    <a class="brand" href="./?lang=ru" aria-label="Настасья, на главную"><img src="icon.svg" width="32" height="32" alt="">nastasya</a>
+    <a class="btn" href="./?lang=ru#questions">Заказать сайт</a>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <p class="kicker">Веб-дизайн · Бесплатный урок · 20 минут</p>
+        <h1>Первый экран сайта <em>для клиента</em></h1>
+        <p>Фотограф просит «сделать красиво». Что написать на странице, чтобы человек понял, какую съёмку выбрать? Разберём бриф, соберём три строки и проверим кнопку.</p>
+        <div class="actions"><a class="btn" href="Nastasya_Lesson.pdf">Открыть урок · PDF</a><a href="#task">Попробовать здесь ↓</a></div>
+      </div>
+      <figure>
+        <img src="projects/medium/05-photo.webp" srcset="projects/medium/05-photo.webp 1080w, projects/05-photo.webp 1920w" sizes="(max-width:800px) 90vw, 40vw" width="1080" height="608" alt="Чёрно-белый портрет в макете сайта фотографа. Надпись «Свет и тень» обрамляет кадр.">
+        <figcaption>Мой учебный проект «Свет и тень». Видно стиль съёмки. В задании добавим то, что поможет человеку выбрать услугу.</figcaption>
+      </figure>
+    </div>
+    <section class="section" id="task">
+      <h2>Что хочет <em>покупатель?</em></h2>
+      <div class="copy">
+        <p>Представьте эксперта, который обновляет свой сайт. Нужны портрет на обложку и фотографии за работой. Перед камерой он теряется. Вот два предложения из учебного брифа.</p>
+        <dl>
+          <dt>Портрет</dt><dd>30 минут и 5 кадров.</dd>
+          <dt>Серия для сайта</dt><dd>60 минут и 15 кадров.</dd>
+          <dt>В обоих случаях</dt><dd>Фотограф помогает с позами. Студия оплачивается отдельно. Даты согласуют в чате.</dd>
+        </dl>
+        <p>Начните с пакета «Серия для сайта». Что получите за один час? Как снять тревогу перед съёмкой? Куда попадёт человек по кнопке?</p>
+        <details>
+          <summary>Сравнить с моим вариантом</summary>
+          <p><strong>15 фотографий для сайта за одну съёмку.</strong> За час снимем портрет и кадры за работой. Подскажу, как встать и куда деть руки.</p>
+          <p>Кнопка «Спросить о свободных датах» откроет чат. Так человек понимает, что дату ещё нужно согласовать. В полном уроке покажу, как проверить этот переход.</p>
+        </details>
+      </div>
+    </section>
+    <section class="section workbook" id="exercise" hidden>
+      <div>
+        <h2>Попробуйте <em>сами</em></h2>
+        <p>Достаточно текста. Если хотите обсудить решение со мной, подготовьте черновик и проверьте его перед отправкой.</p>
+      </div>
+      <div class="copy">
+        <form id="answer" autocomplete="off">
+          <label>Заголовок<input id="headline" maxlength="120" placeholder="Что получит клиент?" required></label>
+          <label>Пояснение<textarea id="reason" maxlength="240" rows="3" placeholder="Как пройдёт съёмка?" required></textarea></label>
+          <label>Текст кнопки<input id="button" maxlength="75" placeholder="Какое действие предлагаете?" required></label>
+          <label>Что откроется после нажатия?<input id="destination" maxlength="140" required></label>
+          <p><button type="submit" class="btn">Собрать черновик ↓</button></p>
+        </form>
+        <div id="compose" hidden>
+          <label>Сообщение Настасье<textarea id="draft" rows="8" maxlength="900"></textarea></label>
+          <p class="source-note">Можно изменить любую строку. При открытии приложения текст перейдёт в него. Чтобы отправить, нажмите «Отправить» в самом приложении.</p>
+          <div class="actions">
+            <button class="btn" id="open" type="button">Открыть в Telegram</button>
+            <button type="button" id="copy">Скопировать</button>
+          </div>
+          <p id="status" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="learn">
+      <h2>Как сделать <em>весь сайт?</em></h2>
+      <div class="copy">
+        <p>Я Настасья Баклыкова, маркетолог и веб-дизайнер. Начинаю с вопросов, которые клиент задаёт перед покупкой. В <a href="guides/trainer.html">проекте тренера Юли</a> из одного такого вопроса получились два способа выбрать тренировку.</p>
+        <p>Если вы начинаете делать сайты для заказчиков или уже рисуете макеты и хотите разобраться в маркетинге, расскажите, что вам сложнее всего. Разобрать бриф, собрать страницу или объяснить решение клиенту?</p>
+        <p>Напишите «УЧИТЬСЯ» и пару слов о своей задаче. Можно указать, как удобнее заниматься — самостоятельно, в группе или со мной лично. Я расскажу о возможных форматах.</p>
+        <div class="actions"><a class="btn" href="https://t.me/April1Joke?text=УЧИТЬСЯ" rel="noopener" target="_blank">Обсудить обучение</a><a href="mailto:Nastasyabaklykova@gmail.com">Написать на почту</a></div>
+        <p class="small">Telegram — <a href="https://t.me/April1Joke">@April1Joke</a>. Почта — <a href="mailto:Nastasyabaklykova@gmail.com">Nastasyabaklykova@gmail.com</a>.</p>
+      </div>
+    </section>
+  </main>
+  <nav class="more" aria-label="Другие материалы"><a href="Nastasya_Lesson.pdf" download>Скачать урок · PDF</a><a href="./?lang=ru#clients">Клиентские работы</a><a href="#top">К началу ↑</a></nav>
+  <footer>Ответы в упражнении остаются на странице до открытия черновика в Telegram или копирования. Если в ссылке есть метка источника, она может сохраняться в этой вкладке и появиться в черновике. Её можно удалить.</footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const el = id => document.getElementById(id);
+      const form = el('answer'), draft = el('draft'), compose = el('compose');
+      const inputs = [...form.querySelectorAll('input,textarea')];
+      const prompts = ['Заголовок', 'Пояснение', 'Кнопка', 'После клика'];
+      const entry = window.portfolioEntry?.entry;
+      const source = entry ? [entry.source,entry.code].filter(Boolean).join(' · ') : '';
+      const update = () => {
+        el('open').disabled = el('copy').disabled = !draft.value.trim();
+        el('status').textContent = '';
+      };
+      el('exercise').hidden = false;
+      form.addEventListener('input', event => {
+        event.target.setCustomValidity('');
+        compose.hidden = true;
+      });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const invalid = inputs.find(field => !field.value.trim());
+        if(invalid){
+          invalid.setCustomValidity('Напишите свой вариант.');
+          invalid.reportValidity();
+          return;
+        }
+        const lines = ['УРОК. Настасья, хочу обсудить первый экран для фотографа.'];
+        inputs.forEach((field,i) => lines.push(prompts[i]+': '+field.value.trim()));
+        if(source) lines.push('Источник: '+source);
+        draft.value = lines.join('\n');
+        compose.hidden = false;
+        update();
+        draft.focus();
+      });
+      draft.oninput = update;
+      el('open').onclick = () => {
+        if(!draft.value.trim())return;
+        window.open('https://t.me/April1Joke?text='+encodeURIComponent(draft.value.trim()),'_blank','noopener,noreferrer');
+        el('status').textContent = 'Если чат не открылся, скопируйте текст и отправьте на почту Nastasyabaklykova@gmail.com.';
+      };
+      el('copy').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(draft.value.trim());
+          el('status').textContent = 'Текст скопирован.';
+        } catch {
+          draft.focus();
+          draft.select();
+          el('status').textContent = 'Скопируйте выделенный текст.';
+        }
+      };
+    });
+  </script>
+</body>
+</html>
