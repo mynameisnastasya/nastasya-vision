@@ -103,7 +103,28 @@
     if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) flow.close();
   });
   const dock = $('.quick-ask'), questions = $('#questions');
-  let briefTop = Infinity;
+  // Keep the native swipe gesture and offer large tap targets for each case.
+  const dmList = $('.dm-list'), dmStep = $('.dm-step');
+  const [prevDM, nextDM] = dmStep.querySelectorAll('button');
+  dmStep.hidden = false;
+  const dmStatus = dmStep.querySelector('span');
+  function showDM() {
+    const stride = dmList.children[1].offsetLeft - dmList.firstElementChild.offsetLeft;
+    const index = stride ? Math.round(dmList.scrollLeft / stride) : 0;
+    const count = dmList.children.length;
+    const status = (index + 1) + ' / ' + count;
+    if (dmStatus.textContent !== status) dmStatus.textContent = status;
+    prevDM.disabled = index <= 0;
+    nextDM.disabled = index >= count - 1;
+  }
+  [prevDM, nextDM].forEach((button, i) => button.onclick = () => {
+    const stride = dmList.children[1].offsetLeft - dmList.firstElementChild.offsetLeft;
+    dmList.scrollBy({left: i ? stride : -stride, behavior: reduce.matches ? 'instant' : 'smooth'});
+  });
+  dmList.addEventListener('scroll', showDM, {passive:true});
+  addEventListener('resize', showDM);
+  showDM();
+
   let width, height, run, closeStart, closeEnd, head, pageBottom, priceTop;
   let frame, animation, focusOnArrival, progress = 0, closing = 0, dirty = true;
   let category = 'all', showing, selected, returnTo;
@@ -127,7 +148,6 @@
     head = nav.offsetHeight;
     pageBottom = about.offsetTop;
     priceTop = $('#prices').offsetTop + pageBottom;
-    briefTop = $('#brief').offsetTop + pageBottom;
     introDest = cards.find(c=>!c.hidden)?.querySelector('.project-art');
     if (introDest) {
       // Offset coordinates stay stable while the portal itself is transformed.
@@ -214,10 +234,9 @@
       if (!active && a.hasAttribute('aria-current')) a.removeAttribute('aria-current');
     }
     document.documentElement.style.setProperty('--position', cap(y/Math.max(1,closeEnd)));
-    // Phones get one steady way to the estimate between the cover and the form.
-    const docked = y > run + height*.6 && y + height*.85 < briefTop;
+    // Keep a shortcut through the gallery, clear of the interactive examples.
+    const docked = y > run + height*.6 && y + height*.85 < questions.offsetTop;
     dock.classList.toggle('active', docked);
-    dock.classList.toggle('on-light', y + height - 40 > questions.offsetTop);
     dock.tabIndex = docked ? 0 : -1;
     dock.setAttribute('aria-hidden', String(!docked));
     const alpha = reduce.matches ? 1 :
@@ -440,7 +459,15 @@
     if(card.classList.contains('concept'))card.querySelector('.demo').onclick=e=>remember(e,card);
   });
   $('.player-case').onclick = e => remember(e, showing);
-  $$('.dm-list a, .bio .text-link, .rates-examples a:not(.rates-ask)').forEach(a => {
+  $$('.dm-brief').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const brief = $('#brief');
+    brief.dispatchEvent(new CustomEvent('pickexample', {detail:a.dataset.example}));
+    measure();
+    move(scrollY + brief.getBoundingClientRect().top - head, 0, brief);
+  }));
+  $$('.dm-list a:not(.dm-brief), .flow-example, .bio .text-link, .rates-examples a:not(.rates-ask)').forEach(a => {
     const card = cards.find(c => c.querySelector('.project-link').href === a.href);
     if (card) a.onclick = e => remember(e,card);
   });
@@ -513,6 +540,8 @@
         const part = cap((scrollY-closeStart)/Math.max(1,closeEnd-closeStart));
         move(closeEnd, Math.max(280, 1980*(1-part)), end);
       }
+    } else if (hash === '#questions') {
+      move(scrollY + questions.getBoundingClientRect().top - head, 0, questions);
     } else if (hash === '#about') move(about.offsetTop, 0, about);
     else if (price) {
       rates.forEach(item => item.open = item === price);

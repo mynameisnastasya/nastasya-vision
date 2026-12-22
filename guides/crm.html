@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>Какие поля передавать из Telegram-бота в CRM · Настасья</title>
+  <meta name="description" content="Пример заявки на йогу. Как связать ответы в Telegram-боте с полями CRM, отличить запрос от брони и проверить интеграцию перед запуском.">
+  <link rel="canonical" href="https://nastasya.space/guides/crm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Какие поля передавать из Telegram-бота в CRM">
+  <meta property="og:description" content="Что увидит администратор студии после выбора занятия в боте. Учебный пример и четыре проверки.">
+  <meta property="og:image" content="https://nastasya.space/assets/og/index.jpg">
+  <meta property="og:url" content="https://nastasya.space/guides/crm.html">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../projects/fonts/onest.css">
+  <link rel="stylesheet" href="../projects/fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="../source.js?v=1"></script>
+</head>
+<body id="top">
+<header class="bar">
+  <a class="brand" href="../" aria-label="Настасья, на главную">nastasya</a>
+  <a class="btn" href="../#clients">Клиентские работы</a>
+</header>
+<main>
+  <article>
+    <header class="hero">
+      <div>
+        <p class="kicker">Практика · Интеграция</p>
+        <h1>Какие поля передавать <em>из бота</em> в CRM</h1>
+        <p>Анна нажала «Йога». Через минуту администратор пишет ей «А на какое занятие вы хотели?». Я бы начала с того, что открыла её заявку глазами администратора.</p>
+      </div>
+      <figure>
+        <div class="flow">
+          <div>Telegram-бот<b>Куда вас записать?</b><span class="choice">Йога</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="record"><span class="label">Новая заявка</span><b>Йога</b>Анна · Из Telegram</div>
+        </div>
+        <figcaption>Учебный пример. На главной в разделе <a href="../#price-crm">«Бот с интеграциями»</a> выберите «Попробовать демо» и смените занятие.</figcaption>
+      </figure>
+    </header>
+    <section class="section">
+      <h2>Что нужно для первого ответа</h2>
+      <div class="copy">
+        <p>Представим, что администратор должен найти свободное время и согласовать его с Анной. Вот какие поля я бы добавила в рабочую карточку студии, помимо того, что показано в демо.</p>
+        <figure>
+          <video controls playsinline preload="none" poster="crm.webp" src="crm.mp4" width="960" height="720" aria-label="Учебный пример передачи заявки из бота в CRM" aria-describedby="demo-caption">
+            <a href="crm.mp4">Открыть учебную запись</a>
+          </video>
+          <figcaption id="demo-caption">Учебный макет · 8 секунд без звука. Клиент выбирает йогу во вторник после 18:00. В CRM появляется новая заявка. Время ещё предстоит согласовать.</figcaption>
+        </figure>
+        <dl>
+          <dt>Услуга</dt><dd>Йога. Если в расписании есть несколько групп, передайте и код выбранной группы.</dd>
+          <dt>Когда удобно</dt><dd>Например, вторник после 18 часов. Это пожелание, пока конкретное время не подтвердили.</dd>
+          <dt>Куда ответить</dt><dd>Диалог, из которого пришёл запрос. Проверьте, может ли сотрудник ответить в него из своей системы.</dd>
+          <dt>Источник</dt><dd>Telegram-бот. Если нужен отчёт по каналам, договоритесь об одном названии для каждого источника.</dd>
+          <dt>Статус</dt><dd>Новая заявка. После согласования места и времени администратор меняет статус на «Запись подтверждена».</dd>
+          <dt>Номер заявки</dt><dd>Система присваивает его при отправке. По номеру удобно найти заявку и распознать повторную доставку того же запроса.</dd>
+        </dl>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Когда можно говорить <em>«вы записаны»</em></h2>
+      <div class="copy">
+        <p>Если бот передаёт пожелания менеджеру, а расписание ведёт администратор, свободное место ещё нужно проверить. На последнем экране уместнее объяснить, что произойдёт дальше.</p>
+        <div class="sample">
+          <p class="label">Пример ответа после получения заявки</p>
+          <p>Анна, получили запрос на йогу во вторник после 18 часов. Администратор проверит свободные места и напишет вам в этот чат. Дождитесь подтверждения перед поездкой.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Четыре проверки перед запуском</h2>
+      <div class="copy">
+        <ol>
+          <li>Выберите йогу, затем передумайте и смените её на пилатес до отправки. Что записано в карточке?</li>
+          <li>В тестовом режиме дважды передайте один запрос с одним номером. Проверьте, что у менеджера одна заявка.</li>
+          <li>Смоделируйте недоступность CRM. Кто заметит сбой и как повторит передачу? Что увидит клиент до подтверждения доставки?</li>
+          <li>Ответьте из карточки. Проверьте, что сообщение пришло в тот диалог, из которого отправили запрос.</li>
+        </ol>
+        <p>Для оценки интеграции достаточно назвать систему и описать действия администратора. Подойдут вымышленные данные, доступы и переписки клиентов для первого разговора не нужны.</p>
+        <div class="actions">
+          <a class="btn" href="../#brief-crm">Обсудить бота с CRM</a>
+          <a href="../check.html">7 проверок перед заявкой</a>
+        </div>
+      </div>
+    </section>
+  </article>
+  <nav class="more" aria-label="Ещё по теме">
+    <a href="trainer.html">Как помочь выбрать тренировку →</a>
+    <a href="price.html">Что писать рядом с ценой консультации →</a>
+  </nav>
+</main>
+<footer>Настасья Баклыкова · <a href="#top">Наверх ↑</a></footer>
+</body>
+</html>

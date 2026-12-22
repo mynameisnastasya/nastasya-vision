@@ -192,6 +192,15 @@
   }
 
   const customHint=(english ? "You’re editing the draft. Rebuild it to include new answers." : 'Вы правите текст вручную. Чтобы включить новые ответы, соберите сообщение заново.');
+  const entrySource=$('#entry-source');
+  const referral=window.portfolioEntry;
+  if(referral?.entry)entrySource.value=referral.entry.source;
+  let sourceLine='';
+  function entryLine(){
+    if(!entrySource.value)return '';
+    const code=referral?.entry?.source===entrySource.value ? referral.entry.code : '';
+    return (english?'Source: ':'Источник: ')+entrySource.selectedOptions[0].textContent+(code?' · '+code:'');
+  }
   let generated='', timer;
   function refreshDraft(){
     clearTimeout(timer);
@@ -244,11 +253,27 @@
 
     // A custom draft belongs to the visitor, even after the service changes.
     const custom=text.value!==generated;
+    const nextSource=entryLine();
+    if(nextSource)lines.push(nextSource);
+    if(custom && sourceLine && nextSource!==sourceLine){
+      // Only change an intact, previously generated line. Manual edits win.
+      const parts=text.value.split('\n');
+      const i=parts.lastIndexOf(sourceLine);
+      if(i>=0){
+        parts.splice(i,1,...(nextSource?[nextSource]:[]));
+        text.value=parts.join('\n');
+      }
+    }
+    sourceLine=nextSource;
     generated=lines.join('\n');
     if(!custom)text.value=generated;
     refreshDraft();
   }
-  form.addEventListener('input',e=>e.target===text?refreshDraft():update());
+  form.addEventListener('input',e=>{
+    if(e.target===entrySource)referral?.choose(entrySource.value);
+    if(e.target===text)refreshDraft();
+    else update();
+  });
   form.addEventListener('submit',e=>e.preventDefault());
   form.addEventListener('reset',()=>queueMicrotask(()=>{
     generated='';

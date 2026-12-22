@@ -192,3 +192,11 @@ html:has(dialog[open]){overflow:hidden}
 /* Long descenders need air before the first paragraph */
 :is(.w-valeria,.w-astroday,.w-interior) .opening .display{padding-bottom:.14em}
 .w-valeria .opening .display{padding-bottom:.2em}
+.result{padding-bottom:clamp(44px,5.6vw,108px)}
+.result h2{font-size:clamp(2.15rem,3.6vw,4.6rem);line-height:1.05;letter-spacing:-.055em}
+.result p{max-width:40em}
+.result-links{display:flex;flex-wrap:wrap;gap:0 1.6em;margin-top:1em;font-size:clamp(1rem,1.19vw,1.4rem)}
+.result-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--accent)}
+.result-links a:hover{text-decoration-thickness:2px}
+.result small{display:block;font-size:clamp(.875rem,.96vw,1.1rem);margin-top:1em;color:#5f625c}
+#selection,#price-example,#calendar-example{scroll-margin-top:24px}

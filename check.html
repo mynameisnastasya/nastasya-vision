@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7 проверок перед заявкой · Настасья Баклыкова</title>
+  <meta name="description" content="Проверьте путь клиента на сайте с телефона. Семь вопросов покажут, какое место стоит исправить в первую очередь. Без регистрации.">
+  <link rel="canonical" href="https://nastasya.space/check.html">
+  <link rel="alternate" hreflang="ru" href="https://nastasya.space/check.html">
+  <link rel="alternate" hreflang="en" href="https://nastasya.space/check.html?lang=en">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="projects/fonts/onest.css">
+  <link rel="stylesheet" href="projects/fonts/cormorant-garamond.css">
+  <style>
+    * { box-sizing:border-box }
+    :root { --leaf:#d6efb2; --ink:#171814; --line:#c9cbc1; --grey:#53564e; color:var(--ink); background:#f7f7f5; font:450 1rem/1.36 Onest,Arial,sans-serif; letter-spacing:-.025em }
+    body { margin:auto; max-width:1420px; padding:0 clamp(16px,4.25vw,66px) 36px }
+    a { color:inherit; text-underline-offset:.22em }
+    :focus-visible, input:focus-visible + span { outline:3px solid #4d7421; outline-offset:4px }
+    header,footer,.actions,.meter { display:flex; gap:16px; justify-content:space-between; align-items:center }
+    header,footer { padding:19px 0; border-bottom:1px solid var(--line) }
+    .brand { font-size:clamp(26px,3vw,36px); letter-spacing:-.075em; font-weight:550; text-decoration:none }
+    .brand b { font-size:.7em; vertical-align:10%; margin-right:.6em }
+    #lang { display:grid; place-items:center; border:1px solid #a6a99d; border-radius:50%; width:44px; height:44px; text-decoration:none }
+    main { margin:clamp(32px,5vw,68px) 0; display:grid; grid-template-columns: 37% 1fr; gap:7%; align-items:start }
+    .intro { position:sticky; top:28px }
+    h1,h2,p { margin:0 }
+    h1 { font-weight:500; font-size:clamp(3rem,5.4vw,4.95rem); line-height:1.04; letter-spacing:-.067em }
+    h1 i { display:block; font:italic 520 1.09em/1 'Cormorant-Garamond',Georgia,serif; letter-spacing:-.065em }
+    .intro p { margin:24px 0 30px; max-width:39ch; font-size:clamp(1rem,1.5vw,1.25rem) }
+    .meter { margin-bottom:10px }
+    .meter a { font-size:.95rem }
+    progress { display:block; appearance:none; color:#5d802c; width:100%; height:7px; border:0; border-radius:8px; overflow:hidden; background:#e0e2d9 }
+    progress::-webkit-progress-bar { background:#e0e2d9 }
+    progress::-webkit-progress-value { background:#5d802c }
+    progress::-moz-progress-bar { background:#5d802c }
+    .row { display:grid; grid-template-columns:2ch 1fr auto; gap:clamp(12px,1.6vw,24px); align-items:center; padding:21px 0; border-top:1px solid var(--line) }
+    .row small { color:var(--grey); align-self:start; margin-top:4px; font-variant-numeric:tabular-nums }
+    h2 { font-size:clamp(1.125rem,1.6vw,1.45rem); font-weight:550; letter-spacing:-.038em; line-height:1.16 }
+    .row p { color:var(--grey); margin-top:5px }
+    .choice { display:flex; gap:8px }
+    label { cursor:pointer; position:relative }
+    input { position:absolute; inset:0; margin:0; opacity:0; width:100%; height:100%; cursor:pointer }
+    label span,.pill { display:block; padding:.74em 1.1em; text-align:center; border-radius:40px; min-height:46px; border:1px solid #979a90 }
+    input:hover + span { border-color:var(--ink) }
+    input:checked + span { background:var(--leaf); border-color:var(--ink); box-shadow:inset 0 0 0 1px }
+    input[value="no"]:checked + span { color:white; background:var(--ink); border-color:var(--ink) }
+    #result { background:var(--ink); color:#fff; border-radius:22px; padding:clamp(20px,2.2vw,32px); scroll-margin-top:18px }
+    #score { color:var(--leaf); margin-bottom:12px }
+    #result h2 { font-size:clamp(1.4rem,2vw,1.8rem); margin-bottom:12px }
+    .links { display:flex; align-items:center; flex-wrap:wrap; gap:18px; margin-top:20px }
+    .pill { background:var(--leaf); color:var(--ink); border:none; text-decoration:none }
+    #result :focus-visible { outline-color:var(--leaf) }
+    button { border:none; color:inherit; font:inherit; letter-spacing:inherit; cursor:pointer; background:none; padding:11px 0; text-decoration:underline; text-underline-offset:.22em }
+    .actions { margin:10px 0; flex-wrap:wrap; gap:0 14px }
+    .actions a { padding-block:12px }
+    .privacy,footer { color:var(--grey); font-size:.92rem }
+    footer { border-bottom:none; border-top:1px solid var(--line) }
+    .paper,[hidden] { display:none }
+    @media (max-width:900px) {
+      main { display:block }
+      .intro { position:static; margin-bottom:22px }
+      .intro p { max-width:56ch; margin:18px 0 20px }
+      h1 { font-size:clamp(2.4rem,10.7vw,4.2rem) }
+    }
+    @media (max-width:540px) {
+      header { padding:12px 0 }
+      .row { grid-template-columns:2ch 1fr; padding:16px 0; gap:12px }
+      .choice { grid-column:2 }
+      label { flex:1 }
+      .row p { font-size:.96rem }
+      footer a { text-align:right }
+    }
+    @media (max-height:580px) { .intro { position:static } }
+    @page { size:A4; margin:14mm }
+    @media print {
+      body { font-size:11pt; padding:0 }
+      main { display:block; margin:0 }
+      header,footer,#result,.actions,.privacy,progress,.meter { display:none }
+      h1 { font-size:23pt }
+      h1 i { display:inline }
+      .intro { position:static; margin:0 }
+      .intro p { margin:12pt 0; max-width:none; font-size:11pt }
+      .row { padding:10pt 0; grid-template-columns:2ch 1fr auto; break-inside:avoid }
+      h2 { font-size:13pt }
+      .choice { grid-column:auto }
+      label span { padding:.28em .6em; min-height:0 }
+      input:checked + span { color:black !important; border:2px solid }
+      .paper { display:block; margin-top:16pt }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./?lang=ru" id="home"><b>←</b>nastasya</a>
+    <a href="?lang=en" id="lang" hreflang="en">EN</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>7 проверок <i>перед заявкой</i></h1>
+      <p id="guide">Откройте свой сайт на телефоне и попробуйте выбрать услугу впервые. Если ответ приходится угадывать, отметьте «Нет». В конце увидите, что исправить первым.</p>
+      <div class="meter">
+        <span id="count" aria-live="polite"></span>
+        <a href="#result" id="jump" hidden>К результату ↓</a>
+      </div>
+      <progress max="7" value="0" aria-labelledby="count"></progress>
+    </div>
+    <div>
+      <noscript>Для интерактивной проверки нужен JavaScript. Без него можно проверить, видны ли название услуги, различия вариантов, цена, действие кнопки, способ поменять выбор, итог заявки и срок ответа.</noscript>
+      <form id="checks" autocomplete="off"></form>
+      <div id="result" role="status" tabindex="-1"></div>
+      <div class="actions">
+        <button id="reset" type="button">Начать заново</button>
+        <a href="checklist.pdf" id="pdf" download>Скачать PDF</a>
+        <button id="print" type="button">Распечатать</button>
+      </div>
+      <p class="privacy">Ответы остаются на этой странице. Тест не отправляет их и не просит контакты. В этой вкладке может сохраниться метка источника перехода.</p>
+      <p class="paper">Начните с первого «Нет». Измените одну деталь и попросите другого человека повторить путь без подсказок. Если всё получилось, смените услугу и проверьте итоговый текст.<br><br>Настасья Баклыкова · nastasya.space/check.html</p>
+    </div>
+  </main>
+  <footer><span id="name">Настасья Баклыкова</span><a id="cases" href="./?lang=ru#clients">Клиентские проекты →</a></footer>
+  <script src="source.js?v=1"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const en = params.get('lang') === 'en';
+    const get = id => document.getElementById(id);
+    const entry = window.portfolioEntry?.entry;
+    const tag = (entry?.source || 'check') + (entry?.code ? '&utm_content=' + entry.code : '');
+    const home = en ? 'en.html?lang=en' : './?lang=ru';
+    get('home').href = home + '&utm_source=' + tag;
+    get('cases').href = get('home').href + '#clients';
+    get('lang').href = '?lang=' + (en ? 'ru' : 'en') + (entry ? '&utm_source=' + tag : '');
+    if (en) {
+      document.documentElement.lang = 'en';
+      document.title = '7 checks before an enquiry · Nastasya Baklykova';
+      const canonical = document.querySelector('[rel="canonical"]');
+      canonical.href += '?lang=en';
+      document.querySelector('meta[name="description"]').content = 'Test the enquiry process on your phone. Answer seven questions and get one suggested fix. No registration required.';
+      document.querySelector('h1').innerHTML = '7 checks <i>before an enquiry</i>';
+      get('lang').textContent = 'RU';
+      get('lang').hreflang = 'ru';
+      get('jump').textContent = 'See results ↓';
+      get('guide').textContent = 'Open your website on your phone and choose a service as if you were a new visitor. If you have to guess, select “No”. At the end you’ll see what to fix first.';
+      get('pdf').hidden = true;
+      get('print').textContent = 'Print checklist';
+      get('reset').textContent = 'Start again';
+      get('cases').textContent = 'Client projects →';
+      get('name').textContent = 'Nastasya Baklykova';
+      document.querySelector('.privacy').textContent = 'Your answers stay on this page. No answers are sent and no contact details are required. A source tag may be kept in this tab.';
+      document.querySelector('.paper').textContent = 'Start with your first “No”. Change one detail and ask someone to try the same task without help. If all checks passed, switch services and review the draft again. Nastasya Baklykova · nastasya.space/check.html?lang=en';
+    }
+    const questions = en ? [
+      ['Can I tell who this service is for?', 'The first screen describes my situation.', 'Describe one situation the service addresses. For example, “Home workouts for beginners” gives a visitor a clear starting point.'],
+      ['Can I tell the options apart?', 'I can explain why I chose this format.', 'List the options side by side. For each one, explain who it suits and how it differs from the others.'],
+      ['Can I estimate the cost?', 'I can see the price, what it covers and what costs extra.', 'Show an example with a total and any extras. For a custom quote, list what you need to calculate it.'],
+      ['Do I know what the button does?', 'The label matches what opens when I tap.', 'Replace “Learn more” with the actual action, such as “View schedule” or “Message the coach”.'],
+      ['Can I change my choice?', 'When I change a date or an option, my other answers stay put.', 'Place an edit link next to the summary. Test the back button and make sure all other fields keep their values.'],
+      ['Does the enquiry show my choice?', 'The form or message draft includes the option I selected.', 'Carry the chosen service into the draft. Switch to another option and verify that the previous one disappears.'],
+      ['Do I know what happens next?', 'I can tell whether the booking is confirmed and when to expect a reply.', 'Distinguish “Request received” from “Booking confirmed”. State where and when someone will reply. Use a deadline your team can meet.']
+    ] : [
+      ['Понятно, кому подходит услуга?', 'Узнаю свою ситуацию по первому экрану.', 'Назовите конкретную ситуацию. Например, «Домашние тренировки для новичков» подскажут человеку, с чего начать.'],
+      ['Видна разница между вариантами?', 'Могу объяснить, почему мне подходит именно этот формат.', 'Поставьте варианты рядом. Под каждым напишите, кому он подходит и чем отличается от остальных.'],
+      ['Получается прикинуть бюджет?', 'Вижу цену, что входит в сумму и за что придётся доплатить.', 'Покажите один пример расчёта с доплатами. Если цена индивидуальная, поясните, что нужно для оценки.'],
+      ['Понятно, куда ведёт кнопка?', 'Подпись совпадает с тем, что открывается по нажатию.', 'Уточните действие. Например, замените «Подробнее» на «Посмотреть расписание» или «Написать тренеру».'],
+      ['Можно исправить выбор?', 'Меняю дату или вариант, остальные ответы сохраняются.', 'Добавьте рядом с итогом ссылку для изменения выбора. Проверьте, сохраняются ли другие ответы при возврате на шаг назад.'],
+      ['Мой выбор попал в заявку?', 'В черновике сообщения или итоговой форме вижу нужную услугу.', 'Перенесите выбранную услугу в черновик. Затем смените вариант и проверьте, что старое название исчезло.'],
+      ['Понятно, что дальше?', 'Знаю, подтверждена ли запись, где и когда ждать ответа.', 'Разделите два статуса. «Получили запрос, ответим в чате до 18 часов» и «Время забронировано». Укажите реальный срок ответа.']
+    ];
+    const form = get('checks');
+    const result = get('result');
+    const answers = en ? ['Yes', 'No'] : ['Да', 'Нет'];
+    form.innerHTML = questions.map(([title, help], i) => `
+      <div class="row" role="group" aria-labelledby="q${i}" aria-describedby="help${i}">
+        <small>0${i + 1}</small>
+        <div><h2 id="q${i}">${title}</h2><p id="help${i}">${help}</p></div>
+        <div class="choice">
+          <label><input type="radio" name="q${i}" value="yes"><span>${answers[0]}</span></label>
+          <label><input type="radio" name="q${i}" value="no"><span>${answers[1]}</span></label>
+        </div>
+      </div>`).join('');
+
+    function render() {
+      const selected = [...new FormData(form).values()];
+      const count = selected.length;
+      get('count').textContent = en ? `Answered ${count} of 7` : `Отмечено ${count} из 7`;
+      document.querySelector('progress').value = count;
+      get('jump').hidden = count !== 7;
+      if (count < 7) {
+        result.textContent = en ? 'Answer all seven questions to see your first step here.' : 'Ответьте на семь вопросов, и здесь появится первый шаг.';
+        return;
+      }
+      const first = selected.indexOf('no');
+      const passed = selected.filter(a => a === 'yes').length;
+      const score = en ? `Passed ${passed} of 7` : `Подтверждено ${passed} из 7`;
+      const project = ['yulia', 'yulia', 'liza', 'liza', 'astroday', 'liza', 'yulia'][first] || 'yulia';
+      const heading = first >= 0 ? `${first + 1}. ${questions[first][0]}`
+        : en ? 'Try it with a new visitor' : 'Теперь передайте телефон другому человеку';
+      const tip = first >= 0 ? questions[first][2]
+        : en ? 'Ask someone to choose a service without your help. Watch where they pause and ask what they expected to see.'
+        : 'Попросите знакомого выбрать услугу без подсказок. Заметьте, где он остановился, и спросите, что он ожидал увидеть.';
+      result.innerHTML = `
+        <p id="score">${score}</p>
+        <h2>${heading}</h2>
+        <p>${tip}</p>
+        <div class="links">
+          <a class="pill" href="cases/${project}.html?utm_source=${tag}">${en ? 'View an example (RU)' : 'Посмотреть пример'} →</a>
+          <a href="${home}&amp;utm_source=${tag}#brief">${en ? 'Discuss a project' : 'Обсудить задачу'} →</a>
+        </div>`;
+    }
+    form.addEventListener('change', render);
+    get('reset').addEventListener('click', () => {
+      form.reset();
+      render();
+      form.querySelector('input').focus();
+    });
+    get('print').addEventListener('click', () => window.print());
+    window.addEventListener('pageshow', render);
+    render();
+  </script>
+</body>
+</html>
