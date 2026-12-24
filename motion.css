@@ -58,6 +58,8 @@
     :is(.rates,.faq,.credits,.brief-form) details{interpolate-size:allow-keywords}
     :is(.rates,.faq,.credits,.brief-form) details::details-content{block-size:0;overflow:clip;transition:block-size .42s cubic-bezier(.25,.8,.25,1),content-visibility .42s allow-discrete}
     :is(.rates,.faq,.credits,.brief-form) details[open]::details-content{block-size:auto}
+    /* Beside the list the card has its own entrance, and unfolding would confine it to the column. */
+    .rates .side details::details-content{transition:none}
     /* A link to one price measures the page straight away. */
     .still details::details-content{transition:none!important}
   }

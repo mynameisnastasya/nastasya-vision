@@ -32,6 +32,36 @@
   const film = createClosing(end, invalidate);
   const guide = $('#guide');
   const rates = $$('.rates-list details');
+  // On a wide screen the open service sits in a card beside the list. The card
+  // is as tall as the longest service, so choosing never moves the page.
+  const priceList = $('.rates-list'), wide = matchMedia('(min-width:1101px)');
+  function layoutPrices() {
+    const current = rates.find(item => item.open);
+    priceList.classList.toggle('side', wide.matches);
+    priceList.style.removeProperty('--card');
+    if (!wide.matches) return;
+    priceList.classList.add('gauge');
+    const tallest = Math.max(...rates.map(item => {
+      rates.forEach(other => other.open = other === item);
+      return item.querySelector('.rates-scope').offsetHeight;
+    }));
+    rates.forEach(item => item.open = item === (current || rates[0]));
+    priceList.classList.remove('gauge');
+    priceList.style.setProperty('--card', Math.ceil(tallest) + 'px');
+  }
+  rates.forEach(item => item.querySelector('summary').addEventListener('click', e => {
+    if (!wide.matches) return;
+    e.preventDefault();
+    if (item.open) return;
+    rates.forEach(other => other.open = other === item);
+    item.dispatchEvent(new CustomEvent('service', {bubbles:true}));
+  }));
+  // Have the screens of the other services ready before they are chosen.
+  new IntersectionObserver((entries, watch) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    watch.disconnect();
+    if (wide.matches) priceList.querySelectorAll('img').forEach(img => img.loading = 'eager');
+  }, {rootMargin:'600px 0px'}).observe(priceList);
   const goals = $$('.goals button');
   const reasons = {
     landing: (english ? "One page brings your offer, examples and pricing together so visitors can choose a consultation and enquire." : 'На одной странице соберём предложение, примеры и цену. Клиент выберет формат консультации и оставит заявку.'),
@@ -138,7 +168,14 @@
 
   // Use the actual boundaries of the two scenes. No wheel, touch or scroll
   // handlers advance the gallery or convert vertical movement to slides.
+  let priceWidth;
+  function fitPrices() {
+    if (priceWidth === innerWidth) return;
+    priceWidth = innerWidth;
+    layoutPrices();
+  }
   function measure() {
+    fitPrices();
     width = work.clientWidth;
     height = intro.clientHeight;
     run = work.offsetTop;
@@ -473,7 +510,7 @@
     measure();
     move(scrollY + brief.getBoundingClientRect().top - head, 0, brief);
   }));
-  $$('.dm-list a:not(.dm-brief), .flow-example, .bio .text-link, .rates-examples a:not(.rates-ask)').forEach(a => {
+  $$('.dm-list a:not(.dm-brief), .bio .text-link, .rates-examples a:not(.rates-ask)').forEach(a => {
     const card = cards.find(c => c.querySelector('.project-link').href === a.href);
     if (card) a.onclick = e => remember(e,card);
   });
@@ -554,7 +591,7 @@
       root.classList.add('still');
       rates.forEach(item => item.open = item === price);
       requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('still')));
-      move(scrollY + price.getBoundingClientRect().top - head - 8, 0, price.querySelector('summary'));
+      move(scrollY + (wide.matches ? priceList : price).getBoundingClientRect().top - head - 8, 0, price.querySelector('summary'));
     } else if (service || customService || ['#prices','#brief','#ticket'].includes(hash)) {
       const block = service || customService ? $('#brief') : $(hash);
       if (service || customService) {
@@ -632,6 +669,7 @@
     if (document.readyState === 'complete') resolve();
     else addEventListener('load', resolve, {once:true});
   })]).then(() => {
+    priceWidth = 0; // The fonts have changed the length of the texts.
     resize();
     if (route && route === location.hash && !interacted) go(route,true);
   });

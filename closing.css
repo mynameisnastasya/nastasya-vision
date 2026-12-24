@@ -54,7 +54,6 @@
 .js .jump-contact.active,.js .closing.settled .again{visibility:visible;opacity:1}
 .nav.solid.by-desk{background:#fbfaf9}
 .channels{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:1.75em}
-.rates .channels .contact{margin:0}
 .kwork{font-size:.9em}
 @media(min-aspect-ratio:2/1){
  .studio-desk{right:5%}

@@ -105,10 +105,10 @@
   }
   const portal = document.querySelector('.project:not([hidden]) .project-art');
   all('.project .project-art').forEach(el => el !== portal && prepare(el, 'lid'));
-  all('.own-ideas h3,.dm-head h2,.self-check h3,.bio h2,.one-flow h2,.rates h2,.brief-maker h2,.way h2,.faq h2,.field-notes h2').forEach(el => prepare(el, 'title'));
+  all('.own-ideas h3,.dm-head h2,.self-check h3,.bio h2,.rates h2,.brief-maker h2,.way h2,.faq h2,.field-notes h2').forEach(el => prepare(el, 'title'));
   all('.dm-list').forEach(el => prepare(el, 'chat'));
   all('.bio .detail').forEach(el => prepare(el, 'focus'));
-  all('.rates details,.faq details,.field-notes div>a').forEach(el => prepare(el, 'line'));
+  all('.rates summary,.faq details,.field-notes div>a').forEach(el => prepare(el, 'line'));
   all('.way li').forEach(el => prepare(el, 'step'));
   all('.ticket').forEach(el => prepare(el, 'rise'));
 
@@ -116,6 +116,20 @@
   addEventListener('selection', e => {
     if (!calm.matches) e.detail.forEach(card => prepare(card.querySelector('.project-art'), 'lid', true));
   });
+
+  // The price card opens like an eye on every new choice.
+  function card(item) {
+    const scope = item.querySelector('.rates-card');
+    play(scope, [{clipPath:'inset(48% 0 48% 0)'}, {clipPath:'inset(0 0 0 0)'}], 620, 0, 'cubic-bezier(.6,.05,.15,1)');
+    play(scope.querySelector('.rates-price'), [{translate:'0 .5em', opacity:0}, {translate:'0 0', opacity:1}], 560, 160);
+    const shot = scope.querySelector('.rates-shot img,.crm-mini');
+    if (shot) play(shot, [{translate:'0 26%'}, {translate:'0 0'}], 900, 120);
+  }
+  const priceList = document.querySelector('.rates-list');
+  priceList.addEventListener('service', e => {
+    if (!calm.matches) card(e.target);
+  });
+  if (priceList.classList.contains('side')) all('.rates details[open] .rates-card').forEach(el => prepare(el, 'rise'));
 
   // The estimate answers each choice.
   const fee = document.querySelector('.ticket-fee'), mark = document.querySelector('.ticket-top svg');
