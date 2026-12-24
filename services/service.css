@@ -36,3 +36,6 @@
   .price dt,.price dt:first-child{margin:0;order:1}
   .price dd{order:2}
 }
+.legal-head{padding:clamp(36px,5vw,88px) 0 clamp(28px,4vw,64px)}
+.legal-head h1{margin:0 0 .5em;font-size:clamp(2.15rem,4.4vw,4.3rem);max-width:17em}
+.legal-head p{max-width:58ch;font-size:clamp(1.08rem,1.48vw,1.38rem)}

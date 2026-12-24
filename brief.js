@@ -15,15 +15,15 @@
   const low=s=>s[0].toLowerCase()+s.slice(1);
   const branch={[(english ? "Website" : 'Сайт')]:'site',[(english ? "Telegram bot" : 'Бот в Telegram')]:'bot','Mini App':'app',[(english ? "Website + bot" : 'Сайт + бот')]:'duo'};
   const base={site:30000,bot:15000,app:80000};
-  const names={site:(english ? "Website" : 'Сайт'),bot:(english ? "Telegram bot" : 'Telegram-бот'),app:'Telegram Mini App',duo:(english ? "Website + bot" : 'Сайт + бот')};
+  const names={site:(english ? "Website" : 'Сайт'),bot:(english ? "Telegram bot" : 'Telegram-бот'),app:(english ? "Telegram Mini App" : 'Мини-приложение в Telegram'),duo:(english ? "Website + bot" : 'Сайт + бот')};
   const descriptions={
     [(english ? "One page" : 'Одна страница')]:[(english ? "Landing page" : 'Лендинг'),(english ? "I need a one-page website." : 'Нужен сайт на одной странице.')],
     [(english ? "Up to five pages" : 'До пяти страниц')]:[(english ? "Website of up to five pages" : 'Сайт до пяти страниц'),(english ? "I need a website with up to five pages." : 'Нужен сайт до пяти страниц.')],
     [(english ? "More than five pages" : 'Больше пяти страниц')]:[(english ? "Website of six or more pages" : 'Сайт от шести страниц'),(english ? "I need a website with at least six pages." : 'Нужен сайт на шесть страниц или больше.')],
     [(english ? "One conversation" : 'Один диалог')]:[(english ? "Single-flow Telegram bot" : 'Telegram-бот с одним диалогом'),(english ? "I need a Telegram bot with one conversation flow." : 'Нужен Telegram-бот с одним диалогом.')],
     [(english ? "Save answers to a spreadsheet or CRM" : 'Записывать ответы в таблицу или CRM')]:[(english ? "Bot with integrations" : 'Бот с интеграциями'),(english ? "I need a bot that sends responses to a spreadsheet or CRM." : 'Нужен Telegram-бот, который передаёт ответы в таблицу или CRM.')],
-    [(english ? "Up to three" : 'До трёх')]:[(english ? "Mini App with up to three screens" : 'Mini App до трёх экранов'),(english ? "I’m interested in a Telegram Mini App with up to three screens." : 'Интересует мини-приложение в Telegram до трёх экранов.')],
-    [(english ? "More than three" : 'Больше трёх')]:[(english ? "Mini App with four or more screens" : 'Mini App от четырёх экранов'),(english ? "I’m interested in a Telegram Mini App with at least four screens." : 'Интересует мини-приложение в Telegram на четыре экрана или больше.')]
+    [(english ? "Up to three" : 'До трёх')]:[(english ? "Mini App with up to three screens" : 'Мини-приложение до трёх экранов'),(english ? "I’m interested in a Telegram Mini App with up to three screens." : 'Интересует мини-приложение в Telegram до трёх экранов.')],
+    [(english ? "More than three" : 'Больше трёх')]:[(english ? "Mini App with four or more screens" : 'Мини-приложение от четырёх экранов'),(english ? "I’m interested in a Telegram Mini App with at least four screens." : 'Интересует мини-приложение в Telegram на четыре экрана или больше.')]
   };
   const services={
     landing:[(english ? "Website" : 'Сайт'),(english ? "One page" : 'Одна страница')],
@@ -199,7 +199,7 @@
   function entryLine(){
     if(!entrySource.value)return '';
     const code=referral?.entry?.source===entrySource.value ? referral.entry.code : '';
-    return (english?'Source: ':'Источник: ')+entrySource.selectedOptions[0].textContent+(code?' · '+code:'');
+    return (english?'Source: ':'Источник: ')+entrySource.selectedOptions[0].textContent.replace('*','')+(code?' · '+code:'');
   }
   let generated='', timer;
   function refreshDraft(){
