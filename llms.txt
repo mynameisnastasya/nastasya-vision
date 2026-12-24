@@ -28,6 +28,11 @@
 - [Как помочь клиенту выбрать тренировку](https://nastasya.space/guides/trainer.html)
 - [Урок: первый экран сайта для клиента](https://nastasya.space/learn.html)
 
+## Документы
+
+- [Условия работы](https://nastasya.space/terms.html)
+- [Политика обработки персональных данных](https://nastasya.space/privacy.html)
+
 ## Контакты
 
 - Telegram: https://t.me/April1Joke
