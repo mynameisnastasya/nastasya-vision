@@ -200,3 +200,7 @@ html:has(dialog[open]){overflow:hidden}
 .result-links a:hover{text-decoration-thickness:2px}
 .result small{display:block;font-size:clamp(.875rem,.96vw,1.1rem);margin-top:1em;color:#5f625c}
 #selection,#price-example,#calendar-example{scroll-margin-top:24px}
+
+/* Four links below a case keep their words together on a phone. */
+footer nav a{white-space:nowrap}
+@media(max-width:560px){footer nav{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0 1.5rem}footer nav a{min-height:44px;display:inline-flex;align-items:center}}

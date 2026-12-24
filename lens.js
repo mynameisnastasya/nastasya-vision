@@ -25,7 +25,16 @@ function createLens(canvas, portrait, redraw) {
   iris.onload=()=>{texture=feather(iris,622,600,616,590,.55);redraw()};
   portrait.addEventListener("load",redraw);
   eye.fetchPriority=iris.fetchPriority='low';
-  eye.src="assets/eye.webp";iris.src="assets/iris.webp";
+  // 400 KB of close-ups is needed only for the flight. The portrait goes first;
+  // reduced motion has no flight and never downloads them.
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  function closeups(){
+    if(eye.src || still.matches || !portrait.complete)return;
+    eye.src="assets/eye.webp";iris.src="assets/iris.webp";
+  }
+  portrait.addEventListener('load',closeups);
+  still.addEventListener('change',closeups);
+  closeups();
   const pupil=[704.2,373.5], nativeDiameter=37.8;
   function resize(){
     const box=canvas.getBoundingClientRect(), face=portrait.getBoundingClientRect();

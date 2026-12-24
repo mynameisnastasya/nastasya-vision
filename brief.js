@@ -10,7 +10,7 @@
   // There is room for every question beside the draft on a wide screen.
   if(matchMedia('(min-width:981px)').matches)$('.extra').open=true;
   const one=name=>$('input[name="'+name+'"]:checked');
-  const rubles=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
+  const rubles=n=>n.toLocaleString(english?'en-US':'ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
   const money=n=>(english ? "from " : 'от ')+rubles(n);
   const low=s=>s[0].toLowerCase()+s.slice(1);
   const branch={[(english ? "Website" : 'Сайт')]:'site',[(english ? "Telegram bot" : 'Бот в Telegram')]:'bot','Mini App':'app',[(english ? "Website + bot" : 'Сайт + бот')]:'duo'};

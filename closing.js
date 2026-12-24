@@ -30,10 +30,13 @@ function createClosing(section,invalidate){
     };
   }
   function ready(){last=null;invalidate()}
-  photo.addEventListener('load',ready);
+  // The desk is at the very end of the page and loads on approach; its lid
+  // texture follows, so neither competes with the portrait.
+  const texture=()=>{if(!metal.src)metal.src='assets/aluminum.webp'};
+  photo.addEventListener('load',()=>{clean=null;texture();ready()});
+  if(photo.complete&&photo.naturalWidth)texture();
   metal.onload=ready;
   metal.fetchPriority='low';
-  metal.src='assets/aluminum.webp';
   function resize(){
     const r=section.getBoundingClientRect(),f=photo.getBoundingClientRect();
     W=r.width;H=r.height;

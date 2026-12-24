@@ -121,3 +121,5 @@ html:not(.js) .brief-form .ticket-fallback{width:auto;margin-top:0}
   .draft-channels button{gap:5px}
   .ticket-fee{font-size:clamp(26px,9.1vw,32px)}
 }
+/* The example answer has to be readable in full on a phone. */
+@media(max-width:560px){.ask textarea{min-height:128px}}
