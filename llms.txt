@@ -1,0 +1,36 @@
+# Настасья Баклыкова
+
+> Маркетолог и веб-дизайнер. Делает лендинги, многостраничные сайты, Telegram-ботов и Telegram Mini Apps для экспертов и малого бизнеса. Самозанятая. Сайт и портфолио: https://nastasya.space/
+
+Цены начальные и не являются публичной офертой. Точную стоимость, объём и срок согласуют письменно до предоплаты. Предоплата 50%, остаток перед запуском. В стоимость входят два круга правок. Домен, хостинг и платные сервисы оплачиваются отдельно.
+
+## Услуги
+
+- [Telegram-бот](https://nastasya.space/services/telegram-bot.html): от 15 000 ₽, 5–7 рабочих дней. Один диалог с ответами по кнопкам и заявкой в конце
+- [Бот с CRM или таблицей](https://nastasya.space/services/telegram-bot.html#crm): от 40 000 ₽, срок по задаче
+- [Лендинг](https://nastasya.space/services/landing.html): от 30 000 ₽, 7–10 рабочих дней. Одна страница, до семи блоков
+- [Многостраничный сайт](https://nastasya.space/services/website.html): от 65 000 ₽, до пяти основных страниц, срок по задаче
+- [Telegram Mini App](https://nastasya.space/services/mini-app.html): от 80 000 ₽, до трёх экранов, срок по задаче
+
+## Работы для клиентов
+
+- [Юля онлайн](https://nastasya.space/cases/yulia.html): сайт и Telegram-бот тренера
+- [Лиза, что делать?](https://nastasya.space/cases/liza.html): сайт астролога с услугами и курсами
+- [ASTRODAY](https://nastasya.space/cases/astroday.html): Telegram-бот и мини-приложение с прогнозами
+
+Остальные работы на сайте сделаны для портфолио или как концепции, бренды в концепциях вымышлены.
+
+## Полезные материалы
+
+- [7 проверок перед заявкой](https://nastasya.space/check.html)
+- [Какие поля передавать из бота в CRM](https://nastasya.space/guides/crm.html)
+- [Что писать рядом с ценой консультации](https://nastasya.space/guides/price.html)
+- [Как помочь клиенту выбрать тренировку](https://nastasya.space/guides/trainer.html)
+- [Урок: первый экран сайта для клиента](https://nastasya.space/learn.html)
+
+## Контакты
+
+- Telegram: https://t.me/April1Joke
+- WhatsApp: https://wa.me/79964141253
+- Почта: Nastasyabaklykova@gmail.com
+- English version: https://nastasya.space/en.html

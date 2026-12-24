@@ -48,6 +48,7 @@
 .rates li+li{margin-top:.34em}
 .rates li:before{content:"";position:absolute;left:.28em;top:.18em;width:.42em;height:.78em;border:solid #3b5716;border-width:0 2px 2px 0;transform:rotate(42deg)}
 .rates-more{margin-top:1.1em;color:#33401d;text-wrap:pretty}
+.rates-more a{display:inline-block;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .rates-more b{font-weight:560;color:var(--ink)}
 .rates-go{display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.1em;margin-top:auto;padding-top:1.4em}
 .rates .rates-go .contact{margin:0;flex:none}

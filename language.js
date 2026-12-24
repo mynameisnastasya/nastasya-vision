@@ -1,4 +1,5 @@
-// A shared language link takes precedence over a saved choice and browser locale.
+// A shared language link takes precedence over a saved choice. The browser locale
+// is never used: search robots come with an English one and would lose this page.
 (() => {
   const url = new URL(location.href);
   const requested = url.searchParams.get('lang');
@@ -9,8 +10,7 @@
     if (valid(requested)) localStorage.setItem('portfolio-language', requested);
     saved = localStorage.getItem('portfolio-language');
   } catch { /* Storage may be disabled. The URL still works. */ }
-  const browser = /^ru(?:-|$)/i.test(navigator.language) ? 'ru' : 'en';
-  const preferred = valid(requested) ? requested : page === 'en' ? 'en' : valid(saved) ? saved : browser;
+  const preferred = valid(requested) ? requested : page === 'en' ? 'en' : valid(saved) ? saved : page;
   function destination(lang) {
     const next = new URL(lang === 'en' ? 'en.html' : './', url);
     next.search = url.search;

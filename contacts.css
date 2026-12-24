@@ -91,6 +91,7 @@ html[lang=en] .directory [aria-current] small:after {content:' · current projec
   font-size:clamp(14px,1vw,17px);line-height:1.5;letter-spacing:-.015em
 }
 .profile-links {display:grid;grid-template-columns:minmax(0,2.9fr) 1fr 1fr;gap:4vw;color:var(--paper)}
+.profile-links:has(>:nth-child(4)) {grid-template-columns:minmax(0,2.5fr) 1fr 1fr 1fr;gap:3vw}
 .profile-links > div {display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .profile-links span {font-size:13px;letter-spacing:.09em;font-weight:500;text-transform:uppercase;color:var(--leaf);margin-bottom:14px}
 .profile-links a {display:inline-flex;align-items:center;gap:.48em;min-height:44px;max-width:100%;font-size:clamp(18px,1.6vw,30px);letter-spacing:-.04em}
@@ -99,6 +100,7 @@ html[lang=en] .directory [aria-current] small:after {content:' · current projec
   background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14 14 2M3 2h11v11' fill='none' stroke='%23c7e4a5' stroke-width='1.6'/%3E%3C/svg%3E")
 }
 .profile-links .email-link a {font-size:clamp(22px,3vw,62px);letter-spacing:-.06em;line-height:1.16;overflow-wrap:anywhere}
+@media(min-width:741px) {.profile-links:has(>:nth-child(4)) .email-link a {font-size:clamp(18px,2.2vw,46px)}}
 .profile-links a:hover,.profile-links a:focus-visible,.credits summary:hover {color:var(--leaf)}
 .credits {margin-top:clamp(32px,4vw,78px);padding-top:22px;border-top:1px solid #ffffff36}
 .credits > p {float:left;line-height:44px}
@@ -109,7 +111,7 @@ html[lang=en] .directory [aria-current] small:after {content:' · current projec
 .terms {clear:both;display:grid;grid-template-columns:1fr 1fr;gap:20px 6vw;padding-top:24px}
 .site-legal .terms p {max-width:64ch}
 @media(max-width:800px) {
-  .profile-links {grid-template-columns:1fr 1fr;gap:28px 5vw}
+  .profile-links,.profile-links:has(>:nth-child(4)) {grid-template-columns:1fr 1fr;gap:28px 5vw}
   .profile-links .email-link {grid-column:1/-1}
   .profile-links .email-link a {font-size:clamp(18px,5.8vw,38px)}
   .profile-links span {margin-bottom:6px;font-size:12px}

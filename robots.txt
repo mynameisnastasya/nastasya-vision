@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Clean-param: from&utm_source&utm_medium&utm_campaign&utm_content
+
+Sitemap: https://nastasya.space/sitemap.xml

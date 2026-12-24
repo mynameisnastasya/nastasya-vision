@@ -18,7 +18,7 @@ button:disabled{cursor:default;opacity:.65}
 .flowers,.photo::after{inset:0;position:absolute;width:100%;height:100%;object-fit:cover;z-index:-2;transition:opacity .65s,transform 1.35s var(--ease)}
 .flowers.muted{opacity:0;transform:scale(1.055)}
 .photo::after{content:"";z-index:-1;background:linear-gradient(0deg,#2911108f 0%,#2409004a 19%,transparent 48%)}
-.wordmark{font:italic 550 10.5vw/.94 var(--serif);letter-spacing:-.079em;color:#fffaee}
+.wordmark{margin:0;font:italic 550 10.5vw/.94 var(--serif);letter-spacing:-.079em;color:#fffaee}
 .caption{display:flex;align-items:center;gap:1em;margin:.97em 0 0 .45em;font-weight:430;font-size:clamp(1rem,1.17vw,1.43rem);letter-spacing:-.014em}
 .stem{width:3.5em;height:1px;background:currentColor}
 main{padding:0 var(--edge);display:flex;flex-direction:column;min-width:0}
