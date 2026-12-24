@@ -3,3 +3,9 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 @media(max-width:680px){.story{grid-template-columns:1fr;gap:1.2em}}
+
+/* The gallery cover flies into the page and back. */
+@view-transition{navigation:auto}
+.cover .poster{view-transition-name:film}
+::view-transition-group(film){animation-duration:.7s;animation-timing-function:cubic-bezier(.3,.75,.15,1)}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}

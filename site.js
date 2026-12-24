@@ -153,7 +153,9 @@
       // Offset coordinates stay stable while the portal itself is transformed.
       let x=0,y=0;
       for(let el=introDest;el && el!==work;el=el.offsetParent){x+=el.offsetLeft;y+=el.offsetTop;}
-      introDest.cx=x+introDest.offsetWidth/2;
+      // On phones the cover holds two screens. Look at one, not at the gap.
+      const pair=width<=740&&!introDest.closest('.concept');
+      introDest.cx=x+introDest.offsetWidth*(pair?.27:.5);
       introDest.cy=y+introDest.offsetHeight/2;
     }
     end.dataset.start = closeStart;
@@ -233,7 +235,7 @@
       if (active && !a.hasAttribute('aria-current')) a.setAttribute('aria-current','location');
       if (!active && a.hasAttribute('aria-current')) a.removeAttribute('aria-current');
     }
-    document.documentElement.style.setProperty('--position', cap(y/Math.max(1,closeEnd)));
+    nav.style.setProperty('--position', cap(y/Math.max(1,closeEnd)).toFixed(4));
     // Keep a shortcut through the gallery, clear of the interactive examples.
     const docked = y > run + height*.6 && y + height*.85 < questions.offsetTop;
     dock.classList.toggle('active', docked);
@@ -255,6 +257,8 @@
   }
   addEventListener('pointermove', e => {
     if (progress > .12 || reduce.matches || e.pointerType !== 'mouse') return;
+    word.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));
+    word.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3));
     const r = $('.seal').getBoundingClientRect();
     const x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
     const scale = Math.max(180,Math.hypot(x,y));
@@ -306,7 +310,6 @@
     batch+=12;
     layoutProjects();
     if(next)next.focus({preventScroll:true});
-    if (next&&!reduce.matches)next.animate([{opacity:.2,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:410});
   };
   function filter(value) {
     category = value;
@@ -336,7 +339,10 @@
     layoutProjects();
   }
   filters.forEach(btn => btn.addEventListener('click', () => {
+    if (btn.dataset.filter === category) return;
     filter(btn.dataset.filter);
+    // motion.js opens the covers of the new selection.
+    dispatchEvent(new CustomEvent('selection',{detail:cards.filter(c=>!c.hidden&&!c.classList.contains('later'))}));
     changeHash(category === 'all' ? '#work' : '#' + category);
     if (scrollY > run + inner.offsetTop + $('.work-heading').offsetHeight) move(run);
   }));
@@ -544,7 +550,10 @@
       move(scrollY + questions.getBoundingClientRect().top - head, 0, questions);
     } else if (hash === '#about') move(about.offsetTop, 0, about);
     else if (price) {
+      const root = document.documentElement;
+      root.classList.add('still');
       rates.forEach(item => item.open = item === price);
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('still')));
       move(scrollY + price.getBoundingClientRect().top - head - 8, 0, price.querySelector('summary'));
     } else if (service || customService || ['#prices','#brief','#ticket'].includes(hash)) {
       const block = service || customService ? $('#brief') : $(hash);

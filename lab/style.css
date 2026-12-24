@@ -8,3 +8,9 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;color:var(--ba
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.go{transition:none}}
 /* From a made-up brand back to the visitor’s business. */
 .for-you{max-width:34em;margin:0 auto;font-size:clamp(17px,1.35vw,24px);line-height:1.4}.for-you h2{font:530 clamp(28px,3.1vw,64px)/1.05 Onest,sans-serif;letter-spacing:-.055em;margin-bottom:.4em}.for-you p+p{margin-top:.3em;opacity:.8}footer .for-you+.go{margin-top:28px}
+
+/* The gallery cover flies into the page and back. */
+@view-transition{navigation:auto}
+main>header figure{view-transition-name:film}
+::view-transition-group(film){animation-duration:.7s;animation-timing-function:cubic-bezier(.3,.75,.15,1)}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
