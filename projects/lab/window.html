@@ -36,7 +36,7 @@ h1,h2,h2,.o{font-family:Oranienbaum,Georgia,serif;font-weight:400;line-height:.9
 <section class="book"><div class="row"><div><h2>Сколько вас?</h2><div class="ch" id="ppl" role="group" aria-label="Сколько гостей"></div></div><div><h2>Во сколько?</h2><div class="ch" id="tm" role="group" aria-label="Время"></div></div></div>
 <svg class="plan" viewBox="0 0 640 470" role="group" aria-label="План зала"></svg>
 <div class="go"><b id="pick" aria-live="polite"></b><button disabled>Занять стол</button></div><p class="say" role="status"></p></section></main>
-<footer class="made"><span>Вымышленный бренд. Проект для портфолио.</span><a href="../../cases/window.html">Как это сделано</a></footer>
+<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/window.html">Как это сделано</a></footer>
 <script>
 const $=s=>document.querySelector(s),T=[[1,90,92,2,'r','У окна. Закат прямо над тарелкой, солнце садится в 18:40.'],[2,222,92,2,'r','У окна. Видно площадь и трамваи.'],[3,354,92,4,'q','У окна, для компании. Лучший свет в зале до семи вечера.'],[4,520,92,4,'q','Угол с двумя окнами. Самый тихий стол.'],[5,110,232,4,'q','В середине зала. Слышно музыку, видно всех.'],[6,262,232,2,'r','Круглый стол на двоих рядом с пианино.'],[7,400,232,6,'l','Длинный стол для шестерых. Можно передавать тарелки.'],[8,104,372,2,'r','Возле книжной полки. Меню можно забыть, книгу нет.'],[9,262,372,4,'q','Рядом с открытой кухней. Видно, как готовят ваш ужин.'],[10,420,372,2,'r','Барная стойка кухни. Повар сам расскажет про блюдо.']],H=['17:00','18:30','20:00','21:30'];let n=2,h='18:30',p=1;
 const free=t=>t[3]>=n&&t[3]<=n+2&&(t[0]*5+H.indexOf(h)*3)%7>1;

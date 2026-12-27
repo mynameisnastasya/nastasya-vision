@@ -53,8 +53,6 @@
 }
 
 /* Portfolio and project briefs */
-html[lang=en] #work .project .kind::after {content:'Concept'}
-html[lang=en] #work .project:not(.concept) .kind::after {content:'Portfolio study'}
 html[lang=en] #work .project[data-group~=clients] .kind::after {content:'Client work'}
 html[lang=en] .directory [aria-current] small:after {content:' · current project'}
 .locale-tag {font:550 11px/1 Onest,Arial,sans-serif;letter-spacing:.04em;padding:.32em .44em;border:1px solid #ffffff45;border-radius:5px}

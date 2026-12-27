@@ -42,7 +42,7 @@ h1,h2,h3{font-weight:300;line-height:.95;letter-spacing:-.045em;margin:0}
 <section class="homes" role="group" aria-label="Выберите дом"></section>
 <section id="stay"><div><h2>Когда<br>вы <i>сбежите?</i></h2><p>Нажмите на&nbsp;день приезда, потом на&nbsp;день отъезда. Дрова, чай и&nbsp;тишина уже в&nbsp;цене.</p></div><div><div class="mon"><button aria-label="Предыдущий месяц">←</button><span aria-live="polite"></span><button aria-label="Следующий месяц">→</button></div><div class="cal"></div><div class="res"><span id="what" aria-live="polite"></span><b id="sum"></b></div><button class="ask">Выберите даты</button><p role="status"></p></div></section>
 </main>
-<footer class="made"><span>Вымышленный бренд. Проект для портфолио.</span><a href="../../cases/quiet.html">Как это сделано</a></footer>
+<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/quiet.html">Как это сделано</a></footer>
 <script>
 const $=s=>document.querySelector(s),H=[['Ель','Для двоих. Окно во всю стену и печка.',9800,2],['Мох','Для четверых. Спальня наверху, кухня внизу.',14200,4],['Дым','Для двоих с собакой. Своя баня в десяти шагах.',16900,2]],T={7:'7:00. Снег скрипит, чайник закипает.',9:'9:00. Завтрак привозят на санках.',11:'11:00. Тропа к озеру, два километра.',13:'13:00. Обед, книга, дрова.',15:'15:00. Солнце уже за соснами.',17:'17:00. Растопить печку.',19:'19:00. Баня или кино на простыне.',21:'21:00. В окнах свет, вокруг никого.',23:'23:00. Видно Млечный Путь.'};
 let home=0,a=null,b=null,off=0;const now=new Date();now.setHours(0,0,0,0);
