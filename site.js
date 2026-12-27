@@ -85,7 +85,7 @@
     if (card) {
       sample.href = card.querySelector('.project-link').href;
       sample.querySelector('img').src = 'projects/small/' + example + '.webp';
-      sample.querySelector('span').textContent = (english ? "Case study (RU) “" : 'Кейс «') + card.querySelector('h3').textContent + (english ? '”' : '»');
+      sample.querySelector('span').textContent = (english ? "Case study “" : 'Кейс «') + card.querySelector('h3').textContent + (english ? '”' : '»');
     }
     $('.guide-next .contact').href = '#brief-' + (catalog ? 'catalog' : rate);
     $('.guide-next .text-link').href = '#' + offer.id;
@@ -502,7 +502,7 @@
     if(card.classList.contains('concept'))card.querySelector('.demo').onclick=e=>remember(e,card);
   });
   $('.player-case').onclick = e => remember(e, showing);
-  $$('.dm-brief').forEach(a => a.addEventListener('click', e => {
+  $$('.dm-brief, .cost [data-example]').forEach(a => a.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const brief = $('#brief');
@@ -553,7 +553,7 @@
   function go(hash, initial = false, fly = false) {
     const price = rates.find(item => '#' + item.id === hash);
     const service = rates.find(item => '#brief-' + item.id.slice(6) === hash);
-    const customService = ({'#brief-duo':'duo','#brief-catalog':'Каталог'})[hash];
+    const customService = ({'#brief-dashboard':'dashboard','#brief-duo':'duo','#brief-catalog':'Каталог'})[hash];
     const finale = hash === '#finale' || hash.startsWith('#finale-');
     const card = cards.find(c => hash === '#case-' + c.dataset.id);
     if (card) {

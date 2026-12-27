@@ -8,6 +8,7 @@
   let saved;
   try {
     if (valid(requested)) localStorage.setItem('portfolio-language', requested);
+    else if (page === 'en') localStorage.setItem('portfolio-language', 'en');
     saved = localStorage.getItem('portfolio-language');
   } catch { /* Storage may be disabled. The URL still works. */ }
   const preferred = valid(requested) ? requested : page === 'en' ? 'en' : valid(saved) ? saved : page;

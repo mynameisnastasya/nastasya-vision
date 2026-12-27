@@ -85,7 +85,7 @@ function createPreviews({cards, remember, reduce}) {
     slot.textContent = (english ? "Loading demo…" : 'Загружаю демо…');
     panel.scrollTop = 0;
     try {
-      const data = await getSample(url);
+      const data = await getSample(card.dataset.demoSrc ? new URL(card.dataset.demoSrc,location.href).href : url);
       if (!panel.open || run !== id) return;
       const widget = data.view.cloneNode(true);
       widget.setAttribute('role','group');

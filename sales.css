@@ -1,0 +1,35 @@
+/* Buying paths in the existing portfolio grid. */
+#work .work-heading>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%}
+.work-heading .match{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:46px;padding:.62em 1.15em;border:1px solid #bcd49c88;border-radius:40px;font:500 clamp(.95rem,1.1vw,1.35rem)/1.2 onest,sans-serif;letter-spacing:-.035em;color:var(--leaf);background:none;cursor:pointer}
+.match svg,.cost svg{flex:none;width:1em;height:1em}
+#work .project p.cost{width:100%;border-top:1px solid #ffffff29;padding-top:14px;margin:.15rem 0 1.15rem;line-height:1.38;display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center;justify-content:space-between}
+#work .cost .cost-label{font-weight:450;flex:1 0 min(13rem,100%);text-wrap:pretty}
+#work .cost a{display:inline-flex;align-items:center;gap:.65em;border-radius:2em;background:var(--leaf);color:#141810;line-height:1.15;text-decoration:none;font-weight:550;letter-spacing:-.03em;padding:.7em 1.12em;justify-content:center;min-height:44px}
+#work .cost a:hover,#work .cost a:focus-visible,#work .match:hover,#work .match:focus-visible{background:var(--paper);color:var(--ink)}
+#work .cost a:focus-visible,#work .match:focus-visible{outline:2px solid var(--leaf);outline-offset:4px}
+#work .project .kind{flex-wrap:wrap}
+#work .project p.fit{margin-bottom:.75em}
+#work .project .cost a,#work .match{transition:background .18s,color .18s}
+#work .project p.fit .verify{display:inline;position:relative;z-index:2;color:var(--leaf);text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#afc99d88}
+#work .project p.fit .verify:hover{color:var(--paper)}
+#work .project h3{overflow-wrap:anywhere}
+@media(max-width:740px){
+ #work .work-heading>div:first-child{gap:6px}
+ .work-heading .match{padding:.55em .78em;font-size:14px;gap:6px;min-height:44px}
+ #work .project p.cost{gap:12px;margin-bottom:10px}
+ #work .cost .cost-label{flex-basis:9em}
+ #work .cost a{padding:.68em .95em}
+}
+@media(max-width:370px){.work-heading .match svg{display:none}.work-heading .match{font-size:13px}}
+@media(max-width:740px){
+ #work .work-heading h2{font-size:min(9vw,3.5rem);white-space:nowrap}
+ #work .work-heading .match{flex-shrink:0}
+ #work .work-heading>div:first-child{width:calc(100% - var(--pad,0px))}
+}
+
+.brief-example p{overflow-wrap:anywhere;min-width:0}
+@media(max-width:430px){
+ .brief-example{flex-wrap:wrap}
+ .brief-example p{flex:1 1 52%}
+ .brief-example button{margin-left:0}
+}

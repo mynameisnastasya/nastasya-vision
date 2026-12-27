@@ -25,7 +25,10 @@
     [(english ? "Up to three" : 'До трёх')]:[(english ? "Mini App with up to three screens" : 'Мини-приложение до трёх экранов'),(english ? "I’m interested in a Telegram Mini App with up to three screens." : 'Интересует мини-приложение в Telegram до трёх экранов.')],
     [(english ? "More than three" : 'Больше трёх')]:[(english ? "Mini App with four or more screens" : 'Мини-приложение от четырёх экранов'),(english ? "I’m interested in a Telegram Mini App with at least four screens." : 'Интересует мини-приложение в Telegram на четыре экрана или больше.')]
   };
+  names.dashboard=english?'Dashboard':'Рабочая панель';
+  branch[names.dashboard]='dashboard';
   const services={
+    dashboard:[names.dashboard],
     landing:[(english ? "Website" : 'Сайт'),(english ? "One page" : 'Одна страница')],
     website:[(english ? "Website" : 'Сайт'),(english ? "Up to five pages" : 'До пяти страниц')],
     catalog:[(english ? "Website" : 'Сайт'),(english ? "Product catalogue" : 'Каталог товаров')],
@@ -35,79 +38,82 @@
     duo:[(english ? "Website + bot" : 'Сайт + бот')]
   };
   const catalogTask=(english ? "I need a product catalogue with ordering via Telegram." : 'Нужен сайт с каталогом товаров и заказом в Telegram.');
+  // One explicit, editable use case per portfolio entry, in both languages.
   const projects=new Map([
-    ["soku",["catalog","Хочу обсудить магазин с подбором товара, как в SOKU 08."]],
-    ["pelago",["app","Хочу обсудить мобильный аудиогид с озвучкой, как в PELAGO."]],
-    ["miette",["app","Хочу обсудить конструктор заказа в Telegram, как у Miette."]],
-    ["noctil",["website","Хочу обсудить похожий проект. Мне понравился пример NOCTIL — ночной музей бабочек."]],
-    ["rytm",["app","Хочу обсудить похожий проект. Мне понравился пример RYTM 08 — карманная драм-машина."]],
-    ["ponzu",["app","Хочу обсудить похожий проект. Мне понравился пример PONZU — раменная в Telegram."]],
-    ["sirra",["website","Хочу обсудить похожий проект. Мне понравился пример SIRRA — бронирование риада."]],
-    ["flux",["app","Хочу обсудить похожий проект. Мне понравился пример FLUX — билет на фестиваль."]],
-    ["puff",["app","Хочу обсудить похожий проект. Мне понравился пример Puff — таймер концентрации."]],
-    ["kroma",["catalog","Хочу обсудить похожий проект. Мне понравился пример KROMA — конфигуратор кресла."]],
-    ["typeplay",["website","Хочу обсудить похожий проект. Мне понравился пример TYPEPLAY — редактор кинетических плакатов."]],
-    ["hoyde",["app","Хочу обсудить похожий проект. Мне понравился пример HØYDE — профиль горного маршрута."]],
-    ["orfe",["catalog","Хочу обсудить похожий проект. Мне понравился пример ORFÉ — примерка гравировки."]],
-    ["murmi",["app","Мне понравился дневник MURMI. Хочу обсудить похожее мини-приложение с персонажами."]],
-    ["ombre",["catalog","Мне понравился проект «Ombre de Sel». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["arcolume",["catalog","Мне понравился проект «Arcolume». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["swellist",["landing","Мне понравился проект «Swellist». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["taktrun",["app","Мне понравился проект «Такт.Run». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["tiholes",["landing","Мне понравился проект «Тихолес». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["frazzi",["app","Мне понравился проект «Фраззи». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["usuha",["catalog","Мне понравился проект «Usuha». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["lidera",["catalog","Мне понравился проект «Lidéra». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["pozdno",["app","Мне понравился проект «Поздно». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["bort",["website","Мне понравился проект «Борт». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["mare",["landing","Мне понравился проект «Casa Bruma». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["sunny",["app","Мне понравился проект «Глазунья». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["pas",["landing","Мне понравился проект «АНТРАКТ». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["pulp",["catalog","Мне понравился проект «Мякоть». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["nordwind",["website","Мне понравился проект «Анемо». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["timbre",["catalog","Мне понравился проект «Тембр». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["fronda",["app","Мне понравился проект «Под листом». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["tint",["app","Мне понравился проект «Lacca». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["horizon",["landing","Мне понравился проект «Вольно». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["zest",["catalog","Мне понравился проект «Цедра». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["ryzh",["app","Мне понравился проект «Усатый». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["modul",["catalog","Мне понравился проект «Ligne 04». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["pereplet",["landing","Мне понравился проект «Корешок». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["forest",["landing","Мне понравился проект «Пластинки». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["pool",["app","Мне понравился проект «Дорожка». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["chrona",["landing","Мне понравился проект «ÉCHELLE». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["freddo",["catalog","Мне понравился проект «Крошка льда». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["clay",["app","Мне понравился проект «Линия корта». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["prism",["website","Мне понравился проект «Prismatica». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["tierra",["catalog","Мне понравился проект «Сосуд». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["marina",["landing","Мне понравился проект «Киль». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["thorn",["landing","Мне понравился проект «Шип». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["axis",["website","Мне понравился проект «Ось 06». Хочу обсудить похожий сценарий для своего бизнеса."]],
-    ["float",["app","Мне понравился проект «Над землёй». Хочу обсудить похожий сценарий для своего бизнеса."]],
-
-    ['lyub',['website',catalogTask]],
-    ['liza',['website','Хочу разделить услуги и обучение на сайте и добавить поиск по услугам и ценам.']],
-    ['astroday',['app','Хочу сделать мини-приложение в Telegram с личным календарём.']],
-    ['yulia',['duo','Нужны сайт и Telegram-бот, который поможет выбрать услугу и составить заявку.']],
-    ['valeria',['landing','Хочу лендинг с подбором консультации и готовым текстом заявки.']],
-    ['lepestok',['bot','Нужен Telegram-бот, который подберёт товар по пожеланиям и бюджету.']],
-    ['kadr',['bot','Нужен Telegram-бот, который составит сценарий по ответам на несколько вопросов.']],
-    ['05-photo',['landing','Хочу показать портфолио на одной странице в виде фотокниги.']],
-    ['interior',['landing','Нужен лендинг с примерами работ и калькулятором стоимости.']],
-    ['01-language',['landing','Хочу, чтобы на лендинге можно было пройти пробный урок.']],
-    ['04-ceramics',['landing','Нужен лендинг, где можно выбрать занятие и узнать цену для всей группы.']],
-    ['03-bicycle',['landing','Хочу, чтобы на лендинге клиент мог отметить проблему прямо на схеме.']],
-    ['02-grooming',['landing','Нужен лендинг, где можно узнать длительность услуги и получить личную памятку.']],
-    ['crack',['landing','Нужен сайт, который подбирает товар по вкусу и сразу считает цену.']],
-    ['layer',['app','Нужно мини-приложение, где гость сам собирает торт и отправляет описание.']],
-    ['rain',['landing','Хочу сайт, который объясняет товар через образы, а не через характеристики.']],
-    ['beat',['landing','Нужен сайт события с программой и именным билетом, которым захотят поделиться.']],
-    ['lunka',['landing','Нужен лендинг, где можно примерить услугу, узнать цену и время.']],
-    ['quiet',['landing','Нужен сайт с атмосферой места, календарём и расчётом стоимости.']],
-    ['vinyl',['website','Нужен магазин, где товар можно послушать или попробовать до покупки.']],
-    ['level',['landing','Нужен калькулятор, который покажет изделие и цену по размерам клиента.']],
-    ['window',['app','Нужно мини-приложение с бронью места на плане.']],
-    ['points',['bot','Нужен Telegram-бот, который по ответам собирает личный список для клиента.']]
+    ["yulia", ["duo", "Хочу, чтобы клиент мог сравнить тренировки на сайте и подобрать формат в боте за три вопроса.", "I’d like clients to compare training options on my site and pick one by answering three questions in a bot."]],
+    ["liza", ["website", "Мне нужен сайт, где можно найти нужную консультацию по названию и сразу узнать цену.", "I’d like visitors to find a consultation by name and see the price right away."]],
+    ["astroday", ["app", "Хочу, чтобы из ежедневного прогноза в Telegram можно было перейти в личный календарь и натальную карту.", "I’d like readers to open their personal calendar and birth chart from a daily Telegram forecast."]],
+    ["lyub", ["catalog", "Хочу, чтобы покупатель мог выбрать кольцо по цвету камня и собрать заказ для чата.", "I’d like shoppers to filter rings by stone colour and put together an order for chat."]],
+    ["lepestok", ["bot", "Мне нужен бот, который подберёт букет под бюджет и передаст флористу все пожелания одним сообщением.", "I’d like a bot that suggests a bouquet within budget and puts all the details in one message for the florist."]],
+    ["miette", ["app", "Хочу, чтобы при заказе торта можно было выбрать начинку и примерить надпись прямо на торте.", "I’d like customers to choose a filling and preview their message on the cake before ordering."]],
+    ["sirra", ["website", "Хочу, чтобы гость выбрал даты в календаре и сразу увидел цену за всё проживание.", "I’d like guests to pick dates on a calendar and see the total cost of their stay."]],
+    ["pelago", ["app", "Мне нужен аудиогид, где у каждого экспоната рассказ можно послушать или прочитать.", "I’d like visitors to choose between listening to and reading the story behind each exhibit."]],
+    ["noctil", ["website", "Хочу показать детали экспоната под виртуальной лупой и отметить, на что обратить внимание.", "I’d like visitors to zoom in with a virtual magnifier and follow markers to details they might miss."]],
+    ["rytm", ["app", "Хочу дать людям возможность собрать свой ритм и менять темп во время воспроизведения.", "I’d like people to build a beat and change the tempo while it plays."]],
+    ["murmi", ["app", "Мне нужен дневник, где можно отмечать настроение персонажем и оставлять заметку в календаре.", "I’d like a journal where people pick a character to show their mood and add a note to the calendar."]],
+    ["ponzu", ["app", "Хочу, чтобы гости выбирали остроту и добавки к блюду и сразу видели их в заказе.", "I’d like diners to choose a spice level and extras and see them in their order straight away."]],
+    ["soku", ["catalog", "Хочу, чтобы покупатели подбирали размер по длине стопы и могли поменять его в корзине.", "I’d like shoppers to find their shoe size by foot length and change it in the basket."]],
+    ["flux", ["app", "Хочу поместить время входа и расписание по сценам на оборот электронного билета.", "I’d like the back of a digital pass to show entry time and the line-up for each stage."]],
+    ["puff", ["app", "Мне нужен таймер, где оставшееся время видно по дуге вокруг персонажа.", "I’d like a focus timer that shows time left as an arc around a character."]],
+    ["taktrun", ["app", "Хочу, чтобы бегуны выбирали тренировку по темпу и дистанции, а место встречи открывали в Telegram.", "I’d like runners to choose a session by pace and distance and open the meeting point in Telegram."]],
+    ["arcolume", ["catalog", "Хочу, чтобы дизайнер мог сравнить отделку светильников и забрать спецификацию из карточки товара.", "I’d like interior designers to compare lighting finishes and get the spec sheet from the product page."]],
+    ["kroma", ["catalog", "Хочу, чтобы покупатели двигали ползунок и сравнивали оттенки обивки на одном кресле.", "I’d like shoppers to drag a slider to compare upholstery colours on the same chair."]],
+    ["frazzi", ["app", "Хочу, чтобы после ошибки ученик получал подсказку и мог сразу повторить фразу.", "I’d like learners to get a hint when they make a mistake and try the phrase again immediately."]],
+    ["typeplay", ["website", "Хочу, чтобы посетитель мог оживить своё слово на афише и сохранить понравившийся кадр в PNG.", "I’d like visitors to animate their own word on a poster and save a favourite frame as a PNG."]],
+    ["tiholes", ["landing", "Хочу, чтобы при бронировании домика гости видели стоимость проживания и отдельно доплату за баню.", "I’d like guests booking a cabin to see the cost of their stay and the sauna charge separately."]],
+    ["bort", ["dashboard", "Нужна панель, где диспетчер заметит задержку и сможет передать заказ свободному курьеру.", "I need a dashboard where dispatchers can spot delays and reassign a delivery to an available courier."]],
+    ["pozdno", ["app", "Хочу, чтобы выбранный концерт, время начала и сумма оставались на виду до оплаты билетов.", "I’d like ticket buyers to see the selected show, start time and total all the way to checkout."]],
+    ["hoyde", ["app", "Хочу, чтобы на профиле маршрута можно было проверить высоту и оставшееся расстояние в любой точке.", "I’d like hikers to check the elevation and distance left at any point along a route profile."]],
+    ["orfe", ["catalog", "Хочу, чтобы покупатели примеряли надписи на обеих сторонах медальона и выбирали шрифт.", "I’d like customers to try different lettering on both sides of a pendant and pick a font."]],
+    ["ombre", ["catalog", "Хочу показать, как со временем раскрывается аромат, и предложить пробник рядом с полным флаконом.", "I’d like shoppers to see how a scent develops over time and choose a sample or a full bottle."]],
+    ["clay", ["app", "Хочу, чтобы игрок выбирал цель встречи и получал подходящий вариант с кортом и временем.", "I’d like tennis players to pick a goal for the session and see a matching court and time."]],
+    ["pulp", ["catalog", "Хочу, чтобы перед подпиской люди сравнивали размер наборов по весу и примерному составу на неделю.", "I’d like subscribers to compare box sizes by weight and see a sample week’s contents before signing up."]],
+    ["timbre", ["catalog", "Нужен подбор наушников по тому, где человек слушает музыку, с объяснением рекомендации.", "I’d like a headphone finder that asks where people listen to music and explains its recommendation."]],
+    ["layer", ["app", "Хочу, чтобы заказчик собирал торт из слоёв и сразу видел, как меняется цена.", "I’d like customers to build a cake layer by layer and watch the price update."]],
+    ["window", ["app", "Хочу, чтобы гости выбирали стол на плане зала, зная, где тихо и откуда виден закат.", "I’d like diners to pick a table on a floor plan that shows quiet spots and sunset views."]],
+    ["prism", ["dashboard", "Хочу видеть по каждому источнику, сколько было заявок и какая доля дошла до встречи.", "I’d like to see enquiry counts by source and the percentage that led to a meeting."]],
+    ["lidera", ["catalog", "Хочу, чтобы покупатель мог увидеть оправу на лице и сравнить размеры со своими очками.", "I’d like shoppers to see frames on a face and compare the measurements with their own glasses."]],
+    ["swellist", ["landing", "Хочу собрать уровень подготовки, расписание, проживание и полную цену для каждой смены кемпа.", "I’d like each camp session to show the skill level, schedule, accommodation and total cost together."]],
+    ["usuha", ["catalog", "Хочу, чтобы покупатель подобрал чай и по рецепту понял, на сколько порций хватит банки.", "I’d like shoppers to find a tea and use the recipe to see how many servings a tin makes."]],
+    ["thorn", ["landing", "Хочу показать флористику по типу съёмки и подсказать, какие размеры прислать для сметы.", "I’d like clients to browse floral work by shoot type and see which measurements I need for a quote."]],
+    ["perron", ["app", "Мне нужен подбор поездов, который учитывает приоритеты пассажира и объясняет разницу между вариантами.", "I’d like a train planner that asks what matters to the traveller and explains the trade-offs between options."]],
+    ["lunka", ["landing", "Хочу, чтобы клиентки примеряли маникюр и сразу видели цену и время окончания визита.", "I’d like clients to preview a manicure and see the price and finish time before booking."]],
+    ["beat", ["landing", "Хочу, чтобы гость выбрал любимых артистов и получил именной билет для сторис.", "I’d like fans to pick their favourite artists and get a personalised ticket to share in Stories."]],
+    ["float", ["app", "Хочу дать возможность купить полёт в подарок на нужное число человек и выбрать дату позже.", "I’d like people to choose how many guests a gift flight covers and leave the date open."]],
+    ["negativ", ["app", "Хочу подбирать блок короткометражек под свободное время зрителя и показывать, сколько минут останется.", "I’d like viewers to find a set of short films that fits their schedule and see how many minutes they’ll have left."]],
+    ["volt", ["app", "Хочу, чтобы водитель указал желаемый заряд и увидел, сколько энергии нужно добавить в кВт·ч.", "I’d like drivers to set a target charge and see how many kWh they need to add."]],
+    ["grip", ["app", "Хочу, чтобы скалолаз нашёл подходящий сектор по своему опыту и заранее понял, какой там рельеф.", "I’d like climbers to find an area suited to their experience and preview the wall terrain."]],
+    ["kadr", ["bot", "Мне нужен бот, который соберёт сценарий из четырёх ответов и даст отрепетировать ролик с таймером.", "I’d like a bot that turns four answers into a script and lets people rehearse their video with a timer."]],
+    ["vinyl", ["website", "Хочу, чтобы посетитель выбрал пластинку по обложке и послушал её прямо на сайте.", "I’d like visitors to pick a record by its sleeve and listen to it on the site."]],
+    ["mare", ["landing", "Хочу дать заказчику возможность рассмотреть дом на общем виде, в разрезе и на плане.", "I’d like clients to explore a house through an overview, a cross-section and a floor plan."]],
+    ["tint", ["app", "Хочу предлагать для записи только подходящие по длительности окна и показывать время окончания процедуры.", "I’d like clients to see only slots long enough for a treatment and know when it will finish."]],
+    ["nordwind", ["dashboard", "Хочу видеть по секторам, сколько турбин работает и что происходит с остальными.", "I’d like to see how many turbines are running in each sector and check the status of the rest."]],
+    ["glisse", ["app", "Хочу делить день катания на части и сохранять для каждой километраж, спуски и заметки.", "I’d like skiers to log distance, runs and notes for each part of their day."]],
+    ["04-ceramics", ["landing", "Хочу, чтобы группа выбрала изделие и глазурь и сохранила общий план занятия до визита в мастерскую.", "I’d like groups to choose a piece and a glaze and save a shared plan before coming to the workshop."]],
+    ["valeria", ["landing", "Хочу подбирать формат консультации по карьерному запросу и помогать клиенту написать мне на русском или английском.", "I’d like clients to find a session that fits their career goals and draft a message in Russian or English."]],
+    ["forest", ["landing", "Хочу, чтобы гость выбирал текстуру в меню и узнавал, из чего и как приготовлено блюдо.", "I’d like diners to choose a texture on the menu and discover the ingredients and cooking method."]],
+    ["zest", ["catalog", "Хочу, чтобы при сборке набора напитков были видны число вкусов, цена за штуку и общая сумма.", "I’d like customers building a drinks box to see the flavour count, unit price and total."]],
+    ["level", ["landing", "Хочу, чтобы при изменении размеров стеллажа и добавлении дверец сразу обновлялись чертёж и цена.", "I’d like the drawing and price to update as shoppers resize shelving and add doors."]],
+    ["ryzh", ["app", "Хочу подбирать питомцев по условиям дома и объяснять, почему подходит каждая анкета.", "I’d like a pet finder that considers the home environment and explains each match."]],
+    ["pas", ["landing", "Хочу показать зрителям, как выглядит танец с разных ярусов, чтобы им было проще выбрать места.", "I’d like audiences to compare views of the dancers from different levels before choosing seats."]],
+    ["fronda", ["app", "Хочу, чтобы покупатели описали комнату и увидели растения, которым подходят эти условия.", "I’d like shoppers to describe their room and see plants that suit those conditions."]],
+    ["modul", ["catalog", "Хочу помочь покупателям сравнить три посадки одной модели с вещью из своего гардероба.", "I’d like shoppers to compare three fits of the same design with something they already own."]],
+    ["chrona", ["landing", "Хочу, чтобы при выборе услуги мастерской клиент видел, какое фото или номер часов нужно прислать.", "I’d like clients to choose a watch service and see which photo or reference number to send."]],
+    ["interior", ["landing", "Хочу, чтобы заказчики изучили комнаты на плане квартиры и рассчитали стоимость дизайн-проекта.", "I’d like clients to explore each room on a floor plan and calculate the design fee."]],
+    ["sunny", ["app", "Хочу, чтобы при заказе завтрака гость выбрал время выдачи и увидел, когда кухня начнёт готовить.", "I’d like guests to pick a breakfast collection time and see when the kitchen will start cooking."]],
+    ["kosmos", ["app", "Хочу, чтобы наблюдатель выбрал объект в небе и получил подсказку, как его найти.", "I’d like stargazers to choose a celestial object and get a simple pointer to help them find it."]],
+    ["crack", ["landing", "Хочу подбирать кофе по тому, какой баланс кислотности и плотности нравится покупателю.", "I’d like to recommend coffee based on a shopper’s preferred balance of acidity and body."]],
+    ["pereplet", ["landing", "Хочу, чтобы заказчик выбрал вариант переплёта по назначению книги и увидел, как она раскроется.", "I’d like customers to choose a binding based on how they’ll use the book and preview how it opens."]],
+    ["axis", ["dashboard", "Нужна панель, где видны выполнение плана по линиям, причины остановок и ожидаемое время запуска.", "I need a dashboard showing output against plan for each line, reasons for downtime and expected restart times."]],
+    ["marina", ["landing", "Хочу, чтобы гости выбрали длительность прогулки на яхте и увидели, куда успеют доплыть.", "I’d like guests to pick a sailing duration and see which places they can reach in that time."]],
+    ["pool", ["app", "Хочу показывать свободные места в бассейне и предлагать другой сеанс или лист ожидания при полной записи.", "I’d like swimmers to see remaining places and choose another session or a waiting list when one is full."]],
+    ["freddo", ["catalog", "Хочу помочь гостям выбрать порцию джелато по весу и по тому, на сколько человек её хватит.", "I’d like customers to choose a gelato size by weight and how many people it serves."]],
+    ["points", ["bot", "Хочу, чтобы бот задал четыре вопроса и составил список пунктов договора для проверки перед подписанием.", "I’d like a bot to ask four questions and list the contract terms to check before signing."]],
+    ["horizon", ["landing", "Хочу, чтобы посетители сравнивали форматы занятий с лошадьми по длительности и условиям участия.", "I’d like visitors to compare equestrian sessions by duration and participation requirements."]],
+    ["05-photo", ["landing", "Хочу, чтобы посетитель выбрал снимок в фотокниге, изменил композицию и скачал результат.", "I’d like visitors to pick a photo in a digital book, adjust the composition and download the result."]],
+    ["tierra", ["catalog", "Хочу помочь покупателям понять, поместится ли керамика на полке, по её высоте и глубине.", "I’d like shoppers to check whether a ceramic piece will fit by comparing shelf height and depth."]],
+    ["03-bicycle", ["landing", "Хочу, чтобы велосипедист отметил неполадку на схеме и понял, какой ремонт обсудить с мастером.", "I’d like cyclists to mark a problem on a diagram and see what repair to discuss with a mechanic."]],
+    ["02-grooming", ["landing", "Хочу показывать длительность груминга и давать владельцу памятку с именем питомца.", "I’d like owners to see how long grooming takes and download a care guide with their pet’s name."]]
   ]);
 
   // Use the same recipient links as the contact section, without sending
@@ -127,19 +133,23 @@
   const unknown=$((english ? "input[value=\"Not sure yet\"]" : 'input[value="Пока не знаю"]')).parentElement;
   const duo=unknown.cloneNode(true);
   duo.querySelector('input').value=duo.querySelector('span').textContent=names.duo;
-  unknown.before(duo);
+  const dashboard=unknown.cloneNode(true);
+  dashboard.querySelector('input').value=dashboard.querySelector('span').textContent=names.dashboard;
+  unknown.before(duo,dashboard);
 
   // Only a known case paired with its own service can supply a reference.
   const ids=new URLSearchParams(location.search).getAll('from');
   let example=null;
   function attachExample(id,route){
     const project=projects.get(id);
+    
     if(!project || route!=='#brief-'+project[0])return;
     example?.banner.remove();
     const entry=document.querySelector('.project[data-id="'+id+'"]');
     if(!entry)return;
-    const title=entry.querySelector('h3').textContent.trim();
-    const [service,task]=project;
+    const title=id==='astroday'?'Astro Day':entry.querySelector('h3').textContent.trim();
+    const [service,ru,en]=project;
+    const task=english?en:ru;
     const [choice,detail]=services[id==='lyub'?'catalog':service];
     const banner=document.createElement('div');
     banner.className='brief-example';
@@ -162,7 +172,13 @@
       one('kind')?.focus();
     };
   }
-  if(ids.length===1)attachExample(ids[0],location.hash);
+  if(ids.length===1){
+    const migrated=projects.get(ids[0])?.[0];
+    if((ids[0]==='lyub'||migrated==='dashboard') && location.hash==='#brief-website'){
+      history.replaceState(history.state,'','#brief-'+migrated);
+    }
+    attachExample(ids[0],location.hash);
+  }
   const brief=document.getElementById('brief');
   // The gallery can reference a project directly, without leaving the page or
   // replacing a draft the visitor has already written.
@@ -230,7 +246,8 @@
     const conditions=detail&&!catalog
       ? timeline+(english ? " · 2 rounds of revisions\nFor a fee of " : ' · 2 круга правок\nПри цене ')+rubles(amount)+(english ? " the deposit is " : ' предоплата ')+rubles(amount/2)+'.'
       : '';
-    const note=type==='duo'?(english ? "Landing page " : 'Лендинг ')+money(base.site)+(english ? "\nTelegram bot " : '\nTelegram-бот ')+money(base.bot):
+    const note=type==='dashboard'?(english?'Tell me who uses the dashboard and where the data comes from.':'Напишите, кто будет работать с панелью и откуда поступают данные.'):
+      type==='duo'?(english ? "Landing page " : 'Лендинг ')+money(base.site)+(english ? "\nTelegram bot " : '\nTelegram-бот ')+money(base.bot):
       catalog?(english ? "Multi-page website " : 'Многостраничный сайт ')+money(Number(detail.dataset.fee))+(english ? ". Catalogue features are quoted separately." : '. Стоимость каталога уточним отдельно.'):'';
     // Keep the live regions quiet while the visitor types.
     if(peekKind.textContent!==label)kind.textContent=peekKind.textContent=label;
@@ -240,10 +257,11 @@
 
     const have=$$('input[name="have"]:checked').map(i=>low(i.value)), time=one('time')?.value;
     const lines=[example?(english ? "Hi Nastasya! I liked your project “" : 'Здравствуйте, Настасья! Мне понравился проект «')+example.title+(english?'”.':'».'):(english ? "Hi Nastasya! I’d like to discuss a project." : 'Здравствуйте, Настасья! Хочу обсудить проект.')];
-    if(example)lines.push(english ? 'I’d like to discuss something similar for my business.' : example.task);
+    if(example)lines.push(example.task);
     else if(catalog)lines.push(catalogTask);
     else if(type)lines.push(wording?.[1]||{
       site:(english ? "I need a website." : 'Нужен сайт.'),bot:(english ? "I need a Telegram bot." : 'Нужен Telegram-бот.'),app:(english ? "I’m interested in a Telegram Mini App." : 'Интересует мини-приложение в Telegram.'),
+      dashboard:(english?'I need a dashboard for my team.':'Нужна рабочая панель для команды.'),
       duo:(english ? "I’d like a website connected to a Telegram bot." : 'Хочу связать сайт и Telegram-бота.')
     }[type]);
     else if(chosen)lines.push((english ? "Please help me choose the right format." : 'Помогите выбрать подходящий формат.'));
@@ -336,7 +354,7 @@
     }
     update();
   }
-  const picks=new Map([['duo','duo'],['Каталог','catalog']]);
+  const picks=new Map([['dashboard','dashboard'],['duo','duo'],['Каталог','catalog']]);
   document.querySelectorAll('.rates-list [data-pick]').forEach(a=>{
     picks.set(a.dataset.pick,a.closest('details').id.slice('price-'.length));
   });

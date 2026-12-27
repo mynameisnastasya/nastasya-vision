@@ -1,0 +1,13 @@
+/* Local to the quote section; the case study keeps its own art direction. */
+.nv-handoff{font:450 clamp(16px,1.05vw,21px)/1.5 Onest,sans-serif;letter-spacing:-.02em;max-width:36em;margin:1.6em auto;color:inherit;text-align:left}
+.nv-handoff summary{display:flex;align-items:center;justify-content:space-between;gap:1em;list-style:none;cursor:pointer;padding:.9em 0;font-weight:550;line-height:1.26}
+.nv-handoff summary::-webkit-details-marker{display:none}
+.nv-handoff summary:after{content:'+';font-size:1.4em;font-weight:350}
+.nv-handoff details[open] summary:after{content:'−'}
+.nv-handoff details{border-block:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.nv-handoff .nv-note{font:inherit;letter-spacing:inherit;color:inherit;margin:0 0 1em;max-width:none;text-align:left;text-transform:none}
+.nv-handoff a{display:inline-flex;min-height:44px;align-items:center;font:inherit;font-size:.9em;color:inherit;text-decoration:underline;text-underline-offset:.24em}
+.nv-handoff .nv-directions{display:flex;gap:5px 24px;flex-wrap:wrap;justify-content:space-between;margin-top:.25em}
+.nv-handoff :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.order .nv-handoff{margin-inline:0}
+footer .nv-handoff{max-width:34em}
