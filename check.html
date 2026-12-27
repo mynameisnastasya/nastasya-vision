@@ -3,12 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>7 проверок перед заявкой · Настасья Баклыкова</title>
-  <meta name="description" content="Проверьте путь клиента на сайте с телефона. Семь вопросов покажут, какое место стоит исправить в первую очередь. Без регистрации.">
+  <script>
+    // Preserve existing English links, including campaign and section tags.
+    const oldCheck = new URL(location.href);
+    if (oldCheck.searchParams.get('lang') === 'en') {
+      oldCheck.searchParams.delete('lang');
+      location.replace('en/check.html' + oldCheck.search + oldCheck.hash);
+    }
+  </script>
+  <title>Проверка сайта перед запуском — 7 вопросов о пути до заявки</title>
+  <meta name="description" content="Проверьте на телефоне, как клиент выбирает услугу, узнаёт цену и оставляет заявку. Пройдите семь шагов и получите совет, что исправить первым.">
   <meta property="og:image" content="https://nastasya.space/assets/og/index.jpg">
   <link rel="canonical" href="https://nastasya.space/check.html">
-  <link rel="alternate" hreflang="ru" href="https://nastasya.space/check.html">
-  <link rel="alternate" hreflang="en" href="https://nastasya.space/check.html?lang=en">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="projects/fonts/onest.css">
   <link rel="stylesheet" href="projects/fonts/cormorant-garamond.css">
@@ -90,12 +96,19 @@
       .paper { display:block; margin-top:16pt }
     }
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://nastasya.space/check.html#page", "url": "https://nastasya.space/check.html", "image": "https://nastasya.space/assets/og/index.jpg", "description": "Проверьте путь клиента на сайте с телефона. Семь вопросов покажут, какое место стоит исправить в первую очередь. Без регистрации.", "inLanguage": "ru", "author": {"@type": "Person", "@id": "https://nastasya.space/#person", "name": "Настасья Баклыкова", "url": "https://nastasya.space/"}, "name": "7 проверок перед заявкой"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://nastasya.space/"}, {"@type": "ListItem", "position": 2, "name": "7 проверок перед заявкой", "item": "https://nastasya.space/check.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://nastasya.space/check.html#page","name":"Проверка сайта перед запуском — 7 вопросов о пути до заявки","description":"Проверьте на телефоне, как клиент выбирает услугу, узнаёт цену и оставляет заявку. Пройдите семь шагов и получите совет, что исправить первым.","url":"https://nastasya.space/check.html","inLanguage":"ru","author":{"@type":"Person","@id":"https://nastasya.space/#person","name":"Настасья Баклыкова","url":"https://nastasya.space/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Портфолио","item":"https://nastasya.space/"},{"@type":"ListItem","position":2,"name":"Проверка сайта перед запуском","item":"https://nastasya.space/check.html"}]}]}</script>
+<meta property="og:title" content="Проверка сайта перед запуском — 7 вопросов о пути до заявки">
+<meta property="og:description" content="Проверьте на телефоне, как клиент выбирает услугу, узнаёт цену и оставляет заявку. Пройдите семь шагов и получите совет, что исправить первым.">
+<meta property="og:url" content="https://nastasya.space/check.html">
+<meta property="og:site_name" content="Настасья Баклыкова">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="ru" href="https://nastasya.space/check.html"><link rel="alternate" hreflang="en" href="https://nastasya.space/en/check.html"><link rel="alternate" hreflang="x-default" href="https://nastasya.space/check.html">
 </head>
 <body>
   <header>
     <a class="brand" href="./?lang=ru" id="home"><b>←</b>nastasya</a>
-    <a href="?lang=en" id="lang" hreflang="en">EN</a>
+    <a href="en/check.html" id="lang" hreflang="en">EN</a>
   </header>
   <main>
     <div class="intro">
@@ -109,7 +122,64 @@
     </div>
     <div>
       <noscript>Для интерактивной проверки нужен JavaScript. Без него можно проверить, видны ли название услуги, различия вариантов, цена, действие кнопки, способ поменять выбор, итог заявки и срок ответа.</noscript>
-      <form id="checks" autocomplete="off"></form>
+      <form id="checks" autocomplete="off">
+      <div class="row" role="group" aria-labelledby="q0" aria-describedby="help0" data-tip="Назовите конкретную ситуацию. Например, «Домашние тренировки для новичков» подскажут человеку, с чего начать.">
+        <small>01</small>
+        <div><h2 id="q0">Понятно, кому подходит услуга?</h2><p id="help0">Узнаю свою ситуацию по первому экрану.</p></div>
+        <div class="choice">
+          <label><input type="radio" name="q0" value="yes"><span>Да</span></label>
+          <label><input type="radio" name="q0" value="no"><span>Нет</span></label>
+        </div>
+      </div>
+      <div class="row" role="group" aria-labelledby="q1" aria-describedby="help1" data-tip="Поставьте варианты рядом. Под каждым напишите, кому он подходит и чем отличается от остальных.">
+        <small>02</small>
+        <div><h2 id="q1">Видна разница между вариантами?</h2><p id="help1">Могу объяснить, почему мне подходит именно этот формат.</p></div>
+        <div class="choice">
+          <label><input type="radio" name="q1" value="yes"><span>Да</span></label>
+          <label><input type="radio" name="q1" value="no"><span>Нет</span></label>
+        </div>
+      </div>
+      <div class="row" role="group" aria-labelledby="q2" aria-describedby="help2" data-tip="Покажите один пример расчёта с доплатами. Если цена индивидуальная, поясните, что нужно для оценки.">
+        <small>03</small>
+        <div><h2 id="q2">Получается прикинуть бюджет?</h2><p id="help2">Вижу цену, что входит в сумму и за что придётся доплатить.</p></div>
+        <div class="choice">
+          <label><input type="radio" name="q2" value="yes"><span>Да</span></label>
+          <label><input type="radio" name="q2" value="no"><span>Нет</span></label>
+        </div>
+      </div>
+      <div class="row" role="group" aria-labelledby="q3" aria-describedby="help3" data-tip="Уточните действие. Например, замените «Подробнее» на «Посмотреть расписание» или «Написать тренеру».">
+        <small>04</small>
+        <div><h2 id="q3">Понятно, куда ведёт кнопка?</h2><p id="help3">Подпись совпадает с тем, что открывается по нажатию.</p></div>
+        <div class="choice">
+          <label><input type="radio" name="q3" value="yes"><span>Да</span></label>
+          <label><input type="radio" name="q3" value="no"><span>Нет</span></label>
+        </div>
+      </div>
+      <div class="row" role="group" aria-labelledby="q4" aria-describedby="help4" data-tip="Добавьте рядом с итогом ссылку для изменения выбора. Проверьте, сохраняются ли другие ответы при возврате на шаг назад.">
+        <small>05</small>
+        <div><h2 id="q4">Можно исправить выбор?</h2><p id="help4">Меняю дату или вариант, остальные ответы сохраняются.</p></div>
+        <div class="choice">
+          <label><input type="radio" name="q4" value="yes"><span>Да</span></label>
+          <label><input type="radio" name="q4" value="no"><span>Нет</span></label>
+        </div>
+      </div>
+      <div class="row" role="group" aria-labelledby="q5" aria-describedby="help5" data-tip="Перенесите выбранную услугу в черновик. Затем смените вариант и проверьте, что старое название исчезло.">
+        <small>06</small>
+        <div><h2 id="q5">Мой выбор попал в заявку?</h2><p id="help5">В черновике сообщения или итоговой форме вижу нужную услугу.</p></div>
+        <div class="choice">
+          <label><input type="radio" name="q5" value="yes"><span>Да</span></label>
+          <label><input type="radio" name="q5" value="no"><span>Нет</span></label>
+        </div>
+      </div>
+      <div class="row" role="group" aria-labelledby="q6" aria-describedby="help6" data-tip="Разделите два статуса. «Получили запрос, ответим в чате до 18 часов» и «Время забронировано». Укажите реальный срок ответа.">
+        <small>07</small>
+        <div><h2 id="q6">Понятно, что дальше?</h2><p id="help6">Знаю, подтверждена ли запись, где и когда ждать ответа.</p></div>
+        <div class="choice">
+          <label><input type="radio" name="q6" value="yes"><span>Да</span></label>
+          <label><input type="radio" name="q6" value="no"><span>Нет</span></label>
+        </div>
+      </div>
+      </form>
       <div id="result" role="status" tabindex="-1"></div>
       <div class="actions">
         <button id="reset" type="button">Начать заново</button>
@@ -122,102 +192,6 @@
   </main>
   <footer><span id="name">Настасья Баклыкова</span><a id="privacy" href="privacy.html">Обработка данных</a><a id="cases" href="./?lang=ru#clients">Клиентские проекты →</a></footer>
   <script src="source.js?v=1"></script>
-  <script>
-    const params = new URLSearchParams(location.search);
-    const en = params.get('lang') === 'en';
-    const get = id => document.getElementById(id);
-    const entry = window.portfolioEntry?.entry;
-    const tag = (entry?.source || 'check') + (entry?.code ? '&utm_content=' + entry.code : '');
-    const home = en ? 'en.html?lang=en' : './?lang=ru';
-    get('home').href = home + '&utm_source=' + tag;
-    get('cases').href = get('home').href + '#clients';
-    get('lang').href = '?lang=' + (en ? 'ru' : 'en') + (entry ? '&utm_source=' + tag : '');
-    if (en) {
-      document.documentElement.lang = 'en';
-      document.title = '7 checks before an enquiry · Nastasya Baklykova';
-      const canonical = document.querySelector('[rel="canonical"]');
-      canonical.href += '?lang=en';
-      document.querySelector('meta[name="description"]').content = 'Test the enquiry process on your phone. Answer seven questions and get one suggested fix. No registration required.';
-      document.querySelector('h1').innerHTML = '7 checks <i>before an enquiry</i>';
-      get('lang').textContent = 'RU';
-      get('lang').hreflang = 'ru';
-      get('jump').textContent = 'See results ↓';
-      get('guide').textContent = 'Open your website on your phone and choose a service as if you were a new visitor. If you have to guess, select “No”. At the end you’ll see what to fix first.';
-      get('pdf').hidden = true;
-      get('print').textContent = 'Print checklist';
-      get('reset').textContent = 'Start again';
-      get('cases').textContent = 'Client projects →';
-      get('name').textContent = 'Nastasya Baklykova';
-      document.querySelector('.privacy').textContent = 'Your answers stay on this page. No answers are sent and no contact details are required. A source tag may be kept in this tab.';
-      document.querySelector('.paper').textContent = 'Start with your first “No”. Change one detail and ask someone to try the same task without help. If all checks passed, switch services and review the draft again. Nastasya Baklykova · nastasya.space/check.html?lang=en';
-    }
-    const questions = en ? [
-      ['Can I tell who this service is for?', 'The first screen describes my situation.', 'Describe one situation the service addresses. For example, “Home workouts for beginners” gives a visitor a clear starting point.'],
-      ['Can I tell the options apart?', 'I can explain why I chose this format.', 'List the options side by side. For each one, explain who it suits and how it differs from the others.'],
-      ['Can I estimate the cost?', 'I can see the price, what it covers and what costs extra.', 'Show an example with a total and any extras. For a custom quote, list what you need to calculate it.'],
-      ['Do I know what the button does?', 'The label matches what opens when I tap.', 'Replace “Learn more” with the actual action, such as “View schedule” or “Message the coach”.'],
-      ['Can I change my choice?', 'When I change a date or an option, my other answers stay put.', 'Place an edit link next to the summary. Test the back button and make sure all other fields keep their values.'],
-      ['Does the enquiry show my choice?', 'The form or message draft includes the option I selected.', 'Carry the chosen service into the draft. Switch to another option and verify that the previous one disappears.'],
-      ['Do I know what happens next?', 'I can tell whether the booking is confirmed and when to expect a reply.', 'Distinguish “Request received” from “Booking confirmed”. State where and when someone will reply. Use a deadline your team can meet.']
-    ] : [
-      ['Понятно, кому подходит услуга?', 'Узнаю свою ситуацию по первому экрану.', 'Назовите конкретную ситуацию. Например, «Домашние тренировки для новичков» подскажут человеку, с чего начать.'],
-      ['Видна разница между вариантами?', 'Могу объяснить, почему мне подходит именно этот формат.', 'Поставьте варианты рядом. Под каждым напишите, кому он подходит и чем отличается от остальных.'],
-      ['Получается прикинуть бюджет?', 'Вижу цену, что входит в сумму и за что придётся доплатить.', 'Покажите один пример расчёта с доплатами. Если цена индивидуальная, поясните, что нужно для оценки.'],
-      ['Понятно, куда ведёт кнопка?', 'Подпись совпадает с тем, что открывается по нажатию.', 'Уточните действие. Например, замените «Подробнее» на «Посмотреть расписание» или «Написать тренеру».'],
-      ['Можно исправить выбор?', 'Меняю дату или вариант, остальные ответы сохраняются.', 'Добавьте рядом с итогом ссылку для изменения выбора. Проверьте, сохраняются ли другие ответы при возврате на шаг назад.'],
-      ['Мой выбор попал в заявку?', 'В черновике сообщения или итоговой форме вижу нужную услугу.', 'Перенесите выбранную услугу в черновик. Затем смените вариант и проверьте, что старое название исчезло.'],
-      ['Понятно, что дальше?', 'Знаю, подтверждена ли запись, где и когда ждать ответа.', 'Разделите два статуса. «Получили запрос, ответим в чате до 18 часов» и «Время забронировано». Укажите реальный срок ответа.']
-    ];
-    const form = get('checks');
-    const result = get('result');
-    const answers = en ? ['Yes', 'No'] : ['Да', 'Нет'];
-    form.innerHTML = questions.map(([title, help], i) => `
-      <div class="row" role="group" aria-labelledby="q${i}" aria-describedby="help${i}">
-        <small>0${i + 1}</small>
-        <div><h2 id="q${i}">${title}</h2><p id="help${i}">${help}</p></div>
-        <div class="choice">
-          <label><input type="radio" name="q${i}" value="yes"><span>${answers[0]}</span></label>
-          <label><input type="radio" name="q${i}" value="no"><span>${answers[1]}</span></label>
-        </div>
-      </div>`).join('');
-
-    function render() {
-      const selected = [...new FormData(form).values()];
-      const count = selected.length;
-      get('count').textContent = en ? `Answered ${count} of 7` : `Отмечено ${count} из 7`;
-      document.querySelector('progress').value = count;
-      get('jump').hidden = count !== 7;
-      if (count < 7) {
-        result.textContent = en ? 'Answer all seven questions to see your first step here.' : 'Ответьте на семь вопросов, и здесь появится первый шаг.';
-        return;
-      }
-      const first = selected.indexOf('no');
-      const passed = selected.filter(a => a === 'yes').length;
-      const score = en ? `Passed ${passed} of 7` : `Подтверждено ${passed} из 7`;
-      const project = ['yulia', 'yulia', 'liza', 'liza', 'astroday', 'liza', 'yulia'][first] || 'yulia';
-      const heading = first >= 0 ? `${first + 1}. ${questions[first][0]}`
-        : en ? 'Try it with a new visitor' : 'Теперь передайте телефон другому человеку';
-      const tip = first >= 0 ? questions[first][2]
-        : en ? 'Ask someone to choose a service without your help. Watch where they pause and ask what they expected to see.'
-        : 'Попросите знакомого выбрать услугу без подсказок. Заметьте, где он остановился, и спросите, что он ожидал увидеть.';
-      result.innerHTML = `
-        <p id="score">${score}</p>
-        <h2>${heading}</h2>
-        <p>${tip}</p>
-        <div class="links">
-          <a class="pill" href="cases/${project}.html?utm_source=${tag}">${en ? 'View an example (RU)' : 'Посмотреть пример'} →</a>
-          <a href="${home}&amp;utm_source=${tag}#brief">${en ? 'Discuss a project' : 'Обсудить задачу'} →</a>
-        </div>`;
-    }
-    form.addEventListener('change', render);
-    get('reset').addEventListener('click', () => {
-      form.reset();
-      render();
-      form.querySelector('input').focus();
-    });
-    get('print').addEventListener('click', () => window.print());
-    window.addEventListener('pageshow', render);
-    render();
-  </script>
+  <script src="check.js?v=1"></script>
 </body>
 </html>

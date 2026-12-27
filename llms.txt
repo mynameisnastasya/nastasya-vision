@@ -1,6 +1,6 @@
 # Настасья Баклыкова
 
-> Маркетолог и веб-дизайнер. Делает лендинги, многостраничные сайты, Telegram-ботов и Telegram Mini Apps для экспертов и малого бизнеса. Самозанятая. Сайт и портфолио: https://nastasya.space/
+> Веб-дизайнер и разработчик. Делает лендинги, многостраничные сайты, Telegram-ботов и Telegram Mini Apps для экспертов и малого бизнеса. Самозанятая. Сайт и портфолио: https://nastasya.space/
 
 Цены начальные и не являются публичной офертой. Точную стоимость, объём и срок согласуют письменно до предоплаты. Предоплата 50%, остаток перед запуском. В стоимость входят два круга правок. Домен, хостинг и платные сервисы оплачиваются отдельно.
 
@@ -20,7 +20,18 @@
 
 [Все работы](https://nastasya.space/#work) · [Кейсы на английском](https://nastasya.space/en.html#work)
 
+## Services in English
+
+- [Landing page design](https://nastasya.space/en/services/landing.html)
+- [Website design and development](https://nastasya.space/en/services/website.html)
+- [Telegram bot development](https://nastasya.space/en/services/telegram-bot.html)
+- [Telegram Mini App development](https://nastasya.space/en/services/mini-app.html)
+- [Website, bot or Mini App?](https://nastasya.space/en/site-or-bot.html)
+- [Mobile website checklist](https://nastasya.space/en/check.html)
+
 ## Полезные материалы
+
+- [Сайт, Telegram-бот или Mini App для записи клиентов](https://nastasya.space/guides/site-or-bot.html)
 
 - [7 проверок перед заявкой](https://nastasya.space/check.html)
 - [Какие поля передавать из бота в CRM](https://nastasya.space/guides/crm.html)
