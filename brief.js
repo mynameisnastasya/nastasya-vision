@@ -41,7 +41,7 @@
   // One explicit, editable use case per portfolio entry, in both languages.
   const projects=new Map([
     ["yulia", ["duo", "Хочу, чтобы клиент мог сравнить тренировки на сайте и подобрать формат в боте за три вопроса.", "I’d like clients to compare training options on my site and pick one by answering three questions in a bot."]],
-    ["liza", ["website", "Мне нужен сайт, где можно найти нужную консультацию по названию и сразу узнать цену.", "I’d like visitors to find a consultation by name and see the price right away."]],
+    ["liza", ["website", "Хочу, чтобы клиент мог выбрать услугу, оставить один контакт и оплатить заказ на сайте.", "I’d like customers to pick a service, leave one contact detail and pay online."]],
     ["astroday", ["app", "Хочу, чтобы из ежедневного прогноза в Telegram можно было перейти в личный календарь и натальную карту.", "I’d like readers to open their personal calendar and birth chart from a daily Telegram forecast."]],
     ["lyub", ["catalog", "Хочу, чтобы покупатель мог выбрать кольцо по цвету камня и собрать заказ для чата.", "I’d like shoppers to filter rings by stone colour and put together an order for chat."]],
     ["lepestok", ["bot", "Мне нужен бот, который подберёт букет под бюджет и передаст флористу все пожелания одним сообщением.", "I’d like a bot that suggests a bouquet within budget and puts all the details in one message for the florist."]],
@@ -147,7 +147,7 @@
     example?.banner.remove();
     const entry=document.querySelector('.project[data-id="'+id+'"]');
     if(!entry)return;
-    const title=id==='astroday'?'Astro Day':entry.querySelector('h3').textContent.trim();
+    const title=id==='astroday'?'ASTRODAY':entry.querySelector('h3').textContent.trim();
     const [service,ru,en]=project;
     const task=english?en:ru;
     const [choice,detail]=services[id==='lyub'?'catalog':service];

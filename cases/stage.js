@@ -200,7 +200,16 @@
       const wide=row.clientWidth, most=Math.min(innerWidth<800?wide*.3:wide*.19,300);
       input.style.fontSize=Math.max(24,Math.min(most,wide*.95/(ruler.offsetWidth/100+.16)))+'px';
     };
-    input.addEventListener('input',fit);new ResizeObserver(fit).observe(row);document.fonts.ready.then(fit);
+    input.addEventListener('input',fit);
+    // Changing the font changes row height. Only width affects the calculation.
+    let measuredWidth, frame;
+    new ResizeObserver(([entry])=>{
+      if(measuredWidth===entry.contentRect.width)return;
+      measuredWidth=entry.contentRect.width;
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(fit);
+    }).observe(row);
+    document.fonts.ready.then(fit);
     input.addEventListener('focus',()=>input.select());
     const swatches=$$('.swatches button',trial);
     swatches.forEach(b=>b.onclick=()=>{
