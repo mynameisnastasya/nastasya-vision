@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Семь вопросов о пути от выбора услуги до заявки">
   <link rel="canonical" href="https://nastasya.space/check.html">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon.svg?v=stays1" type="image/svg+xml">
   <link rel="stylesheet" href="projects/fonts/onest.css">
   <link rel="stylesheet" href="projects/fonts/cormorant-garamond.css">
   <style>
@@ -30,7 +30,7 @@
     header,footer,.actions,.meter { display:flex; gap:16px; justify-content:space-between; align-items:center }
     header,footer { padding:19px 0; border-bottom:1px solid var(--line) }
     .brand { font-size:clamp(26px,3vw,36px); letter-spacing:-.075em; font-weight:550; text-decoration:none }
-    .brand b { font-size:.7em; vertical-align:10%; margin-right:.6em }
+    .brand { display:inline-flex; align-items:center; gap:.35em; white-space:nowrap }
     #lang { display:grid; place-items:center; border:1px solid #a6a99d; border-radius:50%; width:44px; height:44px; text-decoration:none }
     main { margin:clamp(32px,5vw,68px) 0; display:grid; grid-template-columns: 37% 1fr; gap:7%; align-items:start }
     .intro { position:sticky; top:28px }
@@ -111,7 +111,7 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="./?lang=ru" id="home"><b>←</b>nastasya</a>
+    <a class="brand" href="./?lang=ru" id="home" aria-label="stays space, на главную"><img src="assets/nastasya.svg?v=stays1" width="32" height="32" alt="">stays space</a>
     <a href="en/check.html" id="lang" hreflang="en">EN</a>
   </header>
   <main>

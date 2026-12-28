@@ -15,10 +15,16 @@ def main():
     assert projects
     # The logo also supplies the vector outline for the laptop animation.
     mark = re.search(r'<g id="mark".*?</g>', read('assets/nastasya.svg'), re.S)[0]
-    assert '<path ' in mark and '<circle ' in mark
+    halves = re.findall(r'<path id="stays-[ab]"[^>]* d="([^"]+)"', mark)
+    assert len(halves) == 2 and halves[0] == halves[1]
+    assert 'transform="rotate(180 50 50)"' in mark
+    assert '<title>stays space</title>' in read('assets/stays-space.svg')
     for page in [*home, read('icon.svg'), *(f.read_text() for f in (ROOT / 'cases').glob('*.html'))]:
         assert page.count(mark) == 1, 'Inconsistent portfolio logo'
     for document in home:
+        assert 'src="assets/stays-space.svg"' in document
+        for part in ('stays-a', 'stays-b'):
+            assert document.count(f'<use href="#{part}"/>') == 1
         assert document.count('class="cost-label"') == len(projects)
         # Both the compact picker and the wide bar use the same filter buttons.
         groups = [row.split() for row in re.findall(

@@ -79,9 +79,6 @@ function createClosing(section,invalidate){
   // Share the header artwork with the metallic inlay on the laptop lid.
   const mark=document.getElementById('mark');
   const outline=new Path2D(mark.querySelector('path').getAttribute('d'));
-  const dot=mark.querySelector('circle');
-  outline.moveTo(dot.cx.baseVal.value+dot.r.baseVal.value,dot.cy.baseVal.value);
-  outline.arc(dot.cx.baseVal.value,dot.cy.baseVal.value,dot.r.baseVal.value,0,Math.PI*2);
   function emblem(point,light){
     const [x,y]=point(0,.5),[x1,y1]=point(.1,.5),[x2,y2]=point(0,.6);
     ctx.save();
@@ -91,9 +88,12 @@ function createClosing(section,invalidate){
     sheen.addColorStop(.63,'#fffef9');sheen.addColorStop(1,'#bab9b7');
     ctx.globalAlpha*=light;
     ctx.fillStyle=sheen;
-    ctx.scale(1.32,1.32);
-    ctx.translate(-26,-26);
-    ctx.fill(outline,'evenodd');
+    ctx.scale(.7,.7);
+    ctx.translate(-50,-50);
+    ctx.fill(outline);
+    ctx.translate(100,100);
+    ctx.rotate(Math.PI);
+    ctx.fill(outline);
     ctx.restore();
   }
   function lid(point,t,angle){

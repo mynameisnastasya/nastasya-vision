@@ -302,6 +302,13 @@
     nav.style.opacity = alpha;
     nav.style.transform = alpha === 1 ? '' : 'translateY(' + ((alpha-1)*12) + 'px)';
     if (focusOnArrival && !animation) {
+      // A deliberate return to the top replays the opening. The scroll
+      // itself, restoring history and tab focus never trigger it.
+      if (focusOnArrival.matches('.brand') && !reduce.matches) {
+        for (const a of word.getAnimations?.({subtree:true}) || []) {
+          if (a.animationName?.startsWith('stays-')) a.currentTime = 0;
+        }
+      }
       focusOnArrival.focus({preventScroll:true});
       focusOnArrival = null;
     }

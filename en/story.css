@@ -10,7 +10,7 @@ small,.label{font-size:clamp(12px,.92vw,17px);font-weight:570;line-height:1.4;le
 nav,footer,.end{display:flex;gap:1em;align-items:center;justify-content:space-between}
 nav{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid #191e171e;padding:12px var(--edge);font-size:clamp(15px,1.16vw,24px)}
 nav a,footer a,.button{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:.5em;justify-content:center}
-nav .mark{margin-right:auto;font-weight:600;letter-spacing:-.045em}
+nav .mark{margin-right:auto;white-space:nowrap;font-size:1.32em;font-weight:560;letter-spacing:-.055em}
 .mark img{width:36px;height:36px}
 .button{border-radius:48px;padding:.78em 1.35em;line-height:1.2;font-weight:520;color:var(--paper);background:var(--ink);text-align:center}
 .button:hover{background:#294833;color:white}

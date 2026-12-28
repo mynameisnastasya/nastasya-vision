@@ -182,16 +182,16 @@ def build(slug, data, en):
   <link rel="alternate" hreflang="ru" href="{slugs['ru']}">
   <link rel="alternate" hreflang="en" href="{slugs['en']}">
   <link rel="alternate" hreflang="x-default" href="{slugs['ru']}">
-  <link rel="icon" href="{base}icon.svg">
+  <link rel="icon" href="{base}icon.svg?v=stays1">
   <link rel="stylesheet" href="{base}projects/fonts/onest.css">
   <link rel="stylesheet" href="{base}projects/fonts/cormorant-garamond.css">
-  <link rel="stylesheet" href="{base}assets/audience.css?v=1">
+  <link rel="stylesheet" href="{base}assets/audience.css?v=stays1">
   <script type="application/ld+json">{jsonld}</script>
   <script defer src="{base}source.js?v=2"></script>
 </head>
 <body class="nl-{slug}">
   <header>
-    <a class="nl-logo" href="{home}" aria-label="{tr("На главную","Home")}"><img src="{base}icon.svg" width="38" height="38" alt="">nastasya</a>
+    <a class="nl-logo" href="{home}" aria-label="{tr("stays space, на главную","stays space home")}"><img src="{base}assets/nastasya.svg?v=stays1" width="38" height="38" alt="">stays space</a>
     <nav aria-label="{tr("Меню","Menu")}">
       <a href="{home}#solutions">{tr('Решения','Solutions')}</a>
       <a href="#rates">{tr("Цены","Pricing")}</a>

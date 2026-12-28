@@ -18,7 +18,7 @@ header,footer{padding:14px var(--pad);font-size:clamp(16px,1.15vw,23px);font-wei
 header{justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
 header a,footer a{text-decoration:none}
 header nav>a:hover,footer a:hover{text-decoration:underline}
-.nl-logo{font-size:1.56em;letter-spacing:-.07em;font-weight:495;gap:.45em}
+.nl-logo{white-space:nowrap;font-size:1.56em;letter-spacing:-.07em;font-weight:495;gap:.45em}
 .nl-logo img{width:1.42em;height:auto}
 .nl-pill{padding:.93em 1.5em;border-radius:80px;text-decoration:none;font-size:.94em;background:var(--ink);color:var(--paper);letter-spacing:-.032em;font-weight:530;text-align:center;justify-content:center;transition:transform .2s}
 .nl-pill:hover{transform:translateY(-2px);text-decoration:none}
@@ -101,7 +101,7 @@ footer a:first-child{margin-right:auto}
 @media(max-width:540px){
  header .nl-pill{display:none}
  header nav>a[hreflang]{border-radius:50%;justify-content:center;border:1px solid var(--line);min-width:44px;font-size:.87em}
- header .nl-logo{font-size:1.35em}
+ header .nl-logo{font-size:clamp(18px,5.45vw,22px)}
  .nl-hero .nl-actions,.nl-example .nl-actions{flex-direction:column;align-items:stretch;text-align:center}
  .nl-actions a{justify-content:center}
  .nl-hero .nl-actions{gap:2px}
