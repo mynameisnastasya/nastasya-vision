@@ -1,7 +1,7 @@
 // Each callback contains only the screen, offer and numeric choices.
 // Returning visitors can continue even if their next request reaches a new worker.
 const inbox='https://ig.me/m/pshlnht', profile='https://www.instagram.com/pshlnht/';
-const channel='https://t.me/pshlnht/', website='https://yulia-training.marsel01042002.chatgpt.site/';
+const channel='https://t.me/pshlnht/', website='https://mynameisnastasya.github.io/yulia-training/peach/';
 const go=(text,callback_data,style)=>({text,callback_data,...(style?{style}:{})});
 const link=(text,url,style)=>({text,url,...(style?{style}:{})});
 const main=()=>go('В начало','home');

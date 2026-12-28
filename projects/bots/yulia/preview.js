@@ -1,11 +1,11 @@
-import {screen} from './flow.js';
+import {screen} from './flow.js?v=neon';
 
 const get = id => document.getElementById(id);
 const caption=get('caption'),telegram=get('telegram'), choices=get('choices');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 function show(route,initial=false){
   const state=screen(route);
-  get('card').src='cards/'+state.image+'.jpg';
+  get('card').src='cards/'+state.image+'.jpg?v=neon';
   // These captions are fixed strings from the bot's own dialogue.
   caption.innerHTML=state.caption;
   const start=route.replace(/^order_/,'');

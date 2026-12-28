@@ -96,7 +96,7 @@ python3 -B tools/check_seo.py
 - [L’YUB](https://nastasya.space/cases/lyub.html) · [Каталог украшений](https://mynameisnastasya.github.io/lyub-jwlr/) · [Исходники](https://github.com/mynameisnastasya/lyub-jwlr)
 - [Лиза, что делать?](https://nastasya.space/cases/liza.html) · [Сайт астролога и академии](https://lizty666.site/)
 - [ASTRODAY](https://nastasya.space/cases/astroday.html) · [Telegram-бот и мини-приложение](https://t.me/Lizty666bot)
-- [Юля онлайн](https://nastasya.space/cases/yulia.html) · [Сайт тренера](https://yulia-training.marsel01042002.chatgpt.site/) · [@YuliaPeachBot](https://t.me/YuliaPeachBot?start=site) · [Попробовать в браузере](https://nastasya.space/projects/bots/yulia/) · [Код бота](https://github.com/mynameisnastasya/yulia-training/tree/main/bot)
+- [Юля онлайн](https://nastasya.space/cases/yulia.html) · [Сайт тренера](https://mynameisnastasya.github.io/yulia-training/peach/) · [Демо доступа](https://nastasya.space/cases/yulia.html#access) · [@YuliaPeachBot](https://t.me/YuliaPeachBot?start=site) · [Попробовать в браузере](https://nastasya.space/projects/bots/yulia/) · [Код бота](https://github.com/mynameisnastasya/yulia-training/tree/main/bot)
 - [Валерия](https://nastasya.space/cases/valeria.html) · [Сайт карьерного коуча](https://nastasya.space/projects/valeria/)
 - [Лепесток](https://nastasya.space/cases/lepestok.html) · [Подобрать букет в Telegram](https://t.me/LepestokSelectBot) · [Веб-версия](https://nastasya.space/projects/bots/lepestok/)
 - [Кадр за кадром](https://nastasya.space/cases/kadr.html) · [Собрать сценарий в Telegram](https://t.me/KadrReelsBot) · [Веб-версия](https://nastasya.space/projects/bots/kadr/)

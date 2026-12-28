@@ -28,7 +28,7 @@
 
 ## Работы для клиентов
 
-- [Юля онлайн](https://nastasya.space/cases/yulia.html): сайт и Telegram-бот тренера
+- [Юля онлайн](https://nastasya.space/cases/yulia.html) — три тренировки на сайте, подбор формата в Telegram и [демо доступа после оплаты](https://nastasya.space/cases/yulia.html#access)
 - [Лиза, что делать?](https://nastasya.space/cases/liza.html): сайт Лизы Ягуновой с консультациями, курсами, оплатой через ЮKassa и четырьмя роликами для сторис
 - [ASTRODAY](https://nastasya.space/cases/astroday.html): Telegram-бот и мини-приложение Лизы с личными прогнозами, календарём, натальной картой и подпиской
 

@@ -1,0 +1,61 @@
+/* The club walk-through lives inside the portfolio. Only this case loads it. */
+html:lang(en) body.ya-story{--ink:#101017;--leaf:#ccaeff}
+.ya-story .detail .phones{background:#171121}
+.ya-story .hero h1,.ya-story .hero .label{color:#ceaaff}
+.ya-story .hero h1{font:1000 clamp(62px,6vw,145px)/.95 Sofia,Impact,sans-serif;letter-spacing:-.035em;text-transform:uppercase;transform:skewX(-7deg)}
+.ya-story .intro a+a{margin-left:1.2em}
+.ya-story .button:hover,.case-yulia .pill.top:hover{background:#d9c4ff;color:#1d0e38}
+.case-yulia .opening .display{letter-spacing:-.032em}
+.case-yulia .opening .display em{color:#c59bff}
+.case-yulia .b-type h2{font-size:clamp(2.25rem,5.5vw,8rem);line-height:.94}
+.case-yulia .live{border-top:1px solid #302b3b}
+.case-yulia .ya-preview{display:inline-flex;align-items:center;color:#d1baff;min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+.ya-demo{background:radial-gradient(ellipse 45% 82% at 80% 55%,#381769d9 0%,transparent 96%),#0a090f;color:#faf9ff;display:grid;grid-template-columns:minmax(0,1fr) minmax(390px, .93fr);gap:clamp(32px,6.2vw,156px);padding:clamp(52px,6.5vw,145px) var(--edge);align-items:center;scroll-margin-top:14px;font:470 clamp(17px,1.27vw,24px)/1.5 Onest,Arial,sans-serif;letter-spacing:-.017em;position:relative;isolation:isolate}
+.ya-demo:before,.ya-demo:after{content:'';display:block;position:absolute;z-index:-1;inset:15% 5% 12% 57%;border:1px solid #a677ff29;transform:skew(-8deg) rotate(-5deg);border-radius:13%;pointer-events:none}
+.ya-demo:after{inset:18% 6% 10% 55%}
+.ya-intro{max-width:40em}
+.ya-demo p,.ya-demo ol,.ya-demo h2,.ya-demo h3{margin:0}
+.ya-demo [hidden]{display:none!important}
+.ya-demo .ya-overline{display:flex;align-items:center;gap:12px;color:#d5bcff;font-weight:660;font-size:clamp(12px,.87vw,17px);letter-spacing:.075em;line-height:1.36;text-transform:uppercase}
+.ya-demo .ya-overline img{width:42px;height:auto;flex-shrink:0}
+.ya-demo h2{font:1000 clamp(48px,5.7vw,128px)/.97 Sofia,Impact,sans-serif;letter-spacing:-.03em;text-transform:uppercase;transform:skew(-7deg);margin:.46em 0 .34em .03em;width:95%;text-wrap:balance}
+.ya-demo h2 span{color:#be97ff;display:block}
+.ya-demo p{font:inherit;line-height:1.52;letter-spacing:inherit;max-width:36em;text-wrap:pretty}
+.ya-demo .ya-state{font-size:.86em;color:#c9c2d6;margin-top:1em;line-height:1.5}
+.ya-device{max-width:690px;width:100%;justify-self:center;padding:clamp(26px,2.6vw,60px);background:linear-gradient(130deg,#211b2f,#121017 64%);border:1px solid #67508e;box-shadow:0 32px 87px #08051399;border-radius:32px;color:#f8f5ff;font-size:clamp(16px,1.18vw,22px)}
+.ya-app{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:16px}
+.ya-app b{font:950 1.75em/.95 Sofia,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.035em;transform:skew(-8deg)}
+.ya-demo button{font:580 1em/1.28 Onest,Arial,sans-serif;letter-spacing:-.018em;cursor:pointer;padding:.58em .5em;border:0;background:none;color:#d6bdff;min-height:44px;touch-action:manipulation}
+.ya-demo button:focus-visible{outline:3px solid white;outline-offset:4px}
+.ya-demo button:hover{text-decoration:underline;text-underline-offset:4px}
+.ya-app button{font-size:.9em;padding-right:0}
+.ya-device .ya-bar{padding:0;display:grid;gap:10px;grid-template-columns:repeat(3, minmax(0,1fr));margin:1.6em 0 1.95em;list-style:none}
+.ya-bar li{color:#b9b0c6;font-weight:560;font-size:.84em;line-height:1.35}
+.ya-bar li:before{content:'';display:block;border-radius:10px;background:#433750;height:4px;margin-bottom:9px}
+.ya-bar li[aria-current],.ya-bar li.ya-done{color:white}
+.ya-bar li[aria-current]:before{background:#b285ff;box-shadow:0 0 14px #8a52f985}
+.ya-bar li.ya-done:before{background:#dbcbff}
+.ya-demo h3{color:inherit;font:730 clamp(1.46em,2.17vw,2em)/1.12 onest,sans-serif;letter-spacing:-.04em;margin:0 0 .5em}
+.ya-device p{color:#e2dfea;min-height:7.6em}
+.ya-buttons{display:flex;flex-direction:column;min-height:6.85em;gap:.38em;margin-top:1em}
+.ya-buttons button{width:100%;border-radius:16px}
+.ya-buttons .ya-pay{background:#7034e5;color:#fff;min-height:3.24em;transition:background-color .2s,transform .2s}
+.ya-buttons .ya-pay:hover{background:#8145f2;text-decoration:none}
+.ya-buttons .ya-pay:active{transform:scale(.985)}
+.ya-demo[data-state=wrong] h3{color:#ffcd9f}
+.ya-demo[data-state=success] h3{color:#c5f5ce}
+@media(max-width:900px){
+ .ya-demo{grid-template-columns:minmax(0,1fr);gap:28px;background:radial-gradient(ellipse 70% 59% at 86% 74%,#301657,transparent),#0a090f}
+ .ya-demo:before,.ya-demo:after{display:none}
+ .ya-intro,.ya-device{max-width:620px;justify-self:center;width:100%}
+ .ya-demo h2{font-size:clamp(40px,9vw,78px)}
+ .ya-demo .ya-overline img{width:34px}
+ .ya-device{padding:clamp(18px,4.9vw,32px);border-radius:22px}
+ .ya-device .ya-bar{margin:1em 0 1.45em}
+ .ya-device p{min-height:6.1em}
+ .ya-demo{padding-block:35px}
+ .ya-buttons{min-height:6.6em}
+}
+@media(max-width:410px){.ya-demo{padding-inline:16px}.ya-device p{min-height:7.6em}.ya-app b{font-size:1.5em}.ya-buttons button{font-size:15px}.ya-bar li{font-size:13px}.ya-demo h2{font-size:clamp(36px,10vw,42px)}}
+@media(max-width:359px){.ya-device{padding:16px}.ya-demo h3{font-size:1.33em}.ya-device p{min-height:9.1em}.ya-story .intro a+a{margin-left:0;display:flex}}
+@media (prefers-reduced-motion:reduce){.ya-demo *{transition:none!important}}

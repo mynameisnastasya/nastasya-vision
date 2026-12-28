@@ -55,7 +55,7 @@
     let note='';
     if(!item){
       const priceOf=k=>options.get(k).title+' · '+options.get(k).price;
-      if(key==='duo')note=priceOf('landing')+'\n'+priceOf('bot');
+      if(key==='duo')note=priceOf('landing')+'\n'+priceOf('bot')+'\n'+t('Оплату и автоматическую выдачу доступа оценю отдельно.','Payment integration and automated access are quoted separately.');
       if(key==='suite')note=priceOf('website')+'\n'+priceOf('product')+'\n'+t('Сценарии бота и оплату оценю отдельно.','Bot flows and payment integration are quoted separately.');
       if(key==='catalog')note=t('Зависит от фильтров и оформления заказа.','Depends on the filters and ordering flow.');
       if(key==='dashboard')note=t('Кто будет работать с панелью и откуда поступают данные?','Who will use the dashboard, and where does the data come from?');
@@ -71,7 +71,7 @@
 
   // One explicit, editable use case per portfolio entry, in both languages.
   const projects=new Map([
-    ["yulia", ["duo", "Хочу, чтобы клиент мог сравнить тренировки на сайте и подобрать формат в боте за три вопроса.", "I’d like clients to compare training options on my site and pick one by answering three questions in a bot."]],
+    ["yulia", ["duo", "Хочу показать тренировки на сайте, принимать оплату за месяц и выдавать доступ в закрытый канал через бота.", "I’d like to show sample workouts, take monthly payments on my website and let a bot manage access to a private channel."]],
     ["liza", ["website", "Хочу, чтобы клиент мог выбрать услугу, оставить один контакт и оплатить заказ на сайте.", "I’d like customers to pick a service, leave one contact detail and pay online."]],
     ["astroday", ["product", "Хочу, чтобы из ежедневного прогноза в Telegram можно было перейти в личный календарь и натальную карту.", "I’d like readers to open their personal calendar and birth chart from a daily Telegram forecast."]],
     ["lyub", ["catalog", "Хочу, чтобы покупатель мог выбрать кольцо по цвету камня и собрать заказ для чата.", "I’d like shoppers to filter rings by stone colour and put together an order for chat."]],
