@@ -28,7 +28,9 @@ section:focus{outline:none}
 .nav.over{color:var(--paper)}
 .brand,.end-logo{display:inline-flex;align-items:center;gap:.66em}
 .brand svg,.end-logo svg{width:2.25em;height:2.25em;transition:transform .6s cubic-bezier(.25,.75,.2,1)}
-.brand:hover svg,.end-logo:hover svg{transform:rotate(135deg)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :is(.brand,.end-logo):is(:hover,:focus-visible) svg{transform:rotate(-6deg) scale(1.075)}
+}
 .nav nav{display:flex;align-items:center;gap:clamp(28px,3.4vw,68px);position:absolute;left:50%;transform:translateX(-50%)}
 nav a,footer>a:not(.end-logo){position:relative}
 nav a:after,footer>a:not(.end-logo):after{content:'';height:1px;position:absolute;left:0;right:0;top:calc(50% + .74em);background:currentColor;transform:scaleX(0);transform-origin:0;transition:transform .27s}
@@ -37,7 +39,7 @@ sup{font-size:.62em;margin:-.85em 0 0 .26em;letter-spacing:-.02em}
 .talk,.contact{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:100px;padding:.86em 1.48em;background:var(--ink);color:var(--paper);transition:background .28s,color .28s,transform .28s}
 .talk .short{display:none}
 .nav.over .talk{background:var(--paper);color:var(--ink)}
-.nav .talk:hover,.contact:hover{background:#c3da9a;color:var(--ink);transform:translateY(-2px)}
+@media (hover:hover){.nav .talk:hover,.contact:hover{background:#c3da9a;color:var(--ink)}}
 .story{position:relative}
 .js .story{height:calc(var(--track) + var(--vh))}
 .js .stage{position:sticky;top:0;height:var(--vh);overflow:hidden;isolation:isolate;background:var(--dark)}

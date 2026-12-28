@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape
 import json
-from pricing import RATES
+from pricing import RATES, catalog
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://nastasya.space/'
@@ -11,9 +11,10 @@ DATA = {
         'title': ('Сайт и запись на консультации для эксперта', 'Websites and booking for independent consultants'),
         'who': ('Экспертам', 'Consultants'),
         'hero': ('Запись на <em>консультации</em>', 'Book a <em>consultation</em>'),
-        'intro': ('Вам пишут «Сколько стоит?» и «Что мне подойдёт?». Соберу на сайте услуги, примеры и цены. Клиент выберет формат, оставит контакт и сможет оплатить заказ.',
+        'intro': ('Вам пишут «Сколько стоит?» и «Что мне подойдёт?». Покажу на сайте, чем отличаются консультации, что входит в цену и как оставить заявку с телефона.',
                   'When people ask “Which service do I need?” or “How much?”, send them one link. I’ll put your offers, examples, prices and booking flow together.'),
-        'primary':'website',
+        'primary':'sitebiz',
+        'primary_en':'website',
         'cta':('Обсудить мой сайт','Plan my website'),
         'art':('liza','liza-alt'),
         'client':('Сайт Лизы','Liza’s website'),
@@ -31,8 +32,13 @@ DATA = {
           (('Что будет после заявки?', 'What happens next?'),('Клиент увидит, когда ждать ответа. Вам придёт выбранная услуга и контакт, чтобы сразу обсудить встречу.',
              'Clients know when to expect a reply. You receive the service they chose and a way to contact them.'))
         ],
-        'rates':['landing','website','bot'],
-        'note':('Нужна оплата на сайте? Для консультаций с фиксированной ценой подойдёт прямая ссылка. Индивидуальную работу можно оплатить после согласования. Интеграцию оценю отдельно.',
+        'rates_en':['landing','website','bot'],
+        'rates':{
+            'landing':'Для одной консультации. Соберу компактный лендинг из ваших текстов и фото, добавлю форму и адаптирую страницу под телефон.',
+            'sitebiz':'Рекомендую для записи на услуги. Спроектирую структуру и индивидуальный дизайн, адаптирую сайт под разные экраны. Подключу одну интеграцию и базовую аналитику.',
+            'website':'Для нескольких направлений. У каждой услуги будет своя страница в каталоге. Добавлю расширенную анимацию и согласованные интеграции.',
+        },
+        'note':('В BUSINESS можно подключить календарь или передачу заявок в CRM. Если нужны оба сервиса, второе подключение оценю отдельно. Для консультации с фиксированной ценой можно дать прямую ссылку на оплату.',
                 'A direct payment link suits a fixed fee. For custom work, collect payment after agreeing on scope. Payment integration is quoted separately.'),
         'close':('Какие услуги <em>вы предлагаете?</em>', 'What do <em>you offer?</em>'),
         'prompt':('Пришлите два описания услуг и вопрос, который чаще всего слышите перед записью.', 'Send two service descriptions and the most common question you hear before booking.')
@@ -41,7 +47,7 @@ DATA = {
         'title':('Сайт и Telegram для онлайн-школы и запуска курса', 'Course websites and Telegram flows for online schools'),
         'who':('Онлайн-школам','Online schools'),
         'hero':('От оплаты <em>к уроку</em>', 'From checkout <em>to lesson one</em>'),
-        'intro':('Ученик выбирает подходящий тариф, платит и понимает, где первое занятие. Свяжу страницу курса, Telegram и вашу платформу обучения.',
+        'intro':('Покажу разницу между тарифами на странице курса. Проверю, как связать Telegram и вашу платформу, чтобы после оплаты ученик получил доступ к первому уроку.',
                  'Help students choose a plan, pay and find the first lesson. I’ll connect your course website, Telegram and the platform you already use.'),
         'primary':'duo',
         'cta':('Обсудить запуск','Plan a launch'),
@@ -56,13 +62,17 @@ DATA = {
         'steps':[
           (('С куратором или без?', 'Self-paced or mentored?'),('Разложим тарифы по задачам. Покажем, что ученик делает сам, кто проверяет задания и сколько длится доступ.',
            'Show who reviews the work, how much support is included and how long lessons stay available.')),
-          (('Оплачен ли курс?', 'Did payment go through?'),('Передадим выбранный тариф в заказ. Подтверждение от платёжного сервиса запустит выдачу доступа, при отмене предложим повторить оплату.',
+          (('Оплачен ли курс?', 'Did payment go through?'),('Передадим выбранный тариф в заказ. Если платформа поддерживает автоматическую выдачу доступа, настрою её после подтверждения платежа. При отмене предложим повторить оплату.',
            'Carry the plan into checkout. Payment confirmation triggers enrolment. A cancelled transaction offers a retry.')),
           (('Где учиться?', 'Where is my first lesson?'),('В письме или боте останутся ссылка на урок, время старта и контакт для вопросов. Если ученик потерял ссылку, дадим способ получить её снова.',
            'Send the lesson link, start time and support contact by email or Telegram, with a way to recover the link later.'))
         ],
-        'rates':['landing','crm','business'],
-        'note':('Стоимость зависит от того, где хранятся уроки. До оценки проверю, как ваша платформа принимает оплату и выдаёт доступ. Лицензии и дополнительные интеграции считаются отдельно.',
+        'rates':{
+            'landing':'Для набора группы. Размещу готовую программу и фотографии на одной адаптивной странице с формой заявки.',
+            'crm':'Для передачи заявок. Бот уточнит цель ученика и передаст ответы администратору в таблицу или CRM.',
+            'business':'Для записи и оплаты в Telegram. Сделаю личный кабинет, серверную часть и подключу один платёжный сервис.',
+        },
+        'note':('Это отдельные варианты запуска. Для автоматической выдачи уроков проверю, как учебная платформа получает данные об оплате. Подключение платформы, лицензии и другие интеграции оценю отдельно.',
                 'I’ll check how your course platform handles payment and enrolment before quoting. Licences and extra integrations are separate.'),
         'close':('Когда <em>старт курса?</em>', 'When do <em>classes start?</em>'),
         'prompt':('Хватит ссылки на программу, даты запуска и названия платформы. Если вы пока выбираете сервис, так и напишите.', 'Send your course outline, launch date and platform. If you’re still comparing platforms, mention that too.')
@@ -71,15 +81,15 @@ DATA = {
         'title':('Личный кабинет и подписка в Telegram для клуба','Telegram membership products for clubs and creators'),
         'who':('Клубам','Clubs'),
         'hero':('Клуб <em>по подписке</em>', 'A club for <em>your members</em>'),
-        'intro':('Материалы, календарь и срок доступа в одном месте. Соберу личный кабинет в Telegram и свяжу его с оплатой на сайте и напоминаниями о продлении.',
+        'intro':('Участник клуба откроет материалы и календарь в Telegram, увидит срок подписки и получит напоминание о продлении. Для оплаты можно подключить ваш сайт.',
                  'Give members a home for content, events and their access status. I’ll connect a Telegram Mini App with web payments and renewal reminders.'),
         'primary':'product',
         'cta':('Обсудить подписку','Plan my membership'),
         'art':('a0','a1'),
         'client':('ASTRODAY','ASTRODAY'),
         'case':'astroday','link':'demo',
-        'linkText':('Попробовать подписку','Try the subscription demo'),
-        'proof':('В приложении Лизы читатель выбирает прогноз на день и смотрит личный календарь. Я связала оплату на сайте с профилем Telegram. В демо можно проверить, что происходит при отмене или продлении.',
+        'linkText':('Открыть демо ASTRODAY','Try the subscription demo'),
+        'proof':('В приложении Лизы читатель выбирает прогноз на день и смотрит личный календарь. Я связала оплату на сайте с профилем Telegram. В демо на вымышленном профиле можно проверить отмену и продление подписки без списаний.',
                  'Liza’s readers can choose a daily forecast and open their personal calendar. I linked website checkout with Telegram profiles. The demo includes cancellation, retry and renewal.'),
         'journey':('После первого <em>входа</em>', 'After the <em>first visit</em>'),
         'steps':[
@@ -90,8 +100,12 @@ DATA = {
           (('Как продлить?', 'How do I renew?'),('Покажем срок подписки в кабинете и сделаем напоминание с прямой ссылкой на продление.',
             'Make the expiry date visible in the account and include a direct renewal link in the reminder.'))
         ],
-        'rates':['app','business','product'],
-        'note':('Если нужен весь путь, можно добавить к продукту с подпиской многостраничный сайт. Для оценки связки проверю API, роли и передачу статуса оплаты. Расходы на сервер и внешние сервисы считаются отдельно.',
+        'rates':{
+            'app':'Одна функция на 1–3 экранах с входом через Telegram. Например, участник выбирает встречу и оставляет заявку.',
+            'business':'Каталог или запись, личный кабинет, серверная часть и один платёжный сервис. Подойдёт для разовой оплаты встречи.',
+            'product':'Для подписки, как в ASTRODAY. Настрою персонализацию, календарь и уведомления. Добавлю редактор для команды.',
+        },
+        'note':('Для подписки с продлением подойдёт PLATFORM. Если нужен ещё и сайт, отдельно оценю страницы и связь с кабинетом. Сначала проверю, как платёжный сервис передаёт статус оплаты и как участник получает доступ.',
                 'A subscription product can also include a public website. I’ll review the APIs, permissions and payment status flow first. Hosting and external services are separate.'),
         'close':('Зачем участнику <em>возвращаться?</em>', 'Why will members <em>come back?</em>'),
         'prompt':('Расскажите, что участник открывает каждый день или раз в неделю и как вы сейчас проверяете оплату.',
@@ -116,22 +130,32 @@ def build(slug, data, en):
     project=data['case']
     picture=SITE+'assets/og/'+slug+'-'+lang+'.jpg'
     proof_url=base+tr('cases/','en/')+project+'.html'
-    primary=to_brief(data['primary'])
+    primary=to_brief(data['primary_en'] if en and 'primary_en' in data else data['primary'])
     steps='\n'.join(f'<div><dt><span>0{i}</span>{t[en]}</dt><dd>{b[en]}</dd></div>' for i,(t,b) in enumerate(data['steps'],1))
     rates=''
-    for id in data['rates']:
+    keys = data['rates_en'] if en and 'rates_en' in data else data['rates']
+    for id in keys:
         item=RATES[id]
+        scope = item.goal[en] if en else data['rates'][id]
         rates+=f"""        <article>
-          <div><h3>{item.title[en]}</h3><p>{item.goal[en]}</p></div>
+          <div><h3>{item.title[en]}</h3><p>{scope}</p></div>
           <a class="nl-scope" href="{home}#price-{id}">{price(id)}<span>{tr("Что входит","Included scope")}</span></a>
           <a class="nl-brief" href="{to_brief(id)}" aria-label="{tr("Обсудить","Discuss")} · {item.title[en]}">{tr("Обсудить","Discuss")} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
         </article>
 """
     links=''.join('<a href="../'+k+'/">'+DATA[k]['who'][en]+'</a>' for k in DATA if k!=slug)
-    jsonld=json.dumps({"@context":"https://schema.org","@type":"Service","name":phrase('title'),"url":url,"description":intro,
+    service={"@context":"https://schema.org","@type":"Service","name":phrase('title'),"url":url,"description":intro,
                  "image":picture,"provider":{"@type":"Person","name":tr("Настасья Баклыкова","Nastasya Baklykova"),"url":SITE},
-                 "audience":{"@type":"Audience","audienceType":tr({"experts":"Эксперты","schools":"Онлайн-школы","clubs":"Клубы"}[slug],phrase('who'))}},
-                  ensure_ascii=False,separators=(',',':'))
+                 "audience":{"@type":"Audience","audienceType":tr({"experts":"Эксперты","schools":"Онлайн-школы","clubs":"Клубы"}[slug],phrase('who'))}}
+    terms = ''
+    if not en:
+        offers = catalog(False)['itemListElement']
+        urls = {SITE + '#price-' + key for key in keys}
+        service['offers'] = [row for row in offers if row['url'] in urls]
+        terms = ('\n      <p>Сначала пришлю полную смету. Небольшие проекты обычно оплачивают двумя равными частями (50/50), крупные — по этапам. '
+                 'Бронь по желанию — 5 000 ₽. Эту сумму зачту в стоимость проекта. Хостинг, платные сервисы и новые функции оплачиваются отдельно.</p>'
+                 '\n      <a href="../terms.html#booking">Условия работы и брони</a>')
+    jsonld=json.dumps(service,ensure_ascii=False,separators=(',',':'))
     package=''
     if slug=='clubs':
         package=f'<a class="nl-bundle" href="{to_brief("suite")}">{tr("Нужны сайт, бот и подписка","Combine website, bot and subscription")} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 17 17 3M4 3h13v13"/></svg></a>'
@@ -207,14 +231,14 @@ def build(slug, data, en):
     </section>
     <section class="nl-rates" id="rates">
       <h2>{label}</h2>
-      <p>{tr("Цены ориентировочные. Нажмите на диапазон, чтобы посмотреть состав и ограничения.","Indicative rates in USD. Choose a range for scope and exclusions.")}</p>
+      <p>{tr("Цены указаны за базовый объём. Выберите «Что входит», чтобы посмотреть состав работ и дополнительные расходы.","Indicative rates in USD. Choose a range for scope and exclusions.")}</p>
 {rates}
-      <p>{phrase('note')}</p>
+      <p>{phrase('note')}</p>{terms}
 {('      ' + package) if package else ''}
     </section>
     <section class="nl-final">
       <h2>{phrase("close")}</h2>
-      <div><p>{phrase("prompt")}</p><div class="nl-actions"><a href="{primary}" class="nl-pill">{phrase("cta")}</a><a href="{to_brief('audit')}">{tr("Начать с разбора","Start with an audit")} · {price('audit')}</a></div></div>
+      <div><p>{phrase("prompt")}</p><div class="nl-actions"><a href="{primary}" class="nl-pill">{phrase("cta")}</a><a href="{to_brief('audit')}">{tr(RATES["audit"].title[0],"Start with an audit")} · {price('audit')}</a></div></div>
     </section>
   </main>
   <footer>

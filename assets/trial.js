@@ -29,7 +29,7 @@
   const emblem='<svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" stroke="currentColor" opacity=".55"/><path d="M8 17c-7-16 15-11 15 2C19 5 0 7 13 19" stroke="currentColor"/><path d="m22 14 1 5 5 2-5 1-2 5-1-5-5-2 5-1Z" fill="currentColor"/></svg>';
   let day=0, screen='day', expanded=false, active=false;
   const label = i => en ? days[i][2]+' '+days[i][1] : days[i][1]+' '+days[i][2];
-  const currentStep=()=>screen==='day'?'day':['success','cancel'].includes(screen)?'outcome':'access';
+  const currentStep=()=>screen==='day'?'day':['checkout','success','cancel','expire'].includes(screen)?'outcome':'access';
   const button=(action, text, quiet=false)=>'<button type="button" data-action="'+action+'" class="'+(quiet?'nv-secondary':'nv-primary')+'">'+text+(quiet?'':chevron)+'</button>';
   const dayScreen=()=>{
     const item=days[day];

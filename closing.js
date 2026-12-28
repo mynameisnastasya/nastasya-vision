@@ -76,6 +76,12 @@ function createClosing(section,invalidate){
       return [776-9*z+(316-2*v)*u*k,957-(393*v*sin+76*z)*k];
     };
   }
+  // Share the header artwork with the metallic inlay on the laptop lid.
+  const mark=document.getElementById('mark');
+  const outline=new Path2D(mark.querySelector('path').getAttribute('d'));
+  const dot=mark.querySelector('circle');
+  outline.moveTo(dot.cx.baseVal.value+dot.r.baseVal.value,dot.cy.baseVal.value);
+  outline.arc(dot.cx.baseVal.value,dot.cy.baseVal.value,dot.r.baseVal.value,0,Math.PI*2);
   function emblem(point,light){
     const [x,y]=point(0,.5),[x1,y1]=point(.1,.5),[x2,y2]=point(0,.6);
     ctx.save();
@@ -83,14 +89,11 @@ function createClosing(section,invalidate){
     const sheen=ctx.createLinearGradient(-40,-36,36,40);
     sheen.addColorStop(0,'#e8e6e0');sheen.addColorStop(.4,'#92928e');
     sheen.addColorStop(.63,'#fffef9');sheen.addColorStop(1,'#bab9b7');
-    ctx.lineWidth=4;
     ctx.globalAlpha*=light;
-    ctx.strokeStyle=sheen;
-    ctx.beginPath();
-    for(let i=0;i<4;i++){
-      ctx.moveTo(33,0);ctx.ellipse(0,0,33,14,0,0,Math.PI*2);ctx.rotate(Math.PI/4);
-    }
-    ctx.stroke();
+    ctx.fillStyle=sheen;
+    ctx.scale(1.32,1.32);
+    ctx.translate(-26,-26);
+    ctx.fill(outline,'evenodd');
     ctx.restore();
   }
   function lid(point,t,angle){

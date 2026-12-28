@@ -32,7 +32,7 @@
     ['experts',t('Предлагаю консультации. Хочу упростить выбор и запись.','I offer consultations and want to simplify bookings.')],
     ['schools',t('Планирую запуск курса. Хочу связать оплату с доступом к первому уроку.','I’m launching a course and want enrolment to follow payment.')],
     ['clubs',t('У меня клуб. Хочу связать оплату с доступом и продлением подписки.','I run a club and want to connect checkout to membership and renewals.')],
-    ['check',t('После проверки сайта хочу заказать видеоразбор пути клиента и получить план правок.','I’ve taken the website check and would like a video review with prioritised improvements.')]
+    ['check',t('После проверки сайта хочу заказать аудит с прототипом ключевого сценария и сметой по этапам.','I’ve taken the website check and would like a video review with prioritised improvements.')]
   ]);
   const goalKey=new URLSearchParams(location.search).get('goal');
   const context=goals.get(goalKey);
@@ -47,7 +47,8 @@
       if(has('subscription'))key='product';
       else if(key!=='product' && has('catalog','account','payment'))key='business';
     }else if(type==='bot'&&has('crm','payment'))key='crm';
-    else if((type==='site'||!type||type==='unknown')&&has('catalog')&&has('payment'))key='store';
+    else if((!type||type==='unknown'||(type==='site'&&(english||!detail||detail==='catalog')))&&has('catalog')&&has('payment'))key='store';
+    else if(!english&&type==='site'&&(!detail||detail==='landing')&&has('crm','payment'))key='sitebiz';
     else if((!type||type==='unknown')&&has('crm'))key='crm';
     const item=!detail && key===type && ['bot','app'].includes(type) ? null : options.get(key);
     const label=item?.title||custom[key]||(type?summary(one('kind')):t('Новый проект','New project'));
@@ -59,13 +60,13 @@
       if(key==='suite')note=priceOf('website')+'\n'+priceOf('product')+'\n'+t('Сценарии бота и оплату оценю отдельно.','Bot flows and payment integration are quoted separately.');
       if(key==='catalog')note=t('Зависит от фильтров и оформления заказа.','Depends on the filters and ordering flow.');
       if(key==='dashboard')note=t('Кто будет работать с панелью и откуда поступают данные?','Who will use the dashboard, and where does the data come from?');
-      if(details.some(field=>field.dataset.name===type)&&!detail)note=t('Уточните формат выше, чтобы увидеть диапазон.','Choose a format to see the price range.');
+      if(details.some(field=>field.dataset.name===type)&&!detail)note=t('Выберите формат выше, чтобы увидеть стоимость.','Choose a format to see the price range.');
     }else if(key!==original){
       note=t('По выбранным функциям ближе всего этот формат.','This is the closest match to your selected features.');
     }
     const extra=has('ai')?t('Интеграцию ИИ оценю отдельно. ','AI integration is priced separately. '):'';
     const terms=extra+(modules.length?t('Ориентир за базовый объём. Уточню стоимость функций и интеграций в смете.','Base scope only. I’ll confirm the cost of features and integrations in the quote.'):
-      item?(key==='care'?t('Согласуем лимит работ на месяц.','We’ll agree a monthly limit.'):key==='audit'?t('Вы получите карту действий и смету.','Includes a flow map and estimate.'):t('Срок и цену согласуем до старта. Бронь 5 000 ₽ входит в цену.','We’ll agree a price and timeline before work starts.')):'');
+      item?(key==='care'?t('Согласуем лимит работ на месяц.','We’ll agree a monthly limit.'):key==='audit'?t('Вы получите прототип и смету по этапам. Зачёт в разработку согласуем отдельно.','Includes a flow map and estimate.'):t('До старта согласуем полную смету и график платежей.','We’ll agree a price and timeline before work starts.')):'');
     return {label,price,note,terms};
   }
 

@@ -393,7 +393,7 @@
     if (categoriesOpen()) expandCategories(false, categories.contains(document.activeElement));
     for (const card of cards) card.hidden = value !== 'all' && !card.dataset.group.split(' ').includes(value);
     const offers = $('.work-offer');
-    const subset = value === 'sites' ? ['landing','website','store'] : value === 'telegram' ? ['bot','crm','app'] : [];
+    const subset = value === 'sites' ? (english ? ['landing','website','store'] : ['landing','sitebiz','website']) : value === 'telegram' ? ['bot','crm','app'] : [];
     $('.work-summary').hidden = subset.length > 0;
     offers.hidden = !subset.length;
     offers.replaceChildren();
@@ -639,7 +639,7 @@
       invalidate();
       requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('still')));
       move(scrollY + (wide.matches ? $('.price-tabs') : price).getBoundingClientRect().top - head - 8, 0, price.querySelector('summary'));
-    } else if (service || customService || ['#prices','#brief','#ticket'].includes(hash)) {
+    } else if (service || customService || ['#prices','#brief','#ticket'].includes(hash) || (!english && hash === '#all-services')) {
       const block = service || customService ? $('#brief') : $(hash);
       if (service || customService) {
         block.dispatchEvent(new CustomEvent('pickservice', {detail:service?.id.slice(6) || customService}));

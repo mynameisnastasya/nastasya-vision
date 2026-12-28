@@ -68,9 +68,9 @@
         setTimeout(()=>URL.revokeObjectURL(url),3000);
       };
       const offer=put(result,'div');offer.className='quiz-audit';
-      put(offer,'h3',t('Разобрать ваш сайт вместе?','Want a second opinion?'));
-      put(offer,'p',t('Запишу видеоразбор пути клиента. Вы получите карту действий, 3–5 рекомендаций и оценку работ. Разработка оплачивается отдельно.','I’ll record a walkthrough of your website. You’ll get a customer journey map, 3–5 recommendations and an estimate. Development is separate.'));
-      link(offer,home+'&utm_source='+tag+'&goal=check#brief-audit',t('Обсудить разбор · 5 000–12 000 ₽','Discuss an audit · $100–$250'));
+      put(offer,'h3',t('Аудит + прототип','Want a second opinion?'));
+      put(offer,'p',t('Разберу путь клиента, подготовлю прототип ключевого сценария и смету по этапам. Если этот этап войдёт в смету разработки, по договорённости зачту его стоимость.','I’ll record a walkthrough of your website. You’ll get a customer journey map, 3–5 recommendations and an estimate. Development is separate.'));
+      link(offer,home+'&utm_source='+tag+'&goal=check#brief-audit',t('Обсудить аудит и прототип · 9 000 ₽','Discuss an audit · $100–$250'));
       put(offer,'p',t('Откроется черновик заявки. Ответы теста останутся на этой странице.','Opens an editable draft. Your answers stay on this page.')).className='quiz-safe';
     }
     form.addEventListener('change', render);

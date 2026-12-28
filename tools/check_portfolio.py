@@ -13,6 +13,11 @@ def main():
     sitemap = read('sitemap.xml')
     home = read('index.html'), read('en.html')
     assert projects
+    # The logo also supplies the vector outline for the laptop animation.
+    mark = re.search(r'<g id="mark".*?</g>', read('assets/nastasya.svg'), re.S)[0]
+    assert '<path ' in mark and '<circle ' in mark
+    for page in [*home, read('icon.svg'), *(f.read_text() for f in (ROOT / 'cases').glob('*.html'))]:
+        assert page.count(mark) == 1, 'Inconsistent portfolio logo'
     for document in home:
         assert document.count('class="cost-label"') == len(projects)
         # Both the compact picker and the wide bar use the same filter buttons.

@@ -1,4 +1,4 @@
-const rates = {"audit": ["Карта продукта", 5000, 12000], "landing": ["Лендинг", 40000, 75000], "website": ["Сайт эксперта", 80000, 150000], "store": ["Интернет-магазин", 100000, 220000], "bot": ["Простой бот", 15000, 30000], "crm": ["Бот с интеграциями", 35000, 80000], "app": ["Mini App Start", 50000, 90000], "business": ["Mini App Business", 100000, 200000], "product": ["Продукт с подпиской", 180000, 350000], "ios": ["Версия для iOS", 60000, 150000], "mobile": ["Приложение с нуля", 250000, 600000], "care": ["Сопровождение", 10000, 35000]};
+const rates = {"audit": ["Аудит + прототип", "9 000 ₽"], "landing": ["Сайт START", "от 29 000 ₽"], "website": ["Сайт SIGNATURE", "от 85 000 ₽"], "store": ["Интернет-магазин", "По смете"], "bot": ["Простой бот", "от 15 000 ₽"], "crm": ["Бот с интеграциями", "от 35 000 ₽"], "app": ["Mini App START", "от 49 000 ₽"], "business": ["Mini App BUSINESS", "от 99 000 ₽"], "product": ["PLATFORM", "от 179 000 ₽"], "ios": ["Перенос сервиса", "По смете"], "mobile": ["Приложение с нуля", "от 250 000 ₽"], "care": ["Сопровождение", "от 10 000 ₽/мес."]};
 const serviceURL='https://nastasya-booking.marsel01042002.chatgpt.site';
 const contactKey={"kty":"RSA","n":"sWd7DSh2hyfZwu3oMPmqpZEIZpMxRI8YufmVuG_nvXwrZE2z7KaG8mmdLpsn_5vK6BviAamoSf0G7T6pmGB1jVLjTDhMPMkb1pogl8hO_OXw1fA7Zn3EUft0j06J2L_qtnIe5aPkcKzNJkNdBYA37uawy5rnob6Ewfv6zvdX6BKIsurJxTLdrLNm_3ytlniG-ikXnx9XeyTiHZE4QJG1Fu8bjimRu8WK5gy-JJmTbt9Zv0S3iaLagdPtaIV1f9KgrAUbGh7lAX8b5t5U3CmebTw8v9Ye9RpgSNQolYpPrKXD42qsplwUM3L2y2CtKxakUI7QqWfiAbh71JFL9DhWHQ","e":"AQAB"};
 const signatureKey={"kty":"EC","x":"aiU-MU4Ss2xj73wGHiunuvzKysdiuNxNeszdQgsl5NA","y":"9Qe0ZaSz7zE5H8Juaa0eg5Q0hr6UwTHNseCMqLxVtqY","crv":"P-256"};
@@ -71,8 +71,8 @@ async function statusCheck(code){
  finally{requestInProgress=false}
 }
 function changeOffer(){
- const [,lo,hi]=rates[offer.value];
- el('estimate').textContent='Ориентир за проект · '+amount(lo)+' – '+amount(hi)+(offer.value==='care'?' в месяц':'');
+ const [,price]=rates[offer.value];
+ el('estimate').textContent='Стоимость проекта · '+price;
  active=null;
  el('error').textContent='';
  const last=saved('order-'+offer.value);

@@ -1,7 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
-  <rect x="0" y="0" width="56" height="56" rx="14" fill="#151613"/>
-  <path d="M4 28Q28-1 52 28 28 57 4 28Z" fill="#f6f6f3"/>
-  <circle cx="28" cy="28" r="13" fill="#849768"/>
-  <circle cx="28" cy="28" r="7" fill="#151613"/>
-  <circle cx="32" cy="23" r="2.3" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" color="#c9e7a3" >
+  <rect width="64" height="64" rx="14" fill="#151613"/>
+  <g transform="translate(6 6)"><g id="mark" fill="currentColor"><path fill-rule="evenodd" d="M2 47V7H11V14Q17 5 29 5C42 5 50 14 50 27V47H41V35Q33 44 21 44Q16 44 11 42V47ZM11 29Q22 13 40 20Q37 12 28 12Q13 12 11 29ZM11 36C22 42 35 38 41 26 C30 20 17 24 11 36Z"/><circle cx="26" cy="31" r="5.65"/></g></g>
 </svg>

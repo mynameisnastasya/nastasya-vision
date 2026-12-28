@@ -13,6 +13,9 @@
     const next = new URL(lang === 'en' ? 'en.html' : './', current);
     next.search = current.search;
     next.hash = current.hash;
+    // The ruble-only BUSINESS site has no equivalent in the USD catalogue.
+    if (lang === 'en' && ['#price-sitebiz','#all-services'].includes(next.hash)) next.hash = '#prices';
+    if (lang === 'en' && next.hash === '#brief-sitebiz') next.hash = '#brief';
     return next;
   }
   if (preferred !== page) {

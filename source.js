@@ -36,7 +36,7 @@
 // only. Keep drafts, budget, quiz answers and arbitrary URL strings out.
 (() => {
   const allowed=new Set(['home','case','solution','prices','check_start','check_result','brief_start','demo_step','case_video','open_draft','copy_draft','sent_by_visitor','consultation','contact']);
-  const variants=new Set(['astroday','liza','yulia','tg','wa','mail','day','access','verify','switch','checkout','cancel','success','expire','experts','schools','clubs','audit','landing','website','store','bot','crm','app','business','product','ios','mobile','care','duo','catalog','dashboard','suite']);
+  const variants=new Set(['astroday','liza','yulia','tg','wa','mail','day','access','verify','switch','checkout','cancel','success','expire','experts','schools','clubs','audit','landing','sitebiz','website','store','bot','crm','app','business','product','ios','mobile','care','duo','catalog','dashboard','suite']);
   window.nvEvent=(name,variant)=>{
     if(!allowed.has(name))return;
     const detail={name,language:document.documentElement.lang==='en'?'en':'ru'};

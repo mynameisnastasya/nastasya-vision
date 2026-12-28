@@ -28,7 +28,11 @@
   .nav .brand svg {width:24px}
   .nav .nav-actions {gap:3px}
 }
-@media(max-width:329px) {.nav .brand {display:none}}
+@media(max-width:329px) {
+  .nav nav {gap:8px}
+  .nav sup {display:none}
+  .nav .brand svg {width:23px}
+}
 
 /* Give the portrait, the rotating seal and the two actions separate space. */
 @media(orientation:portrait) and (max-width:680px) {

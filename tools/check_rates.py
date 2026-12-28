@@ -6,7 +6,7 @@ from pathlib import Path
 
 from audiences import DATA, build
 from card_prices import CARD, price
-from pricing import RATES, catalog, render, service_links
+from pricing import RATES, catalog, market, render, reservations, service_links
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -21,7 +21,14 @@ def flat(text):
 
 def main():
     cases = dict(json.loads(read("brief.js").split("const projects=new Map(", 1)[1].split(");", 1)[0]))
-    assert len(RATES) == 12
+    agreed = dict(landing=29000, sitebiz=49000, website=85000, store=None, bot=15000, crm=35000,
+                  app=49000, business=99000, product=179000, ios=None, mobile=250000, audit=9000, care=10000)
+    assert {key: r.rub for key, r in market(False).items()} == agreed
+    assert set(market(True)) == set(agreed) - {"sitebiz"}
+    assert {key for key, r in RATES.items() if r.fixed} == {"audit"}
+    assert {key for key, r in RATES.items() if r.monthly} == {"care"}
+    assert json.loads(read("pay.js").splitlines()[0].split(" = ")[1].rstrip(";")) == reservations()
+    assert "sitebiz" not in reservations()
     assert service_links() in read("llms.txt")
     assert cases["astroday"][0] == "product"
     assert cases["liza"][0] == "website"
@@ -33,12 +40,22 @@ def main():
         graph = json.loads(re.search(r'ld\+json">(.*?)</script>', body)[1])["@graph"]
         person = next(item for item in graph if item["@type"] == "Person")
         assert person["hasOfferCatalog"] == catalog(en), file
-        assert body.count('<details id="price-') == len(RATES)
-        for key, rate in RATES.items():
+        assert body.count('<details id="price-') == len(market(en))
+        offers = person["hasOfferCatalog"]["itemListElement"]
+        for (key, rate), offer in zip(market(en).items(), offers, strict=True):
             assert f'id="brief-{key}"' in body, key
             assert f'value="{key}"' in body, key
-            for low, high in (rate.rub, rate.usd):
-                assert 0 < low < high, key
+            spec = offer.get('priceSpecification', {})
+            if en:
+                low, high = rate.usd
+                assert 0 < low < high and spec['minPrice'] == low and spec['priceCurrency'] == 'USD', key
+            elif rate.rub is None:
+                assert not spec and rate.price() == "По смете", key
+            else:
+                assert spec['price' if rate.fixed else 'minPrice'] == rate.rub, key
+                assert 'maxPrice' not in spec and spec['priceCurrency'] == 'RUB', key
+                assert rate.price().startswith('от') != rate.fixed, key
+                assert (spec.get('unitCode') == 'MON') == rate.monthly, key
         cards = list(CARD.finditer(body))
         assert len(cards) == len(cases)
         assert {m[2] for m in cards} == set(cases)
@@ -62,7 +79,7 @@ def main():
         for slug, data in DATA.items():
             path = ("en/" if en else "") + slug + "/index.html"
             assert read(path).strip() == build(slug, data, en).strip(), f"{path} needs tools/audiences.py"
-    print(f"{len(RATES)} service ranges, {len(cases)} case estimates and {len(DATA)} audience pages in both languages")
+    print(f"{len(RATES)} RUB offers, {len(market(True))} USD ranges, {len(cases)} case estimates and {len(DATA)} audience pages in both languages")
 
 
 if __name__ == "__main__":
