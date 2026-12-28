@@ -12,21 +12,55 @@
 <meta property="og:site_name" content="Nastasya Baklykova">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://nastasya.space/en/astroday.html#work","name":"ASTRODAY — Telegram Mini App","description":"A Telegram Mini App for Liza Yagunova with a six-day forecast selector, lunar calendar, birth chart and website payments linked to each reader’s Telegram account.","url":"https://nastasya.space/en/astroday.html","image":"https://nastasya.space/projects/astroday.webp","inLanguage":"en","creator":{"@type":"Person","@id":"https://nastasya.space/#person","name":"Nastasya Baklykova","url":"https://nastasya.space/"},"mainEntityOfPage":"https://nastasya.space/en/astroday.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portfolio","item":"https://nastasya.space/en.html"},{"@type":"ListItem","position":2,"name":"ASTRODAY","item":"https://nastasya.space/en/astroday.html"}]}]}</script>
+  <link rel="stylesheet" href="../assets/trial.css?v=1">
+  <script defer src="../assets/trial.js?v=1"></script>
 </head>
 <body>
-<nav aria-label="Portfolio"><a class="mark" href="../en.html" aria-label="Nastasya home"><img src="../icon.svg" alt=""><span>Nastasya</span></a><a href="../en.html#case-astroday">← Work</a><a hreflang="ru" href="../cases/astroday.html" aria-label="Russian case study">RU</a><a class="button" href="../en.html?from=astroday#brief-app">Get a quote <svg viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.14em;flex:none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></nav>
+<nav aria-label="Portfolio"><a class="mark" href="../en.html" aria-label="Nastasya home"><img src="../icon.svg" alt=""><span>Nastasya</span></a><a href="../en.html#case-astroday">← Work</a><a hreflang="ru" href="../cases/astroday.html" aria-label="Russian case study">RU</a><a class="button" href="../en.html?from=astroday#brief-product">Get a quote <svg viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.14em;flex:none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></nav>
 <main>
 <section class="hero"><div class="intro">
 <div class="label">Client project &nbsp; / &nbsp; Telegram Mini App</div>
 <h1>ASTRODAY</h1><p>On Thursday, Liza’s readers can already check the weekend forecast. I built the Telegram bot and Mini App that let them move between dates while reading.</p>
-<a href="#preview">Explore the interface ↓</a>
+<a href="#demo">Try the demo ↓</a>
 </div><figure class="cover"><video playsinline controls preload="none" muted poster="../projects/astroday.webp" aria-label="ASTRODAY — Telegram Mini App interface walkthrough in Russian" src="../projects/astroday.mp4"></video></figure></section>
+<section id="demo" class="nv-demo" tabindex="-1" aria-labelledby="demo-name">
+      <div class="nv-demo-content">
+        <div class="nv-demo-intro">
+          <p class="nv-demo-kicker">Interactive demo</p>
+          <h2 id="demo-name">ASTRODAY</h2>
+          <p class="nv-demo-desc">Choose a day, then try switching from a free trial to a subscription. The profile is fictional. No payment or sign-in required.</p>
+        </div>
+        <div class="nv-demo-steps" role="group" aria-label="Demo steps" hidden><button type="button" data-stage="day" aria-pressed="true"><span>01</span>Pick a day<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12H21M14 5l7 7-7 7"/></svg></button><button type="button" data-stage="access" aria-pressed="false"><span>02</span>Try subscribing<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12H21M14 5l7 7-7 7"/></svg></button><button type="button" data-stage="outcome" aria-pressed="false"><span>03</span>Check access<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12H21M14 5l7 7-7 7"/></svg></button></div>
+        <div class="nv-demo-live">
+          <div class="nv-mount"><img src="../cases/phone/small/a0.webp" width="480" height="1039" loading="lazy" alt="Personal forecast example"></div>
+        </div>
+        <div class="nv-demo-cta">
+          <a href="#architecture">Feature map <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
+          <a href="../en.html?from=astroday#brief-product" class="nv-demo-quote" data-example="astroday">Discuss my product</a>
+        </div>
+      </div>
+    </section>
 <section class="split"><div><h2>The <em>challenge</em></h2><p>The home screen showed a row of dates, yet the full forecast only offered today and tomorrow. I carried the date selector into the forecast. Readers can now switch between today and the next five days, adjust the type size or open the monthly calendar.</p></div>
 <div><h2>Access <em>after checkout</em></h2><p>After a three-day trial, readers can subscribe on <a href="liza.html">Liza’s website</a>. They confirm their Telegram account before paying. Once YooKassa confirms payment, the Mini App unlocks even if they have closed the bank tab.</p></div></section>
-<section class="detail" id="preview" aria-label="Interface preview"><div class="phones"><a href="../cases/images/a0.webp"><img src="../cases/images/a0.webp" alt="Daily summary" loading="lazy"></a><a href="../cases/images/a1.webp"><img src="../cases/images/a1.webp" alt="Calendar" loading="lazy"></a><a href="../cases/images/a2.webp"><img src="../cases/images/a2.webp" alt="Birth chart" loading="lazy"></a></div>
+<section id="architecture" class="nv-map" aria-labelledby="nv-map-title">
+      <div class="nv-map-info">
+        <h2 id="nv-map-title">How it <em>works</em></h2>
+        <p>The first 15 seconds show the Russian app. The rest follows a sample subscriber through a simulated checkout.</p>
+        <video id="nv-walkthrough" width="1440" height="810" src="../assets/walkthrough-en.mp4" poster="../assets/overview-en.jpg" controls muted playsinline preload="none" aria-label="ASTRODAY, one-minute silent tour with on-screen text"></video>
+        <div class="nv-map-foot"><span>1 minute · silent</span><a href="#demo">Try it yourself</a></div>
+      </div>
+      <dl class="nv-chapters">
+          <div><dt><button type="button" data-seek="0" aria-controls="nv-walkthrough"><span>0:00</span>Bot and Mini App<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2 14 8 3 14Z"/></svg></button></dt><dd>The bot delivers a daily summary. The Mini App holds the full forecast, a six-day picker, calendar and birth chart.</dd></div>
+          <div><dt><button type="button" data-seek="15" aria-controls="nv-walkthrough"><span>0:15</span>Dates and reading<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2 14 8 3 14Z"/></svg></button></dt><dd>Switch between weekdays and weekends without leaving the reading. The heading follows the date across months.</dd></div>
+          <div><dt><button type="button" data-seek="25" aria-controls="nv-walkthrough"><span>0:25</span>Trial and identity<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2 14 8 3 14Z"/></svg></button></dt><dd>After a three-day trial, readers subscribe on the website. They confirm their Telegram account and can correct it before paying.</dd></div>
+          <div><dt><button type="button" data-seek="40" aria-controls="nv-walkthrough"><span>0:40</span>Checkout and cancellation<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2 14 8 3 14Z"/></svg></button></dt><dd>A cancelled payment leaves access locked. Only confirmation from YooKassa activates the subscription.</dd></div>
+          <div><dt><button type="button" data-seek="50" aria-controls="nv-walkthrough"><span>0:50</span>Renewal<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2 14 8 3 14Z"/></svg></button></dt><dd>A Telegram reminder links back to the website when membership is about to expire.</dd></div>
+      </dl>
+    </section>
+    <section class="detail" id="preview" aria-label="Interface preview"><div class="phones"><a href="../cases/images/a0.webp"><img src="../cases/images/a0.webp" alt="Daily summary" loading="lazy"></a><a href="../cases/images/a1.webp"><img src="../cases/images/a1.webp" alt="Calendar" loading="lazy"></a><a href="../cases/images/a2.webp"><img src="../cases/images/a2.webp" alt="Birth chart" loading="lazy"></a></div>
 <div class="end"><p>The daily view, lunar calendar and birth chart use sample data. Open the bot for your own forecast.</p><a class="button" href="https://t.me/Lizty666bot" target="_blank" rel="noopener noreferrer">Open Telegram bot · RU <svg viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.14em;flex:none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></section>
-<section class="panel"><div><small>For your project</small><h2>Mini App from 80,000 ₽</h2><p>For services with personal accounts and recurring content.</p><p class="scope">Starting price for up to three screens. Extra flows and integrations are quoted separately.</p><p class="scope"><a href="services/mini-app.html">Telegram Mini App development</a></p></div>
-<div><small>Start with an editable enquiry</small><p class="quote">“I’d like readers to open their personal calendar and birth chart from a daily Telegram forecast.”</p><a class="button" href="../en.html?from=astroday#brief-app">Discuss a Telegram mini app →</a><p class="scope">Review the draft first. Nothing is sent automatically.</p></div></section>
+<section class="panel"><div><small>For your project</small><h2>Similar product $3,000–$7,000+</h2><p>For services with personal accounts and recurring content.</p><p class="scope">Estimate for comparable development after a technical review. Includes personalisation, subscription access and notifications. Hosting and operations are separate.</p><p class="scope"><a href="services/mini-app.html">Telegram Mini App development</a></p></div>
+<div><small>Start with an editable enquiry</small><p class="quote">“I’d like readers to open their personal calendar and birth chart from a daily Telegram forecast.”</p><a class="button" href="../en.html?from=astroday#brief-product">Discuss a Telegram mini app →</a><p class="scope">Review the draft first. Nothing is sent automatically.</p></div></section>
 </main>
 <footer><a href="../en.html#work">← All projects</a><a href="lyub.html">Next · L’YUB →</a></footer>
 </body></html>

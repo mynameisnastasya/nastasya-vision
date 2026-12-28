@@ -1,16 +1,30 @@
 # Настасья Баклыкова
 
-> Веб-дизайнер и разработчик. Делает лендинги, многостраничные сайты, Telegram-ботов и Telegram Mini Apps для экспертов и малого бизнеса. Самозанятая. Сайт и портфолио: https://nastasya.space/
+> Проектирует и запускает сайты, Telegram-ботов и Mini Apps для экспертов, онлайн-школ и клубов. https://nastasya.space/
 
-Цены начальные и не являются публичной офертой. Точную стоимость, объём и срок согласуют письменно до предоплаты. Предоплата 50%, остаток перед запуском. В стоимость входят два круга правок. Домен, хостинг и платные сервисы оплачиваются отдельно.
+Цены ориентировочные. Состав, сумму и срок согласуют письменно до предоплаты. Для разработки предусмотрены два круга правок и оплата в два этапа. Домен, хостинг и внешние сервисы оплачиваются отдельно. Для международных проектов есть отдельные ориентиры в USD.
+
+## Решения
+
+- [Запись на консультации](https://nastasya.space/experts/)
+- [Оплата и доступ к урокам](https://nastasya.space/schools/)
+- [Клубы и подписки](https://nastasya.space/clubs/)
+- [Интерактивный пример ASTRODAY без списаний](https://nastasya.space/cases/astroday.html#demo)
 
 ## Услуги
 
-- [Telegram-бот](https://nastasya.space/services/telegram-bot.html): от 15 000 ₽, 5–7 рабочих дней. Один диалог с ответами по кнопкам и заявкой в конце
-- [Бот с CRM или таблицей](https://nastasya.space/services/telegram-bot.html#crm): от 40 000 ₽, срок по задаче
-- [Лендинг](https://nastasya.space/services/landing.html): от 30 000 ₽, 7–10 рабочих дней. Одна страница, до семи блоков
-- [Многостраничный сайт](https://nastasya.space/services/website.html): от 65 000 ₽, до пяти основных страниц, срок по задаче
-- [Telegram Mini App](https://nastasya.space/services/mini-app.html): от 80 000 ₽, до трёх экранов, срок по задаче
+- [Карта продукта](https://nastasya.space/#price-audit) — 5 000–12 000 ₽ / $100–$250
+- [Лендинг](https://nastasya.space/#price-landing) — 40 000–75 000 ₽ / $400–$900
+- [Сайт эксперта](https://nastasya.space/#price-website) — 80 000–150 000 ₽ / $900–$1,800
+- [Интернет-магазин](https://nastasya.space/#price-store) — 100 000–220 000+ ₽ / $1,500–$3,500+
+- [Простой бот](https://nastasya.space/#price-bot) — 15 000–30 000 ₽ / $200–$700
+- [Бот с интеграциями](https://nastasya.space/#price-crm) — 35 000–80 000 ₽ / $650–$1,400
+- [Mini App Start](https://nastasya.space/#price-app) — 50 000–90 000 ₽ / $800–$1,500
+- [Mini App Business](https://nastasya.space/#price-business) — 100 000–200 000 ₽ / $2,000–$4,000
+- [Продукт с подпиской](https://nastasya.space/#price-product) — 180 000–350 000+ ₽ / $3,000–$7,000+
+- [Версия для iOS](https://nastasya.space/#price-ios) — 60 000–150 000+ ₽ / $1,000–$3,000+
+- [Приложение с нуля](https://nastasya.space/#price-mobile) — 250 000–600 000+ ₽ / $4,000–$12,000+
+- [Сопровождение](https://nastasya.space/#price-care) — 10 000–35 000 ₽/мес. / $200–$750/mo
 
 ## Работы для клиентов
 
@@ -21,6 +35,12 @@
 [Все работы](https://nastasya.space/#work) · [Кейсы на английском](https://nastasya.space/en.html#work)
 
 ## Services in English
+
+- [Consultation bookings](https://nastasya.space/en/experts/)
+- [From checkout to lesson one](https://nastasya.space/en/schools/)
+- [Memberships and renewals](https://nastasya.space/en/clubs/)
+- [Explore the subscription demo](https://nastasya.space/en/astroday.html#demo)
+- [Full price list](https://nastasya.space/en.html#prices)
 
 - [Landing page design](https://nastasya.space/en/services/landing.html)
 - [Website design and development](https://nastasya.space/en/services/website.html)

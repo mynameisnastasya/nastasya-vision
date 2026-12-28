@@ -1,0 +1,14 @@
+#result ol{display:grid;margin:0;gap:1.05em;padding:0;list-style:none;counter-reset:rank}
+#result li{position:relative;counter-increment:rank;padding-left:2.15em}
+#result li::before{position:absolute;left:0;top:.2em;content:'0' counter(rank);font-size:.85em;color:var(--leaf)}
+#result li b{font-weight:545}
+#result li p{margin:.32em 0 0;color:#dfdfda;font-size:.96em}
+#result .links{align-items:center}
+#result .links button{font:inherit;font-size:.96em;background:none;color:inherit;text-decoration:underline;text-underline-offset:.2em;border:none;padding:0;cursor:pointer;min-height:44px}
+.quiz-audit{border-top:1px solid #ffffff55;margin-top:1.65em;padding-top:1.5em}
+.quiz-audit h3{margin:0 0 .5em;font-weight:490;font-size:clamp(1.32rem,2.2vw,2rem);letter-spacing:-.04em;line-height:1.1}
+.quiz-audit a{display:inline-flex;align-items:center;min-height:46px;font-weight:555;color:var(--leaf);margin-top:.65em}
+.quiz-safe{margin:.45em 0 0;font-size:.9em;color:#deded6}
+@media print{#result:has(ol){display:block;padding:14pt 0;color:black;background:transparent;break-inside:avoid}#result .links,.quiz-audit,#result:has(ol)~.paper{display:none}#score,#result li p,#result li::before{color:black}}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}

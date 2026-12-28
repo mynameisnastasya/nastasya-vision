@@ -35,20 +35,39 @@
   // On a wide screen the open service sits in a card beside the list. The card
   // is as tall as the longest service, so choosing never moves the page.
   const priceList = $('.rates-list'), wide = matchMedia('(min-width:1101px)');
-  function layoutPrices() {
-    const current = rates.find(item => item.open);
+  const priceTabs = $$('.price-tabs button');
+  $('.price-tabs').hidden = false;
+  let family = 'sites';
+  function layoutPrices(selected) {
+    const visible = rates.filter(item => item.dataset.family === family);
+    const current = selected || visible.find(item => item.open);
+    priceTabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.family === family)));
+    for (const item of rates) {
+      item.hidden = !visible.includes(item);
+      if (item.hidden || selected) item.open = item === selected;
+    }
+    priceList.style.setProperty('--choices', visible.length);
     priceList.classList.toggle('side', wide.matches);
     priceList.style.removeProperty('--card');
     if (!wide.matches) return;
     priceList.classList.add('gauge');
-    const tallest = Math.max(...rates.map(item => {
-      rates.forEach(other => other.open = other === item);
+    const tallest = Math.max(...visible.map(item => {
+      visible.forEach(other => other.open = other === item);
       return item.querySelector('.rates-scope').offsetHeight;
     }));
-    rates.forEach(item => item.open = item === (current || rates[0]));
+    visible.forEach(item => item.open = item === (current || visible[0]));
     priceList.classList.remove('gauge');
     priceList.style.setProperty('--card', Math.ceil(tallest) + 'px');
   }
+  priceTabs.forEach(tab => tab.addEventListener('click', () => {
+    if (family === tab.dataset.family) return;
+    family = tab.dataset.family;
+    layoutPrices();
+    invalidate();
+    const opened = rates.find(item => item.open);
+    if (opened) opened.dispatchEvent(new CustomEvent('service',{bubbles:true}));
+    if (location.hash.startsWith('#price-')) changeHash('#prices');
+  }));
   rates.forEach(item => item.querySelector('summary').addEventListener('click', e => {
     if (!wide.matches) return;
     e.preventDefault();
@@ -68,17 +87,16 @@
     website: (english ? "Separate services from courses so visitors can compare options and sign up." : 'Разделим услуги и обучение. Человек сможет сравнить варианты, найти нужную программу и записаться.'),
     bot: (english ? "A few questions lead to a recommendation and a detailed enquiry." : 'Бот задаст несколько вопросов и предложит подходящий вариант. Вы получите запрос с деталями.'),
     crm: (english ? "The bot sends answers and contact details straight to a spreadsheet or CRM." : 'Бот уточнит задачу и сохранит ответы вместе с контактами в таблице или CRM. Переносить их из чата вручную не придётся.'),
-    app: (english ? "Customers can return to the chat to open a personal calendar or account." : 'Клиент откроет в Telegram личный кабинет с календарём или своими данными. Для повторного входа достаточно вернуться в чат.')
+    app: english ? 'Start with one task, such as choosing a date or sending a form in Telegram.' : 'Откроем в Telegram один короткий сценарий, например выбор даты и отправку формы.'
   };
   function suggest(goal) {
-    const {rate,example,catalog} = goal.dataset;
+    const {rate,example} = goal.dataset;
     $('.suggestion [data-example-crm]').hidden = rate !== 'crm';
     const offer = document.getElementById('price-' + rate);
     goals.forEach(b => b.setAttribute('aria-pressed', String(b === goal)));
     $('.suggestion h3').textContent = offer.querySelector('.rates-ask').dataset.pick;
-    offerTitle.textContent = catalog ? (english ? "Custom quote" : 'По задаче') : offer.querySelector('.rates-fee').textContent;
-    if (catalog) $('.suggestion h3').textContent = (english ? "Product catalogue" : 'Каталог товаров');
-    $('.suggestion p').textContent = catalog ? (english ? "Customers choose items and send their list in chat. Websites start at 65,000 ₽. Catalogue pricing depends on filters and ordering options." : 'Клиент выберет товары и отправит список в чат. Сайт стоит от 65 000 ₽. Стоимость каталога зависит от фильтров и способа заказа.') : reasons[rate];
+    offerTitle.textContent = offer.querySelector('.rates-fee').textContent;
+    $('.suggestion p').textContent = reasons[rate] || offer.querySelector('.rates-lead').textContent;
     const sample = $('.sample');
     const card = cards.find(c => c.dataset.id === example);
     sample.hidden = !card;
@@ -87,7 +105,7 @@
       sample.querySelector('img').src = 'projects/small/' + example + '.webp';
       sample.querySelector('span').textContent = (english ? "Case study “" : 'Кейс «') + card.querySelector('h3').textContent + (english ? '”' : '»');
     }
-    $('.guide-next .contact').href = '#brief-' + (catalog ? 'catalog' : rate);
+    $('.guide-next .contact').href = '#brief-' + rate;
     $('.guide-next .text-link').href = '#' + offer.id;
   }
   goals.forEach(b => b.onclick = () => suggest(b));
@@ -155,7 +173,7 @@
   addEventListener('resize', showDM);
   showDM();
 
-  let width, height, run, closeStart, closeEnd, head, pageBottom, priceTop;
+  let width, height, run, closeStart, closeEnd, head, pageBottom, priceTop, solutionsTop;
   let frame, animation, focusOnArrival, progress = 0, closing = 0, dirty = true;
   let category = 'all', showing, selected, returnTo;
   function invalidate() {
@@ -185,6 +203,7 @@
     head = nav.offsetHeight;
     pageBottom = about.offsetTop;
     priceTop = $('#prices').offsetTop + pageBottom;
+    solutionsTop = $('#solutions').getBoundingClientRect().top + scrollY - head - 22;
     introDest = cards.find(c=>!c.hidden)?.querySelector('.project-art');
     if (introDest) {
       // Offset coordinates stay stable while the portal itself is transformed.
@@ -265,7 +284,7 @@
     closing = q;
     dirty = false;
     const dark = y >= run - head/2 && y < pageBottom - head/2;
-    const section = dark ? '#work' : y >= priceTop - head - 3 && y < closeStart - head ? '#prices' :
+    const section = dark ? (y >= Math.min(questions.offsetTop-head,solutionsTop)-2 ? '#solutions' : '#work') : y >= priceTop - head - 3 && y < closeStart - head ? '#prices' :
       y >= pageBottom - head && y < priceTop - head ? '#about' : '';
     for (const a of navTargets) {
       const active = a.hash === section;
@@ -274,7 +293,7 @@
     }
     nav.style.setProperty('--position', cap(y/Math.max(1,closeEnd)).toFixed(4));
     // Keep a shortcut through the gallery, clear of the interactive examples.
-    const docked = y > run + height*.6 && y + height*.85 < questions.offsetTop;
+    const docked = y > run + height*.6 && y + height*.85 < $('#demo').offsetTop;
     dock.classList.toggle('active', docked);
     dock.tabIndex = docked ? 0 : -1;
     dock.setAttribute('aria-hidden', String(!docked));
@@ -324,7 +343,7 @@
     });
   }
   let updatePreviews;
-  const firstBatch=()=>matchMedia("(max-width:740px)").matches?7:9;
+  const firstBatch=()=>category==="all"?3:matchMedia("(max-width:740px)").matches?7:9;
   let batch=firstBatch();
   function layoutProjects(){
     updatePreviews?.();
@@ -337,16 +356,20 @@
       c.classList.toggle('feature',(firstLarge&&i===0)||(firstLarge&&!remaining&&i===count-1&&count%2===0));
       c.querySelector('.number').textContent=String(i+1).padStart(2,'0');
     });
+    const clientsOnly=category==='all'&&count===3;
+    work.toggleAttribute('data-folded',clientsOnly);
     archive.hidden=!remaining;
     archive.querySelector('.shown').textContent=(english ? "Showing " : 'На экране ')+count+(english ? " of " : ' из ')+active.length;
-    toggleLayout.querySelector('span').textContent=(english ? "Show more " : 'Показать ещё ')+Math.min(12,remaining);
+    toggleLayout.querySelector('span').textContent=clientsOnly ? (english?'Explore concepts':'Показать концепты') : (english ? "Show more " : 'Показать ещё ')+Math.min(12,remaining);
     measure();
   }
   toggleLayout.onclick=()=>{
     const next=cards.filter(c=>!c.hidden)[batch];
     batch+=12;
     layoutProjects();
-    if(next)next.focus({preventScroll:true});
+    // The old "more" button moves below the appended work. Keep the first
+    // newly exposed project in view even when a browser anchors to the button.
+    if(next)move(Math.max(run, scrollY + next.getBoundingClientRect().top - head - 18),0,next);
   };
   function filter(value) {
     category = value;
@@ -355,7 +378,7 @@
     filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === value)));
     for (const card of cards) card.hidden = value !== 'all' && !card.dataset.group.split(' ').includes(value);
     const offers = $('.work-offer');
-    const subset = value === 'sites' ? ['landing','website'] : value === 'telegram' ? ['bot','crm','app'] : [];
+    const subset = value === 'sites' ? ['landing','website','store'] : value === 'telegram' ? ['bot','crm','app'] : [];
     $('.work-summary').hidden = subset.length > 0;
     offers.hidden = !subset.length;
     offers.replaceChildren();
@@ -381,7 +404,8 @@
     // motion.js opens the covers of the new selection.
     dispatchEvent(new CustomEvent('selection',{detail:cards.filter(c=>!c.hidden&&!c.classList.contains('later'))}));
     changeHash(category === 'all' ? '#work' : '#' + category);
-    if (scrollY > run + inner.offsetTop + $('.work-heading').offsetHeight) move(run);
+    // Focusing a filter from deeper in the list can scroll into the portrait.
+    if (scrollY < run || scrollY > run + inner.offsetTop + $('.work-heading').offsetHeight) move(run);
   }));
 
   // The compact index is optional. The main list stays fully scrollable.
@@ -502,7 +526,7 @@
     if(card.classList.contains('concept'))card.querySelector('.demo').onclick=e=>remember(e,card);
   });
   $('.player-case').onclick = e => remember(e, showing);
-  $$('.dm-brief, .cost [data-example]').forEach(a => a.addEventListener('click', e => {
+  $$('.nv-demo-quote, .cost [data-example]').forEach(a => a.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const brief = $('#brief');
@@ -553,7 +577,7 @@
   function go(hash, initial = false, fly = false) {
     const price = rates.find(item => '#' + item.id === hash);
     const service = rates.find(item => '#brief-' + item.id.slice(6) === hash);
-    const customService = ({'#brief-dashboard':'dashboard','#brief-duo':'duo','#brief-catalog':'Каталог'})[hash];
+    const customService = ({'#brief-dashboard':'dashboard','#brief-duo':'duo','#brief-catalog':'catalog','#brief-suite':'suite'})[hash];
     const finale = hash === '#finale' || hash.startsWith('#finale-');
     const card = cards.find(c => hash === '#case-' + c.dataset.id);
     if (card) {
@@ -568,11 +592,11 @@
       // Offset within the grid is independent of the clip and scale of the intro.
       const where = run + card.offsetTop - head - 18;
       move(Math.max(run, where), 0, card);
-    } else if (['#sites','#telegram','#clients','#shop','#apps','#biz'].includes(hash)) {
+    } else if (['#ideas','#sites','#telegram','#clients','#shop','#apps','#biz'].includes(hash)) {
       filter(hash.slice(1));
       move(run, 0, work);
     } else if (hash === '#work') {
-      if (initial && ['sites','telegram','clients','shop','apps','biz'].includes(history.state?.category)) filter(history.state.category);
+      if (initial && ['ideas','sites','telegram','clients','shop','apps','biz'].includes(history.state?.category)) filter(history.state.category);
       else if (category !== 'all') filter('all');
       const duration = !fly || initial || scrollY >= run ? 0 : Math.max(280, 1780*(1-progress));
       move(run, duration, work);
@@ -583,19 +607,24 @@
         const part = cap((scrollY-closeStart)/Math.max(1,closeEnd-closeStart));
         move(closeEnd, Math.max(280, 1980*(1-part)), end);
       }
+    } else if (hash === '#solutions' || hash === '#demo') {
+      const target=$(hash);
+      move(scrollY + target.getBoundingClientRect().top - head - (hash === '#solutions' ? 22 : 0), 0, target);
     } else if (hash === '#questions') {
       move(scrollY + questions.getBoundingClientRect().top - head, 0, questions);
     } else if (hash === '#about') move(about.offsetTop, 0, about);
     else if (price) {
       const root = document.documentElement;
       root.classList.add('still');
-      rates.forEach(item => item.open = item === price);
+      family = price.dataset.family;
+      layoutPrices(price);
+      invalidate();
       requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('still')));
-      move(scrollY + (wide.matches ? priceList : price).getBoundingClientRect().top - head - 8, 0, price.querySelector('summary'));
+      move(scrollY + (wide.matches ? $('.price-tabs') : price).getBoundingClientRect().top - head - 8, 0, price.querySelector('summary'));
     } else if (service || customService || ['#prices','#brief','#ticket'].includes(hash)) {
       const block = service || customService ? $('#brief') : $(hash);
       if (service || customService) {
-        block.dispatchEvent(new CustomEvent('pickservice', {detail:service?.querySelector('.rates-ask').dataset.pick || customService}));
+        block.dispatchEvent(new CustomEvent('pickservice', {detail:service?.id.slice(6) || customService}));
       }
       move(scrollY + block.getBoundingClientRect().top - head, 0, block);
     }
@@ -640,6 +669,7 @@
     observe.observe(work);
     observe.observe(about);
     observe.observe(questions);
+    observe.observe($('#demo'));
   }
   if (typeof createShowcase==='function') {
     createShowcase({

@@ -13,36 +13,69 @@
     get('cases').href = get('home').href + '#clients';
     if (entry) get('lang').href += '?utm_source=' + tag;
 
+    const t=(ru,eng)=>en?eng:ru;
+    const further=[
+      [t('Взгляд со стороны','Ask a new visitor'),t('Попросите человека впервые выбрать услугу без подсказок. На каком шаге он остановился?', 'Ask someone new to pick a service without help. Where do they hesitate?')],
+      [t('Смена выбора','Change the selection'),t('Выберите одну услугу, вернитесь назад и поменяйте её. Проверьте сумму и название в черновике.', 'Choose an offer, go back and switch. Check that both the price and the draft update.')],
+      [t('Запасной способ связи','Check the fallback'),t('Откройте сайт без установленного мессенджера. Убедитесь, что контакт и текст можно скопировать.', 'Try a device without a messaging app. Check that the message and contact details can be copied.')]
+    ];
+    let started=false, complete=false;
     function render() {
       const selected = [...new FormData(form).values()];
       const count = selected.length;
-      get('count').textContent = en ? `Answered ${count} of 7` : `Отмечено ${count} из 7`;
+      if(count && !started){started=true; window.nvEvent?.('check_start')}
+      get('count').textContent = en ? 'Answered '+count+' of 7' : 'Отмечено '+count+' из 7';
       document.querySelector('progress').value = count;
       get('jump').hidden = count !== 7;
       if (count < 7) {
-        result.textContent = en ? 'Answer all seven questions to see your first step here.' : 'Ответьте на семь вопросов, и здесь появится первый шаг.';
+        result.textContent=t('Ответьте на семь вопросов, чтобы увидеть три следующих шага.','Answer all seven questions for three next steps.');
         return;
       }
-      const first = selected.indexOf('no');
-      const passed = selected.filter(a => a === 'yes').length;
-      const score = en ? `Passed ${passed} of 7` : `Подтверждено ${passed} из 7`;
-      const project = ['yulia', 'yulia', 'liza', 'liza', 'astroday', 'liza', 'yulia'][first] || 'yulia';
-      const heading = first >= 0 ? `${first + 1}. ${questions[first][0]}`
-        : en ? 'Try it with a new visitor' : 'Теперь передайте телефон другому человеку';
-      const tip = first >= 0 ? questions[first][1]
-        : en ? 'Ask someone to choose a service without your help. Watch where they pause and ask what they expected to see.'
-        : 'Попросите знакомого выбрать услугу без подсказок. Заметьте, где он остановился, и спросите, что он ожидал увидеть.';
-      result.innerHTML = `
-        <p id="score">${score}</p>
-        <h2>${heading}</h2>
-        <p>${tip}</p>
-        <div class="links">
-          <a class="pill" href="${en ? './' : 'cases/'}${project}.html?utm_source=${tag}">${en ? 'View an example' : 'Посмотреть пример'} →</a>
-          <a href="${home}&amp;utm_source=${tag}#brief">${en ? 'Discuss a project' : 'Обсудить задачу'} →</a>
-        </div>`;
+      if(!complete){complete=true;window.nvEvent?.('check_result')}
+      const missed=questions.filter((_,i)=>selected[i]==='no');
+      const items=missed.concat(further).slice(0,3);
+      const passed=7-missed.length;
+      const score=t('Подтверждено '+passed+' из 7','Passed '+passed+' of 7');
+      const project=['yulia','yulia','liza','liza','astroday','liza','yulia'][selected.indexOf('no')]||'yulia';
+      result.replaceChildren();
+      const put=(parent,name,txt)=>{
+        const node=document.createElement(name);
+        if(txt)node.textContent=txt;
+        parent.append(node);
+        return node;
+      };
+      const link=(parent,url,label)=>{
+        const a=put(parent,'a',label);
+        a.href=url;
+        return a;
+      };
+      put(result,'p',score).id='score';
+      put(result,'h2',missed.length?t('С чего начать','Three next steps'):t('Все семь пунктов на месте','All seven checks passed'));
+      const list=put(result,'ol');
+      for(const [label,detail] of items){
+        const li=put(list,'li');
+        put(li,'b',label);
+        put(li,'p',detail);
+      }
+      const links=put(result,'div');links.className='links';
+      link(links,(en?'./':'cases/')+project+'.html?utm_source='+tag,t('Посмотреть пример','View an example')).className='pill';
+      const save=put(links,'button',t('Сохранить результат','Save results'));
+      save.type='button';
+      save.onclick=()=>{
+        const content=[score,...items.map(([label,detail],i)=>(i+1)+'. '+label+'\n'+detail),'nastasya.space'].join('\n\n');
+        const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+        const a=document.createElement('a');a.href=url;a.download='nastasya-check.txt';a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),3000);
+      };
+      const offer=put(result,'div');offer.className='quiz-audit';
+      put(offer,'h3',t('Разобрать ваш сайт вместе?','Want a second opinion?'));
+      put(offer,'p',t('Запишу видеоразбор пути клиента. Вы получите карту действий, 3–5 рекомендаций и оценку работ. Разработка оплачивается отдельно.','I’ll record a walkthrough of your website. You’ll get a customer journey map, 3–5 recommendations and an estimate. Development is separate.'));
+      link(offer,home+'&utm_source='+tag+'&goal=check#brief-audit',t('Обсудить разбор · 5 000–12 000 ₽','Discuss an audit · $100–$250'));
+      put(offer,'p',t('Откроется черновик заявки. Ответы теста останутся на этой странице.','Opens an editable draft. Your answers stay on this page.')).className='quiz-safe';
     }
     form.addEventListener('change', render);
     get('reset').addEventListener('click', () => {
+      started=false;complete=false;
       form.reset();
       render();
       form.querySelector('input').focus();

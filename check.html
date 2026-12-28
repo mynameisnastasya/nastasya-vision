@@ -12,8 +12,11 @@
     }
   </script>
   <title>Проверка сайта перед запуском — 7 вопросов о пути до заявки</title>
-  <meta name="description" content="Проверьте на телефоне, как клиент выбирает услугу, узнаёт цену и оставляет заявку. Пройдите семь шагов и получите совет, что исправить первым.">
-  <meta property="og:image" content="https://nastasya.space/assets/og/index.jpg">
+  <meta name="description" content="Проверьте, как клиент выбирает услугу, узнаёт цену и оставляет заявку с телефона. Семь вопросов и три приоритета без регистрации.">
+  <meta property="og:image" content="https://nastasya.space/assets/og/check-ru.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Семь вопросов о пути от выбора услуги до заявки">
   <link rel="canonical" href="https://nastasya.space/check.html">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="projects/fonts/onest.css">
@@ -96,14 +99,15 @@
       .paper { display:block; margin-top:16pt }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://nastasya.space/check.html#page","name":"Проверка сайта перед запуском — 7 вопросов о пути до заявки","description":"Проверьте на телефоне, как клиент выбирает услугу, узнаёт цену и оставляет заявку. Пройдите семь шагов и получите совет, что исправить первым.","url":"https://nastasya.space/check.html","inLanguage":"ru","author":{"@type":"Person","@id":"https://nastasya.space/#person","name":"Настасья Баклыкова","url":"https://nastasya.space/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Портфолио","item":"https://nastasya.space/"},{"@type":"ListItem","position":2,"name":"Проверка сайта перед запуском","item":"https://nastasya.space/check.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://nastasya.space/check.html#page","name":"Проверка сайта перед запуском — 7 вопросов о пути до заявки","description":"Проверьте, как клиент выбирает услугу, узнаёт цену и оставляет заявку с телефона. Семь вопросов и три приоритета без регистрации.","url":"https://nastasya.space/check.html","inLanguage":"ru","author":{"@type":"Person","@id":"https://nastasya.space/#person","name":"Настасья Баклыкова","url":"https://nastasya.space/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Портфолио","item":"https://nastasya.space/"},{"@type":"ListItem","position":2,"name":"Проверка сайта перед запуском","item":"https://nastasya.space/check.html"}]}]}</script>
 <meta property="og:title" content="Проверка сайта перед запуском — 7 вопросов о пути до заявки">
-<meta property="og:description" content="Проверьте на телефоне, как клиент выбирает услугу, узнаёт цену и оставляет заявку. Пройдите семь шагов и получите совет, что исправить первым.">
+<meta property="og:description" content="Проверьте, как клиент выбирает услугу, узнаёт цену и оставляет заявку с телефона. Семь вопросов и три приоритета без регистрации.">
 <meta property="og:url" content="https://nastasya.space/check.html">
 <meta property="og:site_name" content="Настасья Баклыкова">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <link rel="alternate" hreflang="ru" href="https://nastasya.space/check.html"><link rel="alternate" hreflang="en" href="https://nastasya.space/en/check.html"><link rel="alternate" hreflang="x-default" href="https://nastasya.space/check.html">
+<link rel="stylesheet" href="assets/quiz.css?v=1">
 </head>
 <body>
   <header>
@@ -113,7 +117,7 @@
   <main>
     <div class="intro">
       <h1>7 проверок <i>перед заявкой</i></h1>
-      <p id="guide">Откройте свой сайт на телефоне и попробуйте выбрать услугу впервые. Если ответ приходится угадывать, отметьте «Нет». В конце увидите, что исправить первым.</p>
+      <p id="guide">Откройте свой сайт на телефоне и выберите услугу. Если ответ приходится угадывать, отметьте «Нет». В конце получите три следующих шага.</p>
       <div class="meter">
         <span id="count" aria-live="polite"></span>
         <a href="#result" id="jump" hidden>К результату ↓</a>
@@ -180,7 +184,7 @@
         </div>
       </div>
       </form>
-      <div id="result" role="status" tabindex="-1"></div>
+      <div id="result" role="region" aria-label="Результат проверки" tabindex="-1"></div>
       <div class="actions">
         <button id="reset" type="button">Начать заново</button>
         <a href="checklist.pdf" id="pdf" download>Скачать PDF</a>
@@ -191,7 +195,7 @@
     </div>
   </main>
   <footer><span id="name">Настасья Баклыкова</span><a id="privacy" href="privacy.html">Обработка данных</a><a id="cases" href="./?lang=ru#clients">Клиентские проекты →</a></footer>
-  <script src="source.js?v=1"></script>
-  <script src="check.js?v=1"></script>
+  <script src="source.js?v=2"></script>
+  <script src="check.js?v=3"></script>
 </body>
 </html>

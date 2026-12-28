@@ -7,7 +7,7 @@ function createShowcase(options){
   const show=document.getElementById('show'),zoom=document.getElementById('inspect');
   if(!show?.showModal||!zoom?.showModal)return;
   const find=s=>show.querySelector(s);
-  const featured=['yulia','liza','astroday','lyub','lepestok'];
+  const featured=['astroday','liza','yulia','lyub','lepestok'];
   const stories={
     lyub:['Каталог украшений','Покупательница ищет кольцо по цвету камня.','Выбирает размер и добавляет кольцо в корзину.'],
     liza:['Сайт астролога','На главной можно выбрать консультацию или обучение.','Для заказа достаточно одного контакта.'],

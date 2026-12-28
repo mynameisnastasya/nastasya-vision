@@ -31,3 +31,29 @@
     }
   };
 })();
+
+// Event hooks for a future consent-aware measurement adapter. They are local
+// only. Keep drafts, budget, quiz answers and arbitrary URL strings out.
+(() => {
+  const allowed=new Set(['home','case','solution','prices','check_start','check_result','brief_start','demo_step','case_video','open_draft','copy_draft','sent_by_visitor','consultation','contact']);
+  const variants=new Set(['astroday','liza','yulia','tg','wa','mail','day','access','verify','switch','checkout','cancel','success','expire','experts','schools','clubs','audit','landing','website','store','bot','crm','app','business','product','ios','mobile','care','duo','catalog','dashboard','suite']);
+  window.nvEvent=(name,variant)=>{
+    if(!allowed.has(name))return;
+    const detail={name,language:document.documentElement.lang==='en'?'en':'ru'};
+    if(variants.has(variant))detail.variant=variant;
+    window.dispatchEvent(new CustomEvent('nv:journey',{detail}));
+  };
+  document.addEventListener('click',event=>{
+    const a=event.target.closest('a[href]');
+    if(!a)return;
+    if(a.closest('.messengers,.email-action'))window.nvEvent('contact');
+    if(a.origin!==location.origin)return;
+    const parts=a.pathname.split('/').filter(Boolean);
+    const page=parts.at(-1)?.replace('.html','');
+    if(['experts','clubs','schools'].includes(page))window.nvEvent('solution',page);
+    if(['astroday','yulia','liza'].includes(page)&&a.pathname!==location.pathname)window.nvEvent('case',page);
+    if(a.hash.startsWith('#price'))window.nvEvent('prices',a.hash.slice(7));
+    if(a.hash.startsWith('#brief'))window.nvEvent('consultation',a.hash.slice(7));
+  },{capture:true});
+  if(document.querySelector('#work'))window.nvEvent('home');
+})();

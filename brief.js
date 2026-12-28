@@ -7,42 +7,73 @@
   const kind=$('.ticket-kind'), fee=$('.ticket-fee'), text=$('.ticket-text');
   const copy=$('.ticket-copy'), hint=$('.ticket-hint'), reset=$('.ticket-reset');
   const peekKind=$('.peek-kind'), peekFee=$('.peek-fee'), about=$('#about-you');
-  // There is room for every question beside the draft on a wide screen.
+  // Make optional settings accessible without a second step on a large screen.
   if(matchMedia('(min-width:981px)').matches)$('.extra').open=true;
   const one=name=>$('input[name="'+name+'"]:checked');
-  const rubles=n=>n.toLocaleString(english?'en-US':'ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
-  const money=n=>(english ? "from " : 'от ')+rubles(n);
   const low=s=>s[0].toLowerCase()+s.slice(1);
-  const branch={[(english ? "Website" : 'Сайт')]:'site',[(english ? "Telegram bot" : 'Бот в Telegram')]:'bot','Mini App':'app',[(english ? "Website + bot" : 'Сайт + бот')]:'duo'};
-  const base={site:30000,bot:15000,app:80000};
-  const names={site:(english ? "Website" : 'Сайт'),bot:(english ? "Telegram bot" : 'Telegram-бот'),app:(english ? "Telegram Mini App" : 'Мини-приложение в Telegram'),duo:(english ? "Website + bot" : 'Сайт + бот')};
-  const descriptions={
-    [(english ? "One page" : 'Одна страница')]:[(english ? "Landing page" : 'Лендинг'),(english ? "I need a one-page website." : 'Нужен сайт на одной странице.')],
-    [(english ? "Up to five pages" : 'До пяти страниц')]:[(english ? "Website of up to five pages" : 'Сайт до пяти страниц'),(english ? "I need a website with up to five pages." : 'Нужен сайт до пяти страниц.')],
-    [(english ? "More than five pages" : 'Больше пяти страниц')]:[(english ? "Website of six or more pages" : 'Сайт от шести страниц'),(english ? "I need a website with at least six pages." : 'Нужен сайт на шесть страниц или больше.')],
-    [(english ? "One conversation" : 'Один диалог')]:[(english ? "Single-flow Telegram bot" : 'Telegram-бот с одним диалогом'),(english ? "I need a Telegram bot with one conversation flow." : 'Нужен Telegram-бот с одним диалогом.')],
-    [(english ? "Save answers to a spreadsheet or CRM" : 'Записывать ответы в таблицу или CRM')]:[(english ? "Bot with integrations" : 'Бот с интеграциями'),(english ? "I need a bot that sends responses to a spreadsheet or CRM." : 'Нужен Telegram-бот, который передаёт ответы в таблицу или CRM.')],
-    [(english ? "Up to three" : 'До трёх')]:[(english ? "Mini App with up to three screens" : 'Мини-приложение до трёх экранов'),(english ? "I’m interested in a Telegram Mini App with up to three screens." : 'Интересует мини-приложение в Telegram до трёх экранов.')],
-    [(english ? "More than three" : 'Больше трёх')]:[(english ? "Mini App with four or more screens" : 'Мини-приложение от четырёх экранов'),(english ? "I’m interested in a Telegram Mini App with at least four screens." : 'Интересует мини-приложение в Telegram на четыре экрана или больше.')]
+  // Use the same ranges as the visible catalogue. No rates are added together.
+  const t=(ru,en)=>english?en:ru;
+  const options=new Map([...document.querySelectorAll('.rates-list details')].map(row=>[
+    row.id.slice(6),{title:row.querySelector('.rates-ask').dataset.pick,price:row.querySelector('.rates-fee').textContent}
+  ]));
+  const details=$$('.brief-detail');
+  const services=Object.create(null);
+  for(const input of $$('input[name=kind]'))services[input.value]=[input.value];
+  for(const input of $$('.brief-detail input'))services[input.value]=[input.name,input.value];
+  const custom={
+    catalog:t('Каталог с заказом в чат','Catalogue with chat orders'),
+    duo:t('Сайт и бот','Website and bot'),suite:t('Сайт, бот и подписка','Website, bot and subscription'),
+    dashboard:t('Рабочая панель','Team dashboard'),unknown:t('Подберём вместе','Let’s decide together')
   };
-  names.dashboard=english?'Dashboard':'Рабочая панель';
-  branch[names.dashboard]='dashboard';
-  const services={
-    dashboard:[names.dashboard],
-    landing:[(english ? "Website" : 'Сайт'),(english ? "One page" : 'Одна страница')],
-    website:[(english ? "Website" : 'Сайт'),(english ? "Up to five pages" : 'До пяти страниц')],
-    catalog:[(english ? "Website" : 'Сайт'),(english ? "Product catalogue" : 'Каталог товаров')],
-    bot:[(english ? "Telegram bot" : 'Бот в Telegram'),(english ? "One conversation" : 'Один диалог')],
-    crm:[(english ? "Telegram bot" : 'Бот в Telegram'),(english ? "Save answers to a spreadsheet or CRM" : 'Записывать ответы в таблицу или CRM')],
-    app:['Mini App',(english ? "Up to three" : 'До трёх')],
-    duo:[(english ? "Website + bot" : 'Сайт + бот')]
-  };
-  const catalogTask=(english ? "I need a product catalogue with ordering via Telegram." : 'Нужен сайт с каталогом товаров и заказом в Telegram.');
+  const summary=input=>input.nextElementSibling.textContent;
+  const selected=el=>el.value?el.selectedOptions[0].textContent:'';
+  // Only known page keys participate, never arbitrary URL text.
+  const goals=new Map([
+    ['experts',t('Предлагаю консультации. Хочу упростить выбор и запись.','I offer consultations and want to simplify bookings.')],
+    ['schools',t('Планирую запуск курса. Хочу связать оплату с доступом к первому уроку.','I’m launching a course and want enrolment to follow payment.')],
+    ['clubs',t('У меня клуб. Хочу связать оплату с доступом и продлением подписки.','I run a club and want to connect checkout to membership and renewals.')],
+    ['check',t('После проверки сайта хочу заказать видеоразбор пути клиента и получить план правок.','I’ve taken the website check and would like a video review with prioritised improvements.')]
+  ]);
+  const goalKey=new URLSearchParams(location.search).get('goal');
+  const context=goals.get(goalKey);
+  const budget=$('#budget'), reply=$('#reply');
+  const confirm=$('.draft-confirm');
+  const chosenModules=()=>$$('input[name=modules]:checked');
+  function estimate(type,detail,modules){
+    const original=detail||type;
+    let key=original;
+    const has=(...names)=>names.some(name=>modules.includes(name));
+    if(type==='app' || ((!type||type==='unknown') && has('subscription','account'))){
+      if(has('subscription'))key='product';
+      else if(key!=='product' && has('catalog','account','payment'))key='business';
+    }else if(type==='bot'&&has('crm','payment'))key='crm';
+    else if((type==='site'||!type||type==='unknown')&&has('catalog')&&has('payment'))key='store';
+    else if((!type||type==='unknown')&&has('crm'))key='crm';
+    const item=!detail && key===type && ['bot','app'].includes(type) ? null : options.get(key);
+    const label=item?.title||custom[key]||(type?summary(one('kind')):t('Новый проект','New project'));
+    const price=item?.price || (type||modules.length?t('По задаче','Custom quote'):t('Выберите задачу','Choose a project'));
+    let note='';
+    if(!item){
+      const priceOf=k=>options.get(k).title+' · '+options.get(k).price;
+      if(key==='duo')note=priceOf('landing')+'\n'+priceOf('bot');
+      if(key==='suite')note=priceOf('website')+'\n'+priceOf('product')+'\n'+t('Сценарии бота и оплату оценю отдельно.','Bot flows and payment integration are quoted separately.');
+      if(key==='catalog')note=t('Зависит от фильтров и оформления заказа.','Depends on the filters and ordering flow.');
+      if(key==='dashboard')note=t('Кто будет работать с панелью и откуда поступают данные?','Who will use the dashboard, and where does the data come from?');
+      if(details.some(field=>field.dataset.name===type)&&!detail)note=t('Уточните формат выше, чтобы увидеть диапазон.','Choose a format to see the price range.');
+    }else if(key!==original){
+      note=t('По выбранным функциям ближе всего этот формат.','This is the closest match to your selected features.');
+    }
+    const extra=has('ai')?t('Интеграцию ИИ оценю отдельно. ','AI integration is priced separately. '):'';
+    const terms=extra+(modules.length?t('Ориентир за базовый объём. Уточню стоимость функций и интеграций в смете.','Base scope only. I’ll confirm the cost of features and integrations in the quote.'):
+      item?(key==='care'?t('Согласуем лимит работ на месяц.','We’ll agree a monthly limit.'):key==='audit'?t('Вы получите карту действий и смету.','Includes a flow map and estimate.'):t('Срок и цену согласуем до предоплаты 50%.','We’ll agree a price and timeline before a 50% deposit.')):'');
+    return {label,price,note,terms};
+  }
+
   // One explicit, editable use case per portfolio entry, in both languages.
   const projects=new Map([
     ["yulia", ["duo", "Хочу, чтобы клиент мог сравнить тренировки на сайте и подобрать формат в боте за три вопроса.", "I’d like clients to compare training options on my site and pick one by answering three questions in a bot."]],
     ["liza", ["website", "Хочу, чтобы клиент мог выбрать услугу, оставить один контакт и оплатить заказ на сайте.", "I’d like customers to pick a service, leave one contact detail and pay online."]],
-    ["astroday", ["app", "Хочу, чтобы из ежедневного прогноза в Telegram можно было перейти в личный календарь и натальную карту.", "I’d like readers to open their personal calendar and birth chart from a daily Telegram forecast."]],
+    ["astroday", ["product", "Хочу, чтобы из ежедневного прогноза в Telegram можно было перейти в личный календарь и натальную карту.", "I’d like readers to open their personal calendar and birth chart from a daily Telegram forecast."]],
     ["lyub", ["catalog", "Хочу, чтобы покупатель мог выбрать кольцо по цвету камня и собрать заказ для чата.", "I’d like shoppers to filter rings by stone colour and put together an order for chat."]],
     ["lepestok", ["bot", "Мне нужен бот, который подберёт букет под бюджет и передаст флористу все пожелания одним сообщением.", "I’d like a bot that suggests a bouquet within budget and puts all the details in one message for the florist."]],
     ["miette", ["app", "Хочу, чтобы при заказе торта можно было выбрать начинку и примерить надпись прямо на торте.", "I’d like customers to choose a filling and preview their message on the cake before ordering."]],
@@ -130,12 +161,6 @@
   const terms=document.createElement('p');
   terms.className='ticket-terms';
   fee.after(basis,terms);
-  const unknown=$((english ? "input[value=\"Not sure yet\"]" : 'input[value="Пока не знаю"]')).parentElement;
-  const duo=unknown.cloneNode(true);
-  duo.querySelector('input').value=duo.querySelector('span').textContent=names.duo;
-  const dashboard=unknown.cloneNode(true);
-  dashboard.querySelector('input').value=dashboard.querySelector('span').textContent=names.dashboard;
-  unknown.before(duo,dashboard);
 
   // Only a known case paired with its own service can supply a reference.
   const ids=new URLSearchParams(location.search).getAll('from');
@@ -174,7 +199,7 @@
   }
   if(ids.length===1){
     const migrated=projects.get(ids[0])?.[0];
-    if((ids[0]==='lyub'||migrated==='dashboard') && location.hash==='#brief-website'){
+    if(((ids[0]==='lyub'||migrated==='dashboard') && location.hash==='#brief-website') || (ids[0]==='astroday' && location.hash==='#brief-app')){
       history.replaceState(history.state,'','#brief-'+migrated);
     }
     attachExample(ids[0],location.hash);
@@ -218,7 +243,18 @@
     return (english?'Source: ':'Источник: ')+entrySource.selectedOptions[0].textContent.replace('*','')+(code?' · '+code:'');
   }
   let generated='', timer;
+  function offerConfirmation(){
+    confirm.hidden=false;
+    confirm.querySelector('button').hidden=false;
+    confirm.querySelector('p').textContent='';
+  }
+  confirm.querySelector('button').onclick=()=>{
+    confirm.querySelector('button').hidden=true;
+    confirm.querySelector('p').textContent=t('Спасибо! Если сообщение дошло, я отвечу в течение рабочего дня.','Thank you! Once I receive your message, I’ll reply within one working day.');
+    window.nvEvent?.('sent_by_visitor');
+  };
   function refreshDraft(){
+    confirm.hidden=true;
     clearTimeout(timer);
     const empty=!text.value.trim(), edited=text.value!==generated;
     reset.hidden=!edited;
@@ -228,44 +264,30 @@
     if(hint.textContent!==status)hint.textContent=status;
   }
   function update(){
-    const chosen=one('kind')?.value, type=branch[chosen];
+    const chosen=one('kind'), type=chosen?.value;
     form.classList.toggle('chosen',!!chosen);
-    for(const t of Object.keys(base)){
-      const field=$('.when-'+t);
-      field.hidden=field.disabled=t!==type;
-    }
+    for(const field of details)field.hidden=field.disabled=field.dataset.name!==type;
     const detail=type && one(type);
-    if(example && (chosen!==example.choice || detail?.value!==example.detail))clearExample();
-    const catalog=type==='site' && detail?.value===services.catalog[1];
-    const wording=descriptions[detail?.value];
-    const label=catalog?(english ? "Catalogue with Telegram orders" : 'Каталог с заказом в Telegram'):wording?.[0]||names[type]||(chosen?(english ? "Let’s decide together" : 'Подберём вместе'):(english ? "New project" : 'Новый проект'));
-    const amount=Number(detail?.dataset.fee)||base[type];
-    const price=amount && !catalog?money(amount):chosen?(english ? "Custom quote" : 'По задаче'):(english ? "Choose a project" : 'Выберите задачу');
-    const duration=detail?.dataset.duration;
-    const timeline=duration?duration+(english ? " business days" : ' рабочих дней'):(english ? "Timeline on request" : 'Срок после обсуждения');
-    const conditions=detail&&!catalog
-      ? timeline+(english ? " · 2 rounds of revisions\nFor a fee of " : ' · 2 круга правок\nПри цене ')+rubles(amount)+(english ? " the deposit is " : ' предоплата ')+rubles(amount/2)+'.'
-      : '';
-    const note=type==='dashboard'?(english?'Tell me who uses the dashboard and where the data comes from.':'Напишите, кто будет работать с панелью и откуда поступают данные.'):
-      type==='duo'?(english ? "Landing page " : 'Лендинг ')+money(base.site)+(english ? "\nTelegram bot " : '\nTelegram-бот ')+money(base.bot):
-      catalog?(english ? "Multi-page website " : 'Многостраничный сайт ')+money(Number(detail.dataset.fee))+(english ? ". Catalogue features are quoted separately." : '. Стоимость каталога уточним отдельно.'):'';
-    // Keep the live regions quiet while the visitor types.
-    if(peekKind.textContent!==label)kind.textContent=peekKind.textContent=label;
-    if(peekFee.textContent!==price)fee.textContent=peekFee.textContent=price;
-    if(basis.textContent!==note)basis.textContent=note;
-    if(terms.textContent!==conditions)terms.textContent=conditions;
+    if(example && (type!==example.choice || detail?.value!==example.detail))clearExample();
+    const modules=chosenModules();
+    const result=estimate(type,detail?.value,modules.map(i=>i.value));
+    // Keep live regions quiet while the visitor is writing.
+    if(peekKind.textContent!==result.label)kind.textContent=peekKind.textContent=result.label;
+    if(peekFee.textContent!==result.price)fee.textContent=peekFee.textContent=result.price;
+    if(basis.textContent!==result.note)basis.textContent=result.note;
+    if(terms.textContent!==result.terms)terms.textContent=result.terms;
 
     const have=$$('input[name="have"]:checked').map(i=>low(i.value)), time=one('time')?.value;
-    const lines=[example?(english ? "Hi Nastasya! I liked your project “" : 'Здравствуйте, Настасья! Мне понравился проект «')+example.title+(english?'”.':'».'):(english ? "Hi Nastasya! I’d like to discuss a project." : 'Здравствуйте, Настасья! Хочу обсудить проект.')];
+    const lines=[example?t('Здравствуйте, Настасья! Мне понравился проект «'+example.title+'».','Hi Nastasya! I liked your project “'+example.title+'”.'):t('Здравствуйте, Настасья! Хочу обсудить проект.','Hi Nastasya! I’d like to discuss a project.')];
     if(example)lines.push(example.task);
-    else if(catalog)lines.push(catalogTask);
-    else if(type)lines.push(wording?.[1]||{
-      site:(english ? "I need a website." : 'Нужен сайт.'),bot:(english ? "I need a Telegram bot." : 'Нужен Telegram-бот.'),app:(english ? "I’m interested in a Telegram Mini App." : 'Интересует мини-приложение в Telegram.'),
-      dashboard:(english?'I need a dashboard for my team.':'Нужна рабочая панель для команды.'),
-      duo:(english ? "I’d like a website connected to a Telegram bot." : 'Хочу связать сайт и Telegram-бота.')
-    }[type]);
-    else if(chosen)lines.push((english ? "Please help me choose the right format." : 'Помогите выбрать подходящий формат.'));
+    else if(type==='unknown')lines.push(t('Помогите выбрать подходящий формат.','Please help me choose a format.'));
+    else if(type)lines.push(t('Задача — ','Project — ')+summary(chosen)+(detail?' · '+summary(detail):'')+'.');
+    if(!example && context && (goalKey!=='check'||type==='audit'))lines.push(context);
     if(about.value.trim())lines.push(about.value.trim());
+    if(modules.length)lines.push(t('Нужны функции — ','Features — ')+modules.map(summary).join(', ')+'.');
+    if(selected(budget))lines.push(t('Ориентир по бюджету — ','Approximate budget — ')+selected(budget)+'.');
+    if(selected(reply))lines.push(t('Как ответить — ','Reply preference — ')+selected(reply)+'.');
+
     if(have.length)lines.push((english ? "I already have " : 'Уже есть ')+have.join(', ')+'.');
     if(time)lines.push(time===(english ? "No rush" : 'Не спешу')?(english ? "I’m flexible on timing." : 'Со сроками не спешу.'):(english ? "I’d like to launch " : 'Хотелось бы запустить ')+low(time)+'.');
 
@@ -287,10 +309,22 @@
     if(!custom)text.value=generated;
     refreshDraft();
   }
+  form.addEventListener('focusin',()=>window.nvEvent?.('brief_start'),{once:true});
   form.addEventListener('input',e=>{
     if(e.target===entrySource)referral?.choose(entrySource.value);
     if(e.target===text)refreshDraft();
     else update();
+    // A language switch should keep the new service, never the previous
+    // example or any free-form answers. Only use public service keys.
+    if (e.target.name==='kind' || e.target.closest('.brief-detail')) {
+      const type=one('kind')?.value;
+      const detail=type && one(type);
+      const key=detail?.value || (['audit','care'].includes(type) ? type : '');
+      const url=new URL(location.href);
+      url.hash=key && services[key] ? '#brief-'+key : '#brief';
+      if(!example)url.searchParams.delete('from');
+      history.replaceState(history.state,'',url);
+    }
   });
   form.addEventListener('submit',e=>e.preventDefault());
   form.addEventListener('reset',()=>queueMicrotask(()=>{
@@ -316,6 +350,8 @@
       if (!event.isTrusted || !message) return;
       const channel = button.dataset.channel;
       const url = draftUrl(channel, message);
+      offerConfirmation();
+      window.nvEvent?.('open_draft',channel);
       clearTimeout(timer);
       if (channel === 'mail') {
         hint.textContent = (english ? 'No email app? Copy your message and email ' :
@@ -333,13 +369,15 @@
     clearTimeout(timer);
     try{
       await navigator.clipboard.writeText(text.value.trim());
+      offerConfirmation();
+      window.nvEvent?.('copy_draft');
       hint.textContent=(english ? "Copied." : 'Текст скопирован.');
     }catch{
       text.focus();
       text.select();
       hint.textContent=(english ? "Choose Copy from the text selection menu." : 'Выберите «Копировать» в меню выделенного текста.');
     }
-    timer=setTimeout(refreshDraft,4000);
+    timer=setTimeout(()=>hint.textContent='',4000);
   };
 
   // site.js routes the initial deep link twice, before and after fonts load.
@@ -347,24 +385,14 @@
     const selection=services[service];
     if(!selection)return;
     if(example && example.service!==service)clearExample();
-    const catalog=service==='catalog' || example?.id==='lyub';
-    const [choice,detail]=catalog?services.catalog:selection;
+    const [choice,detail]=selection;
     for(const input of $$('input[type="radio"]')){
-      if(input.value===choice || input.value===detail)input.checked=true;
+      if(input.name==='kind' && input.value===choice || input.name===choice && input.value===detail)input.checked=true;
     }
     update();
   }
-  const picks=new Map([['dashboard','dashboard'],['duo','duo'],['Каталог','catalog']]);
-  document.querySelectorAll('.rates-list [data-pick]').forEach(a=>{
-    picks.set(a.dataset.pick,a.closest('details').id.slice('price-'.length));
-  });
-  document.querySelectorAll('[data-pick]').forEach(a=>{
-    a.addEventListener('click',e=>{
-      if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey)choose(picks.get(a.dataset.pick));
-    });
-  });
-  document.getElementById('brief').addEventListener('pickservice',e=>choose(picks.get(e.detail)));
+  brief.addEventListener('pickservice',e=>choose(e.detail));
   if(example)choose(example.service);
   else update();
-  addEventListener('pageshow',update);
+  addEventListener('pageshow',e=>{if(!e.persisted && confirm.hidden)update()});
 })();

@@ -80,3 +80,5 @@ footer {padding:24px 0 42px;font-size:.94rem;border-top:1px solid var(--rule)}
   .actions {align-items:stretch;flex-direction:column;gap:10px}
   .actions a {text-align:center;line-height:1.25;min-height:44px;display:flex;justify-content:center;align-items:center}
 }
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}

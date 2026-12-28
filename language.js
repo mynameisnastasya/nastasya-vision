@@ -8,9 +8,11 @@
   // Distinct, permanent language URLs. Old explicit language links still work.
   const preferred = valid(requested) ? requested : page;
   function destination(lang) {
-    const next = new URL(lang === 'en' ? 'en.html' : './', url);
-    next.search = url.search;
-    next.hash = url.hash;
+    // A project or rate can be selected after the page first loads.
+    const current = new URL(location.href);
+    const next = new URL(lang === 'en' ? 'en.html' : './', current);
+    next.search = current.search;
+    next.hash = current.hash;
     return next;
   }
   if (preferred !== page) {

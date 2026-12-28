@@ -1,31 +1,25 @@
-"""Sync gallery prices from Russian case pages without removing the enquiry links."""
+"""Update both home galleries from the shared rate card."""
 from pathlib import Path
 import re
+from pricing import RATES
 
 ROOT = Path(__file__).resolve().parent.parent
-TEXT = {
-    'landing': ('Лендинг от {0}', 'Landing page from {0}'),
-    'website': ('Сайт от {0}', 'Website from {0}'),
-    'bot': ('Бот от {0}', 'Bot from {0}'),
-    'app': ('Mini App от {0}', 'Mini App from {0}'),
-    'duo': ('Лендинг от {0}, бот от {1}', 'Landing page from {0}, a bot from {1}'),
-    'catalog': ('Сайт от {0} + каталог по запросу', 'Website from {0} + catalogue quoted separately'),
-}
-NO_PRICE = {
-    'catalog': ('Каталог по запросу', 'Custom quote'),
-    'dashboard': ('Панель по запросу', 'Custom quote'),
-}
+
 
 def price(slug, service, lang):
-    path = next(ROOT / d / (slug + '.html') for d in ('lab', 'cases') if (ROOT / d / (slug + '.html')).exists())
-    page = path.read_text(encoding='utf-8').replace('&nbsp;', ' ')
-    if f'from={slug}#brief-{service}' not in page:
-        raise ValueError(f'Inconsistent route in {path}')
-    sums = list(dict.fromkeys(re.findall(r'от\s*(\d+)\s*000\s*₽', page)))
-    if not sums or service == 'dashboard':
-        return NO_PRICE[service][lang]
-    shown = [f'{n}&nbsp;000&nbsp;₽' if not lang else f'{n},000&nbsp;₽' for n in sums]
-    return TEXT[service][lang].format(*shown)
+    if service == 'duo':
+        return ' + '.join(price(slug, k, lang) for k in ('landing','bot'))
+    if service == 'catalog':
+        return ('Каталог · по задаче', 'Catalogue · custom quote')[lang]
+    if service == 'dashboard':
+        return ('Панель · по задаче','Dashboard · custom quote')[lang]
+    rate=RATES[service]
+    label=rate.title[lang]
+    if slug=='liza':
+        return ('Сайт ' if not lang else 'Website ') + rate.price(lang) + (' + оплата отдельно' if not lang else ' + payments quoted separately')
+    if slug=='astroday':
+        label=('Похожий продукт','Similar product')[lang]
+    return label + ' ' + rate.price(lang)
 
 def main():
     for lang, name in enumerate(('index.html', 'en.html')):

@@ -14,6 +14,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://nastasya.space/en/liza.html#work","name":"Liza, What Now? — Academy website","description":"See how I connected Liza’s courses and readings to YooKassa checkout, Telegram order notifications and a series of four short campaign videos.","url":"https://nastasya.space/en/liza.html","image":"https://nastasya.space/projects/liza.webp","inLanguage":"en","creator":{"@type":"Person","@id":"https://nastasya.space/#person","name":"Nastasya Baklykova","url":"https://nastasya.space/"},"mainEntityOfPage":"https://nastasya.space/en/liza.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portfolio","item":"https://nastasya.space/en.html"},{"@type":"ListItem","position":2,"name":"Liza, What Now?","item":"https://nastasya.space/en/liza.html"}]}]}</script>
   <link rel="stylesheet" href="../cases/liza-stories.css">
   <script defer src="../cases/liza-stories.js"></script>
+<link rel="stylesheet" href="../assets/paths.css?v=1"><script defer src="../assets/paths.js?v=1"></script>
 </head>
 <body>
 <nav aria-label="Portfolio"><a class="mark" href="../en.html" aria-label="Nastasya home"><img src="../icon.svg" alt=""><span>Nastasya</span></a><a href="../en.html#case-liza">← Work</a><a hreflang="ru" href="../cases/liza.html" aria-label="Russian case study">RU</a><a class="button" href="../en.html?from=liza#brief-website">Get a quote <svg viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.14em;flex:none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></nav>
@@ -21,11 +22,22 @@
 <section class="hero"><div class="intro">
 <div class="label">Client project &nbsp; / &nbsp; Academy website</div>
 <h1>Liza, What Now?</h1><p>I built a website for astrologer Liza Yagunova. Anyone watching her stories can open a reading, check the price and pay. Liza receives the order in Telegram.</p>
-<a href="#preview">Explore the interface ↓</a>
+<a href="#choose">Try the service selector ↓</a>
 </div><figure class="cover"><video playsinline controls preload="none" muted poster="../projects/liza.webp" aria-label="Liza, What Now? — Academy website interface walkthrough in Russian" src="../projects/liza.mp4"></video></figure></section>
 <section class="split"><div><h2>The <em>challenge</em></h2><p>“Solar return” means two things on Liza’s site. One visitor wants a personal reading for the year ahead. Another wants to learn how to give that reading. I put consultations and courses in separate sections, next to candles and <a href="astroday.html">ASTRODAY</a>.</p></div>
 <div><h2>What I <em>built</em></h2><p>For the 2027 forecast, I made two links. One explains the offer. The other opens checkout directly. Customers leave a phone number, Telegram handle or Instagram handle. Once YooKassa confirms payment, Liza knows which service they bought and how to reach them.</p></div></section>
-<section class="detail" id="preview" aria-label="Interface preview"><a href="../cases/images/liza.webp"><img src="../cases/images/liza.webp" alt="The solar return reading, total due and contact options at checkout" loading="lazy"></a>
+<section id="choose" class="nv-path" aria-labelledby="path-title">
+      <div>
+        <p class="path-label">Service selector · Demo</p>
+        <h2 id="path-title">Which <em>solar return?</em></h2>
+        <p>Choose your goal to see where Liza’s site takes you. No enquiry or payment is made.</p>
+        <div class="path-controls" role="group" aria-label="My goal"><button type="button" data-solar="consult" aria-pressed="true" aria-controls="path-consult">I want a personal reading</button><button type="button" data-solar="academy" aria-pressed="false" aria-controls="path-academy">I want to learn</button></div>
+        <div class="path-result" aria-live="polite"><div id="path-consult"><h3>Consultations · Solar return</h3><p>Visitors check what the reading covers. The service and price carry over to checkout, where they leave just one contact.</p></div><div id="path-academy" hidden><h3>Courses · Solar return module</h3><p>Students can review the syllabus and choose the module on its own without buying an entire course.</p></div></div>
+        <a href="../en.html?from=liza#brief-website">Discuss a similar website</a>
+      </div>
+      <div class="path-device"><img data-screen="consult" src="../cases/images/consult-screen.png" width="390" height="844" loading="lazy" alt="Consultations · Solar return"><img data-screen="academy" src="../cases/images/academy-screen.png" width="390" height="844" loading="lazy" alt="Courses · Solar return module" hidden></div>
+    </section>
+    <section class="detail" id="preview" aria-label="Interface preview"><a href="../cases/images/liza.webp"><img src="../cases/images/liza.webp" alt="The solar return reading, total due and contact options at checkout" loading="lazy"></a>
 <div class="end"><p>Checkout for a personal solar return reading. The description and price stay visible while the customer picks a contact method.</p><a class="button" href="https://lizty666.site/" target="_blank" rel="noopener noreferrer">View live site · RU <svg viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.14em;flex:none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></section>
 <section class="lz-stories" id="stories" aria-labelledby="lz-heading">
       <div class="lz-intro">
@@ -51,7 +63,7 @@
         </a>
       </div>
     </section>
-    <section class="panel"><div><small>For your project</small><h2>Website from 65,000 ₽</h2><p>For experts offering both courses and consultations.</p><p class="scope">Starting price for a site with up to five pages.</p><p class="scope"><a href="services/website.html">Website design and development</a></p></div>
+    <section class="panel"><div><small>For your project</small><h2>Website $900–$1,800 + payments quoted separately</h2><p>For experts offering both courses and consultations.</p><p class="scope">A responsive site with 5–10 pages. Integrations are quoted separately.</p><p class="scope"><a href="services/website.html">Website design and development</a></p></div>
 <div><small>Start with an editable enquiry</small><p class="quote">“I’d like customers to pick a service, leave one contact detail and pay online.”</p><a class="button" href="../en.html?from=liza#brief-website">Plan my website →</a><p class="scope">Review the draft first. Nothing is sent automatically.</p></div></section>
 </main>
 <footer><a href="../en.html#work">← All projects</a><a href="astroday.html">Next · Astro day →</a></footer>
