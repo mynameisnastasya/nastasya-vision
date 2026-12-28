@@ -65,7 +65,7 @@
     }
     const extra=has('ai')?t('Интеграцию ИИ оценю отдельно. ','AI integration is priced separately. '):'';
     const terms=extra+(modules.length?t('Ориентир за базовый объём. Уточню стоимость функций и интеграций в смете.','Base scope only. I’ll confirm the cost of features and integrations in the quote.'):
-      item?(key==='care'?t('Согласуем лимит работ на месяц.','We’ll agree a monthly limit.'):key==='audit'?t('Вы получите карту действий и смету.','Includes a flow map and estimate.'):t('Срок и цену согласуем до предоплаты 50%.','We’ll agree a price and timeline before a 50% deposit.')):'');
+      item?(key==='care'?t('Согласуем лимит работ на месяц.','We’ll agree a monthly limit.'):key==='audit'?t('Вы получите карту действий и смету.','Includes a flow map and estimate.'):t('Срок и цену согласуем до старта. Бронь 5 000 ₽ входит в цену.','We’ll agree a price and timeline before work starts.')):'');
     return {label,price,note,terms};
   }
 

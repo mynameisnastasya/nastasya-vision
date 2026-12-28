@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nastasya-booking.marsel01042002.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Бронь проекта · Настасья Баклыкова</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="projects/fonts/onest.css">
+  <link rel="stylesheet" href="projects/fonts/cormorant-garamond.css">
+  <link rel="stylesheet" href="pay.css">
+  <script defer src="pay.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./">nastasya</a><a href="./#prices">Все услуги</a></header>
+<main>
+ <section id="intro">
+  <div class="mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M49 0 60 13 75 7 78 24 95 25 90 42 100 53 86 63 90 80 72 80 65 96 50 88 35 98 28 82 10 82 13 65 0 54 11 41 6 25 23 23 25 6 41 13Z" fill="#c9ee99"/><path d="M28 49 44 65 Q63 40 74 33" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <h1>Бронь <em>проекта</em></h1>
+  <p id="explain">После оплаты я свяжусь с вами в течение рабочего дня. Обсудим задачу, письменно согласуем цену и срок. Затем начну работу.</p>
+  <p id="example">Предоплата входит в стоимость. Например, если договоримся на 17 000 ₽, останется внести 12 000 ₽.</p>
+ </section>
+ <div class="paper">
+  <noscript>Для оплаты включите JavaScript или напишите Настасье.</noscript>
+  <form hidden id="booking" autocomplete="off">
+   <label for="offer">Что хотите заказать?</label>
+   <select id="offer" required></select>
+   <small id="estimate"></small>
+   <label for="contact">Как с вами связаться?</label>
+   <input id="contact" maxlength="150" placeholder="@telegram, телефон или почта" autocapitalize="none" spellcheck="false" required aria-describedby="hint">
+   <small id="hint">Достаточно одного контакта. Проверьте его перед оплатой.</small>
+   <div class="bill"><span>Предоплата</span><strong>5 000 ₽</strong></div>
+   <label class="tick"><input id="terms" type="checkbox" required><span>Принимаю <a href="terms.html#booking" target="_blank" rel="noopener">условия брони и возврата</a></span></label>
+   <label class="tick"><input id="consent" type="checkbox" required><span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
+   <button type="submit" id="submit">Внести 5 000 ₽ через ЮKassa</button>
+   <small>Если не договоримся о проекте, верну предоплату полностью.</small>
+  </form>
+  <section id="status" hidden aria-live="polite"><h2 id="title"></h2><p id="detail"></p><a id="proceed" class="button" hidden rel="noreferrer">Оплатить в ЮKassa</a><button id="update" hidden>Проверить статус</button><a href="pay.html" id="again" hidden>Выбрать услугу заново</a></section>
+  <p role="alert" id="error"></p>
+ </div>
+</main>
+<footer><span>Баклыкова Настасья Вячеславовна · ИНН 420534585705</span><a href="privacy.html">Обработка данных</a><a href="terms.html">Условия</a><a href="https://t.me/April1Joke" rel="noreferrer">Написать Настасье</a></footer>
+</body></html>

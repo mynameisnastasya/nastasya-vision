@@ -166,7 +166,7 @@ def render(en, crm):
                 <p class="rates-lead">{rate.scope[en]}</p>
                 <h3>{tr("Что учесть","Before you start")}</h3>
                 <p class="rates-more">{rate.extra[en]}</p>
-                <div class="rates-go">{action(key)}{more}</div>
+                <div class="rates-go">{action(key)}<a class="text-link book" href="pay.html?service={key}">{tr("Внести предоплату 5 000 ₽","Book for RUB 5,000")}</a>{more}</div>
               </div>
               {example(key)}
             </div></div>
