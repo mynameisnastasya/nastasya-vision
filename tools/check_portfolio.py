@@ -22,9 +22,9 @@ def main():
     for page in [*home, read('icon.svg'), *(f.read_text() for f in (ROOT / 'cases').glob('*.html'))]:
         assert page.count(mark) == 1, 'Inconsistent portfolio logo'
     for document in home:
-        assert 'src="assets/stays-space.svg"' in document
-        for part in ('stays-a', 'stays-b'):
-            assert document.count(f'<use href="#{part}"/>') == 1
+        cover = document.split('<div class="word"', 1)[1].split('<img src="assets/studio.webp"', 1)[0]
+        assert ''.join(re.findall(r'<i>([a-z])</i>', cover)) == 'nastasya'
+        assert 'class="signature"' in cover
         assert document.count('class="cost-label"') == len(projects)
         # Both the compact picker and the wide bar use the same filter buttons.
         groups = [row.split() for row in re.findall(

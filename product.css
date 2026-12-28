@@ -203,6 +203,7 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
  .intro .lead .lead-facts{display:none}
  .intro .lead .intro-actions{margin-top:10px}
  .intro .lead{bottom:3.5svh}
+ .intro .word{font-size:min(25vw,49svh)}
 }
 #solutions,#demo{scroll-margin-top:var(--head)}
 .dm-list .dm-text{margin-bottom:1em}
