@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta name="format-detection" content="telephone=no">
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script src="language.js?v=4"></script>
   <link rel="alternate" hreflang="ru" href="https://nastasya.space/">
   <link rel="alternate" hreflang="en" href="https://nastasya.space/en.html">
@@ -31,11 +33,11 @@
   <link rel="preload" as="font" type="font/woff2" href="projects/fonts/cormorant-garamond-cyrillic-wght-italic.woff2" crossorigin>
   <link rel="stylesheet" href="projects/fonts/onest.css">
   <link rel="stylesheet" href="projects/fonts/cormorant-garamond.css">
-  <link rel="stylesheet" href="style.css?v=nv3">
+  <link rel="stylesheet" href="style.css?v=folio3">
   <link rel="stylesheet" href="rates.css?v=range1">
   <link rel="stylesheet" href="closing.css?v=law1">
   <link rel="stylesheet" href="browse.css">
-  <link rel="stylesheet" href="brief.css?v=range2">
+  <link rel="stylesheet" href="brief.css?v=folio3">
   <link rel="stylesheet" href="work.css?v=nv3">
   <link rel="stylesheet" href="vision.css?v=nv6">
   <link rel="stylesheet" href="show.css?v=1">
@@ -50,8 +52,8 @@
   <script defer src="lab/miette.js"></script>
   <script defer src="lab/edition.js"></script>
   <script defer src="lab/quick.js?v=studio1"></script>
-  <script defer src="site.js?v=range1"></script>
-  <script defer src="motion.js?v=card1"></script>
+  <script defer src="site.js?v=folio3"></script>
+  <script defer src="motion.js?v=folio3"></script>
   <link rel="stylesheet" href="collection.css?v=3">
   <link rel="stylesheet" href="lab/quick.css?v=44">
   <link rel="stylesheet" href="lab/soku.css">
@@ -65,10 +67,10 @@
   <link rel="stylesheet" href="projects/fonts/oswald.css">
   <style>#tryout .live-stage:has(nv-study){background:transparent;justify-items:center}#tryout .live-stage nv-study.device{margin:auto;display:block;container-type:inline-size;width:min(100%,435px);padding:0;min-height:0;height:auto;overflow:hidden;align-self:center;border:0;border-radius:20px}</style>
   <link rel="stylesheet" href="contacts.css?v=law2">
-  <link rel="stylesheet" href="focus.css?v=kit1">
-  <link rel="stylesheet" href="motion.css?v=card1">
-  <link rel="stylesheet" href="sales.css?v=1">
-  <link rel="stylesheet" href="product.css?v=range1">
+  <link rel="stylesheet" href="focus.css?v=folio3">
+  <link rel="stylesheet" href="motion.css?v=folio3">
+  <link rel="stylesheet" href="sales.css?v=folio3">
+  <link rel="stylesheet" href="product.css?v=folio3">
   <link rel="stylesheet" href="assets/trial.css?v=1">
   <script defer src="assets/trial.js?v=1"></script>
 </head>
@@ -132,7 +134,7 @@
             <span class="mobile-role">Дизайн и разработка</span>
             <div class="lead">
               <p><span>Сайты, боты</span><em>и Mini Apps</em></p>
-              <p class="lead-facts">Для экспертов, онлайн-школ и клубов. Клиент выбирает услугу, платит на сайте и получает доступ в Telegram.</p>
+              <p class="lead-facts">Для экспертов, школ и клубов. Клиент платит на сайте и получает доступ в Telegram.</p>
               <div class="intro-actions">
                 <a class="estimate" href="#solutions">Подобрать решение<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="m4 4 12 12M4 16h12V4"/></svg></a>
                 <a href="#demo" class="lead-demo"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" fill="currentColor"><path d="M1 1.8a1 1 0 011.5-.9l10.2 6.2a1.05 1.05 0 010 1.8L2.5 15.1a1 1 0 01-1.5-.9z"/></svg>Демо ASTRODAY</a>
@@ -185,14 +187,20 @@
             <p class="work-summary sr-only">Выберите кейс или включите видео проекта.</p>
           </div>
           <div class="filters" role="group" aria-label="Показать проекты">
-            <button type="button" data-filter="all" aria-pressed="true">Все<sup>74</sup></button>
-            <button type="button" data-filter="clients" aria-pressed="false">Клиентские<sup>3</sup></button>
-            <button type="button" data-filter="ideas" aria-pressed="false">Концепты<sup>71</sup></button>
-            <button type="button" data-filter="sites" aria-pressed="false">Сайты<sup>40</sup></button>
-            <button type="button" data-filter="shop" aria-pressed="false">Магазины<sup>17</sup></button>
-            <button type="button" data-filter="apps" aria-pressed="false">Приложения<sup>27</sup></button>
-            <button type="button" data-filter="telegram" aria-pressed="false">Telegram<sup>20</sup></button>
-            <button type="button" data-filter="biz" aria-pressed="false">Для команд<sup>5</sup></button>
+            <button class="category-toggle" type="button" aria-controls="work-categories" aria-expanded="false">
+              <span>Все работы</span><sup>74</sup>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="work-categories">
+              <button type="button" data-filter="all" aria-pressed="true">Все<sup>74</sup></button>
+              <button type="button" data-filter="clients" aria-pressed="false">Клиентские<sup>3</sup></button>
+              <button type="button" data-filter="ideas" aria-pressed="false">Концепты<sup>71</sup></button>
+              <button type="button" data-filter="sites" aria-pressed="false">Сайты<sup>40</sup></button>
+              <button type="button" data-filter="shop" aria-pressed="false">Магазины<sup>17</sup></button>
+              <button type="button" data-filter="apps" aria-pressed="false">Приложения<sup>27</sup></button>
+              <button type="button" data-filter="telegram" aria-pressed="false">Telegram<sup>20</sup></button>
+              <button type="button" data-filter="biz" aria-pressed="false">Для команд<sup>5</sup></button>
+            </div>
             <button type="button" class="live-start" aria-controls="tryout" aria-haspopup="dialog" aria-label="Интерактивные демо в выбранной категории" hidden>Демо<sup>54</sup></button>
             <button class="open-list" type="button" aria-controls="works-list" aria-haspopup="dialog" aria-label="Все кейсы миниатюрами" title="Все кейсы миниатюрами">
               <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.25" d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>
@@ -213,12 +221,13 @@
             <div class="description">
               <span class="kind"><span class="number">14</span> Telegram Mini App</span>
               <h3>Astro<em>day</em></h3>
-              <p>Для астролога Лизы я связала сайт и Telegram. Человек оплачивает подписку на сайте и открывает личный прогноз в том же аккаунте, с которого вошёл.</p>
-              <p class="fit"><a class="verify" href="#demo">Выбрать дату и попробовать подписку</a></p>
-              <p class="cost"><span class="cost-label">Похожий продукт 180 000–350 000+ ₽</span><a href="./?lang=ru&amp;from=astroday#brief-product" data-example="astroday" aria-label="Обсудить · Astroday">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <p>Я связала оплату на сайте с Telegram. После покупки подписки личный прогноз открывается в том же аккаунте.</p>
+              <p class="fit"><a class="verify" href="#demo">Попробовать прогноз</a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App</span> <bdi>180 000–350 000+ ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/astroday.html" aria-label="Читать кейс «Astroday»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/astroday.html" aria-label="Читать кейс «Astroday»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="https://t.me/Lizty666bot" aria-label="Открыть бота, Astroday">Открыть бота<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=astroday#brief-product" data-example="astroday" aria-label="Обсудить · Astroday">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -235,12 +244,13 @@
             <div class="description">
               <span class="kind"><span class="number">23</span> Сайт академии</span>
               <h3>Лиза, <em>что делать?</em></h3>
-              <p>У Лизы есть консультации и курсы. Я разделила их по задачам и подключила ЮKassa. Чтобы заказать разбор, достаточно выбрать услугу и оставить один контакт.</p>
-              <p class="fit"><a class="verify" href="cases/liza.html#choose">Попробовать выбор услуги</a></p>
-              <p class="cost"><span class="cost-label">Сайт 80 000–150 000 ₽ + оплата отдельно</span><a href="./?lang=ru&amp;from=liza#brief-website" data-example="liza" aria-label="Обсудить · Лиза, что делать?">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <p>Собрала курсы и консультации Лизы на одном сайте. Для оплаты через ЮКассу достаточно оставить один контакт.</p>
+              <p class="fit"><a class="verify" href="cases/liza.html#choose">Подобрать услугу</a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Сайт</span> <bdi>80 000–150 000 ₽</bdi></span><small>Подключение оплаты оцениваю отдельно.</small></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/liza.html" aria-label="Читать кейс «Лиза, что делать?»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/liza.html" aria-label="Читать кейс «Лиза, что делать?»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="https://lizty666.site/" aria-label="Открыть сайт, Лиза, что делать?">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=liza#brief-website" data-example="liza" aria-label="Обсудить · Лиза, что делать?">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -257,12 +267,13 @@
             <div class="description">
               <span class="kind"><span class="number">15</span> Сайт и Telegram-бот</span>
               <h3>Юля <em>онлайн</em></h3>
-              <p>Три тренировки можно посмотреть прямо на сайте. Бот помогает выбрать формат. В демо можно проверить, что будет, если переслать подруге приглашение в платный канал.</p>
+              <p>На сайте можно попробовать три тренировки. Бот за три вопроса подбирает формат занятий с Юлей.</p>
               <p class="fit"><a class="verify" href="cases/yulia.html#access">Проверить вход в канал</a></p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽ + Простой бот 15 000–30 000 ₽</span><a href="./?lang=ru&amp;from=yulia#brief-duo" data-example="yulia" aria-label="Обсудить · Юля онлайн">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span><span class="cost-item"><span>Простой бот</span> <bdi>15 000–30 000 ₽</bdi></span><small>Оплату и выдачу доступа оцениваю отдельно.</small></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/yulia.html" aria-label="Читать кейс «Юля онлайн»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/yulia.html" aria-label="Читать кейс «Юля онлайн»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="https://mynameisnastasya.github.io/yulia-training/peach/" aria-label="Сайт Юли, Юля онлайн">Сайт Юли<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=yulia#brief-duo" data-example="yulia" aria-label="Обсудить · Юля онлайн">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -282,10 +293,11 @@
               <h3>L’YUB</h3>
               <p>Собрала украшения из Telegram в каталог. Кольцо можно найти по цвету камня, увидеть на руке и заказать в чате.</p>
               <p class="fit"><span>Подойдёт</span> магазину, который продаёт через Telegram-канал</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=lyub#brief-catalog" data-example="lyub" aria-label="Обсудить · L’YUB">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/lyub.html" aria-label="Читать кейс L’YUB"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/lyub.html" aria-label="Читать кейс L’YUB"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="https://mynameisnastasya.github.io/lyub-jwlr/" aria-label="Открыть сайт L’YUB">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=lyub#brief-catalog" data-example="lyub" aria-label="Обсудить · L’YUB">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
               <button class="presentation" type="button" aria-label="Вертикальный ролик 0:23, L’YUB" aria-haspopup="dialog" aria-controls="cinema"><span class="play-spot"></span>Вертикальный ролик <small>0:23</small></button>
             </div>
@@ -304,10 +316,11 @@
               <h3><em>Лепесток</em></h3>
               <p>Покупатель выбирает настроение, оттенки и бюджет. Бот предлагает букет и собирает пожелания в одно сообщение для флориста.</p>
               <p class="fit"><span>Подойдёт</span> цветочному магазину, мастерской подарков</p>
-              <p class="cost"><span class="cost-label">Простой бот 15 000–30 000 ₽</span><a href="./?lang=ru&amp;from=lepestok#brief-bot" data-example="lepestok" aria-label="Обсудить · Лепесток">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Простой бот</span> <bdi>15 000–30 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/lepestok.html" aria-label="Читать кейс «Лепесток»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/lepestok.html" aria-label="Читать кейс «Лепесток»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/bots/lepestok/" aria-label="Попробовать, Лепесток">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=lepestok#brief-bot" data-example="lepestok" aria-label="Обсудить · Лепесток">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -321,10 +334,11 @@
               <h3>Miette</h3>
               <p>Напишите пару слов прямо на торте, выберите начинку и проверьте, что увидит кондитер в заказе.</p>
               <p class="fit"><span>Подойдёт</span> кондитеру, флористу, мастеру подарков</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=miette#brief-app" data-example="miette" aria-label="Обсудить · Miette">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/miette.html" aria-label="Читать кейс Miette"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/miette.html" aria-label="Читать кейс Miette"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/miette.html#demo" aria-label="Попробовать Miette">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=miette#brief-app" data-example="miette" aria-label="Обсудить · Miette">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -337,10 +351,11 @@
               <h3>SIRRA</h3>
               <p>Отметьте даты в календаре, чтобы узнать стоимость всех ночей в риаде.</p>
               <p class="fit"><span>Подойдёт</span> отелю, гостевому дому, апартаментам</p>
-              <p class="cost"><span class="cost-label">Сайт эксперта 80 000–150 000 ₽</span><a href="./?lang=ru&amp;from=sirra#brief-website" data-example="sirra" aria-label="Обсудить · SIRRA">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Сайт эксперта</span> <bdi>80 000–150 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/sirra.html" aria-label="Читать кейс SIRRA"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/sirra.html" aria-label="Читать кейс SIRRA"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/sirra.html#demo" aria-label="Попробовать SIRRA">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=sirra#brief-website" data-example="sirra" aria-label="Обсудить · SIRRA">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -353,10 +368,11 @@
               <h3>PELAGO</h3>
               <p>Три коротких рассказа о медузах. Можно послушать их у аквариума или открыть текст, если наушники остались дома.</p>
               <p class="fit"><span>Подойдёт</span> музею, выставке, экскурсоводу</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=pelago#brief-app" data-example="pelago" aria-label="Обсудить · PELAGO">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/pelago.html" aria-label="Читать кейс PELAGO"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/pelago.html" aria-label="Читать кейс PELAGO"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pelago.html#demo" aria-label="Попробовать PELAGO">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=pelago#brief-app" data-example="pelago" aria-label="Обсудить · PELAGO">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -369,10 +385,11 @@
               <h3>NOCTIL</h3>
               <p>Рассмотрите рисунок под лупой. Три метки на крыле помогут заметить тонкие линии и белые точки.</p>
               <p class="fit"><span>Подойдёт</span> музею, выставке, бренду с историей</p>
-              <p class="cost"><span class="cost-label">Сайт эксперта 80 000–150 000 ₽</span><a href="./?lang=ru&amp;from=noctil#brief-website" data-example="noctil" aria-label="Обсудить · NOCTIL">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Сайт эксперта</span> <bdi>80 000–150 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/noctil.html" aria-label="Читать кейс NOCTIL"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/noctil.html" aria-label="Читать кейс NOCTIL"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/noctil.html#demo" aria-label="Попробовать NOCTIL">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=noctil#brief-website" data-example="noctil" aria-label="Обсудить · NOCTIL">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -385,10 +402,11 @@
               <h3>RYTM 08</h3>
               <p>Соберите ритм на клавишах, запустите его и меняйте темп прямо во время игры.</p>
               <p class="fit"><span>Подойдёт</span> музыкальной школе, бренду, которому нужна игра</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=rytm#brief-app" data-example="rytm" aria-label="Обсудить · RYTM 08">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/rytm.html" aria-label="Читать кейс RYTM 08"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/rytm.html" aria-label="Читать кейс RYTM 08"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/rytm.html#demo" aria-label="Попробовать RYTM 08">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=rytm#brief-app" data-example="rytm" aria-label="Обсудить · RYTM 08">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -401,10 +419,11 @@
               <h3>MURMI</h3>
               <p>У каждого настроения свой герой. Выберите персонажа, добавьте пару слов и посмотрите, как день появится в календаре.</p>
               <p class="fit"><span>Подойдёт</span> психологу, wellness-сервису</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=murmi#brief-app" data-example="murmi" aria-label="Обсудить · MURMI">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/murmi.html" aria-label="Читать кейс MURMI"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/murmi.html" aria-label="Читать кейс MURMI"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/murmi.html#demo" aria-label="Попробовать MURMI">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=murmi#brief-app" data-example="murmi" aria-label="Обсудить · MURMI">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -417,10 +436,11 @@
               <h3>PONZU</h3>
               <p>Выберите остроту, добавьте яйцо или нори и проверьте, что попало в чек.</p>
               <p class="fit"><span>Подойдёт</span> кафе с доставкой и самовывозом</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=ponzu#brief-app" data-example="ponzu" aria-label="Обсудить · PONZU">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/ponzu.html" aria-label="Читать кейс PONZU"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/ponzu.html" aria-label="Читать кейс PONZU"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/ponzu.html#demo" aria-label="Попробовать PONZU">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=ponzu#brief-app" data-example="ponzu" aria-label="Обсудить · PONZU">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -433,10 +453,11 @@
               <h3>SOKU 08</h3>
               <p>Покупатель двигает шкалу длины стопы и сразу видит размер своей пары. Изменить выбор можно даже в корзине.</p>
               <p class="fit"><span>Подойдёт</span> магазину обуви и одежды</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=soku#brief-catalog" data-example="soku" aria-label="Обсудить · SOKU 08">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/soku.html" aria-label="Читать кейс SOKU 08"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/soku.html" aria-label="Читать кейс SOKU 08"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/soku.html#demo" aria-label="Попробовать SOKU 08">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=soku#brief-catalog" data-example="soku" aria-label="Обсудить · SOKU 08">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -449,10 +470,11 @@
               <h3>FLUX</h3>
               <p>Переверните пропуск, чтобы увидеть время входа, зал и порядок выступлений на каждой сцене.</p>
               <p class="fit"><span>Подойдёт</span> фестивалю, конференции, клубу</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=flux#brief-app" data-example="flux" aria-label="Обсудить · FLUX">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/flux.html" aria-label="Читать кейс FLUX"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/flux.html" aria-label="Читать кейс FLUX"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/flux.html#demo" aria-label="Попробовать FLUX">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=flux#brief-app" data-example="flux" aria-label="Обсудить · FLUX">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -465,10 +487,11 @@
               <h3>Puff</h3>
               <p>Запустите короткую сессию и посмотрите, как дуга вокруг пушистого героя отсчитывает время.</p>
               <p class="fit"><span>Подойдёт</span> коучу по привычкам, онлайн-школе</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=puff#brief-app" data-example="puff" aria-label="Обсудить · Puff">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/puff.html" aria-label="Читать кейс Puff"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/puff.html" aria-label="Читать кейс Puff"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/puff.html#demo" aria-label="Попробовать Puff">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=puff#brief-app" data-example="puff" aria-label="Обсудить · Puff">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -481,10 +504,11 @@
               <h3>Такт.Run</h3>
               <p>В расписании я вывела темп рядом с дистанцией. На сайте можно выбрать пробежку, а в Telegram открыть место встречи и сохранить запись.</p>
               <p class="fit"><span>Подойдёт</span> беговому клубу, фитнес-сообществу</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=taktrun#brief-app" data-example="taktrun" aria-label="Обсудить · Такт.Run">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/taktrun.html" aria-label="Читать кейс Такт.Run"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/taktrun.html" aria-label="Читать кейс Такт.Run"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/taktrun.html#demo" aria-label="Попробовать Такт.Run">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=taktrun#brief-app" data-example="taktrun" aria-label="Обсудить · Такт.Run">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -497,10 +521,11 @@
               <h3>Arcolume</h3>
               <p>Я поместила размеры, варианты отделки и фотографию включённой лампы рядом. Дизайнер может сразу забрать спецификацию для интерьера.</p>
               <p class="fit"><span>Подойдёт</span> магазину света, мебели, декора</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=arcolume#brief-catalog" data-example="arcolume" aria-label="Обсудить · Arcolume">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/arcolume.html" aria-label="Читать кейс Arcolume"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/arcolume.html" aria-label="Читать кейс Arcolume"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/arcolume.html#demo" aria-label="Попробовать Arcolume">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=arcolume#brief-catalog" data-example="arcolume" aria-label="Обсудить · Arcolume">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -513,10 +538,11 @@
               <h3>KROMA</h3>
               <p>Проведите границей по креслу и сравните, как выглядит одна и та же ткань в разных оттенках.</p>
               <p class="fit"><span>Подойдёт</span> мебельной мастерской</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=kroma#brief-catalog" data-example="kroma" aria-label="Обсудить · KROMA">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/kroma.html" aria-label="Читать кейс KROMA"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/kroma.html" aria-label="Читать кейс KROMA"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/kroma.html#demo" aria-label="Попробовать KROMA">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=kroma#brief-catalog" data-example="kroma" aria-label="Обсудить · KROMA">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -529,10 +555,11 @@
               <h3>Фраззи</h3>
               <p>После ошибки Фраззи даёт конкретную подсказку, и фразу можно тут же попробовать ещё раз.</p>
               <p class="fit"><span>Подойдёт</span> репетитору, языковой школе</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=frazzi#brief-app" data-example="frazzi" aria-label="Обсудить · Фраззи">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/frazzi.html" aria-label="Читать кейс Фраззи"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/frazzi.html" aria-label="Читать кейс Фраззи"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/frazzi.html#demo" aria-label="Попробовать Фраззи">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=frazzi#brief-app" data-example="frazzi" aria-label="Обсудить · Фраззи">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -545,10 +572,11 @@
               <h3>TYPEPLAY</h3>
               <p>Превратите слово в движущуюся афишу. Остановите волну и сохраните любимый кадр в PNG.</p>
               <p class="fit"><span>Подойдёт</span> театру, фестивалю, дизайн-студии</p>
-              <p class="cost"><span class="cost-label">Сайт эксперта 80 000–150 000 ₽</span><a href="./?lang=ru&amp;from=typeplay#brief-website" data-example="typeplay" aria-label="Обсудить · TYPEPLAY">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Сайт эксперта</span> <bdi>80 000–150 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/typeplay.html" aria-label="Читать кейс TYPEPLAY"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/typeplay.html" aria-label="Читать кейс TYPEPLAY"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/typeplay.html#demo" aria-label="Попробовать TYPEPLAY">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=typeplay#brief-website" data-example="typeplay" aria-label="Обсудить · TYPEPLAY">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -561,10 +589,11 @@
               <h3>Тихолес</h3>
               <p>Я сделала расчёт на весь срок проживания и вынесла баню в дополнительные услуги. В итоговой карточке понятно, из чего складывается стоимость.</p>
               <p class="fit"><span>Подойдёт</span> глэмпингу, базе отдыха, мини-отелю</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=tiholes#brief-landing" data-example="tiholes" aria-label="Обсудить · Тихолес">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/tiholes.html" aria-label="Читать кейс Тихолес"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/tiholes.html" aria-label="Читать кейс Тихолес"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/tiholes.html#demo" aria-label="Попробовать Тихолес">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=tiholes#brief-landing" data-example="tiholes" aria-label="Обсудить · Тихолес">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -577,10 +606,11 @@
               <h3>Борт</h3>
               <p>Я связала очередь заказов с карточкой курьера. Маршрут меняется после подтверждения сотрудником.</p>
               <p class="fit"><span>Подойдёт</span> службе доставки</p>
-              <p class="cost"><span class="cost-label">Панель · по задаче</span><a href="./?lang=ru&amp;from=bort#brief-dashboard" data-example="bort" aria-label="Обсудить · Борт">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Панель</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/bort.html" aria-label="Читать кейс Борт"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/bort.html" aria-label="Читать кейс Борт"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/bort.html#demo" aria-label="Попробовать Борт">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=bort#brief-dashboard" data-example="bort" aria-label="Обсудить · Борт">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -593,10 +623,11 @@
               <h3>Поздно</h3>
               <p>На афише я разделила их по времени и оставила выбранный сет на каждом экране заказа. Так перед оплатой можно проверить начало концерта, число билетов и сумму.</p>
               <p class="fit"><span>Подойдёт</span> бару, клубу, концертной площадке</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=pozdno#brief-app" data-example="pozdno" aria-label="Обсудить · Поздно">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/pozdno.html" aria-label="Читать кейс Поздно"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/pozdno.html" aria-label="Читать кейс Поздно"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pozdno.html#demo" aria-label="Попробовать Поздно">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=pozdno#brief-app" data-example="pozdno" aria-label="Обсудить · Поздно">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -609,10 +640,11 @@
               <h3>HØYDE</h3>
               <p>Двигайтесь по профилю горы. Высота и расстояние до финиша меняются с каждым шагом.</p>
               <p class="fit"><span>Подойдёт</span> гиду, туроператору</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=hoyde#brief-app" data-example="hoyde" aria-label="Обсудить · HØYDE">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/hoyde.html" aria-label="Читать кейс HØYDE"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/hoyde.html" aria-label="Читать кейс HØYDE"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/hoyde.html#demo" aria-label="Попробовать HØYDE">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=hoyde#brief-app" data-example="hoyde" aria-label="Обсудить · HØYDE">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -625,10 +657,11 @@
               <h3>ORFÉ</h3>
               <p>Примерьте инициалы на золоте, измените шрифт и переверните медальон для второй надписи.</p>
               <p class="fit"><span>Подойдёт</span> ювелиру, мастеру гравировки</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=orfe#brief-catalog" data-example="orfe" aria-label="Обсудить · ORFÉ">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/orfe.html" aria-label="Читать кейс ORFÉ"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/orfe.html" aria-label="Читать кейс ORFÉ"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/orfe.html#demo" aria-label="Попробовать ORFÉ">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=orfe#brief-catalog" data-example="orfe" aria-label="Обсудить · ORFÉ">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -641,10 +674,11 @@
               <h3>Ombre de Sel</h3>
               <p>Я разложила композицию по времени и поставила пробник рядом с полным флаконом. Можно начать с 2 мл и проверить, как запах раскрывается на коже.</p>
               <p class="fit"><span>Подойдёт</span> магазину парфюмерии и косметики</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=ombre#brief-catalog" data-example="ombre" aria-label="Обсудить · Ombre de Sel">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/ombre.html" aria-label="Читать кейс Ombre de Sel"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/ombre.html" aria-label="Читать кейс Ombre de Sel"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/ombre.html#demo" aria-label="Попробовать Ombre de Sel">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=ombre#brief-catalog" data-example="ombre" aria-label="Обсудить · Ombre de Sel">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -657,10 +691,11 @@
               <h3>Линия корта</h3>
               <p>Для встречи сначала выбирают намерение. Мини-приложение показывает подходящее предложение с кортом и временем.</p>
               <p class="fit"><span>Подойдёт</span> теннисному клубу, спортивному сообществу</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=clay#brief-app" data-example="clay" aria-label="Обсудить · Линия корта">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/clay.html" aria-label="Читать кейс Линия корта"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/clay.html" aria-label="Читать кейс Линия корта"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/clay.html#demo" aria-label="Попробовать Линия корта">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=clay#brief-app" data-example="clay" aria-label="Обсудить · Линия корта">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -673,10 +708,11 @@
               <h3>Мякоть</h3>
               <p>В каждом размере показываю вес и пример состава на неделю. Небольшой набор можно выбрать для знакомства с хозяйством.</p>
               <p class="fit"><span>Подойдёт</span> фермерской лавке, доставке продуктов</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=pulp#brief-catalog" data-example="pulp" aria-label="Обсудить · Мякоть">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/pulp.html" aria-label="Читать кейс Мякоть"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/pulp.html" aria-label="Читать кейс Мякоть"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pulp.html#demo" aria-label="Попробовать Мякоть">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=pulp#brief-catalog" data-example="pulp" aria-label="Обсудить · Мякоть">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -689,10 +725,11 @@
               <h3>Тембр</h3>
               <p>Начинаю подбор со сценария использования. К каждой конструкции добавляю понятное объяснение выбора.</p>
               <p class="fit"><span>Подойдёт</span> магазину техники</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=timbre#brief-catalog" data-example="timbre" aria-label="Обсудить · Тембр">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/timbre.html" aria-label="Читать кейс Тембр"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/timbre.html" aria-label="Читать кейс Тембр"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/timbre.html#demo" aria-label="Попробовать Тембр">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=timbre#brief-catalog" data-example="timbre" aria-label="Обсудить · Тембр">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -710,10 +747,11 @@
               <h3>Слой <em>за слоем</em></h3>
               <p>Гость сам складывает коржи, крем и глазурь. Торт растёт на экране, цена считается сразу.</p>
               <p class="fit"><span>Подойдёт</span> кондитеру, который берёт заказы в переписке</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=layer#brief-app" data-example="layer" aria-label="Обсудить · Слой за слоем">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/layer.html" aria-label="Читать кейс «Слой за слоем»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/layer.html" aria-label="Читать кейс «Слой за слоем»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/layer.html" aria-label="Попробовать, Слой за слоем">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=layer#brief-app" data-example="layer" aria-label="Обсудить · Слой за слоем">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -732,10 +770,11 @@
               <h3>Стол <em>у окна</em></h3>
               <p>Гость выбирает стол на плане и узнаёт, откуда виден закат, а откуда слышно кухню.</p>
               <p class="fit"><span>Подойдёт</span> ресторану, кафе, коворкингу</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=window#brief-app" data-example="window" aria-label="Обсудить · Стол у окна">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/window.html" aria-label="Читать кейс «Стол у окна»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/window.html" aria-label="Читать кейс «Стол у окна»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/window.html" aria-label="Попробовать, Стол у окна">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=window#brief-app" data-example="window" aria-label="Обсудить · Стол у окна">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -749,10 +788,11 @@
               <h3>Prismatica</h3>
               <p>При смене источника пересчитываю долю обращений, которые дошли до встречи. Рядом всегда показываю оба числа.</p>
               <p class="fit"><span>Подойдёт</span> студии, отделу продаж</p>
-              <p class="cost"><span class="cost-label">Панель · по задаче</span><a href="./?lang=ru&amp;from=prism#brief-dashboard" data-example="prism" aria-label="Обсудить · Prismatica">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Панель</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/prism.html" aria-label="Читать кейс Prismatica"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/prism.html" aria-label="Читать кейс Prismatica"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/prism.html#demo" aria-label="Попробовать Prismatica">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=prism#brief-dashboard" data-example="prism" aria-label="Обсудить · Prismatica">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -765,10 +805,11 @@
               <h3>Lidéra</h3>
               <p>Я связала портрет с карточкой оправы и добавила короткую инструкцию, как сравнить её с той парой, которую покупатель уже носит.</p>
               <p class="fit"><span>Подойдёт</span> салону оптики</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=lidera#brief-catalog" data-example="lidera" aria-label="Обсудить · Lidéra">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/lidera.html" aria-label="Читать кейс Lidéra"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/lidera.html" aria-label="Читать кейс Lidéra"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/lidera.html#demo" aria-label="Попробовать Lidéra">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=lidera#brief-catalog" data-example="lidera" aria-label="Обсудить · Lidéra">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -781,10 +822,11 @@
               <h3>Swellist</h3>
               <p>На сайте кемпа я связала уровень подготовки, расписание и жильё с датами одного заезда. Итоговая цена видна до отправки заявки.</p>
               <p class="fit"><span>Подойдёт</span> организатору кемпов и ретритов</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=swellist#brief-landing" data-example="swellist" aria-label="Обсудить · Swellist">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/swellist.html" aria-label="Читать кейс Swellist"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/swellist.html" aria-label="Читать кейс Swellist"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/swellist.html#demo" aria-label="Попробовать Swellist">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=swellist#brief-landing" data-example="swellist" aria-label="Обсудить · Swellist">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -797,10 +839,11 @@
               <h3>Usuha</h3>
               <p>Подбор приводит к конкретному чаю, а рецепт в карточке помогает понять, на сколько порций хватит банки.</p>
               <p class="fit"><span>Подойдёт</span> чайному или кофейному магазину</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=usuha#brief-catalog" data-example="usuha" aria-label="Обсудить · Usuha">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/usuha.html" aria-label="Читать кейс Usuha"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/usuha.html" aria-label="Читать кейс Usuha"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/usuha.html#demo" aria-label="Попробовать Usuha">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=usuha#brief-catalog" data-example="usuha" aria-label="Обсудить · Usuha">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -813,10 +856,11 @@
               <h3>Шип</h3>
               <p>Развожу подборки по плану съёмки. Перед запросом сметы человек видит формат и понимает, какие размеры прислать.</p>
               <p class="fit"><span>Подойдёт</span> флористу, декоратору</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=thorn#brief-landing" data-example="thorn" aria-label="Обсудить · Шип">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/thorn.html" aria-label="Читать кейс Шип"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/thorn.html" aria-label="Читать кейс Шип"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/thorn.html#demo" aria-label="Попробовать Шип">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=thorn#brief-landing" data-example="thorn" aria-label="Обсудить · Шип">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -829,10 +873,11 @@
               <h3>Перрон</h3>
               <p>Предлагаю выбрать, что важнее в этой поездке. Вывожу время прибытия и объясняю компромисс прямо под ним.</p>
               <p class="fit"><span>Подойдёт</span> сервису поездок, турагенту</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=perron#brief-app" data-example="perron" aria-label="Обсудить · Перрон">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/perron.html" aria-label="Читать кейс Перрон"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/perron.html" aria-label="Читать кейс Перрон"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/perron.html#demo" aria-label="Попробовать Перрон">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=perron#brief-app" data-example="perron" aria-label="Обсудить · Перрон">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -850,10 +895,11 @@
               <h3>Лунка</h3>
               <p>Покрасьте каждый ноготь, выберите форму и сразу узнайте цену и время, когда освободитесь.</p>
               <p class="fit"><span>Подойдёт</span> мастеру маникюра, бьюти-студии</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=lunka#brief-landing" data-example="lunka" aria-label="Обсудить · Лунка">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/lunka.html" aria-label="Читать кейс «Лунка»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/lunka.html" aria-label="Читать кейс «Лунка»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/lunka.html" aria-label="Открыть сайт, Лунка">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=lunka#brief-landing" data-example="lunka" aria-label="Обсудить · Лунка">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -872,10 +918,11 @@
               <h3>128</h3>
               <p>Отметьте артистов, впишите имя, и сайт нарисует билет, который хочется выложить в сторис.</p>
               <p class="fit"><span>Подойдёт</span> организатору концертов и вечеринок</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=beat#brief-landing" data-example="beat" aria-label="Обсудить · 128">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/beat.html" aria-label="Читать кейс «128»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/beat.html" aria-label="Читать кейс «128»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/beat.html" aria-label="Открыть сайт, 128">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=beat#brief-landing" data-example="beat" aria-label="Обсудить · 128">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -889,10 +936,11 @@
               <h3>Над землёй</h3>
               <p>Разделяю количество мест и выбор дня. В мини-приложении сначала собирается сертификат для нужной компании.</p>
               <p class="fit"><span>Подойдёт</span> тому, кто продаёт впечатления и сертификаты</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=float#brief-app" data-example="float" aria-label="Обсудить · Над землёй">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/float.html" aria-label="Читать кейс Над землёй"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/float.html" aria-label="Читать кейс Над землёй"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/float.html#demo" aria-label="Попробовать Над землёй">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=float#brief-app" data-example="float" aria-label="Обсудить · Над землёй">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -905,10 +953,11 @@
               <h3>Кадр 17</h3>
               <p>Начинаю с доступного времени и собираю подходящий блок. В результате видно и число картин, и остаток времени.</p>
               <p class="fit"><span>Подойдёт</span> кинофестивалю, лекторию</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=negativ#brief-app" data-example="negativ" aria-label="Обсудить · Кадр 17">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/negativ.html" aria-label="Читать кейс Кадр 17"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/negativ.html" aria-label="Читать кейс Кадр 17"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/negativ.html#demo" aria-label="Попробовать Кадр 17">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=negativ#brief-app" data-example="negativ" aria-label="Обсудить · Кадр 17">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -921,10 +970,11 @@
               <h3>Станция 8</h3>
               <p>Для примера беру батарею на 60 кВт·ч с зарядом 40%. По выбранной цели показываю разницу в киловатт-часах.</p>
               <p class="fit"><span>Подойдёт</span> сети зарядных станций</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=volt#brief-app" data-example="volt" aria-label="Обсудить · Станция 8">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/volt.html" aria-label="Читать кейс Станция 8"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/volt.html" aria-label="Читать кейс Станция 8"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/volt.html#demo" aria-label="Попробовать Станция 8">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=volt#brief-app" data-example="volt" aria-label="Обсудить · Станция 8">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -937,10 +987,11 @@
               <h3>Зацеп</h3>
               <p>Вместо таблицы разрядов на входе спрашиваю про опыт. Приложение сразу называет сектор и описывает рельеф.</p>
               <p class="fit"><span>Подойдёт</span> скалодрому, спортивному клубу</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=grip#brief-app" data-example="grip" aria-label="Обсудить · Зацеп">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/grip.html" aria-label="Читать кейс Зацеп"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/grip.html" aria-label="Читать кейс Зацеп"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/grip.html#demo" aria-label="Попробовать Зацеп">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=grip#brief-app" data-example="grip" aria-label="Обсудить · Зацеп">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -958,10 +1009,11 @@
               <h3>Кадр <em>за</em> кадром</h3>
               <p>Четыре ответа превращаются в сценарий. В браузере можно отрепетировать ролик с таймером.</p>
               <p class="fit"><span>Подойдёт</span> эксперту со своей методикой</p>
-              <p class="cost"><span class="cost-label">Простой бот 15 000–30 000 ₽</span><a href="./?lang=ru&amp;from=kadr#brief-bot" data-example="kadr" aria-label="Обсудить · Кадр за кадром">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Простой бот</span> <bdi>15 000–30 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/kadr.html" aria-label="Читать кейс «Кадр за кадром»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/kadr.html" aria-label="Читать кейс «Кадр за кадром»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/bots/kadr/" aria-label="Попробовать, Кадр за кадром">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=kadr#brief-bot" data-example="kadr" aria-label="Обсудить · Кадр за кадром">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -980,10 +1032,11 @@
               <h3>33 <em>оборота</em></h3>
               <p>Выберите конверт, опустите иглу и послушайте. Музыку прямо в браузере сочиняет код.</p>
               <p class="fit"><span>Подойдёт</span> магазину, где товар нужно услышать или попробовать</p>
-              <p class="cost"><span class="cost-label">Сайт эксперта 80 000–150 000 ₽</span><a href="./?lang=ru&amp;from=vinyl#brief-website" data-example="vinyl" aria-label="Обсудить · 33 оборота">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Сайт эксперта</span> <bdi>80 000–150 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/vinyl.html" aria-label="Читать кейс «33 оборота»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/vinyl.html" aria-label="Читать кейс «33 оборота»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/vinyl.html" aria-label="Открыть сайт, 33 оборота">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=vinyl#brief-website" data-example="vinyl" aria-label="Обсудить · 33 оборота">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -997,10 +1050,11 @@
               <h3>Casa Bruma</h3>
               <p>Даю три способа прочитать один дом. Общий вид показывает свет, разрез объясняет высоту, а план раскрывает зонирование.</p>
               <p class="fit"><span>Подойдёт</span> архитектору, продавцу недвижимости</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=mare#brief-landing" data-example="mare" aria-label="Обсудить · Casa Bruma">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/mare.html" aria-label="Читать кейс Casa Bruma"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/mare.html" aria-label="Читать кейс Casa Bruma"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/mare.html#demo" aria-label="Попробовать Casa Bruma">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=mare#brief-landing" data-example="mare" aria-label="Обсудить · Casa Bruma">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1013,10 +1067,11 @@
               <h3>Lacca</h3>
               <p>Сопоставляю длительность процедуры и свободный промежуток. В карточке сразу видны начало и конец визита.</p>
               <p class="fit"><span>Подойдёт</span> мастеру маникюра, салону красоты</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=tint#brief-app" data-example="tint" aria-label="Обсудить · Lacca">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/tint.html" aria-label="Читать кейс Lacca"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/tint.html" aria-label="Читать кейс Lacca"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/tint.html#demo" aria-label="Попробовать Lacca">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=tint#brief-app" data-example="tint" aria-label="Обсудить · Lacca">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1029,10 +1084,11 @@
               <h3>Анемо</h3>
               <p>Показываю количество работающих турбин по секторам. При выборе участка рядом появляется статус оставшихся установок.</p>
               <p class="fit"><span>Подойдёт</span> компании с парком оборудования</p>
-              <p class="cost"><span class="cost-label">Панель · по задаче</span><a href="./?lang=ru&amp;from=nordwind#brief-dashboard" data-example="nordwind" aria-label="Обсудить · Анемо">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Панель</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/nordwind.html" aria-label="Читать кейс Анемо"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/nordwind.html" aria-label="Читать кейс Анемо"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/nordwind.html#demo" aria-label="Попробовать Анемо">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=nordwind#brief-dashboard" data-example="nordwind" aria-label="Обсудить · Анемо">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1045,10 +1101,11 @@
               <h3>FIRN</h3>
               <p>Делю день на три временных отрезка. У каждого есть свой километраж, число спусков и короткая заметка.</p>
               <p class="fit"><span>Подойдёт</span> горнолыжной школе, курорту</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=glisse#brief-app" data-example="glisse" aria-label="Обсудить · FIRN">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/glisse.html" aria-label="Читать кейс FIRN"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/glisse.html" aria-label="Читать кейс FIRN"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/glisse.html#demo" aria-label="Попробовать FIRN">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=glisse#brief-app" data-example="glisse" aria-label="Обсудить · FIRN">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1066,10 +1123,11 @@
               <h3>Тёплая <em>глина</em></h3>
               <p>Выберите, что слепить, примерьте глазурь и сохраните план занятия для своей компании.</p>
               <p class="fit"><span>Подойдёт</span> студии, которая проводит мастер-классы</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=04-ceramics#brief-landing" data-example="04-ceramics" aria-label="Обсудить · Тёплая глина">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/04-ceramics.html" aria-label="Читать кейс «Тёплая глина»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/04-ceramics.html" aria-label="Читать кейс «Тёплая глина»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/04-ceramics.html" aria-label="Открыть сайт, Тёплая глина">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=04-ceramics#brief-landing" data-example="04-ceramics" aria-label="Обсудить · Тёплая глина">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1088,10 +1146,11 @@
               <h3>Валерия</h3>
               <p>Сайт подбирает формат встречи под карьерный запрос и помогает написать коучу на русском или английском.</p>
               <p class="fit"><span>Подойдёт</span> коучу, психологу, консультанту</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=valeria#brief-landing" data-example="valeria" aria-label="Обсудить · Валерия">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/valeria.html" aria-label="Читать кейс «Валерия»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/valeria.html" aria-label="Читать кейс «Валерия»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/valeria/" aria-label="Открыть сайт, Валерия">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=valeria#brief-landing" data-example="valeria" aria-label="Обсудить · Валерия">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1105,10 +1164,11 @@
               <h3>Пластинки</h3>
               <p>Дегустационное меню начинается с текстуры. Под ней раскрываю сорт, способ приготовления и роль ингредиента.</p>
               <p class="fit"><span>Подойдёт</span> ресторану, шеф-повару</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=forest#brief-landing" data-example="forest" aria-label="Обсудить · Пластинки">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/forest.html" aria-label="Читать кейс Пластинки"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/forest.html" aria-label="Читать кейс Пластинки"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/forest.html#demo" aria-label="Попробовать Пластинки">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=forest#brief-landing" data-example="forest" aria-label="Обсудить · Пластинки">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1121,10 +1181,11 @@
               <h3>Цедра</h3>
               <p>Ставлю общую сумму и цену за штуку рядом с количеством. Для каждого набора отдельно подписываю число вкусов.</p>
               <p class="fit"><span>Подойдёт</span> производителю напитков и подарочных наборов</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=zest#brief-catalog" data-example="zest" aria-label="Обсудить · Цедра">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/zest.html" aria-label="Читать кейс Цедра"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/zest.html" aria-label="Читать кейс Цедра"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/zest.html#demo" aria-label="Попробовать Цедра">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=zest#brief-catalog" data-example="zest" aria-label="Обсудить · Цедра">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1142,10 +1203,11 @@
               <h3>По <em>уровню</em></h3>
               <p>Задайте ширину и высоту, закройте секции дверцами. Чертёж и цена меняются на ходу.</p>
               <p class="fit"><span>Подойдёт</span> мастерской, которая делает вещи по размеру</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=level#brief-landing" data-example="level" aria-label="Обсудить · По уровню">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/level.html" aria-label="Читать кейс «По уровню»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/level.html" aria-label="Читать кейс «По уровню»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/level.html" aria-label="Открыть сайт, По уровню">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=level#brief-landing" data-example="level" aria-label="Обсудить · По уровню">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1159,10 +1221,11 @@
               <h3>Усатый</h3>
               <p>Бот уточняет условия дома и объясняет, почему показывает конкретную анкету. Каждый ответ можно изменить.</p>
               <p class="fit"><span>Подойдёт</span> приюту, питомнику</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=ryzh#brief-app" data-example="ryzh" aria-label="Обсудить · Усатый">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/ryzh.html" aria-label="Читать кейс Усатый"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/ryzh.html" aria-label="Читать кейс Усатый"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/ryzh.html#demo" aria-label="Попробовать Усатый">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=ryzh#brief-app" data-example="ryzh" aria-label="Обсудить · Усатый">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1175,10 +1238,11 @@
               <h3>АНТРАКТ</h3>
               <p>Подписываю, что видно с каждого яруса. Посетитель сравнивает эмоции вблизи и рисунок танца сверху.</p>
               <p class="fit"><span>Подойдёт</span> театру, концертному залу</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=pas#brief-landing" data-example="pas" aria-label="Обсудить · АНТРАКТ">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/pas.html" aria-label="Читать кейс АНТРАКТ"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/pas.html" aria-label="Читать кейс АНТРАКТ"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pas.html#demo" aria-label="Попробовать АНТРАКТ">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=pas#brief-landing" data-example="pas" aria-label="Обсудить · АНТРАКТ">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1191,10 +1255,11 @@
               <h3>Под листом</h3>
               <p>Бот начинает с трёх описаний комнаты. К каждому привязан свой раздел коллекции и пояснение условий.</p>
               <p class="fit"><span>Подойдёт</span> магазину растений</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=fronda#brief-app" data-example="fronda" aria-label="Обсудить · Под листом">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/fronda.html" aria-label="Читать кейс Под листом"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/fronda.html" aria-label="Читать кейс Под листом"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/fronda.html#demo" aria-label="Попробовать Под листом">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=fronda#brief-app" data-example="fronda" aria-label="Обсудить · Под листом">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1207,10 +1272,11 @@
               <h3>Ligne 04</h3>
               <p>Сравниваю три посадки одной модели через обхват готового изделия. Даю подсказку, с какой вещью из шкафа его сверить.</p>
               <p class="fit"><span>Подойдёт</span> бренду одежды</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=modul#brief-catalog" data-example="modul" aria-label="Обсудить · Ligne 04">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/modul.html" aria-label="Читать кейс Ligne 04"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/modul.html" aria-label="Читать кейс Ligne 04"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/modul.html#demo" aria-label="Попробовать Ligne 04">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=modul#brief-catalog" data-example="modul" aria-label="Обсудить · Ligne 04">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1223,10 +1289,11 @@
               <h3>ÉCHELLE</h3>
               <p>Делю обращение по типу работы. Для каждой причины визита показываю, какой ракурс или номер нужен мастеру.</p>
               <p class="fit"><span>Подойдёт</span> ремонтной мастерской, сервисному центру</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=chrona#brief-landing" data-example="chrona" aria-label="Обсудить · ÉCHELLE">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/chrona.html" aria-label="Читать кейс ÉCHELLE"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/chrona.html" aria-label="Читать кейс ÉCHELLE"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/chrona.html#demo" aria-label="Попробовать ÉCHELLE">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=chrona#brief-landing" data-example="chrona" aria-label="Обсудить · ÉCHELLE">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1244,10 +1311,11 @@
               <h3>Форма</h3>
               <p>По плану квартиры можно пройти из комнаты в комнату и сразу рассчитать стоимость дизайн-проекта.</p>
               <p class="fit"><span>Подойдёт</span> дизайнеру интерьера, архитектору</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=interior#brief-landing" data-example="interior" aria-label="Обсудить · Форма">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/interior.html" aria-label="Читать кейс «Форма»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/interior.html" aria-label="Читать кейс «Форма»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/interior.html" aria-label="Открыть сайт, Форма">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=interior#brief-landing" data-example="interior" aria-label="Обсудить · Форма">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1261,10 +1329,11 @@
               <h3>Глазунья</h3>
               <p>Сначала гость выбирает время выдачи. Из него вычитаю десять минут и рядом показываю, когда кухня начнёт готовить.</p>
               <p class="fit"><span>Подойдёт</span> кафе, пекарне с предзаказом</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=sunny#brief-app" data-example="sunny" aria-label="Обсудить · Глазунья">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/sunny.html" aria-label="Читать кейс Глазунья"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/sunny.html" aria-label="Читать кейс Глазунья"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/sunny.html#demo" aria-label="Попробовать Глазунья">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=sunny#brief-app" data-example="sunny" aria-label="Обсудить · Глазунья">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1277,10 +1346,11 @@
               <h3>Зенит</h3>
               <p>Вместо полной карты неба предлагаю выбрать один объект. Подсказка даёт один ориентир на время сеанса.</p>
               <p class="fit"><span>Подойдёт</span> обсерватории, планетарию</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=kosmos#brief-app" data-example="kosmos" aria-label="Обсудить · Зенит">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/kosmos.html" aria-label="Читать кейс Зенит"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/kosmos.html" aria-label="Читать кейс Зенит"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/kosmos.html#demo" aria-label="Попробовать Зенит">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=kosmos#brief-app" data-example="kosmos" aria-label="Обсудить · Зенит">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1298,10 +1368,11 @@
               <h3>Второй <em>крек</em></h3>
               <p>Потяните точку от кислого к сладкому, и сайт сам найдёт подходящую пачку кофе.</p>
               <p class="fit"><span>Подойдёт</span> магазину, где покупатель теряется в ассортименте</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=crack#brief-landing" data-example="crack" aria-label="Обсудить · Второй крек">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/crack.html" aria-label="Читать кейс «Второй крек»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/crack.html" aria-label="Читать кейс «Второй крек»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/crack.html" aria-label="Открыть сайт, Второй крек">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=crack#brief-landing" data-example="crack" aria-label="Обсудить · Второй крек">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1315,10 +1386,11 @@
               <h3>Корешок</h3>
               <p>Перевожу технические параметры в три задачи. Для каждой показываю толщину блока и способ раскрытия или хранения.</p>
               <p class="fit"><span>Подойдёт</span> типографии, переплётной мастерской</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=pereplet#brief-landing" data-example="pereplet" aria-label="Обсудить · Корешок">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/pereplet.html" aria-label="Читать кейс Корешок"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/pereplet.html" aria-label="Читать кейс Корешок"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pereplet.html#demo" aria-label="Попробовать Корешок">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=pereplet#brief-landing" data-example="pereplet" aria-label="Обсудить · Корешок">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1331,10 +1403,11 @@
               <h3>Ось 06</h3>
               <p>У активной линии вывожу факт и план, а у остановленной — причину и ожидаемое время возврата. Текст остаётся читаемым без цветовой кодировки.</p>
               <p class="fit"><span>Подойдёт</span> небольшому производству</p>
-              <p class="cost"><span class="cost-label">Панель · по задаче</span><a href="./?lang=ru&amp;from=axis#brief-dashboard" data-example="axis" aria-label="Обсудить · Ось 06">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Панель</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/axis.html" aria-label="Читать кейс Ось 06"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/axis.html" aria-label="Читать кейс Ось 06"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/axis.html#demo" aria-label="Попробовать Ось 06">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=axis#brief-dashboard" data-example="axis" aria-label="Обсудить · Ось 06">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1347,10 +1420,11 @@
               <h3>Киль</h3>
               <p>Привязываю маршрут к длительности прогулки. Посетитель сразу видит, что успеет посмотреть за выбранное время.</p>
               <p class="fit"><span>Подойдёт</span> аренде яхт, лодок, экскурсиям</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=marina#brief-landing" data-example="marina" aria-label="Обсудить · Киль">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/marina.html" aria-label="Читать кейс Киль"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/marina.html" aria-label="Читать кейс Киль"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/marina.html#demo" aria-label="Попробовать Киль">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=marina#brief-landing" data-example="marina" aria-label="Обсудить · Киль">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1363,10 +1437,11 @@
               <h3>Дорожка</h3>
               <p>Сразу показываю остаток мест. Если дорожки заняты, предлагаю соседний сеанс или ожидание отмены.</p>
               <p class="fit"><span>Подойдёт</span> бассейну, фитнес-клубу</p>
-              <p class="cost"><span class="cost-label">Mini App Start 50 000–90 000 ₽</span><a href="./?lang=ru&amp;from=pool#brief-app" data-example="pool" aria-label="Обсудить · Дорожка">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>50 000–90 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/pool.html" aria-label="Читать кейс Дорожка"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/pool.html" aria-label="Читать кейс Дорожка"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pool.html#demo" aria-label="Попробовать Дорожка">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=pool#brief-app" data-example="pool" aria-label="Обсудить · Дорожка">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1379,10 +1454,11 @@
               <h3>Крошка льда</h3>
               <p>Под каждым вариантом показываю вес и бытовой ориентир. Гость выбирает для прогулки, дома или большой встречи.</p>
               <p class="fit"><span>Подойдёт</span> кафе, магазину мороженого</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=freddo#brief-catalog" data-example="freddo" aria-label="Обсудить · Крошка льда">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/freddo.html" aria-label="Читать кейс Крошка льда"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/freddo.html" aria-label="Читать кейс Крошка льда"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/freddo.html#demo" aria-label="Попробовать Крошка льда">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=freddo#brief-catalog" data-example="freddo" aria-label="Обсудить · Крошка льда">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1400,10 +1476,11 @@
               <h3>По <em>пунктам</em></h3>
               <p>Четыре вопроса в чате, и у вас список пунктов договора, которые стоит проверить до подписи.</p>
               <p class="fit"><span>Подойдёт</span> юристу, бухгалтеру, консультанту</p>
-              <p class="cost"><span class="cost-label">Простой бот 15 000–30 000 ₽</span><a href="./?lang=ru&amp;from=points#brief-bot" data-example="points" aria-label="Обсудить · По пунктам">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Простой бот</span> <bdi>15 000–30 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/points.html" aria-label="Читать кейс «По пунктам»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/points.html" aria-label="Читать кейс «По пунктам»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/points.html" aria-label="Попробовать, По пунктам">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=points#brief-bot" data-example="points" aria-label="Обсудить · По пунктам">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1417,10 +1494,11 @@
               <h3>Вольно</h3>
               <p>На сайте сначала выбирают формат встречи. Для каждого я показываю продолжительность и условия участия.</p>
               <p class="fit"><span>Подойдёт</span> конному клубу, спортивной школе</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=horizon#brief-landing" data-example="horizon" aria-label="Обсудить · Вольно">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/horizon.html" aria-label="Читать кейс Вольно"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/horizon.html" aria-label="Читать кейс Вольно"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/horizon.html#demo" aria-label="Попробовать Вольно">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=horizon#brief-landing" data-example="horizon" aria-label="Обсудить · Вольно">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1438,10 +1516,11 @@
               <h3>Свет <em>и тень</em></h3>
               <p>В интерактивной фотокниге можно выбрать кадр, изменить композицию и скачать снимок.</p>
               <p class="fit"><span>Подойдёт</span> фотографу, стилисту, визажисту</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=05-photo#brief-landing" data-example="05-photo" aria-label="Обсудить · Свет и тень">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/05-photo.html" aria-label="Читать кейс «Свет и тень»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/05-photo.html" aria-label="Читать кейс «Свет и тень»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/05-photo.html" aria-label="Открыть сайт, Свет и тень">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=05-photo#brief-landing" data-example="05-photo" aria-label="Обсудить · Свет и тень">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1455,10 +1534,11 @@
               <h3>Сосуд</h3>
               <p>Показываю размеры предмета в контексте места, куда его хотят поставить. Для проверки достаточно измерить свободную высоту и глубину.</p>
               <p class="fit"><span>Подойдёт</span> мастеру керамики, галерее</p>
-              <p class="cost"><span class="cost-label">Каталог · по задаче</span><a href="./?lang=ru&amp;from=tierra#brief-catalog" data-example="tierra" aria-label="Обсудить · Сосуд">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Каталог</span> <bdi>По задаче</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="lab/tierra.html" aria-label="Читать кейс Сосуд"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="lab/tierra.html" aria-label="Читать кейс Сосуд"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/tierra.html#demo" aria-label="Попробовать Сосуд">Попробовать<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=tierra#brief-catalog" data-example="tierra" aria-label="Обсудить · Сосуд">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1476,10 +1556,11 @@
               <h3>Спица</h3>
               <p>Отметьте на схеме велосипеда, где неполадка. Мастерская подскажет, что проверить и какой ремонт обсудить.</p>
               <p class="fit"><span>Подойдёт</span> мастерской, автосервису</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=03-bicycle#brief-landing" data-example="03-bicycle" aria-label="Обсудить · Спица">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/03-bicycle.html" aria-label="Читать кейс «Спица»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/03-bicycle.html" aria-label="Читать кейс «Спица»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/03-bicycle.html" aria-label="Открыть сайт, Спица">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=03-bicycle#brief-landing" data-example="03-bicycle" aria-label="Обсудить · Спица">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1498,10 +1579,11 @@
               <h3>Лапки</h3>
               <p>Можно узнать, сколько займёт уход, и скачать памятку с именем питомца.</p>
               <p class="fit"><span>Подойдёт</span> груминг-салону, студии красоты</p>
-              <p class="cost"><span class="cost-label">Лендинг 40 000–75 000 ₽</span><a href="./?lang=ru&amp;from=02-grooming#brief-landing" data-example="02-grooming" aria-label="Обсудить · Лапки">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Лендинг</span> <bdi>40 000–75 000 ₽</bdi></span></span></div>
               <div class="project-actions">
-                <a class="project-link" href="cases/02-grooming.html" aria-label="Читать кейс «Лапки»"><span class="read">Читать кейс <span class="outbound" aria-hidden="true"></span></span></a>
+                <a class="project-link" href="cases/02-grooming.html" aria-label="Читать кейс «Лапки»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/02-grooming.html" aria-label="Открыть сайт, Лапки">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
+                <a href="./?lang=ru&amp;from=02-grooming#brief-landing" data-example="02-grooming" aria-label="Обсудить · Лапки">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1515,7 +1597,7 @@
         <div class="work-end">
           <a class="back-work" href="#work">К началу работ ↑</a>
           <a href="#solutions">Решения</a>
-          <a href="#contact">Обсудить проект ↓</a>
+          <a class="work-estimate" href="#brief">Оценить бюджет ↓</a>
         </div>
       </div>
     </section>
@@ -1538,7 +1620,12 @@
     </section>
     <section class="dm" id="questions" tabindex="-1" aria-labelledby="dm-title">
       <div class="dm-head" id="solutions" tabindex="-1"><h2 id="dm-title">Для <em>кого?</em></h2><p>Начните с вопроса, который чаще всего задают ваши клиенты. В каждом разделе есть пример, варианты запуска и бюджет.</p></div>
-      <ul class="dm-list" tabindex="0" aria-labelledby="dm-title">
+      <div class="dm-step" role="group" aria-labelledby="dm-title" hidden>
+        <button type="button" aria-controls="audiences" aria-pressed="true">Экспертам</button>
+        <button type="button" aria-controls="audiences" aria-pressed="false">Школам</button>
+        <button type="button" aria-controls="audiences" aria-pressed="false">Клубам</button>
+      </div>
+      <ul id="audiences" class="dm-list" tabindex="0" aria-labelledby="dm-title">
         <li>
           <a href="experts/">
             <q>Как записаться к вам?</q>
@@ -1567,11 +1654,6 @@
           </a>
         </li>
       </ul>
-      <div class="dm-step" hidden>
-        <button type="button" aria-label="Предыдущий пример">←</button>
-        <span aria-live="polite">1 / 3</span>
-        <button type="button" aria-label="Следующий пример">→</button>
-      </div>
       <aside class="self-check">
         <div>
           <h3>А на вашем сайте <em>всё понятно?</em></h3>
@@ -1820,6 +1902,7 @@
             <fieldset class="ask brief-detail" data-name="app" hidden disabled><legend>Как клиент будет пользоваться приложением?</legend><div class="chips"><label><input type="radio" name="app" value="app"><span>Одна задача на 1–3 экранах</span></label><label><input type="radio" name="app" value="business"><span>Запись или каталог с оплатой</span></label><label><input type="radio" name="app" value="product"><span>Личный календарь и подписка</span></label></div></fieldset>
             <fieldset class="ask brief-detail" data-name="bundle" hidden disabled><legend>Какие части связать?</legend><div class="chips"><label><input type="radio" name="bundle" value="duo"><span>Сайт и бот</span></label><label><input type="radio" name="bundle" value="suite"><span>Сайт, бот и подписка</span></label><label><input type="radio" name="bundle" value="dashboard"><span>Рабочая панель</span></label></div></fieldset>
             <fieldset class="ask brief-detail" data-name="native" hidden disabled><legend>Что уже готово?</legend><div class="chips"><label><input type="radio" name="native" value="ios"><span>Есть сервис с API, нужен iPhone</span></label><label><input type="radio" name="native" value="mobile"><span>Приложение с нуля</span></label></div></fieldset>
+            <a class="peek" href="#ticket"><span class="peek-kind"></span> <b class="peek-fee"></b><span class="sr-only">К черновику заявки</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
             <div class="ask"><label class="ask-title" for="about-you">Что вы предлагаете и какой результат хотите получить?</label><textarea id="about-you" name="about" rows="3" maxlength="280" placeholder="Веду тренировки онлайн. Часто спрашивают, какую программу выбрать. Хочу получать заявки с названием программы."></textarea></div>
             <details class="ask extra"><summary>Функции, бюджет и сроки <small>необязательно</small></summary>
             <fieldset class="ask" data-name="modules"><legend>Что должно работать?</legend><div class="chips"><label><input type="checkbox" name="modules" value="catalog"><span>Каталог</span></label><label><input type="checkbox" name="modules" value="account"><span>Кабинет</span></label><label><input type="checkbox" name="modules" value="payment"><span>Оплата</span></label><label><input type="checkbox" name="modules" value="subscription"><span>Подписка</span></label><label><input type="checkbox" name="modules" value="crm"><span>CRM</span></label><label><input type="checkbox" name="modules" value="admin"><span>Панель управления</span></label><label><input type="checkbox" name="modules" value="alerts"><span>Уведомления</span></label><label><input type="checkbox" name="modules" value="ai"><span>ИИ</span></label></div></fieldset>
@@ -1834,7 +1917,6 @@
               <select id="entry-source"><option value="">Не указывать</option><option value="instagram">Instagram*</option><option value="telegram">Telegram</option><option value="referral">По рекомендации</option><option value="search">Поиск</option><option value="vk">VK</option><option value="website">Ссылка на сайте</option><option value="check">Тест «7 проверок»</option><option value="other">Другое</option></select>
             </div>
             </details>
-            <a class="peek" href="#ticket"><span class="peek-kind"></span> <b class="peek-fee"></b><span class="sr-only">К черновику заявки</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
           </div>
           <div class="ticket" id="ticket" tabindex="-1">
             <div class="ticket-top"><span>Ваша заявка</span><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg></div>
@@ -1926,7 +2008,6 @@
         </section>
     </div>
   </main>
-  <a class="quick-ask" href="#brief" tabindex="-1" aria-hidden="true">Оценить бюджет<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   <footer class="site-legal" aria-label="Правовая информация">
     <nav class="profile-links" aria-label="Контакты и профили">
       <div class="email-link"><span>Почта</span><a href="mailto:Nastasyabaklykova@gmail.com">Nastasyabaklykova@gmail.com</a></div>

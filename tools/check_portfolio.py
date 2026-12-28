@@ -15,6 +15,17 @@ def main():
     assert projects
     for document in home:
         assert document.count('class="cost-label"') == len(projects)
+        # Both the compact picker and the wide bar use the same filter buttons.
+        groups = [row.split() for row in re.findall(
+            r'<article class="project[^"]*"[^>]* data-group="([^"]+)"', document
+        )]
+        counts = re.findall(r'data-filter="(\w+)" [^>]*>[^<]*<sup>(\d+)</sup>', document)
+        assert len(groups) == len(projects)
+        assert {key for key, _ in counts} == {'all'}.union(*groups)
+        for name, total in counts:
+            assert int(total) == sum(name == 'all' or name in row for row in groups), name
+        assert 'class="category-toggle"' in document and 'id="work-categories"' in document
+        assert 'class="quick-ask"' not in document
     for slug, (kind, ru, en) in projects.items():
         assert ru and en and ru != en
         for lang, document in enumerate(home):

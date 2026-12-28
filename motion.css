@@ -83,7 +83,7 @@
     :is(#guide,#works-list,#flow):not([open]){translate:0 100%}
     @starting-style{:is(#guide,#works-list,#flow)[open]{translate:0 100%}}
   }
-  :is(.contact,.estimate,.teaser,.talk,.layout-toggle,.quick-ask,.watch,.presentation,.chips span,.messengers a,.draft-channels button):active{scale:.965}
+  :is(.contact,.estimate,.teaser,.talk,.layout-toggle,.project-actions [data-example],.watch,.presentation,.chips span,.messengers a,.draft-channels button):active{scale:.965}
 }
 
 /* The Reels button sits above the links, so neighbouring cards stay level. */

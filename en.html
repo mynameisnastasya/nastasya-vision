@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="format-detection" content="telephone=no">
+  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script src="language.js?v=4"></script>
   <link rel="alternate" hreflang="ru" href="https://nastasya.space/">
   <link rel="alternate" hreflang="en" href="https://nastasya.space/en.html">
@@ -31,11 +33,11 @@
   <link rel="preload" as="font" type="font/woff2" href="projects/fonts/cormorant-garamond-cyrillic-wght-italic.woff2" crossorigin>
   <link rel="stylesheet" href="projects/fonts/onest.css">
   <link rel="stylesheet" href="projects/fonts/cormorant-garamond.css">
-  <link rel="stylesheet" href="style.css?v=nv3">
+  <link rel="stylesheet" href="style.css?v=folio3">
   <link rel="stylesheet" href="rates.css?v=range1">
   <link rel="stylesheet" href="closing.css?v=law1">
   <link rel="stylesheet" href="browse.css">
-  <link rel="stylesheet" href="brief.css?v=range2">
+  <link rel="stylesheet" href="brief.css?v=folio3">
   <link rel="stylesheet" href="work.css?v=nv3">
   <link rel="stylesheet" href="vision.css?v=nv6">
   <link rel="stylesheet" href="show.css?v=1">
@@ -50,8 +52,8 @@
   <script defer src="lab/miette.js"></script>
   <script defer src="lab/edition.js"></script>
   <script defer src="lab/quick.js?v=studio1"></script>
-  <script defer src="site.js?v=range1"></script>
-  <script defer src="motion.js?v=card1"></script>
+  <script defer src="site.js?v=folio3"></script>
+  <script defer src="motion.js?v=folio3"></script>
   <link rel="stylesheet" href="collection.css?v=3">
   <link rel="stylesheet" href="lab/quick.css?v=44">
   <link rel="stylesheet" href="lab/soku.css">
@@ -65,10 +67,10 @@
   <link rel="stylesheet" href="projects/fonts/oswald.css">
   <style>#tryout .live-stage:has(nv-study){background:transparent;justify-items:center}#tryout .live-stage nv-study.device{margin:auto;display:block;container-type:inline-size;width:min(100%,435px);padding:0;min-height:0;height:auto;overflow:hidden;align-self:center;border:0;border-radius:20px}</style>
   <link rel="stylesheet" href="contacts.css?v=law2">
-  <link rel="stylesheet" href="focus.css?v=kit1">
-  <link rel="stylesheet" href="motion.css?v=card1">
-  <link rel="stylesheet" href="sales.css?v=1">
-  <link rel="stylesheet" href="product.css?v=range1">
+  <link rel="stylesheet" href="focus.css?v=folio3">
+  <link rel="stylesheet" href="motion.css?v=folio3">
+  <link rel="stylesheet" href="sales.css?v=folio3">
+  <link rel="stylesheet" href="product.css?v=folio3">
   <link rel="stylesheet" href="assets/trial.css?v=1">
   <script defer src="assets/trial.js?v=1"></script>
 </head>
@@ -132,7 +134,7 @@
             <span class="mobile-role">Design & development</span>
             <div class="lead">
               <p><span>Websites, bots</span><em>&amp; Mini Apps</em></p>
-              <p class="lead-facts">For coaches, course creators and clubs. Your customers choose a service, pay online and get access in Telegram.</p>
+              <p class="lead-facts">For coaches, schools and clubs. Customers pay online and get access in Telegram.</p>
               <div class="intro-actions">
                 <a class="estimate" href="#solutions">Find my fit<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="m4 4 12 12M4 16h12V4"/></svg></a>
                 <a href="#demo" class="lead-demo"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" fill="currentColor"><path d="M1 1.8a1 1 0 011.5-.9l10.2 6.2a1.05 1.05 0 010 1.8L2.5 15.1a1 1 0 01-1.5-.9z"/></svg>Try ASTRODAY</a>
@@ -185,14 +187,20 @@
             <p class="work-summary sr-only">Explore a case study or watch a project video.</p>
           </div>
           <div class="filters" role="group" aria-label="Filter projects">
-            <button type="button" data-filter="all" aria-pressed="true">All<sup>74</sup></button>
-            <button type="button" data-filter="clients" aria-pressed="false">Client work<sup>3</sup></button>
-            <button type="button" data-filter="ideas" aria-pressed="false">Concepts<sup>71</sup></button>
-            <button type="button" data-filter="sites" aria-pressed="false">Websites<sup>40</sup></button>
-            <button type="button" data-filter="shop" aria-pressed="false">Stores<sup>17</sup></button>
-            <button type="button" data-filter="apps" aria-pressed="false">Apps<sup>27</sup></button>
-            <button type="button" data-filter="telegram" aria-pressed="false">Telegram<sup>20</sup></button>
-            <button type="button" data-filter="biz" aria-pressed="false">For teams<sup>5</sup></button>
+            <button class="category-toggle" type="button" aria-controls="work-categories" aria-expanded="false">
+              <span>All work</span><sup>74</sup>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="work-categories">
+              <button type="button" data-filter="all" aria-pressed="true">All<sup>74</sup></button>
+              <button type="button" data-filter="clients" aria-pressed="false">Client work<sup>3</sup></button>
+              <button type="button" data-filter="ideas" aria-pressed="false">Concepts<sup>71</sup></button>
+              <button type="button" data-filter="sites" aria-pressed="false">Websites<sup>40</sup></button>
+              <button type="button" data-filter="shop" aria-pressed="false">Stores<sup>17</sup></button>
+              <button type="button" data-filter="apps" aria-pressed="false">Apps<sup>27</sup></button>
+              <button type="button" data-filter="telegram" aria-pressed="false">Telegram<sup>20</sup></button>
+              <button type="button" data-filter="biz" aria-pressed="false">For teams<sup>5</sup></button>
+            </div>
             <button type="button" class="live-start" aria-controls="tryout" aria-haspopup="dialog" aria-label="Interactive demos in this category (RU)" hidden>Demos · RU<sup>54</sup></button>
             <button class="open-list" type="button" aria-controls="works-list" aria-haspopup="dialog" aria-label="Browse all project thumbnails" title="Browse all project thumbnails">
               <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.25" d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>
@@ -213,12 +221,13 @@
             <div class="description">
               <span class="kind"><span class="number">14</span> Telegram Mini App</span>
               <h3>Astro<em>day</em></h3>
-              <p>For astrologer Liza, I connected website payments to Telegram. Readers pay online and find their personal forecast in the account they used to sign in.</p>
-              <p class="fit"><a class="verify" href="#demo">Pick a date and try the subscription</a></p>
-              <p class="cost"><span class="cost-label">Similar product $3,000–$7,000+</span><a href="en.html?from=astroday#brief-product" data-example="astroday" aria-label="Get a quote · Astroday">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <p>I linked website payments to Telegram. Readers pay online and get their personal forecast in the same account.</p>
+              <p class="fit"><a class="verify" href="#demo">Try the forecast</a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App</span> <bdi>$3,000–$7,000+</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/astroday.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="https://t.me/Lizty666bot">Open bot<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=astroday#brief-product" data-example="astroday" aria-label="Get a quote · Astroday">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -235,12 +244,13 @@
             <div class="description">
               <span class="kind"><span class="number">23</span> Academy website</span>
               <h3>Liza, What Now?</h3>
-              <p>I organised Liza’s consultations and courses by customer need and connected YooKassa. A customer picks a service and leaves a single contact before payment.</p>
-              <p class="fit"><a class="verify" href="en/liza.html#choose">Try the service selector</a></p>
-              <p class="cost"><span class="cost-label">Website $900–$1,800 + payments quoted separately</span><a href="en.html?from=liza#brief-website" data-example="liza" aria-label="Get a quote · Liza, What Now?">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <p>I brought Liza’s consultations and courses together. Clients choose a service, leave one contact and pay online with YooKassa.</p>
+              <p class="fit"><a class="verify" href="en/liza.html#choose">Find a service</a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Website</span> <bdi>$900–$1,800</bdi></span><small>Payment integration is quoted separately.</small></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/liza.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="https://lizty666.site/">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=liza#brief-website" data-example="liza" aria-label="Get a quote · Liza, What Now?">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -257,12 +267,13 @@
             <div class="description">
               <span class="kind"><span class="number">15</span> Website and Telegram bot</span>
               <h3>Yulia Online</h3>
-              <p>Preview three workouts and compare four coaching formats. Try the bot’s quiz and see how a private channel invite is tied to the buyer’s account.</p>
+              <p>Visitors can try three workouts on the site. The bot asks three questions to find a format that suits them.</p>
               <p class="fit"><a class="verify" href="en/yulia.html#access">Try the access demo</a></p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900 + Simple Telegram bot $200–$700</span><a href="en.html?from=yulia#brief-duo" data-example="yulia" aria-label="Get a quote · Yulia Online">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span><span class="cost-item"><span>Simple Telegram bot</span> <bdi>$200–$700</bdi></span><small>Payments and channel access are quoted separately.</small></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/yulia.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
-                <a class="demo" target="_blank" rel="noopener noreferrer" href="https://mynameisnastasya.github.io/yulia-training/peach/">View website<span class="outbound" aria-hidden="true"></span></a>
+                <a class="demo" target="_blank" rel="noopener noreferrer" href="https://mynameisnastasya.github.io/yulia-training/peach/">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=yulia#brief-duo" data-example="yulia" aria-label="Get a quote · Yulia Online">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -282,10 +293,11 @@
               <h3>L’YUB</h3>
               <p>Find a ring by stone colour, see it on a hand and order it in Telegram.</p>
               <p class="fit"><span>Good for</span> shops that sell through a Telegram channel</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=lyub#brief-catalog" data-example="lyub" aria-label="Get a quote · L’YUB">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/lyub.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="https://mynameisnastasya.github.io/lyub-jwlr/">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=lyub#brief-catalog" data-example="lyub" aria-label="Get a quote · L’YUB">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
               <button class="presentation" type="button" aria-haspopup="dialog" aria-controls="cinema"><span class="play-spot"></span>Vertical video <small>0:23</small></button>
             </div>
@@ -304,10 +316,11 @@
               <h3>Petal</h3>
               <p>Set a mood, palette and budget to get a bouquet recommendation.</p>
               <p class="fit"><span>Good for</span> florists and gift studios</p>
-              <p class="cost"><span class="cost-label">Simple Telegram bot $200–$700</span><a href="en.html?from=lepestok#brief-bot" data-example="lepestok" aria-label="Get a quote · Petal">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Simple Telegram bot</span> <bdi>$200–$700</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/lepestok.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/bots/lepestok/">Try it · RU<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=lepestok#brief-bot" data-example="lepestok" aria-label="Get a quote · Petal">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -321,10 +334,11 @@
               <h3>Miette</h3>
               <p>Write a message on the cake and pick a filling before placing an order.</p>
               <p class="fit"><span>Good for</span> bakers, florists and gift makers</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=miette#brief-app" data-example="miette" aria-label="Get a quote · Miette">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/miette.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/miette.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=miette#brief-app" data-example="miette" aria-label="Get a quote · Miette">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -337,10 +351,11 @@
               <h3>SIRRA</h3>
               <p>Select dates on a calendar to see the price for the entire stay.</p>
               <p class="fit"><span>Good for</span> hotels, guest houses and rentals</p>
-              <p class="cost"><span class="cost-label">Multi-page website $900–$1,800</span><a href="en.html?from=sirra#brief-website" data-example="sirra" aria-label="Get a quote · SIRRA">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Multi-page website</span> <bdi>$900–$1,800</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/sirra.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/sirra.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=sirra#brief-website" data-example="sirra" aria-label="Get a quote · SIRRA">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -353,10 +368,11 @@
               <h3>PELAGO</h3>
               <p>Listen to three short stories about jellyfish.</p>
               <p class="fit"><span>Good for</span> museums, exhibitions and tour guides</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=pelago#brief-app" data-example="pelago" aria-label="Get a quote · PELAGO">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/pelago.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pelago.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=pelago#brief-app" data-example="pelago" aria-label="Get a quote · PELAGO">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -369,10 +385,11 @@
               <h3>NOCTIL</h3>
               <p>Move a magnifier over three markings to spot delicate lines and white dots on a wing.</p>
               <p class="fit"><span>Good for</span> museums, exhibitions and heritage brands</p>
-              <p class="cost"><span class="cost-label">Multi-page website $900–$1,800</span><a href="en.html?from=noctil#brief-website" data-example="noctil" aria-label="Get a quote · NOCTIL">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Multi-page website</span> <bdi>$900–$1,800</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/noctil.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/noctil.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=noctil#brief-website" data-example="noctil" aria-label="Get a quote · NOCTIL">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -385,10 +402,11 @@
               <h3>RYTM 08</h3>
               <p>Tap out a beat, play it back and change the tempo as it loops.</p>
               <p class="fit"><span>Good for</span> music schools and brands that want a game</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=rytm#brief-app" data-example="rytm" aria-label="Get a quote · RYTM 08">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/rytm.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/rytm.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=rytm#brief-app" data-example="rytm" aria-label="Get a quote · RYTM 08">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -401,10 +419,11 @@
               <h3>MURMI</h3>
               <p>Choose a character to capture how you feel today.</p>
               <p class="fit"><span>Good for</span> therapists and wellness services</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=murmi#brief-app" data-example="murmi" aria-label="Get a quote · MURMI">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/murmi.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/murmi.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=murmi#brief-app" data-example="murmi" aria-label="Get a quote · MURMI">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -417,10 +436,11 @@
               <h3>PONZU</h3>
               <p>Choose a spice level, add an egg or nori and check your order.</p>
               <p class="fit"><span>Good for</span> cafés with delivery and pickup</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=ponzu#brief-app" data-example="ponzu" aria-label="Get a quote · PONZU">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/ponzu.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/ponzu.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=ponzu#brief-app" data-example="ponzu" aria-label="Get a quote · PONZU">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -433,10 +453,11 @@
               <h3>SOKU 08</h3>
               <p>Move the foot length slider to find a matching shoe size.</p>
               <p class="fit"><span>Good for</span> shoe and clothing shops</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=soku#brief-catalog" data-example="soku" aria-label="Get a quote · SOKU 08">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/soku.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/soku.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=soku#brief-catalog" data-example="soku" aria-label="Get a quote · SOKU 08">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -449,10 +470,11 @@
               <h3>FLUX</h3>
               <p>Flip the pass to check entry times and find the right hall.</p>
               <p class="fit"><span>Good for</span> festivals, conferences and clubs</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=flux#brief-app" data-example="flux" aria-label="Get a quote · FLUX">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/flux.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/flux.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=flux#brief-app" data-example="flux" aria-label="Get a quote · FLUX">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -465,10 +487,11 @@
               <h3>Puff</h3>
               <p>Start a short session and watch the arc track your time.</p>
               <p class="fit"><span>Good for</span> habit coaches and online schools</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=puff#brief-app" data-example="puff" aria-label="Get a quote · Puff">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/puff.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/puff.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=puff#brief-app" data-example="puff" aria-label="Get a quote · Puff">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -481,10 +504,11 @@
               <h3>Takt.Run</h3>
               <p>Compare pace and distance side by side to choose a group run.</p>
               <p class="fit"><span>Good for</span> running clubs and fitness communities</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=taktrun#brief-app" data-example="taktrun" aria-label="Get a quote · Takt.Run">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/taktrun.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/taktrun.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=taktrun#brief-app" data-example="taktrun" aria-label="Get a quote · Takt.Run">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -497,10 +521,11 @@
               <h3>Arcolume</h3>
               <p>Check dimensions and finishes alongside a photo of the light in a room.</p>
               <p class="fit"><span>Good for</span> lighting, furniture and decor shops</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=arcolume#brief-catalog" data-example="arcolume" aria-label="Get a quote · Arcolume">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/arcolume.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/arcolume.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=arcolume#brief-catalog" data-example="arcolume" aria-label="Get a quote · Arcolume">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -513,10 +538,11 @@
               <h3>KROMA</h3>
               <p>Drag the divider across the chair to compare upholstery colours.</p>
               <p class="fit"><span>Good for</span> furniture makers</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=kroma#brief-catalog" data-example="kroma" aria-label="Get a quote · KROMA">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/kroma.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/kroma.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=kroma#brief-catalog" data-example="kroma" aria-label="Get a quote · KROMA">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -529,10 +555,11 @@
               <h3>Frazzi</h3>
               <p>A specific hint after each mistake helps learners try the phrase again.</p>
               <p class="fit"><span>Good for</span> tutors and language schools</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=frazzi#brief-app" data-example="frazzi" aria-label="Get a quote · Frazzi">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/frazzi.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/frazzi.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=frazzi#brief-app" data-example="frazzi" aria-label="Get a quote · Frazzi">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -545,10 +572,11 @@
               <h3>TYPEPLAY</h3>
               <p>Turn a word into an animated poster and freeze the wave to save a frame.</p>
               <p class="fit"><span>Good for</span> theatres, festivals and design studios</p>
-              <p class="cost"><span class="cost-label">Multi-page website $900–$1,800</span><a href="en.html?from=typeplay#brief-website" data-example="typeplay" aria-label="Get a quote · TYPEPLAY">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Multi-page website</span> <bdi>$900–$1,800</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/typeplay.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/typeplay.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=typeplay#brief-website" data-example="typeplay" aria-label="Get a quote · TYPEPLAY">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -561,10 +589,11 @@
               <h3>Tikholes</h3>
               <p>See the total price for the entire stay before booking a cabin.</p>
               <p class="fit"><span>Good for</span> glamping sites, lodges and small hotels</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=tiholes#brief-landing" data-example="tiholes" aria-label="Get a quote · Tikholes">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/tiholes.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/tiholes.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=tiholes#brief-landing" data-example="tiholes" aria-label="Get a quote · Tikholes">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -577,10 +606,11 @@
               <h3>Bort</h3>
               <p>Open a courier’s route directly from the order queue.</p>
               <p class="fit"><span>Good for</span> delivery services</p>
-              <p class="cost"><span class="cost-label">Dashboard · custom quote</span><a href="en.html?from=bort#brief-dashboard" data-example="bort" aria-label="Get a quote · Bort">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Dashboard</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/bort.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/bort.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=bort#brief-dashboard" data-example="bort" aria-label="Get a quote · Bort">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -593,10 +623,11 @@
               <h3>Pozdno</h3>
               <p>Browse shows by time and keep the selected performance in view while booking.</p>
               <p class="fit"><span>Good for</span> bars, clubs and concert venues</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=pozdno#brief-app" data-example="pozdno" aria-label="Get a quote · Pozdno">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/pozdno.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pozdno.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=pozdno#brief-app" data-example="pozdno" aria-label="Get a quote · Pozdno">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -609,10 +640,11 @@
               <h3>HØYDE</h3>
               <p>Explore the elevation chart to check altitude and remaining distance.</p>
               <p class="fit"><span>Good for</span> guides and tour operators</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=hoyde#brief-app" data-example="hoyde" aria-label="Get a quote · HØYDE">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/hoyde.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/hoyde.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=hoyde#brief-app" data-example="hoyde" aria-label="Get a quote · HØYDE">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -625,10 +657,11 @@
               <h3>ORFÉ</h3>
               <p>Try initials on gold, change the typeface and flip the piece over.</p>
               <p class="fit"><span>Good for</span> jewellers and engravers</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=orfe#brief-catalog" data-example="orfe" aria-label="Get a quote · ORFÉ">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/orfe.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/orfe.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=orfe#brief-catalog" data-example="orfe" aria-label="Get a quote · ORFÉ">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -641,10 +674,11 @@
               <h3>Ombre de Sel</h3>
               <p>Explore how a fragrance changes over time and choose a sample.</p>
               <p class="fit"><span>Good for</span> perfume and cosmetics shops</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=ombre#brief-catalog" data-example="ombre" aria-label="Get a quote · Ombre de Sel">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/ombre.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/ombre.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=ombre#brief-catalog" data-example="ombre" aria-label="Get a quote · Ombre de Sel">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -657,10 +691,11 @@
               <h3>Court Line</h3>
               <p>Choose a practice goal to find a compatible player.</p>
               <p class="fit"><span>Good for</span> tennis clubs and sports communities</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=clay#brief-app" data-example="clay" aria-label="Get a quote · Court Line">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/clay.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/clay.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=clay#brief-app" data-example="clay" aria-label="Get a quote · Court Line">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -673,10 +708,11 @@
               <h3>Pulp</h3>
               <p>Compare box sizes by weight and see a sample week’s produce.</p>
               <p class="fit"><span>Good for</span> farm shops and grocery delivery</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=pulp#brief-catalog" data-example="pulp" aria-label="Get a quote · Pulp">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/pulp.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pulp.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=pulp#brief-catalog" data-example="pulp" aria-label="Get a quote · Pulp">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -689,10 +725,11 @@
               <h3>Timbre</h3>
               <p>Start with a listening scenario to narrow down the choices.</p>
               <p class="fit"><span>Good for</span> electronics shops</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=timbre#brief-catalog" data-example="timbre" aria-label="Get a quote · Timbre">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/timbre.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/timbre.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=timbre#brief-catalog" data-example="timbre" aria-label="Get a quote · Timbre">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -710,10 +747,11 @@
               <h3>Layer by Layer</h3>
               <p>Stack sponge, cream and icing and see the price change with the guest count.</p>
               <p class="fit"><span>Good for</span> bakers who take orders in chat</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=layer#brief-app" data-example="layer" aria-label="Get a quote · Layer by Layer">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/layer.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/layer.html">Try it · RU<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=layer#brief-app" data-example="layer" aria-label="Get a quote · Layer by Layer">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -732,10 +770,11 @@
               <h3>Window Table</h3>
               <p>Pick a table on the floor plan and check the view before booking.</p>
               <p class="fit"><span>Good for</span> restaurants, cafés and coworking spaces</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=window#brief-app" data-example="window" aria-label="Get a quote · Window Table">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/window.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/window.html">Try it · RU<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=window#brief-app" data-example="window" aria-label="Get a quote · Window Table">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -749,10 +788,11 @@
               <h3>Prismatica</h3>
               <p>Switch lead sources to compare how many enquiries turn into projects.</p>
               <p class="fit"><span>Good for</span> studios and sales teams</p>
-              <p class="cost"><span class="cost-label">Dashboard · custom quote</span><a href="en.html?from=prism#brief-dashboard" data-example="prism" aria-label="Get a quote · Prismatica">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Dashboard</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/prism.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/prism.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=prism#brief-dashboard" data-example="prism" aria-label="Get a quote · Prismatica">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -765,10 +805,11 @@
               <h3>Lidéra</h3>
               <p>See each frame on a face alongside its product details.</p>
               <p class="fit"><span>Good for</span> opticians</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=lidera#brief-catalog" data-example="lidera" aria-label="Get a quote · Lidéra">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/lidera.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/lidera.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=lidera#brief-catalog" data-example="lidera" aria-label="Get a quote · Lidéra">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -781,10 +822,11 @@
               <h3>Swellist</h3>
               <p>Match your experience level to a programme and schedule.</p>
               <p class="fit"><span>Good for</span> camp and retreat organisers</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=swellist#brief-landing" data-example="swellist" aria-label="Get a quote · Swellist">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/swellist.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/swellist.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=swellist#brief-landing" data-example="swellist" aria-label="Get a quote · Swellist">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -797,10 +839,11 @@
               <h3>Usuha</h3>
               <p>Find a tea and get a recipe tailored to that blend.</p>
               <p class="fit"><span>Good for</span> tea and coffee shops</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=usuha#brief-catalog" data-example="usuha" aria-label="Get a quote · Usuha">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/usuha.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/usuha.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=usuha#brief-catalog" data-example="usuha" aria-label="Get a quote · Usuha">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -813,10 +856,11 @@
               <h3>Thorn</h3>
               <p>Explore arrangements by shot type before requesting a shoot.</p>
               <p class="fit"><span>Good for</span> florists and set decorators</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=thorn#brief-landing" data-example="thorn" aria-label="Get a quote · Thorn">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/thorn.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/thorn.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=thorn#brief-landing" data-example="thorn" aria-label="Get a quote · Thorn">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -829,10 +873,11 @@
               <h3>Platform</h3>
               <p>Choose what matters most on this trip to compare train options.</p>
               <p class="fit"><span>Good for</span> travel services and agents</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=perron#brief-app" data-example="perron" aria-label="Get a quote · Platform">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/perron.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/perron.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=perron#brief-app" data-example="perron" aria-label="Get a quote · Platform">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -850,10 +895,11 @@
               <h3>Lunka</h3>
               <p>Paint individual nails and choose a shape to see the time and cost.</p>
               <p class="fit"><span>Good for</span> nail artists and beauty studios</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=lunka#brief-landing" data-example="lunka" aria-label="Get a quote · Lunka">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/lunka.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/lunka.html">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=lunka#brief-landing" data-example="lunka" aria-label="Get a quote · Lunka">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -872,10 +918,11 @@
               <h3>128</h3>
               <p>Pick artists and enter your name to generate a personal ticket.</p>
               <p class="fit"><span>Good for</span> concert and party promoters</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=beat#brief-landing" data-example="beat" aria-label="Get a quote · 128">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/beat.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/beat.html">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=beat#brief-landing" data-example="beat" aria-label="Get a quote · 128">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -889,10 +936,11 @@
               <h3>Above Ground</h3>
               <p>Choose the number of seats and a flight date separately.</p>
               <p class="fit"><span>Good for</span> businesses that sell experiences and gift cards</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=float#brief-app" data-example="float" aria-label="Get a quote · Above Ground">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/float.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/float.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=float#brief-app" data-example="float" aria-label="Get a quote · Above Ground">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -905,10 +953,11 @@
               <h3>Frame 17</h3>
               <p>Enter the time you have to build a screening programme.</p>
               <p class="fit"><span>Good for</span> film festivals and lecture venues</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=negativ#brief-app" data-example="negativ" aria-label="Get a quote · Frame 17">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/negativ.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/negativ.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=negativ#brief-app" data-example="negativ" aria-label="Get a quote · Frame 17">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -921,10 +970,11 @@
               <h3>Station 8</h3>
               <p>Estimate a charging stop for a 60 kWh battery starting at 40%.</p>
               <p class="fit"><span>Good for</span> charging networks</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=volt#brief-app" data-example="volt" aria-label="Get a quote · Station 8">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/volt.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/volt.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=volt#brief-app" data-example="volt" aria-label="Get a quote · Station 8">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -937,10 +987,11 @@
               <h3>Grip</h3>
               <p>Start with your climbing experience to find a route.</p>
               <p class="fit"><span>Good for</span> climbing gyms and sports clubs</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=grip#brief-app" data-example="grip" aria-label="Get a quote · Grip">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/grip.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/grip.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=grip#brief-app" data-example="grip" aria-label="Get a quote · Grip">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -958,10 +1009,11 @@
               <h3>Frame by Frame</h3>
               <p>Four answers become a shot list with a timer for each take.</p>
               <p class="fit"><span>Good for</span> experts with their own method</p>
-              <p class="cost"><span class="cost-label">Simple Telegram bot $200–$700</span><a href="en.html?from=kadr#brief-bot" data-example="kadr" aria-label="Get a quote · Frame by Frame">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Simple Telegram bot</span> <bdi>$200–$700</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/kadr.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/bots/kadr/">Try it · RU<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=kadr#brief-bot" data-example="kadr" aria-label="Get a quote · Frame by Frame">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -980,10 +1032,11 @@
               <h3>33 RPM</h3>
               <p>Pick a sleeve, drop the needle and listen in your browser.</p>
               <p class="fit"><span>Good for</span> shops where buyers need to hear or try the product</p>
-              <p class="cost"><span class="cost-label">Multi-page website $900–$1,800</span><a href="en.html?from=vinyl#brief-website" data-example="vinyl" aria-label="Get a quote · 33 RPM">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Multi-page website</span> <bdi>$900–$1,800</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/vinyl.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/vinyl.html">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=vinyl#brief-website" data-example="vinyl" aria-label="Get a quote · 33 RPM">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -997,10 +1050,11 @@
               <h3>Casa Bruma</h3>
               <p>Explore one house from three perspectives, from its setting to individual details.</p>
               <p class="fit"><span>Good for</span> architects and property sellers</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=mare#brief-landing" data-example="mare" aria-label="Get a quote · Casa Bruma">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/mare.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/mare.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=mare#brief-landing" data-example="mare" aria-label="Get a quote · Casa Bruma">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1013,10 +1067,11 @@
               <h3>Lacca</h3>
               <p>Find a free appointment long enough for the chosen treatment.</p>
               <p class="fit"><span>Good for</span> nail artists and beauty salons</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=tint#brief-app" data-example="tint" aria-label="Get a quote · Lacca">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/tint.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/tint.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=tint#brief-app" data-example="tint" aria-label="Get a quote · Lacca">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1029,10 +1084,11 @@
               <h3>Anemo</h3>
               <p>Check how many turbines are running in each sector.</p>
               <p class="fit"><span>Good for</span> companies that run equipment</p>
-              <p class="cost"><span class="cost-label">Dashboard · custom quote</span><a href="en.html?from=nordwind#brief-dashboard" data-example="nordwind" aria-label="Get a quote · Anemo">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Dashboard</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/nordwind.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/nordwind.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=nordwind#brief-dashboard" data-example="nordwind" aria-label="Get a quote · Anemo">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1045,10 +1101,11 @@
               <h3>FIRN</h3>
               <p>Review the day’s descents across three time periods.</p>
               <p class="fit"><span>Good for</span> ski schools and resorts</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=glisse#brief-app" data-example="glisse" aria-label="Get a quote · FIRN">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/glisse.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/glisse.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=glisse#brief-app" data-example="glisse" aria-label="Get a quote · FIRN">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1066,10 +1123,11 @@
               <h3>Warm Clay</h3>
               <p>Choose a shape, try a glaze and save a workshop ticket.</p>
               <p class="fit"><span>Good for</span> studios that run workshops</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=04-ceramics#brief-landing" data-example="04-ceramics" aria-label="Get a quote · Warm Clay">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/04-ceramics.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/04-ceramics.html">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=04-ceramics#brief-landing" data-example="04-ceramics" aria-label="Get a quote · Warm Clay">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1088,10 +1146,11 @@
               <h3>Valeria</h3>
               <p>Turn a career question into a session recommendation and a message to the coach.</p>
               <p class="fit"><span>Good for</span> coaches, therapists and consultants</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=valeria#brief-landing" data-example="valeria" aria-label="Get a quote · Valeria">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/valeria.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/valeria/">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=valeria#brief-landing" data-example="valeria" aria-label="Get a quote · Valeria">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1105,10 +1164,11 @@
               <h3>Gills</h3>
               <p>Explore a tasting menu by starting with texture.</p>
               <p class="fit"><span>Good for</span> restaurants and chefs</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=forest#brief-landing" data-example="forest" aria-label="Get a quote · Gills">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/forest.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/forest.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=forest#brief-landing" data-example="forest" aria-label="Get a quote · Gills">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1121,10 +1181,11 @@
               <h3>Zest</h3>
               <p>Compare the total and price per bottle as you build a box.</p>
               <p class="fit"><span>Good for</span> makers of drinks and gift sets</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=zest#brief-catalog" data-example="zest" aria-label="Get a quote · Zest">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/zest.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/zest.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=zest#brief-catalog" data-example="zest" aria-label="Get a quote · Zest">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1142,10 +1203,11 @@
               <h3>Level</h3>
               <p>Set dimensions and add doors to update the drawing and quote.</p>
               <p class="fit"><span>Good for</span> workshops that build to measure</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=level#brief-landing" data-example="level" aria-label="Get a quote · Level">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/level.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/level.html">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=level#brief-landing" data-example="level" aria-label="Get a quote · Level">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1159,10 +1221,11 @@
               <h3>Whiskers</h3>
               <p>Describe your home and see why the bot recommends each pet.</p>
               <p class="fit"><span>Good for</span> shelters and breeders</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=ryzh#brief-app" data-example="ryzh" aria-label="Get a quote · Whiskers">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/ryzh.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/ryzh.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=ryzh#brief-app" data-example="ryzh" aria-label="Get a quote · Whiskers">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1175,10 +1238,11 @@
               <h3>Intermission</h3>
               <p>Compare the view from each tier before choosing seats.</p>
               <p class="fit"><span>Good for</span> theatres and concert halls</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=pas#brief-landing" data-example="pas" aria-label="Get a quote · Intermission">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/pas.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pas.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=pas#brief-landing" data-example="pas" aria-label="Get a quote · Intermission">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1191,10 +1255,11 @@
               <h3>Under the Leaf</h3>
               <p>Choose the room description that best matches your growing conditions.</p>
               <p class="fit"><span>Good for</span> plant shops</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=fronda#brief-app" data-example="fronda" aria-label="Get a quote · Under the Leaf">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/fronda.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/fronda.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=fronda#brief-app" data-example="fronda" aria-label="Get a quote · Under the Leaf">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1207,10 +1272,11 @@
               <h3>Ligne 04</h3>
               <p>Compare three fits using the actual garment measurements.</p>
               <p class="fit"><span>Good for</span> clothing brands</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=modul#brief-catalog" data-example="modul" aria-label="Get a quote · Ligne 04">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/modul.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/modul.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=modul#brief-catalog" data-example="modul" aria-label="Get a quote · Ligne 04">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1223,10 +1289,11 @@
               <h3>ÉCHELLE</h3>
               <p>Select the work your watch needs to see the next steps.</p>
               <p class="fit"><span>Good for</span> repair workshops and service centres</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=chrona#brief-landing" data-example="chrona" aria-label="Get a quote · ÉCHELLE">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/chrona.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/chrona.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=chrona#brief-landing" data-example="chrona" aria-label="Get a quote · ÉCHELLE">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1244,10 +1311,11 @@
               <h3>Forma</h3>
               <p>Walk through an apartment floor plan and explore the materials in each room.</p>
               <p class="fit"><span>Good for</span> interior designers and architects</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=interior#brief-landing" data-example="interior" aria-label="Get a quote · Forma">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/interior.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/interior.html">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=interior#brief-landing" data-example="interior" aria-label="Get a quote · Forma">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1261,10 +1329,11 @@
               <h3>Sunny Side</h3>
               <p>Pick a collection time and the app works backwards to schedule preparation.</p>
               <p class="fit"><span>Good for</span> cafés and bakeries with pre-orders</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=sunny#brief-app" data-example="sunny" aria-label="Get a quote · Sunny Side">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/sunny.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/sunny.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=sunny#brief-app" data-example="sunny" aria-label="Get a quote · Sunny Side">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1277,10 +1346,11 @@
               <h3>Zenith</h3>
               <p>Focus on one object at a time to find it in the night sky.</p>
               <p class="fit"><span>Good for</span> observatories and planetariums</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=kosmos#brief-app" data-example="kosmos" aria-label="Get a quote · Zenith">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/kosmos.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/kosmos.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=kosmos#brief-app" data-example="kosmos" aria-label="Get a quote · Zenith">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1298,10 +1368,11 @@
               <h3>Second Crack</h3>
               <p>Slide from tart to sweet to find a coffee that matches your taste.</p>
               <p class="fit"><span>Good for</span> shops with a hard-to-navigate range</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=crack#brief-landing" data-example="crack" aria-label="Get a quote · Second Crack">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/crack.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/crack.html">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=crack#brief-landing" data-example="crack" aria-label="Get a quote · Second Crack">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1315,10 +1386,11 @@
               <h3>Spine</h3>
               <p>Choose from three binding goals to explore suitable specifications.</p>
               <p class="fit"><span>Good for</span> print shops and binderies</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=pereplet#brief-landing" data-example="pereplet" aria-label="Get a quote · Spine">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/pereplet.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pereplet.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=pereplet#brief-landing" data-example="pereplet" aria-label="Get a quote · Spine">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1331,10 +1403,11 @@
               <h3>Axis 06</h3>
               <p>Compare output with targets and identify stopped lines.</p>
               <p class="fit"><span>Good for</span> small manufacturers</p>
-              <p class="cost"><span class="cost-label">Dashboard · custom quote</span><a href="en.html?from=axis#brief-dashboard" data-example="axis" aria-label="Get a quote · Axis 06">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Dashboard</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/axis.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/axis.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=axis#brief-dashboard" data-example="axis" aria-label="Get a quote · Axis 06">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1347,10 +1420,11 @@
               <h3>Keel</h3>
               <p>Choose a trip length to see routes that fit the time available.</p>
               <p class="fit"><span>Good for</span> yacht and boat rentals</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=marina#brief-landing" data-example="marina" aria-label="Get a quote · Keel">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/marina.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/marina.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=marina#brief-landing" data-example="marina" aria-label="Get a quote · Keel">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1363,10 +1437,11 @@
               <h3>Lane</h3>
               <p>Check remaining places before choosing a lane and time.</p>
               <p class="fit"><span>Good for</span> pools and fitness clubs</p>
-              <p class="cost"><span class="cost-label">Mini App Start $800–$1,500</span><a href="en.html?from=pool#brief-app" data-example="pool" aria-label="Get a quote · Lane">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Mini App Start</span> <bdi>$800–$1,500</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/pool.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pool.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=pool#brief-app" data-example="pool" aria-label="Get a quote · Lane">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1379,10 +1454,11 @@
               <h3>Ice Chip</h3>
               <p>Compare portions using weights and familiar visual references.</p>
               <p class="fit"><span>Good for</span> cafés and gelato shops</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=freddo#brief-catalog" data-example="freddo" aria-label="Get a quote · Ice Chip">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/freddo.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/freddo.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=freddo#brief-catalog" data-example="freddo" aria-label="Get a quote · Ice Chip">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1400,10 +1476,11 @@
               <h3>Point by Point</h3>
               <p>Answer four questions to build a personal list of contract terms to review.</p>
               <p class="fit"><span>Good for</span> lawyers, accountants and consultants</p>
-              <p class="cost"><span class="cost-label">Simple Telegram bot $200–$700</span><a href="en.html?from=points#brief-bot" data-example="points" aria-label="Get a quote · Point by Point">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Simple Telegram bot</span> <bdi>$200–$700</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/points.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/points.html">Try it · RU<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=points#brief-bot" data-example="points" aria-label="Get a quote · Point by Point">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1417,10 +1494,11 @@
               <h3>Free Rein</h3>
               <p>Choose a lesson format and see what to expect on the day.</p>
               <p class="fit"><span>Good for</span> riding clubs and sports schools</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=horizon#brief-landing" data-example="horizon" aria-label="Get a quote · Free Rein">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/horizon.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/horizon.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=horizon#brief-landing" data-example="horizon" aria-label="Get a quote · Free Rein">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1438,10 +1516,11 @@
               <h3>Light and Shadow</h3>
               <p>Browse a photo book, pick a frame and experiment with light and cropping.</p>
               <p class="fit"><span>Good for</span> photographers, stylists and make-up artists</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=05-photo#brief-landing" data-example="05-photo" aria-label="Get a quote · Light and Shadow">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/05-photo.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/05-photo.html">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=05-photo#brief-landing" data-example="05-photo" aria-label="Get a quote · Light and Shadow">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1455,10 +1534,11 @@
               <h3>Vessel</h3>
               <p>See each piece in context to judge how it will fit a space.</p>
               <p class="fit"><span>Good for</span> ceramic artists and galleries</p>
-              <p class="cost"><span class="cost-label">Catalogue · custom quote</span><a href="en.html?from=tierra#brief-catalog" data-example="tierra" aria-label="Get a quote · Vessel">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Catalogue</span> <bdi>Custom quote</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/tierra.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/tierra.html#demo">Try it <small class="locale-tag">RU</small><span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=tierra#brief-catalog" data-example="tierra" aria-label="Get a quote · Vessel">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1476,10 +1556,11 @@
               <h3>Spoke</h3>
               <p>Mark the problem on a bike diagram to help the mechanic plan a repair.</p>
               <p class="fit"><span>Good for</span> repair shops and garages</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=03-bicycle#brief-landing" data-example="03-bicycle" aria-label="Get a quote · Spoke">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/03-bicycle.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/03-bicycle.html">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=03-bicycle#brief-landing" data-example="03-bicycle" aria-label="Get a quote · Spoke">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1498,10 +1579,11 @@
               <h3>Paws</h3>
               <p>Check appointment length and download a preparation guide.</p>
               <p class="fit"><span>Good for</span> grooming salons and beauty studios</p>
-              <p class="cost"><span class="cost-label">Landing page $400–$900</span><a href="en.html?from=02-grooming#brief-landing" data-example="02-grooming" aria-label="Get a quote · Paws">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
+              <div class="cost"><span class="cost-label"><span class="cost-item"><span>Landing page</span> <bdi>$400–$900</bdi></span></span></div>
               <div class="project-actions">
                 <a class="project-link" href="en/02-grooming.html"><span class="read">Case study <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/02-grooming.html">Visit site<span class="outbound" aria-hidden="true"></span></a>
+                <a href="en.html?from=02-grooming#brief-landing" data-example="02-grooming" aria-label="Get a quote · Paws">Get a quote<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1515,7 +1597,7 @@
         <div class="work-end">
           <a class="back-work" href="#work">Back to projects ↑</a>
           <a href="#prices">Services and pricing</a>
-          <a href="#contact">Discuss a project ↓</a>
+          <a class="work-estimate" href="#brief">Get an estimate ↓</a>
         </div>
       </div>
     </section>
@@ -1538,7 +1620,12 @@
     </section>
     <section class="dm" id="questions" tabindex="-1" aria-labelledby="dm-title">
       <div class="dm-head" id="solutions" tabindex="-1"><h2 id="dm-title">Who <em>I help</em></h2><p>Start with a question your customers often ask. See a relevant example, launch options and a budget for each audience.</p></div>
-      <ul class="dm-list" tabindex="0" aria-labelledby="dm-title">
+      <div class="dm-step" role="group" aria-labelledby="dm-title" hidden>
+        <button type="button" aria-controls="audiences" aria-pressed="true">Consultants</button>
+        <button type="button" aria-controls="audiences" aria-pressed="false">Schools</button>
+        <button type="button" aria-controls="audiences" aria-pressed="false">Clubs</button>
+      </div>
+      <ul id="audiences" class="dm-list" tabindex="0" aria-labelledby="dm-title">
         <li>
           <a href="en/experts/">
             <q>Can I book a consultation?</q>
@@ -1567,11 +1654,6 @@
           </a>
         </li>
       </ul>
-      <div class="dm-step" hidden>
-        <button type="button" aria-label="Previous example">←</button>
-        <span aria-live="polite">1 / 3</span>
-        <button type="button" aria-label="Next example">→</button>
-      </div>
       <aside class="self-check">
         <div>
           <h3>Is your website <em>clear enough?</em></h3>
@@ -1820,6 +1902,7 @@
             <fieldset class="ask brief-detail" data-name="app" hidden disabled><legend>What should your customer be able to do?</legend><div class="chips"><label><input type="radio" name="app" value="app"><span>One task on 1–3 screens</span></label><label><input type="radio" name="app" value="business"><span>Book or shop and pay</span></label><label><input type="radio" name="app" value="product"><span>Personal calendar and subscription</span></label></div></fieldset>
             <fieldset class="ask brief-detail" data-name="bundle" hidden disabled><legend>What would you like to connect?</legend><div class="chips"><label><input type="radio" name="bundle" value="duo"><span>Website and bot</span></label><label><input type="radio" name="bundle" value="suite"><span>Website, bot and subscription</span></label><label><input type="radio" name="bundle" value="dashboard"><span>Team dashboard</span></label></div></fieldset>
             <fieldset class="ask brief-detail" data-name="native" hidden disabled><legend>Where are you starting?</legend><div class="chips"><label><input type="radio" name="native" value="ios"><span>iOS app for my existing API</span></label><label><input type="radio" name="native" value="mobile"><span>A new mobile product</span></label></div></fieldset>
+            <a class="peek" href="#ticket"><span class="peek-kind"></span> <b class="peek-fee"></b><span class="sr-only">Go to draft</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
             <div class="ask"><label class="ask-title" for="about-you">What do you offer and what would you like to achieve?</label><textarea id="about-you" name="about" rows="3" maxlength="280" placeholder="I coach online. Clients often ask which programme to choose. I’d like each enquiry to include their choice."></textarea></div>
             <details class="ask extra"><summary>Features, budget & timing <small>optional</small></summary>
             <fieldset class="ask" data-name="modules"><legend>Which features do you need?</legend><div class="chips"><label><input type="checkbox" name="modules" value="catalog"><span>Catalogue</span></label><label><input type="checkbox" name="modules" value="account"><span>Account</span></label><label><input type="checkbox" name="modules" value="payment"><span>Payments</span></label><label><input type="checkbox" name="modules" value="subscription"><span>Subscription</span></label><label><input type="checkbox" name="modules" value="crm"><span>CRM</span></label><label><input type="checkbox" name="modules" value="admin"><span>Admin panel</span></label><label><input type="checkbox" name="modules" value="alerts"><span>Notifications</span></label><label><input type="checkbox" name="modules" value="ai"><span>AI</span></label></div></fieldset>
@@ -1834,7 +1917,6 @@
               <select id="entry-source"><option value="">Leave blank</option><option value="instagram">Instagram*</option><option value="telegram">Telegram</option><option value="referral">A recommendation</option><option value="search">Search</option><option value="vk">VK</option><option value="website">Website link</option><option value="check">Website check</option><option value="other">Other</option></select>
             </div>
             </details>
-            <a class="peek" href="#ticket"><span class="peek-kind"></span> <b class="peek-fee"></b><span class="sr-only">Go to draft</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
           </div>
           <div class="ticket" id="ticket" tabindex="-1">
             <div class="ticket-top"><span>Your brief</span><svg viewBox="0 0 52 52" aria-hidden="true"><use href="#mark"/></svg></div>
@@ -1926,7 +2008,6 @@
         </section>
     </div>
   </main>
-  <a class="quick-ask" href="#brief" tabindex="-1" aria-hidden="true">Get an estimate<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   <footer class="site-legal" aria-label="Legal information">
     <nav class="profile-links" aria-label="Contact and profiles">
       <div class="email-link"><span>Email</span><a href="mailto:Nastasyabaklykova@gmail.com">Nastasyabaklykova@gmail.com</a></div>

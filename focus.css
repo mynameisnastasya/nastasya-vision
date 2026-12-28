@@ -45,9 +45,6 @@
 .own-ideas p{max-width:31em;font-size:clamp(1rem,1.235vw,1.42rem);line-height:1.43;color:#cdcec6;text-wrap:pretty}
 @media(max-width:740px){
   #work[data-category=all] .own-ideas{grid-template-columns:1fr;padding:30px 0 28px}
-  #work .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 20px;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
-  #work .filters::-webkit-scrollbar{display:none}
-  #work .filters button{flex:none;min-height:46px}
 }
 
 /* A question in chat above, the screen that answers it below. */
@@ -72,11 +69,17 @@
   .dm-list a:hover img{transform:translateY(-4%)}
 }
 @media(max-width:740px){
-  .dm-head{grid-template-columns:1fr}
+  .dm-head{grid-template-columns:1fr;margin-bottom:22px}
   .dm-head h2{font-size:12.6vw}
-  .dm-list{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .js .dm-list{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .dm-list{grid-template-columns:1fr;gap:30px}
+  .dm-list a:focus-visible{outline-offset:-2px}
+  .dm .dm-list q{min-height:2.7em;font-size:clamp(18px,4.7vw,23px)}
+  .dm .dm-screen{width:min(78%,320px);margin-right:5%;aspect-ratio:1.19;align-self:center}
+  .dm .dm-list b{padding-top:.82em;font-size:clamp(21px,5vw,27px)}
+  .dm .dm-read{min-height:44px;align-items:center;display:inline-flex}
   .dm-list::-webkit-scrollbar{display:none}
-  .dm-list li{flex:0 0 78vw;min-width:0;scroll-snap-align:start}
+  .dm-list li{flex:0 0 100%;min-width:0;scroll-snap-align:start}
 }
 
 html[lang=en] .dm-list q{min-height:3.75em}
@@ -100,13 +103,6 @@ html[lang=ru] .email-action a svg{color:inherit}
 html[lang=ru] .email-action a:hover{color:#4d6a26}
 html[lang=ru] .messengers a:first-child:hover{background:var(--ink);color:var(--paper)}
 @media(prefers-reduced-motion:reduce){.js .outro{height:auto}}
-
-/* Phones: a steady way to the estimate through the longest part of the page. */
-.quick-ask{display:none}
-@media(max-width:740px){
-  .js .quick-ask{position:fixed;z-index:9;left:var(--pad);right:var(--pad);bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 1.3em;border-radius:3em;background:var(--paper);color:var(--ink);box-shadow:0 10px 34px #0006;font-size:1.05rem;font-weight:520;letter-spacing:-.035em;transform:translateY(160%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s .34s}
-  .js .quick-ask.active{transform:none;visibility:visible;transition-delay:0s}
-}
 
 #works-list .kinds{gap:8px}
 
@@ -165,9 +161,10 @@ html[lang=ru] .messengers a:first-child:hover{background:var(--ink);color:var(--
 .ticket-mail{margin-top:.9em;text-align:center;line-height:1.42;color:#d3d4ce;font-size:max(.86em,14px);text-wrap:balance;overflow-wrap:anywhere}
 .ticket-mail a{color:var(--leaf);user-select:all;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:740px){
-  .dm-step:not([hidden]){display:flex;gap:18px;justify-content:space-between;align-items:center;margin-top:14px}
-  .dm-step button{font-size:1.45rem;min-width:52px;min-height:44px;border:1px solid;border-radius:30px}
-  .dm-step button:disabled{opacity:.4;cursor:default}
+  .dm-step:not([hidden]){display:flex;align-items:stretch;gap:8px;margin:0 0 24px}
+  .dm-step button{font-size:clamp(13px,3.6vw,16px);letter-spacing:-.02em;font-weight:520;min-height:44px;flex:1 0 auto;border:1px solid #14151066;border-radius:30px;padding:0 .6em;transition:background-color .2s,color .2s}
+  .dm-step button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .dm-step button:active{border-color:var(--ink)}
   .dm-step button:focus-visible{outline-color:var(--ink)}
   .self-check,.field-notes{grid-template-columns:1fr}
   .self-check h3,.field-notes h2{font-size:clamp(2.28rem,11vw,4rem)}
@@ -219,7 +216,3 @@ html[lang=ru] .messengers a:first-child:hover{background:var(--ink);color:var(--
 .credits > p a{margin-left:1.2em}
 @media(max-width:900px){.sure{grid-template-columns:1fr}.sure h2{font-size:clamp(3rem,8.6vw,5.5rem)}}
 @media(max-width:560px){.sure h2{font-size:12.4vw}.sure dl div{grid-template-columns:1fr}.credits > p a{display:inline-flex;align-items:center;min-height:44px;margin:0 1.2em 0 0}.credits > p b{display:block}}
-/* The price of a similar project, right under the work itself. */
-#work .project p.cost{margin:-.75em 0 1em;font-size:clamp(.95rem,1.08vw,1.24rem);line-height:1.38}
-#work .cost a{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:44px;color:var(--paper);text-decoration:underline;text-decoration-color:#ffffff70;text-underline-offset:.28em;text-decoration-thickness:1px}
-#work .cost a:hover,#work .cost a:focus-visible{color:var(--leaf);text-decoration-color:currentColor}

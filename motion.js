@@ -66,13 +66,22 @@
     // Question first, then the screen that answers it.
     chat(list) {
       list.classList.remove('wait-chat');
+      // On mobile the other examples must be ready as soon as a tab is tapped.
+      const single = matchMedia('(max-width:740px)').matches;
       list.querySelectorAll('li').forEach((item, i) => {
         const bubble = item.querySelector('q'), screen = item.querySelector('.dm-screen');
-        const start = i*420, typed = start + 1050;
+        if (single) {
+          if (i === 0) {
+            play(bubble, [{opacity:0, translate:'0 9px'}, {opacity:1, translate:'0 0'}], 270);
+            play(screen, [{opacity:0, translate:'0 18px'}, {opacity:1, translate:'0 0'}], 420, 70);
+          }
+          return;
+        }
+        const start = i*190, typed = start + 570;
         bubble.style.transformOrigin = '0 100%';
         bubble.classList.add('typing');
         play(bubble, [{opacity:0, scale:.55}, {opacity:1, scale:1}], 420, start, 'cubic-bezier(.3,1.35,.5,1)');
-        play(screen, [{translate:'0 100%', clipPath:'inset(0 0 100% 0)'}, {translate:'0 0', clipPath:'inset(0 0 0 0)'}], 1050, typed + 120);
+        play(screen, [{translate:'0 100%', clipPath:'inset(0 0 100% 0)'}, {translate:'0 0', clipPath:'inset(0 0 0 0)'}], 730, typed + 80);
         setTimeout(() => {
           bubble.classList.remove('typing');
           play(bubble, [{color:'transparent'}, {}], 260, 0, 'ease-out');

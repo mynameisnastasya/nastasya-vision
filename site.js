@@ -15,6 +15,8 @@
   const work = $('#work'), inner = $('.work-inner'), end = $('#contact'), outro = $('.outro');
   const about = $('#about'), catalogue = $('#works-list');
   const cards = $$('.project'), filters = $$('.filters [data-filter]');
+  const categoryToggle = $('.category-toggle');
+  const categories = $('#work-categories');
   const cinema = $('#cinema'), video = $('#showreel');
   // A missing canvas should not disable the rest of the portfolio.
   if (typeof createLens !== 'function' || typeof createClosing !== 'function') return;
@@ -150,24 +152,22 @@
     const r = flow.getBoundingClientRect();
     if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) flow.close();
   });
-  const dock = $('.quick-ask'), questions = $('#questions');
+  const questions = $('#questions');
   // Keep the native swipe gesture and offer large tap targets for each case.
   const dmList = $('.dm-list'), dmStep = $('.dm-step');
-  const [prevDM, nextDM] = dmStep.querySelectorAll('button');
+  const audiences = Array.from(dmStep.querySelectorAll('button'));
+  const dmOffset = i => dmList.children[i].offsetLeft - dmList.firstElementChild.offsetLeft;
   dmStep.hidden = false;
-  const dmStatus = dmStep.querySelector('span');
   function showDM() {
-    const stride = dmList.children[1].offsetLeft - dmList.firstElementChild.offsetLeft;
-    const index = stride ? Math.round(dmList.scrollLeft / stride) : 0;
-    const count = dmList.children.length;
-    const status = (index + 1) + ' / ' + count;
-    if (dmStatus.textContent !== status) dmStatus.textContent = status;
-    prevDM.disabled = index <= 0;
-    nextDM.disabled = index >= count - 1;
+    const step = dmOffset(1);
+    const active = step ? Math.round(Math.max(0, dmList.scrollLeft) / step) : 0;
+    audiences.forEach((button, i) => {
+      const pressed = String(i === active);
+      if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
+    });
   }
-  [prevDM, nextDM].forEach((button, i) => button.onclick = () => {
-    const stride = dmList.children[1].offsetLeft - dmList.firstElementChild.offsetLeft;
-    dmList.scrollBy({left: i ? stride : -stride, behavior: reduce.matches ? 'instant' : 'smooth'});
+  audiences.forEach((button, i) => button.onclick = () => {
+    dmList.scrollTo({left:dmOffset(i), behavior:reduce.matches ? 'instant' : 'smooth'});
   });
   dmList.addEventListener('scroll', showDM, {passive:true});
   addEventListener('resize', showDM);
@@ -292,17 +292,12 @@
       if (!active && a.hasAttribute('aria-current')) a.removeAttribute('aria-current');
     }
     nav.style.setProperty('--position', cap(y/Math.max(1,closeEnd)).toFixed(4));
-    // Keep a shortcut through the gallery, clear of the interactive examples.
-    const docked = y > run + height*.6 && y + height*.85 < $('#demo').offsetTop;
-    dock.classList.toggle('active', docked);
-    dock.tabIndex = docked ? 0 : -1;
-    dock.setAttribute('aria-hidden', String(!docked));
     const alpha = reduce.matches ? 1 :
       Math.max(1-ease(.015,.12,p),ease(.95,1,p)) *
       Math.max(1-ease(.15,.172,q),ease(.85,.98,q));
     nav.classList.toggle('over', dark);
     nav.classList.toggle('away', alpha < .05);
-    nav.classList.toggle('solid', y > run+1);
+    nav.classList.toggle('solid', reduce.matches ? y > 2 : y >= run - head/2);
     nav.classList.toggle('by-desk', y >= closeStart);
     nav.style.opacity = alpha;
     nav.style.transform = alpha === 1 ? '' : 'translateY(' + ((alpha-1)*12) + 'px)';
@@ -371,11 +366,31 @@
     // newly exposed project in view even when a browser anchors to the button.
     if(next)move(Math.max(run, scrollY + next.getBoundingClientRect().top - head - 18),0,next);
   };
+  // On narrow screens the same buttons expand in the page, above the work.
+  function expandCategories(open, restoreFocus = false) {
+    categoryToggle.setAttribute('aria-expanded', String(open));
+    if (restoreFocus) categoryToggle.focus({preventScroll:true});
+    measure();
+  }
+  const categoriesOpen = () => categoryToggle.getAttribute('aria-expanded') === 'true';
+  categoryToggle.onclick = () => expandCategories(!categoriesOpen());
+  matchMedia('(max-width:1120px)').addEventListener('change', () => expandCategories(false));
+  $('.filters').addEventListener('keydown', e => {
+    if (e.key === 'Escape' && categoriesOpen()) {
+      e.preventDefault();
+      expandCategories(false, true);
+    }
+  });
   function filter(value) {
     category = value;
     batch=firstBatch();
     work.dataset.category = value;
     filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === value)));
+    const active = categories.querySelector('[aria-pressed=true]');
+    categoryToggle.querySelector('span').textContent = value === 'all'
+      ? (english ? 'All work' : 'Все работы') : active.firstChild.textContent.trim();
+    categoryToggle.querySelector('sup').textContent = active.querySelector('sup').textContent;
+    if (categoriesOpen()) expandCategories(false, categories.contains(document.activeElement));
     for (const card of cards) card.hidden = value !== 'all' && !card.dataset.group.split(' ').includes(value);
     const offers = $('.work-offer');
     const subset = value === 'sites' ? ['landing','website','store'] : value === 'telegram' ? ['bot','crm','app'] : [];
@@ -399,7 +414,10 @@
     layoutProjects();
   }
   filters.forEach(btn => btn.addEventListener('click', () => {
-    if (btn.dataset.filter === category) return;
+    if (btn.dataset.filter === category) {
+      if (categoriesOpen()) expandCategories(false, true);
+      return;
+    }
     filter(btn.dataset.filter);
     // motion.js opens the covers of the new selection.
     dispatchEvent(new CustomEvent('selection',{detail:cards.filter(c=>!c.hidden&&!c.classList.contains('later'))}));
@@ -526,7 +544,7 @@
     if(card.classList.contains('concept'))card.querySelector('.demo').onclick=e=>remember(e,card);
   });
   $('.player-case').onclick = e => remember(e, showing);
-  $$('.nv-demo-quote, .cost [data-example]').forEach(a => a.addEventListener('click', e => {
+  $$('.nv-demo-quote, .project-actions [data-example]').forEach(a => a.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const brief = $('#brief');
@@ -665,7 +683,14 @@
   addEventListener('hashchange',() => go(location.hash,true));
   reduce.addEventListener('change', resize);
   if ('ResizeObserver' in window) {
-    const observe = new ResizeObserver(measure);
+    // Do not change the measured price layout in a ResizeObserver delivery.
+    let measureFrame;
+    const observe = new ResizeObserver(() => {
+      if (!measureFrame) measureFrame = requestAnimationFrame(() => {
+        measureFrame = 0;
+        measure();
+      });
+    });
     observe.observe(work);
     observe.observe(about);
     observe.observe(questions);

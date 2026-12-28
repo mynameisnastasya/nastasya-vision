@@ -140,6 +140,8 @@ def build(slug, data, en):
 <html lang="{lang}">
 <head>
   <meta charset="utf-8">
+  <meta name="format-detection" content="telephone=no">
+  <style>@media(prefers-reduced-motion:no-preference){{@view-transition{{navigation:auto}}}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(intro)}">

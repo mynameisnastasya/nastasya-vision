@@ -5,7 +5,7 @@ from html import unescape
 from pathlib import Path
 
 from audiences import DATA, build
-from card_prices import price
+from card_prices import CARD, price
 from pricing import RATES, catalog, render, service_links
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,11 +39,18 @@ def main():
             assert f'value="{key}"' in body, key
             for low, high in (rate.rub, rate.usd):
                 assert 0 < low < high, key
-        cards = re.findall(r'<span class="cost-label">([^<]+)</span><a href="[^"]*from=([\w-]+)#brief-(\w+)"', body)
+        cards = list(CARD.finditer(body))
         assert len(cards) == len(cases)
-        for label, slug, key in cards:
-            assert cases[slug][0] == key, slug
-            assert flat(label) == flat(price(slug, key, en)), (slug, label)
+        assert {m[2] for m in cards} == set(cases)
+        assert 'name="format-detection" content="telephone=no"' in body
+        for m in cards:
+            label, slug, key = m[3], m[5], m[6]
+            assert m[2] == slug and cases[slug][0] == key, slug
+            assert label == price(slug, key, en), (slug, label)
+            assert '<a ' not in label and '<button' not in label, slug
+            expected_fees = [RATES[k].price(en) for k in (('landing', 'bot') if key == 'duo' else (key,)) if k in RATES]
+            if expected_fees:
+                assert re.findall('<bdi>([^<]+)</bdi>', label) == expected_fees, slug
             page = re.search(r'class="project-link" href="((?:lab|cases|en)/' + re.escape(slug) + r'\.html)"', body)[1]
             detail = flat(read(page))
             for service in (("landing", "bot") if key == "duo" else (key,)):
