@@ -1,4 +1,5 @@
 window.AW_LIBRARY=[
+{"title":"Астропрогноз на 28 декабря — 7 января: Энергетический переход","url":"https://astrowoman.me/2026/12/28/astroprognoz-na-28-dekabrya-7-yanvarya-energeticheskij-perehod/","date":"2026-12-28","kind":"Неделя","access":"open","topics":["Неделя"]},
 {"title":"Прогноз на 2027 год: Геометрия Хаоса","url":"https://astrowoman.me/2026/12/26/prognoz-na-2027-god-geometriya-haosa/","date":"2026-12-26","kind":"Год","access":"club","topics":["Ключевые события","Год"]},
 {"title":"Искусство навигации в нелинейной реальности 2027 года","url":"https://astrowoman.me/2026/12/24/iskusstvo-navigaczii-v-nelinejnoj-realnosti-2027-goda/","date":"2026-12-24","kind":"Эфиры","access":"club","topics":["Ключевые события","Эфиры","Год"]},
 {"title":"Астропрогноз на неделю 21 — 27 декабря: Большие итоги и план на 2027 год","url":"https://astrowoman.me/2026/12/21/astroprognoz-na-nedelyu-21-27-dekabrya-bolshie-itogi-i-plan-na-2027-god/","date":"2026-12-21","kind":"Неделя","access":"open","topics":["Неделя"]},

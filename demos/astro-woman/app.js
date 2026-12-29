@@ -22,9 +22,9 @@ const kicker=text=>'<div class="kicker">'+icon('sparkle')+text+'</div>';
 const pic=(file,alt='',lazy=true)=>'<img '+(lazy?'loading="lazy"':'fetchpriority="high"')+' src="assets/'+file+'" alt="'+h(alt)+'">';
 const faq=items=>'<div class="faq">'+items.map(([q,a])=>'<details><summary>'+q+icon('plus')+'</summary><div>'+a+'</div></details>').join('')+'</div>';
 const shortDate=s=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}).replace(' г.','');
-const images={school:['school2.png','school3.png','school4.jpg'],consult:['consult2.webp','consult4.jpg','consult3.png','consult5.webp','consult6.jpeg','consult7.jpg']};
-const pages={library:'Библиотека',club:'Astro Woman Club',school:'Школа',consult:'Консультации',about:'Марина Вергелес',bookmarks:'Закладки',help:'Вопросы и ответы',week:'Моя неделя',home:'Астрология с Мариной Вергелес'};
-const tabs={help:'Поддержка, оплата и доступ',bookmarks:'Сохранённые публикации',library:'Прогнозы и статьи',club:'Регулярная подписка',school:'Лекции и вебинары',consult:'Личные встречи',about:'Об авторе',week:'Личная карточка'};
+const images={school:['neptune.webp','venus.webp','lilith.webp'],consult:['career.webp','family.webp','identity.webp','match.webp','turning.webp','time.webp']};
+const pages={calendar:'Лунный календарь',library:'Библиотека',club:'Astro Woman Club',school:'Школа',consult:'Консультации',about:'Марина Вергелес',bookmarks:'Закладки',help:'Вопросы и ответы',week:'Моя неделя',home:'Астрология с Мариной Вергелес'};
+const tabs={calendar:'Фазы Луны, даты статей, напоминания',help:'Поддержка, оплата и доступ',bookmarks:'Сохранённые публикации',library:'Прогнозы и статьи',club:'Регулярная подписка',school:'Лекции и вебинары',consult:'Личные встречи',about:'Об авторе',week:'Личная карточка'};
 const breadcrumbs=(page,extra='')=>'<div class="crumb"><a href="#home">Главная</a><span>/</span>'+(extra?'<a href="#'+page+'">'+pages[page]+'</a><span>/</span>'+h(extra):pages[page])+'</div>';
 const lead=(page,title,desc)=>'<div class="pagehead wrap">'+breadcrumbs(page)+'<h1>'+title+'</h1><p>'+desc+'</p></div>';
 const questions={
@@ -40,6 +40,7 @@ const questions={
  ['Чем клуб отличается от открытых прогнозов?','В открытом прогнозе Марина описывает главные события недели. В клубе она разбирает более длинные периоды и обсуждает с участниками, как эти события соотносятся с работой, финансами и отношениями. <a href="#forecasts">Посмотреть открытые прогнозы</a>'],
  ['Где ссылка на ближайшую трансляцию?','Войдите в кабинет клуба и откройте анонс на сайте. Ссылка размещена внутри публикации для участников. Проверьте дату и часовой пояс. Некоторые встречи длятся 2–3 часа.'],
  ['Как попасть в закрытое сообщество?','Отдельный канал в Telegram нужен для вопросов и обсуждений. Если после оплаты приглашение не пришло, напишите на <a href="mailto:info@astrowoman.me">info@astrowoman.me</a>.'],
+ ['Как проверить, будет ли следующее списание?','Откройте <a href="'+acct+'subscriptions/">«Подписки»</a> в кабинете. Если клуб доступен, но раздел пуст, подтвердите срок участия и автопродление через <a href="mailto:info@astrowoman.me">поддержку</a>. Не оформляйте вторую подписку, пока статус не прояснится.'],
  ['В какой валюте спишутся деньги?','По <a href="'+base+'dogovor-oferta/">оферте клуба</a> расчёт производится в казахстанских тенге через Robokassa.kz или Proeducation.kz. Цена в евро справочная. Сумма зависит от курса. На странице клуба также указано, что при оплате российской картой система дополнительно начисляет НДС 22%. Сверьте итог до оплаты.'],
  ['Как работают продление и отмена?','В оферте автопродление указано для Robokassa.kz. Следующее списание после акции проходит по стандартной цене. Отменить подписку можно в <a href="'+acct+'">кабинете</a> или через поддержку. Доступ останется до конца оплаченного срока.'],
  ['Деньги списались, но доступ не появился. Что делать?','Проверьте аккаунт, через который оформляли подписку. Не оплачивайте повторно. Напишите на <a href="mailto:info@astrowoman.me">info@astrowoman.me</a> и укажите время и номер заказа. Данные карты и пароль не нужны. Условия возврата при ошибке или двойном списании описаны в разделе 5 оферты.']
@@ -74,33 +75,59 @@ function bookmark(b){
  message((saved.has(a.url)?'В закладках':'Убрано из закладок')+(persist?'':' · до перезагрузки страницы'));
  if(route()==='bookmarks')listResults();
 }
-const periods=['21–27 декабря 2026','14–20 декабря 2026','7–13 декабря 2026','30 ноября — 6 декабря 2026'];
-function forecast(a,i){
- return '<article class="story"><div class="storypic"><a href="'+a.url+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'+pic('home'+(14+i)+'.webp')+'</a>'+markButton(a)+'</div><div class="meta">'+periods[i]+'</div>'+link(a.url,h(a.title.split(': ').at(-1)),'storylink')+'</article>';
+const editions = {
+ '2026-12-28':['28 декабря — 7 января','door','2027-01-07'],
+ '2026-12-21':['21–27 декабря 2026','compass','2026-12-27'],
+ '2026-12-14':['14–20 декабря 2026','moon','2026-12-20'],
+ '2026-12-07':['7–13 декабря 2026','road','2026-12-13']
+};
+function forecast(a){
+ const [period,cover]=editions[a.date];
+ return '<article class="story"><div class="storypic"><a href="'+a.url+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'+pic(cover+'.webp')+'</a>'+markButton(a)+'</div><div class="meta">'+period+'</div>'+link(a.url,h(a.title.split(': ').at(-1)),'storylink')+'</article>';
 }
 function shelf(){
- return '<section class="wrap pad forecast" id="forecasts"><div class="sectionbar"><div><h2>Открытые прогнозы</h2></div>'+link('#library','Вся библиотека')+'</div><div class="stories">'+openItems.map(forecast).join('')+'</div></section>';
+ return '<section class="wrap pad forecast" id="forecasts"><div class="sectionbar"><div>'+kicker('Можно читать без подписки')+'<h2>Открытые <em>прогнозы</em></h2></div>'+link('#library','Вся библиотека')+'</div><div class="stories">'+openItems.filter(a=>editions[a.date]).map(forecast).join('')+'</div></section>';
 }
 function home(){
- return `<section class="hero"><div class="sky">${pic('school4.jpg','',false)}</div><div class="wrap copy">
+ const a=openItems.find(item=>editions[item.date]), until=editions[a.date][2];
+ const active=Date.now()>=Date.parse(a.date+'T00:00:00+05:00')&&Date.now()<=Date.parse(until+'T23:59:59+05:00');
+ return `<section class="hero">${sky.scene()}
+ <div class="wrap copy">
  ${kicker('Астрология с Мариной Вергелес')}
- <h1>Навигация<br><em>во времени</em></h1>
- <p>Прогнозы, обучение и личные консультации. Разберитесь, что происходит сейчас и как выбрать следующий шаг.</p>
- <div class="actions"><button class="btn gold" data-start>С чего начать ${icon('right')}</button><a class="faint" href="#week">${icon('compass')}Моя неделя</a></div>
+ <h1><span>Навигация</span> <em>во времени</em></h1>
+ <p>Когда начинать новое, а когда взять паузу? Посмотрите прогноз на неделю или обсудите свой вопрос с Мариной на личной встрече.</p>
+ <div class="actions">${link(a.url,active?'Прогноз недели':'Открытый прогноз','btn gold')}<button class="faint" data-start>${icon('compass')}С чего начать</button></div>
+ </div>
+ <div class="wrap deck">
+ <a class="decklink" href="#forecasts"><span class="circle">${icon('down')}</span>К прогнозам</a>
+ <div class="quick">${link('#calendar','Календарь')}${link('#week','Моя неделя')}</div>
+ <button class="icon" id="motion" aria-label="Остановить анимацию"></button>
  </div></section>
  ${shelf()}
- <section class="panel"><div class="wrap pad"><div class="sectionbar"><h2>Выберите свой формат</h2><button class="textlink" data-start>Помочь с выбором ${icon('right')}</button></div>
+ <section class="panel choices"><div class="wrap pad"><div class="sectionbar"><div>${kicker('Astro Woman')}<h2>Как <em>продолжить?</em></h2></div><button class="textlink" data-start>Помочь с выбором ${icon('right')}</button></div>
  <div class="formats">${[
- ['club','Astro Woman Club','Для регулярного чтения','Прогнозы, закрытые эфиры и общение с участниками. Подписка на месяц или год.','home4.webp'],
- ['school','Школа','Для самостоятельной работы','Лекции и вебинары в записи. Каждую программу можно изучать отдельно.','author5.webp'],
- ['consult','Консультации','Для личного вопроса','Шесть направлений работы с вашей ситуацией и натальной картой. Встречи в Zoom.','consult7.jpg']
+ ['club','Клуб','Прогнозы и эфиры','Следите за событиями месяца и обсуждайте их с Мариной на закрытых встречах.','eclipse.webp'],
+ ['school','Школа','Лекции в записи','Выберите одну тему и научитесь работать со своей картой в удобном темпе.','instrument.webp'],
+ ['consult','Консультации','Личная встреча','Обсудите с Мариной вопрос о карьере, отношениях или планах на год в Zoom.','chair.webp']
  ].map(([id,name,tag,desc,img])=>`<a class="format" href="#${id}">${pic(img)}<div><small>${tag}</small><h3>${name}</h3><p>${desc}</p></div><span class="circle">${icon('right')}</span></a>`).join('')}</div>
  </div></section>
- <section class="wrap pad bio">${pic('home7.jpeg','Марина Вергелес')}<div>${kicker('Автор Astro Woman')}<h2>Марина Вергелес</h2>
+ ${lunarFeature()}
+ <section class="wrap pad bio">${pic('home7.jpeg','Марина Вергелес')}<div>${kicker('Автор Astro Woman')}<h2>Марина <em>Вергелес</em></h2>
  <p>Практикующий астролог и журналист. С 2012 года Марина развивает Astro Woman, пишет прогнозы и объясняет, как соотнести общие астрологические циклы с личными вопросами.</p>
  <p>В работе с клиентами она рассматривает периоды роста, стабилизации и перемен в карьере, отношениях и личных планах.</p>
  ${link('#about','Об авторе и методе','btn')}</div></section>
  <section class="wrap splitfaq pad frontier"><div><h2>Частые вопросы</h2>${link('#help','Все ответы')}</div>${faq(questions.general)}</section>`;
+}
+function lunarFeature(){
+ const phase=almanac.nextPhase(new Date());
+ if(!phase || almanac.today()<'2026-01-01')return '';
+ const when=almanac.iso(phase.date);
+ return `<section class="observatory"><div class="wrap">
+ <div class="watch">${almanac.moon(when)}</div>
+ <div class="phase-summary">${kicker('Ближайшая фаза Луны')}<h2>${phase.name}</h2>
+ <p>${shortDate(when)} · ${almanac.time(phase.date)} по вашему времени</p></div>
+ ${link('#calendar?date='+when,'Открыть календарь','btn gold')}
+ </div></section>`;
 }
 const reviewData={
  club:[['Елена Лобачева','Благодаря Вам я стала осознавать закономерности происходящего, выстроились логичные цепочки взаимосвязи всего со всем.','elena-lobacheva'],['Татьяна','Каждое видео — это библиотека знаний для меня, а я далеко не новичок в астрологии.','tatyana'],['Лилия Исакова','Я училась прогнозированию, но только после Ваших обучающих программ, статей на сайте, стала понимать объемнее эту тему.','liliya-isakova'],['Оля','Я познакомилась с Мариной и ее прогнозами через ее сайт Astrowoman.me.','olya']],
@@ -126,32 +153,37 @@ function clubPage(){
  <p>Продление — ${standard} € ${year?'в год':'в месяц'}</p>
  ${link(base+'club/#price','Условия на сайте клуба','btn')}</div>`;
  const events=[['25 декабря','2026-12-24','club3.png'],['18 декабря','2026-12-16','club4.png'],['25 ноября','2026-11-25','club5.jpg'],['18 ноября','2026-11-17','club6.png']];
- return `<div class="wrap">${breadcrumbs('club')}<section class="split intro"><div>${kicker('Закрытое сообщество')}<h1>Astro Woman <em>Club</em></h1><p>Большие аналитические статьи, разборы астрологических событий и закрытые трансляции Марины Вергелес. Больше 300 материалов в библиотеке.</p>
- <div class="actions"><a href="#plans" class="btn">Тарифы ${icon('down')}</a>${link(acct,'Я в клубе')}</div></div>
- ${pic('home4.webp','',false)}</section></div>
+ return `<section class="club-sky"><div class="wrap">${breadcrumbs('club')}
+ <div class="club-cover" aria-hidden="true"><div class="solar"></div></div>
+ <div class="club-intro">${kicker('Закрытое сообщество')}<h1>Astro Woman <em>Club</em></h1>
+ <p>На встречах с Мариной можно задать вопрос по своей карте. Между эфирами вас ждут прогнозы, общение в Telegram и библиотека из 300+ материалов.</p>
+ <div class="actions"><a href="#plans" class="btn gold">Тарифы ${icon('down')}</a>${link(base+'club-main/','Я в клубе')}</div></div>
+ </div></section>
+ <div class="wrap member-links">${link('#library?type=Месяц','Прогнозы месяца')}${link('#events','Записи эфиров')}${link('#calendar','Лунный календарь')}${link(acct,'Мой кабинет')}</div>
  <section class="panel"><div class="wrap pad"><h2>Как устроен клуб</h2><div class="columns">${[
- ['Читать','С прогнозов на месяц и неделю можно перейти к статьям о планетарных циклах, затмениях и ключевых датах.',link('#library','Выбрать материал')],
+ ['Читать','С прогнозов на месяц и неделю можно перейти к статьям о планетарных циклах, затмениях и ключевых датах.',link('#forecasts','Открытые прогнозы')],
  ['Участвовать','На закрытых встречах Марина отвечает на вопросы и разбирает натальные карты участников. Ссылки публикуются на сайте.',link('#events','Посмотреть эфиры')],
  ['Обсуждать','В закрытом Telegram-сообществе можно сравнивать наблюдения, обсуждать материалы и задавать вопросы.',link('#help','Как получить доступ')]
  ].map(([t,d,a],i)=>'<div><small>0'+(i+1)+'</small><h3>'+t+'</h3><p>'+d+'</p>'+a+'</div>').join('')}</div></div></section>
  <section class="wrap pad" id="events"><div class="sectionbar"><h2>Прошедшие эфиры</h2>${link('#library?type=Эфиры','Архив эфиров')}</div><div class="events">${events.map(([when,date,img])=>{
  const item=lib.find(a=>a.date===date&&a.kind==='Эфиры');
  return '<a class="event" target="_blank" rel="noopener" href="'+h(item.url)+'">'+pic(img)+'<div><small>'+when+' 2026 · Клуб</small><h3>'+h(item.title)+'</h3></div>'+icon('out')+'</a>';
- }).join('')}</div><div class="actions">${link(base+'club-main/','Материалы клуба')}<a class="textlink" href="assets/club2.png" target="_blank" rel="noopener">Программа декабря 2026 ${icon('out')}</a></div></section>
+ }).join('')}</div><div class="actions">${link(base+'club-main/','Материалы клуба')}<a class="textlink" href="assets/club2.png" target="_blank" rel="noopener">Архив программы за декабрь 2026 ${icon('out')}</a></div></section>
  <section id="plans" class="dark"><div class="wrap pad"><h2>Подписка на клуб</h2>
  <p>Оба варианта включают прогнозы, эфиры, вопросы Марине и участие в сообществе.</p>
  <div class="rates">${price(false,35,29)}${price(true,350,290)}</div>
  ${promo?'<p>С 1 по 31 декабря 2026 года введите промокод при оформлении на сайте. Скидка действует только в первый период.</p>':''}
  <p>Суммы в евро указаны для ориентира. Списание в тенге по курсу на дату платежа. По информации клуба, при оплате российской картой дополнительно начисляется НДС 22%. Итог проверьте до оплаты.</p>
- <p>Для Robokassa.kz предусмотрено автопродление. Отменить его можно в кабинете. Доступ сохранится до конца оплаченного срока. <a href="${base}dogovor-oferta/">Оферта клуба</a></p></div></section>
+ <p>Проверьте автопродление в <a href="${acct}subscriptions/">разделе «Подписки»</a>. После отмены продления доступ сохраняется до конца оплаченного срока. <a href="${base}dogovor-oferta/">Оферта клуба</a></p>
+ <p>Клуб открывается, а подписка не отображается? Уточните срок доступа и следующее списание в <a href="mailto:info@astrowoman.me">службе поддержки</a> до повторной покупки.</p></div></section>
  ${bottomFAQ('club')}${reviews('club')}`;
 }
 function catalogue(k){
  const isSchool=k==='school', data=isSchool?school:consult;
  return lead(k,isSchool?'Astro Woman <em>School</em>':'Личные <em>консультации</em>',isSchool?'Лекции и практические вебинары Марины Вергелес в записи. Каждую программу можно приобрести отдельно. Материалы открываются в GetCourse.':'Выберите, что хотите обсудить с Мариной. Встречи проходят в Zoom. Время и формат вы согласуете с Мариной до оплаты.')+
  '<section class="wrap grid products">'+data.map((item,i)=>`<a class="product" href="#${k}/${i+1}">
- <div class="photobox">${pic(images[k][i])}</div><div class="bar"><small>${isSchool?'В записи':'Zoom'} · ${item.duration}</small><strong>${item.price}</strong></div>
- <h3>${h(item.title)}</h3><p>${h(item.subtitle)}</p><span class="textlink">Подробнее ${icon('right')}</span></a>`).join('')+'</section>'+
+ <div class="photobox" style="view-transition-name:cover-${k}-${i}">${pic(images[k][i])}</div><div class="bar"><small>${isSchool?'В записи':'Zoom'} · ${item.duration}</small><strong>${item.price}</strong></div>
+ <h2 class="title3">${h(item.title)}</h2><p>${h(item.subtitle)}</p><span class="textlink">Подробнее ${icon('right')}</span></a>`).join('')+'</section>'+
  '<div class="wrap noteRow"><p>'+(isSchool?'Программы оплачиваются один раз. На странице каждой лекции указано, что входит в комплект.':'Цены указаны в евро. Платёж проходит в тенге по курсу банка. Сумму уточните при записи.')+'</p>'+link(base+(isSchool?'astro-woman-school/':'consult/'),'Раздел на сайте Марины')+'</div>'+
  reviews(k)+bottomFAQ(k);
 }
@@ -161,7 +193,8 @@ function detail(k,i){
  document.title=item.title+' — Astro Woman';
  return `<div class="wrap">${breadcrumbs(k,item.title)}
  <section class="split intro detail"><div>${kicker((isSchool?'Видеозапись':'Zoom')+' · '+item.duration)}<h1>${h(item.title)}</h1><p>${h(item.summary)}</p>
- <div class="actions"><strong class="money">${item.price}</strong>${link(item.url,isSchool?'Страница программы':'Перейти к записи','btn')}</div></div>${pic(images[k][i],'',false)}</section>
+ <div class="actions"><strong class="money">${item.price}</strong>${isSchool?link(item.url,'Страница программы','btn'):'<button class="btn" data-enquire="'+i+'">Предложить время '+icon('right')+'</button>'}</div>
+ ${isSchool?'<p class="request-note">Программа продаётся отдельно от клуба. Уточните срок доступа и цену на странице школы.</p>':'<div class="handoff">'+link(item.url,'Записаться на сайте Марины')+'</div>'}</div><img src="assets/${images[k][i]}" alt="" fetchpriority="high" style="view-transition-name:cover-${k}-${i}"></section>
  <section class="pad frontier splitfaq"><h2>${isSchool?'Что в программе':'Что входит'}</h2><ul class="checks">${item.includes.map(s=>'<li>'+icon('check')+h(s)+'</li>').join('')}</ul></section>
  <section class="pad frontier splitfaq"><div><h2>Полезно знать</h2>${link('#'+k,isSchool?'Все программы':'Все консультации')}</div>${faq(item.details.map(({q,a})=>[h(q),h(a)]))}</section></div>`;
 }
@@ -187,10 +220,10 @@ function weekPage(){
  `<section class="wrap gridweek">
  <div class="calendar"><div class="bar"><strong>Карточка недели</strong><button id="saved" class="inline" aria-pressed="false">Сохранённые</button></div>
  <div id="days" aria-label="Выбор дня"></div>
- <div id="dayView" aria-live="polite"><h3 id="question"></h3><p id="practice"></p></div>
+ <div id="dayView" aria-live="polite"><small id="practiceDate"></small><h2 class="title3" id="question"></h2><p id="practice"></p></div>
  <button class="btn" id="save"></button></div>
- <div class="weektext">${kicker('Пример карточки')}<h3>Как это работает</h3><p class="note">Это демонстрация без расчёта натальной карты. Отмеченные дни и закладки сохраняются в этом браузере.</p>
- ${link('#bookmarks','Открыть закладки')}${link('bot.html','Попробовать макет бота')}${link('#consult/6','Личный прогноз на год')}</div></section>`;
+ <div class="weektext">${kicker('Практика на каждый день')}<h2 class="title3">Ваши ориентиры</h2><p class="note">Здесь собраны вопросы для самостоятельной работы. Выбранные практики и закладки остаются в этом браузере. Натальная карта не рассчитывается.</p>
+ ${link('#calendar','Открыть лунный календарь')}${link('#bookmarks','Открыть закладки')}${link('bot.html','Попробовать макет бота')}${link('#consult/6','Личный прогноз на год')}</div></section>`;
 }
 function weekSetup(){
 const practices=[
@@ -219,6 +252,9 @@ function draw() {
     b.onclick=()=>{day=i;draw();byId('days').querySelector('[aria-pressed=true]').focus({preventScroll:true});};
     byId('days').append(b);
   });
+  const selected=new Date();
+  selected.setDate(selected.getDate()-(selected.getDay()+6)%7+day);
+  byId('practiceDate').textContent=empty?'':almanac.display(selected);
   byId('question').textContent=empty?'Пока ничего нет':practices[day][1];
   byId('practice').textContent=empty?'Выберите день и сохраните практику, чтобы вернуться к ней позже.':practices[day][2];
   byId('save').textContent=empty?'Показать неделю':favorites.includes(day)?'Убрать из сохранённых':'Сохранить день +';
@@ -251,7 +287,7 @@ function libraryPage(bookmarks){
  const title=bookmarks?'Закладки':'Библиотека';
  return lead(bookmarks?'bookmarks':'library',title,bookmarks?'Отмеченные публикации в этом браузере.':'Прогнозы, статьи и эфиры за 2016–2026 годы. Полные материалы открываются на сайте Марины. Для части публикаций понадобится подписка.')+
  `<div class="wrap archive">
- <div class="bar toolrow">${searchBox('q','Поиск по названию или теме')}${link(bookmarks?'#library':'#bookmarks',bookmarks?'Вся библиотека':'Мои закладки')}</div>
+ <div class="bar toolrow">${searchBox('q','Поиск по названию или теме')}${link('#calendar','Календарь')}${link(bookmarks?'#library':'#bookmarks',bookmarks?'Вся библиотека':'Мои закладки')}</div>
  <div class="filters"><select id="type" aria-label="Тип публикации"><option value="">Все форматы</option>${options(['Неделя','Месяц','Год','Эфиры','Статьи'])}</select><select id="topic" aria-label="Тема"><option value="">Все темы</option>${options(topicList)}</select>
  <select id="year" aria-label="Год публикации"><option value="">Все годы</option>${options(years)}</select>
  <select id="access" aria-label="Доступ"><option value="">Любой доступ</option><option value="open">Открытые прогнозы</option><option value="club">В клубе</option><option value="unknown">Уточнить на сайте</option></select>
@@ -264,7 +300,7 @@ function libraryPage(bookmarks){
 function videoBlock(){
  return '<section class="panel"><div class="wrap pad"><div class="sectionbar"><h2>Открытые видео</h2>'+link('https://www.youtube.com/c/AstroWoman','Канал Марины')+'</div><div class="grid videos">'+
  [['xkeAwcJNvQ0','school2.png'],['3Me_c-rme6w','school3.png'],['W-c4A_-XtNo','school4.jpg']].map(([id,poster],i)=>
- '<a class="video" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer" aria-label="Видеопрогноз '+(i+1)+' на YouTube"><div class="videopic">'+pic(poster)+'<span>'+icon('play')+'</span></div><div class="textlink">Прогноз 0'+(i+1)+' · YouTube '+icon('out')+'</div></a>').join('')+'</div></div></section>';
+ '<a class="video" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer"><div class="videopic">'+pic(poster)+'<span>'+icon('play')+'</span></div><div class="textlink">Прогноз 0'+(i+1)+' · YouTube '+icon('out')+'</div></a>').join('')+'</div></div></section>';
 }
 let page=1,reverse=false;
 const filters=['q','type','year','topic','access'];
@@ -279,11 +315,11 @@ function listResults(){
  filters.forEach(k=>{if(byId(k).value)params.set(k,byId(k).value)});
  if(page>1)params.set('p',page);
  if(reverse)params.set('order','asc');
- history.replaceState(null,'','#'+route()+(params.toString()?'?'+params:''));
+ try{history.replaceState(null,'','#'+route()+(params.toString()?'?'+params:''))}catch{}
  byId('count').textContent='Публикаций · '+items.length;
  byId('sort').innerHTML=reverse?'Сначала ранние ↑':'Сначала новые ↓';
  byId('results').innerHTML=items.slice((page-1)*N,page*N).map(row).join('')||
- '<div class="empty"><h3>'+(isSaved&&!saved.size?'В закладках пока пусто':'Ничего не найдено')+'</h3>'+(isSaved&&!saved.size?'<p>Нажмите на значок закладки рядом с названием публикации.</p>'+link('#library','Открыть библиотеку'):'<p>Попробуйте другой запрос или сбросьте фильтры.</p><button class="btn" data-clear>Сбросить фильтры</button>')+'</div>';
+ '<div class="empty"><h2 class="title3">'+(isSaved&&!saved.size?'В закладках пока пусто':'Ничего не найдено')+'</h2>'+(isSaved&&!saved.size?'<p>Нажмите на значок закладки рядом с названием публикации.</p>'+link('#library','Открыть библиотеку'):'<p>Попробуйте другой запрос или сбросьте фильтры.</p><button class="btn" data-clear>Сбросить фильтры</button>')+'</div>';
  byId('pagination').innerHTML=max<2?'':'<button class="circle" data-step="-1" aria-label="Предыдущая страница" '+(page===1?'disabled':'')+'>'+icon('left')+'</button>Страница '+page+' из '+max+'<button class="circle" data-step="1" aria-label="Следующая страница" '+(page===max?'disabled':'')+'>'+icon('right')+'</button>';
 }
 function setupList(){
@@ -327,12 +363,12 @@ const startOptions=[
  ['Получать регулярные разборы','Статьи, закрытые эфиры и сообщество','Astro Woman Club','По подписке вы читаете прогнозы месяца, участвуете в закрытых трансляциях и обсуждаете вопросы с другими участниками.','#club','Посмотреть клуб'],
  ['Научиться читать карту','Записи лекций и вебинаров','Школа Astro Woman','Выберите одну тему, посмотрите, что входит в программу, и изучайте запись в GetCourse. Подписка на клуб для этого не нужна.','#school','Выбрать программу'],
  ['Обсудить свою ситуацию','Индивидуальная встреча в Zoom','Личный разбор с Мариной','Определите, с каким вопросом вы идёте на встречу. Сравните направления, стоимость и то, что получите после разговора.','#consult','Подобрать встречу'],
- ['Я уже в клубе','Найти эфир или войти в кабинет','Вход для участников','Войдите под тем же аккаунтом, на который оформили подписку. Ссылка на трансляцию находится в анонсе на сайте.',acct,'Кабинет клуба']
+ ['Я уже в клубе','Найти эфир или войти в кабинет','Вход для участников','Войдите под тем же аккаунтом, на который оформили подписку. Ссылка на трансляцию находится в анонсе на сайте.',base+'club-main/','Открыть клуб']
 ];
 function start(i){
  const v=startOptions[i];
  modal(v?'<button class="inline" data-start>← Другой вариант</button><h2 id="boxtitle">'+v[2]+'</h2><p>'+v[3]+'</p>'+link(v[4],v[5],'btn'):
- '<h2 id="boxtitle">С чего начать?</h2><p>Что вам хочется сделать сейчас?</p>'+startOptions.map(([title,desc],n)=>'<button class="hit" data-path="'+n+'">'+title+'<small>'+desc+'</small>'+icon('right')+'</button>').join(''));
+ '<h2 id="boxtitle">С чего начать?</h2><p>Что вам хочется сделать сейчас?</p>'+startOptions.map(([title,desc],n)=>'<button class="hit" data-path="'+n+'">'+title+'<small>'+desc+'</small>'+icon('right')+'</button>').join('')+link('bot.html#home','Попробовать демо бота'));
  const el=$('#content button, #content a');if(el)el.focus({preventScroll:true});
 }
 function menu(show){
@@ -349,12 +385,15 @@ function render(){
  document.body.className=current==='home'?'home':'inner';
  all('#nav a').forEach(el=>{if(el.hash==='#'+current)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  const main=byId('main');
- main.innerHTML=({home,club:clubPage,about:aboutPage,week:weekPage,school:()=>detail('school',id),consult:()=>detail('consult',id),help:helpPage,library:()=>libraryPage(false),bookmarks:()=>libraryPage(true)})[current]();
+ document.body.dataset.page=current;
+ main.innerHTML=({home,calendar:almanac.page,club:clubPage,about:aboutPage,week:weekPage,school:()=>detail('school',id),consult:()=>detail('consult',id),help:helpPage,library:()=>libraryPage(false),bookmarks:()=>libraryPage(true)})[current]();
+ if(current==='calendar')almanac.setup();
  if(current==='week')weekSetup();
  if(['bookmarks','library'].includes(current))setupList();
  if($('[data-reviews]'))showReview(0);
  const target=['plans','events','forecasts'].includes(route())?byId(route()):null;
- main.focus({preventScroll:true});window.scrollTo(0,0);if(target)target.scrollIntoView();
+ main.focus({preventScroll:true});window.scrollTo(0,0);if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView()}
+ sky.mount();
  if(route()==='start')start();
 }
 $('[data-search]').innerHTML=icon('search');byId('saves').innerHTML=icon('mark');
@@ -363,10 +402,15 @@ $('.close').innerHTML=icon('close');$('.close').onclick=()=>box.close();
 box.onclick=e=>{if(e.target===box)box.close()};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');
- if(!b||b.id!=='toggle')menu(false);
+ if((!b||b.id!=='toggle')&&$('#nav.open'))menu(false);
  if(!b)return;
  if(b.classList.contains('skip')){e.preventDefault();byId('main').focus();byId('main').scrollIntoView();return;}
- if(b.id==='toggle')menu(!byId('nav').classList.contains('open'));
+ if(b.id==='toggle'){
+   const show=!byId('nav').classList.contains('open');
+   menu(show);
+   if(show)$('#nav a').focus({preventScroll:true});
+ }
+ if(b.hasAttribute('data-enquire'))prepareEnquiry(+b.dataset.enquire);
  if(b.hasAttribute('data-search'))showSearch();
  if(b.hasAttribute('data-start'))start();
  if(b.hasAttribute('data-path'))start(+b.dataset.path);
@@ -374,12 +418,31 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-mark'))bookmark(b);
  if(b.hasAttribute('data-turn'))showReview(+$('.review [data-reviews]').dataset.current + +b.dataset.turn);
  if(b.hasAttribute('data-step')){page+=+b.dataset.step;listResults();$('.archive').scrollIntoView();$('.count button').focus({preventScroll:true})}
- if(b.tagName==='A'&&b.getAttribute('href')?.startsWith('#')){
+ if(b.tagName==='A'&&b.getAttribute('href')?.startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
    if(box.open)box.close();
+   if(['#forecasts','#events','#plans'].includes(b.hash)&&byId(b.hash.slice(1))){
+     e.preventDefault();
+     const section=byId(b.hash.slice(1));
+     if(location.hash!==b.hash)history.pushState(null,'',b.hash);
+     section.tabIndex=-1;
+     section.focus({preventScroll:true});
+     section.scrollIntoView({behavior:document.documentElement.classList.contains('still')?'instant':'smooth'});return;
+   }
    if(b.hash===location.hash&&b.hash!=='#main'){e.preventDefault();render()}
  }
 });
+document.addEventListener('focusin',e=>{
+ if($('#nav.open')&&!e.target.closest('#nav,#toggle'))menu(false);
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav.open')){menu(false);byId('toggle').focus()}});
-window.addEventListener('hashchange',render);
+// Let the same cover travel between the collection and its detail page.
+window.addEventListener('hashchange',event=>{
+ const from=new URL(event.oldURL).hash, to=location.hash;
+ const pair=/^#(school|consult)(?:\/\d+)?$/;
+ if(document.startViewTransition&&!document.documentElement.classList.contains('still')&&
+    pair.test(from)&&pair.test(to)&&from.split('/')[0]===to.split('/')[0]){
+    document.startViewTransition(render);
+ }else render();
+});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 updateBadge();render();
