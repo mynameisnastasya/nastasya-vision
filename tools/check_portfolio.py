@@ -13,6 +13,8 @@ def main():
     sitemap = read('sitemap.xml')
     home = read('index.html'), read('en.html')
     assert projects
+    # The short English URL must work without scripting, too.
+    assert 'url=/en.html' in read('en/index.html')
     # The logo also supplies the vector outline for the laptop animation.
     mark = re.search(r'<g id="mark".*?</g>', read('assets/nastasya.svg'), re.S)[0]
     halves = re.findall(r'<path id="stays-[ab]"[^>]* d="([^"]+)"', mark)
@@ -22,6 +24,16 @@ def main():
     for page in [*home, read('icon.svg'), *(f.read_text() for f in (ROOT / 'cases').glob('*.html'))]:
         assert page.count(mark) == 1, 'Inconsistent portfolio logo'
     for document in home:
+        head = document.split('</head>', 1)[0]
+        # The first screen needs no outside services or synchronous scripts.
+        assets = re.findall(r'<(?:script [^>]*src|link rel="(?:stylesheet|preload)" [^>]*href)="([^"]+)"', head)
+        assert assets
+        for src in assets:
+            assert (ROOT / src.split('?', 1)[0]).is_file(), src
+        for script in re.findall(r'<script [^>]*src="[^"]+"[^>]*>', head):
+            assert re.search(r'\s(?:async|defer)\b', script), script
+        initial = re.sub(r'<template\b.*?</template>', '', head, flags=re.S)
+        assert not re.search(r'<link rel="stylesheet"[^>]+href="lab/', initial)
         cover = document.split('<div class="word"', 1)[1].split('<img src="assets/studio.webp"', 1)[0]
         assert ''.join(re.findall(r'<i>([a-z])</i>', cover)) == 'nastasya'
         assert 'class="signature"' in cover

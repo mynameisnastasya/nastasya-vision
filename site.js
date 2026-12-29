@@ -18,8 +18,6 @@
   const categoryToggle = $('.category-toggle');
   const categories = $('#work-categories');
   const cinema = $('#cinema'), video = $('#showreel');
-  // A missing canvas should not disable the rest of the portfolio.
-  if (typeof createLens !== 'function' || typeof createClosing !== 'function') return;
   const focusSpot = $('.pupil-target');
   const featureCaption = $('.work-heading');
   const archive = $('.archive-head'), toggleLayout = $('.layout-toggle');
@@ -30,8 +28,31 @@
   const navTargets = [...nav.querySelectorAll('nav a')];
   const gallery = $('.work-grid');
   let introDest = null;
-  const lens = createLens(canvas, portrait, invalidate);
-  const film = createClosing(end, invalidate);
+  // Canvas and its two scripts are optional, even when an embedded browser
+  // rejects getContext(). Keep the native, single-screen layout for that scene.
+  function scene(factory, ...args) {
+    if (typeof factory !== 'function') return null;
+    try { return factory(...args); }
+    catch (error) { console.warn('Static scene', error); return null; }
+  }
+  const root = document.documentElement;
+  const lens = scene(window.createLens, canvas, portrait, invalidate);
+  const film = scene(window.createClosing, end, invalidate);
+  let stillCover = !lens || !portrait.naturalWidth;
+  let stillContact = !film;
+  root.classList.toggle('still-cover', stillCover);
+  root.classList.toggle('still-contact', stillContact);
+  if (!portrait.naturalWidth) {
+    intro.classList.add('no-portrait');
+    portrait.addEventListener('load', () => {
+      intro.classList.remove('no-portrait');
+      // Keep the same height above a visitor already reading the portfolio.
+      if (!lens || root.classList.contains('plain') || scrollY > 0 || animation) return;
+      stillCover = false;
+      root.classList.remove('still-cover');
+      resize();
+    }, {once:true});
+  }
   const guide = $('#guide');
   const rates = $$('.rates-list details');
   // On a wide screen the open service sits in a card beside the list. The card
@@ -225,12 +246,12 @@
     const scene = canvas.getBoundingClientRect(), face = portrait.getBoundingClientRect();
     focusSpot.style.left = (face.left-scene.left+face.width*704.2/1254)+'px';
     focusSpot.style.top = (face.top-scene.top+face.height*373.5/1254)+'px';
-    lens.resize();
-    film.resize();
+    if (!stillCover) lens.resize();
+    film?.resize();
     if (!animation && (onGrid || onEnd)) scrollTo(0, onGrid ? run : closeEnd);
   }
   function opening(p) {
-    const simple = reduce.matches;
+    const simple = reduce.matches || stillCover;
     const revealed = simple || p >= 1;
     const flying = !simple && p > 0 && p < .98;
     const start = simple ? 1 : 1 - ease(.01, .145, p);
@@ -274,10 +295,10 @@
     // itself moves only after the last card has completely passed.
     const approach = cap((y-closeStart+height)/height);
     const closingPart = cap((y-closeStart) / Math.max(1, closeEnd-closeStart));
-    const q = reduce.matches ? 1 : .067 + .105*approach + .828*closingPart;
+    const q = reduce.matches || stillContact ? 1 : .067 + .105*approach + .828*closingPart;
     if (dirty || progress !== p) opening(p);
     if (dirty || closing !== q) {
-      film.render(q, reduce.matches);
+      film?.render(q, reduce.matches || stillContact);
       jump.classList.toggle('active', !reduce.matches && q >= .172 && q < .84);
     }
     progress = p;
@@ -293,11 +314,11 @@
     }
     nav.style.setProperty('--position', cap(y/Math.max(1,closeEnd)).toFixed(4));
     const alpha = reduce.matches ? 1 :
-      Math.max(1-ease(.015,.12,p),ease(.95,1,p)) *
+      (stillCover ? 1 : Math.max(1-ease(.015,.12,p),ease(.95,1,p))) *
       Math.max(1-ease(.15,.172,q),ease(.85,.98,q));
     nav.classList.toggle('over', dark);
     nav.classList.toggle('away', alpha < .05);
-    nav.classList.toggle('solid', reduce.matches ? y > 2 : y >= run - head/2);
+    nav.classList.toggle('solid', reduce.matches || stillCover ? y > 2 : y >= run - head/2);
     nav.classList.toggle('by-desk', y >= closeStart);
     nav.style.opacity = alpha;
     nav.style.transform = alpha === 1 ? '' : 'translateY(' + ((alpha-1)*12) + 'px)';
@@ -314,7 +335,7 @@
     }
   }
   addEventListener('pointermove', e => {
-    if (progress > .12 || reduce.matches || e.pointerType !== 'mouse') return;
+    if (stillCover || progress > .12 || reduce.matches || e.pointerType !== 'mouse') return;
     word.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));
     word.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3));
     const r = $('.seal').getBoundingClientRect();
@@ -623,10 +644,10 @@
     } else if (hash === '#work') {
       if (initial && ['ideas','sites','telegram','clients','shop','apps','biz'].includes(history.state?.category)) filter(history.state.category);
       else if (category !== 'all') filter('all');
-      const duration = !fly || initial || scrollY >= run ? 0 : Math.max(280, 1780*(1-progress));
+      const duration = stillCover || !fly || initial || scrollY >= run ? 0 : Math.max(280, 1780*(1-progress));
       move(run, duration, work);
     } else if (hash === '#contact' || finale) {
-      if (reduce.matches || (!finale && (initial || scrollY > closeEnd))) move(closeEnd,0,end);
+      if (stillContact || reduce.matches || (!finale && (initial || scrollY > closeEnd))) move(closeEnd,0,end);
       else {
         if (finale || scrollY < closeStart) move(closeStart);
         const part = cap((scrollY-closeStart)/Math.max(1,closeEnd-closeStart));
@@ -639,7 +660,6 @@
       move(scrollY + questions.getBoundingClientRect().top - head, 0, questions);
     } else if (hash === '#about') move(about.offsetTop, 0, about);
     else if (price) {
-      const root = document.documentElement;
       root.classList.add('still');
       family = price.dataset.family;
       layoutPrices(price);
@@ -715,8 +735,31 @@
       }
     });
   }
-  if (typeof createPreviews === 'function') updatePreviews = createPreviews({cards, remember, reduce});
-  document.documentElement.classList.add('js');
+  // Preview widgets are an enhancement. Until their styles are available,
+  // gallery links go directly to the full examples, including on a failed load.
+  document.addEventListener('DOMContentLoaded', async () => {
+    const template = $('#preview-styles');
+    if (!template || typeof createPreviews !== 'function') return;
+    const pending = Array.from(template.content.querySelectorAll('link'), link =>
+      new Promise(resolve => {
+        link.onload = () => resolve(true);
+        link.onerror = () => resolve(false);
+      }));
+    template.replaceWith(template.content);
+    if ((await Promise.all(pending)).every(Boolean)) {
+      updatePreviews = createPreviews({cards, remember, reduce});
+      measure();
+    }
+  }, {once:true});
+  // WebKit can report a failed stylesheet after deferred scripts start.
+  function staticLayout() {
+    stillCover = stillContact = true;
+    root.classList.add('plain', 'still-cover', 'still-contact');
+    if (root.classList.contains('js')) resize();
+  }
+  if (root.classList.contains('plain')) staticLayout();
+  else $('#base-css')?.addEventListener('error', staticLayout, {once:true});
+  root.classList.add('js');
   galleryOpen = !!history.state?.galleryOpen;
   work.dataset.category = category;
   layoutProjects();

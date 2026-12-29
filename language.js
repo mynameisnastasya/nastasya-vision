@@ -29,8 +29,10 @@
     next.searchParams.set('lang', lang);
     link.href = next.href;
   }
-  document.addEventListener('DOMContentLoaded', () => {
+  function bind() {
     refresh();
     document.querySelector('.language').addEventListener('click', refresh);
-  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, {once:true});
+  else bind();
 })();

@@ -29,6 +29,7 @@ function createClosing(section,invalidate){
       timer=setTimeout(()=>notice.textContent='',2000);
     };
   }
+  if (!ctx || typeof Path2D === 'undefined') return null;
   function ready(){last=null;invalidate()}
   // The desk is at the very end of the page and loads on approach; its lid
   // texture follows, so neither competes with the portrait.

@@ -2,6 +2,7 @@
    pupil. Only paint while the camera is moving, at the viewport resolution. */
 function createLens(canvas, portrait, redraw) {
   const ctx = canvas.getContext('2d', {alpha:true});
+  if (!ctx) return null;
   const clamp = v => Math.min(1,Math.max(0,v));
   const smooth = (a,b,x) => { const f=clamp((x-a)/(b-a));return f*f*(3-2*f) };
   const mix=(a,b,t)=>a+(b-a)*t;
@@ -12,6 +13,7 @@ function createLens(canvas, portrait, redraw) {
     const c=document.createElement('canvas');
     c.width=source.naturalWidth;c.height=source.naturalHeight;
     const g=c.getContext('2d');
+    if (!g) return null;
     g.drawImage(source,0,0);
     g.globalCompositeOperation='destination-in';
     g.translate(cx,cy);g.scale(rx,ry);
@@ -29,7 +31,7 @@ function createLens(canvas, portrait, redraw) {
   // reduced motion has no flight and never downloads them.
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   function closeups(){
-    if(eye.src || still.matches || !portrait.complete)return;
+    if(eye.src || still.matches || !portrait.naturalWidth)return;
     eye.src="assets/eye.webp";iris.src="assets/iris.webp";
   }
   portrait.addEventListener('load',closeups);

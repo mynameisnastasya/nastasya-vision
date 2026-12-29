@@ -395,5 +395,7 @@
   brief.addEventListener('pickservice',e=>choose(e.detail));
   if(example)choose(example.service);
   else update();
+  // Only replace the contact link after this form is fully interactive.
+  form.classList.add('ready');
   addEventListener('pageshow',e=>{if(!e.persisted && confirm.hidden)update()});
 })();
