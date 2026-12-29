@@ -3,21 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="format-detection" content="telephone=no">
-  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-  <script async src="language.js?v=world1"></script>
+  <script>
+    // Avoid laying out the entire archive before the initial three projects.
+    // On a failed script load the full archive remains available.
+    document.documentElement.classList.add('starting');
+    addEventListener('load', () => document.documentElement.classList.remove('starting'), {once:true});
+  </script>
+  <style>
+    html.starting:not(.js) #work .project[data-group~="ideas"]{display:none}
+    @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <script async src="language.js?v=world2"></script>
   <link rel="alternate" hreflang="ru" href="https://nastasya.space/">
   <link rel="alternate" hreflang="en" href="https://nastasya.space/en.html">
   <link rel="alternate" hreflang="x-default" href="https://nastasya.space/">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f7f7f5">
-  <title>Сайты, Telegram-боты и Mini Apps для экспертов и школ — Настасья Баклыкова</title>
-  <meta name="description" content="Проектирую и запускаю сайты, Telegram-ботов и приложения для экспертов, онлайн-школ и клубов. Примерьте подписку в демо ASTRODAY и оцените бюджет своего проекта.">
+  <title>Разработка сайтов, Telegram-ботов и Mini Apps — Настасья Баклыкова</title>
+  <meta name="description" content="Создаю сайты, ботов и мини-приложения для экспертов, школ и клубов. Посмотрите три клиентских проекта и рассчитайте стоимость разработки по моему прайсу.">
   <link rel="canonical" href="https://nastasya.space/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="stays space">
-  <meta property="og:title" content="Сайты, Telegram-боты и Mini Apps для экспертов и школ — Настасья Баклыкова">
-  <meta property="og:description" content="Проектирую и запускаю сайты, Telegram-ботов и приложения для экспертов, онлайн-школ и клубов. Примерьте подписку в демо ASTRODAY и оцените бюджет своего проекта.">
+  <meta property="og:title" content="Разработка сайтов, Telegram-ботов и Mini Apps — Настасья Баклыкова">
+  <meta property="og:description" content="Создаю сайты, ботов и мини-приложения для экспертов, школ и клубов. Посмотрите три клиентских проекта и рассчитайте стоимость разработки по моему прайсу.">
   <meta property="og:url" content="https://nastasya.space/">
   <meta property="og:image" content="https://nastasya.space/assets/og/index.jpg?v=stays1">
   <meta property="og:image:width" content="1200">
@@ -31,6 +39,7 @@
   <link rel="preload" as="font" type="font/woff2" href="projects/fonts/onest-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="projects/fonts/onest-cyrillic-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="projects/fonts/cormorant-garamond-cyrillic-wght-italic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="projects/fonts/cormorant-garamond-latin-wght-italic.woff2" crossorigin>
   <link rel="stylesheet" href="projects/fonts/onest.css">
   <link rel="stylesheet" href="projects/fonts/cormorant-garamond.css">
   <link rel="stylesheet" id="base-css" href="style.css?v=name1" onerror="document.documentElement.classList.add('plain')">
@@ -41,14 +50,14 @@
   <link rel="stylesheet" href="work.css?v=nv3">
   <link rel="stylesheet" href="vision.css?v=world1">
   <link rel="stylesheet" href="show.css?v=1">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nastasya.space/#website","url":"https://nastasya.space/","name":"stays space","alternateName":["Настасья Баклыкова","nastasya.space","Nastasya Baklykova"],"inLanguage":["ru","en"],"publisher":{"@id":"https://nastasya.space/#person"}},{"@type":"Person","name":"Настасья Баклыкова","jobTitle":"Дизайнер и разработчик цифровых продуктов","url":"https://nastasya.space/","image":"https://nastasya.space/assets/look.jpg","sameAs":["https://www.behance.net/nastasyandnd","https://www.linkedin.com/in/nastasya-baklykova-166927457/","https://t.me/April1Joke","https://kwork.ru/user/nastasyabaklykova"],"knowsAbout":["Маркетинг","Веб-дизайн","Разработка сайтов","Telegram-боты","Telegram Mini Apps"],"@id":"https://nastasya.space/#person","alternateName":"Nastasya Baklykova","hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги","itemListElement":[{"@type":"Offer","url":"https://nastasya.space/#price-landing","itemOffered":{"@type":"Service","name":"Сайт START","description":"Из ваших текстов и фотографий соберу компактный лендинг. На одной странице клиент увидит предложение и оставит заявку. Проверю форму на телефоне и компьютере."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":29000}},{"@type":"Offer","url":"https://nastasya.space/#price-sitebiz","itemOffered":{"@type":"Service","name":"Сайт BUSINESS","description":"Спроектирую структуру и индивидуальный дизайн, адаптирую сайт для телефона и компьютера. Подключу одну интеграцию, например передачу заявок в CRM, и базовую аналитику."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":49000}},{"@type":"Offer","url":"https://nastasya.space/#price-website","itemOffered":{"@type":"Service","name":"Сайт SIGNATURE","description":"Соберу многостраничный сайт с каталогом услуг. Спроектирую путь от выбора до заявки, добавлю расширенную анимацию, адаптивную вёрстку и согласованные интеграции."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":85000}},{"@type":"Offer","url":"https://nastasya.space/#price-store","itemOffered":{"@type":"Service","name":"Интернет-магазин","description":"Опишем, как покупатель выбирает товар, оплачивает заказ и получает подтверждение. В смете выделю каталог, корзину, оплату и управление заказами."}},{"@type":"Offer","url":"https://nastasya.space/#price-bot","itemOffered":{"@type":"Service","name":"Простой бот","description":"Настрою один диалог. Бот задаст несколько вопросов, соберёт контакт и передаст вам заявку в Telegram."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":15000}},{"@type":"Offer","url":"https://nastasya.space/#price-crm","itemOffered":{"@type":"Service","name":"Бот с интеграциями","description":"Свяжу сценарий бота с внешней системой. Например, после выбора услуги контакт и ответы клиента попадут в CRM. Проверю повторную отправку заявки."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":35000}},{"@type":"Offer","url":"https://nastasya.space/#price-app","itemOffered":{"@type":"Service","name":"Mini App START","description":"Соберу мини-приложение на 1–3 экрана с входом через Telegram. Клиент выполнит одно действие, например выберет дату и отправит заявку."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":49000}},{"@type":"Offer","url":"https://nastasya.space/#price-business","itemOffered":{"@type":"Service","name":"Mini App BUSINESS","description":"Сделаю каталог или запись, личный кабинет и серверную часть. Подключу один платёжный сервис. Клиент увидит оплаченный заказ, даже если закрыл страницу банка."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":99000}},{"@type":"Offer","url":"https://nastasya.space/#price-product","itemOffered":{"@type":"Service","name":"PLATFORM","description":"Как в ASTRODAY, у каждого участника будет свой контент, календарь и срок доступа. Настрою подписку, уведомления и редактор для команды."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":179000}},{"@type":"Offer","url":"https://nastasya.space/#price-mobile","itemOffered":{"@type":"Service","name":"Приложение с нуля","description":"Сначала оценю архитектуру. Согласуем платформы, ключевые действия пользователей и серверную часть. Подготовлю интерфейс, разработаю приложение и протестирую сборку."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":250000}},{"@type":"Offer","url":"https://nastasya.space/#price-ios","itemOffered":{"@type":"Service","name":"Перенос сервиса","description":"Изучу действующий сервис и API. Определю, какие части можно сохранить и что нужно адаптировать для телефона. Подготовлю отдельную смету."}},{"@type":"Offer","url":"https://nastasya.space/#price-audit","itemOffered":{"@type":"Service","name":"Аудит + прототип","description":"Разберу путь клиента, покажу ключевой сценарий на прототипе и подготовлю смету по этапам. Вы сможете оценить решение до начала разработки."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","price":9000}},{"@type":"Offer","url":"https://nastasya.space/#price-care","itemOffered":{"@type":"Service","name":"Сопровождение","description":"Зафиксируем ежемесячный объём и время ответа. Согласуем, что проверять, как часто делать резервные копии и какие мелкие правки входят в поддержку."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":10000,"unitCode":"MON"}}]},"email":"Nastasyabaklykova@gmail.com","telephone":"+79964141253"},{"@type":"WebPage","@id":"https://nastasya.space/#page","name":"Сайты, Telegram-боты и Mini Apps для экспертов и школ — Настасья Баклыкова","description":"Проектирую и запускаю сайты, Telegram-ботов и приложения для экспертов, онлайн-школ и клубов. Примерьте подписку в демо ASTRODAY и оцените бюджет своего проекта.","url":"https://nastasya.space/","inLanguage":"ru","mainEntity":{"@id":"https://nastasya.space/#person"},"isPartOf":{"@id":"https://nastasya.space/#website"},"image":"https://nastasya.space/assets/og/index.jpg?v=stays1"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Когда вы ответите на заявку?","acceptedAnswer":{"@type":"Answer","text":"Отвечу в течение одного рабочего дня в том канале, куда вы отправили сообщение. Если у вас есть дата запуска, укажите её в заявке."}},{"@type":"Question","name":"Что делать, если тексты и фото задерживаются?","acceptedAnswer":{"@type":"Answer","text":"Пришлите то, что уже есть. Вместе отметим, чего не хватает для старта, и уточним дату запуска. Срок работы считаем с момента, когда готовы материалы и внесена предоплата."}},{"@type":"Question","name":"Что входит в поддержку после запуска?","acceptedAnswer":{"@type":"Answer","text":"Проверка перед запуском и два круга правок входят в разработку. Сопровождение после запуска стоит от 10 000 ₽ в месяц. Заранее согласуем объём и время ответа. Хостинг, внешние сервисы и новые функции оплачиваются отдельно."}},{"@type":"Question","name":"Сколько времени занимает работа?","acceptedAnswer":{"@type":"Answer","text":"Лендинг обычно занимает 7–10 рабочих дней, бот с одним диалогом 5–7. Отсчёт начинается, когда внесена предоплата и готовы тексты и фотографии. Для большого сайта, интеграций и мини-приложения срок назову после знакомства с задачей."}},{"@type":"Question","name":"Как проходит оплата?","acceptedAnswer":{"@type":"Answer","text":"До старта согласуем полную смету и график. Небольшие проекты обычно оплачиваете в два приёма — 50% перед стартом и 50% перед запуском. Крупные проекты оплачиваете по этапам. Бронь 5 000 ₽ по желанию. Вычту её из стоимости проекта, а если до начала работ не договоримся, верну полностью. Для заказов через Kwork действуют правила площадки."}},{"@type":"Question","name":"Сколько правок входит?","acceptedAnswer":{"@type":"Answer","text":"Два круга. Первый по дизайну или сценарию, второй по готовому проекту. Круг — это все замечания одним списком. Новые блоки и сценарии, которых не было в договорённости, считаю отдельно."}},{"@type":"Question","name":"От чего зависит цена?","acceptedAnswer":{"@type":"Answer","text":"У каждого пакета есть базовый объём. Если тексты и фото готовы и нужна форма заявки, подойдёт START. Если заявки должны сразу попадать в CRM, рекомендую BUSINESS. На итоговую сумму влияют дополнительные функции, интеграции и подготовка материалов. Уточним всё до начала работ."}},{"@type":"Question","name":"Кто оплачивает домен и хостинг?","acceptedAnswer":{"@type":"Answer","text":"Вы оплачиваете домен, хостинг и необходимые платные сервисы отдельно. До старта уточним, что из этого понадобится."}},{"@type":"Question","name":"Сайт будет удобен на телефоне?","acceptedAnswer":{"@type":"Answer","text":"Да. Версия для телефона входит в стоимость любого сайта. Посмотрите, как это выглядит, в кейсе Юли. Там можно пройти подбор прямо на странице и менять ширину экрана."}},{"@type":"Question","name":"Что выбрать, сайт или бота?","acceptedAnswer":{"@type":"Answer","text":"Сайт лучше рассказывает о вас и ваших услугах. Бот удобен, когда человеку нужно быстро что-то подобрать, записаться или получать сообщения. Если сомневаетесь, опишите задачу и выберите «Пока не знаю»."}},{"@type":"Question","name":"Можно оформить заказ через Kwork?","acceptedAnswer":{"@type":"Answer","text":"Да, можно обсудить проект и оформить его на Kwork."}}],"@id":"https://nastasya.space/#faq"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nastasya.space/#website","url":"https://nastasya.space/","name":"stays space","alternateName":["Настасья Баклыкова","nastasya.space","Nastasya Baklykova"],"inLanguage":["ru","en"],"publisher":{"@id":"https://nastasya.space/#person"}},{"@type":"Person","name":"Настасья Баклыкова","jobTitle":"Дизайнер и разработчик цифровых продуктов","url":"https://nastasya.space/","image":"https://nastasya.space/assets/look.jpg","sameAs":["https://www.behance.net/nastasyandnd","https://www.linkedin.com/in/nastasya-baklykova-166927457/","https://t.me/April1Joke","https://kwork.ru/user/nastasyabaklykova"],"knowsAbout":["Маркетинг","Веб-дизайн","Разработка сайтов","Telegram-боты","Telegram Mini Apps"],"@id":"https://nastasya.space/#person","alternateName":"Nastasya Baklykova","hasOfferCatalog":{"@type":"OfferCatalog","name":"Услуги","itemListElement":[{"@type":"Offer","url":"https://nastasya.space/#price-landing","itemOffered":{"@type":"Service","name":"Сайт START","description":"Из ваших текстов и фотографий соберу компактный лендинг. На одной странице клиент увидит предложение и оставит заявку. Проверю форму на телефоне и компьютере.","url":"https://nastasya.space/services/landing.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":29000}},{"@type":"Offer","url":"https://nastasya.space/#price-sitebiz","itemOffered":{"@type":"Service","name":"Сайт BUSINESS","description":"Спроектирую структуру и индивидуальный дизайн, адаптирую сайт для телефона и компьютера. Подключу одну интеграцию, например передачу заявок в CRM, и базовую аналитику.","url":"https://nastasya.space/services/landing.html#sitebiz","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":49000}},{"@type":"Offer","url":"https://nastasya.space/#price-website","itemOffered":{"@type":"Service","name":"Сайт SIGNATURE","description":"Соберу многостраничный сайт с каталогом услуг. Спроектирую путь от выбора до заявки, добавлю расширенную анимацию, адаптивную вёрстку и согласованные интеграции.","url":"https://nastasya.space/services/website.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":85000}},{"@type":"Offer","url":"https://nastasya.space/#price-store","itemOffered":{"@type":"Service","name":"Интернет-магазин","description":"Опишем, как покупатель выбирает товар, оплачивает заказ и получает подтверждение. В смете выделю каталог, корзину, оплату и управление заказами.","url":"https://nastasya.space/services/online-store.html","provider":{"@id":"https://nastasya.space/#person"}}},{"@type":"Offer","url":"https://nastasya.space/#price-bot","itemOffered":{"@type":"Service","name":"Простой бот","description":"Настрою один диалог. Бот задаст несколько вопросов, соберёт контакт и передаст вам заявку в Telegram.","url":"https://nastasya.space/services/telegram-bot.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":15000}},{"@type":"Offer","url":"https://nastasya.space/#price-crm","itemOffered":{"@type":"Service","name":"Бот с интеграциями","description":"Свяжу сценарий бота с внешней системой. Например, после выбора услуги контакт и ответы клиента попадут в CRM. Проверю повторную отправку заявки.","url":"https://nastasya.space/services/telegram-bot.html#crm","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":35000}},{"@type":"Offer","url":"https://nastasya.space/#price-app","itemOffered":{"@type":"Service","name":"Mini App START","description":"Соберу мини-приложение на 1–3 экрана с входом через Telegram. Клиент выполнит одно действие, например выберет дату и отправит заявку.","url":"https://nastasya.space/services/mini-app.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":49000}},{"@type":"Offer","url":"https://nastasya.space/#price-business","itemOffered":{"@type":"Service","name":"Mini App BUSINESS","description":"Сделаю каталог или запись, личный кабинет и серверную часть. Подключу один платёжный сервис. Клиент увидит оплаченный заказ, даже если закрыл страницу банка.","url":"https://nastasya.space/services/mini-app.html#business","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":99000}},{"@type":"Offer","url":"https://nastasya.space/#price-product","itemOffered":{"@type":"Service","name":"PLATFORM","description":"Как в ASTRODAY, у каждого участника будет свой контент, календарь и срок доступа. Настрою подписку, уведомления и редактор для команды.","url":"https://nastasya.space/services/mini-app.html#product","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":179000}},{"@type":"Offer","url":"https://nastasya.space/#price-mobile","itemOffered":{"@type":"Service","name":"Приложение с нуля","description":"Сначала оценю архитектуру. Согласуем платформы, ключевые действия пользователей и серверную часть. Подготовлю интерфейс, разработаю приложение и протестирую сборку.","url":"https://nastasya.space/services/mobile-app.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":250000}},{"@type":"Offer","url":"https://nastasya.space/#price-ios","itemOffered":{"@type":"Service","name":"Перенос сервиса","description":"Изучу действующий сервис и API. Определю, какие части можно сохранить и что нужно адаптировать для телефона. Подготовлю отдельную смету.","url":"https://nastasya.space/services/mobile-app.html#migration","provider":{"@id":"https://nastasya.space/#person"}}},{"@type":"Offer","url":"https://nastasya.space/#price-audit","itemOffered":{"@type":"Service","name":"Аудит + прототип","description":"Разберу путь клиента, покажу ключевой сценарий на прототипе и подготовлю смету по этапам. Вы сможете оценить решение до начала разработки.","url":"https://nastasya.space/services/audit.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","price":9000}},{"@type":"Offer","url":"https://nastasya.space/#price-care","itemOffered":{"@type":"Service","name":"Сопровождение","description":"Зафиксируем ежемесячный объём и время ответа. Согласуем, что проверять, как часто делать резервные копии и какие мелкие правки входят в поддержку.","url":"https://nastasya.space/services/support.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"RUB","minPrice":10000,"unitCode":"MON"}}]},"email":"Nastasyabaklykova@gmail.com","telephone":"+79964141253"},{"@type":"WebPage","@id":"https://nastasya.space/#page","name":"Разработка сайтов, Telegram-ботов и Mini Apps — Настасья Баклыкова","description":"Создаю сайты, ботов и мини-приложения для экспертов, школ и клубов. Посмотрите три клиентских проекта и рассчитайте стоимость разработки по моему прайсу.","url":"https://nastasya.space/","inLanguage":"ru","mainEntity":{"@id":"https://nastasya.space/#person"},"isPartOf":{"@id":"https://nastasya.space/#website"},"image":"https://nastasya.space/assets/og/index.jpg?v=stays1"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Когда вы ответите на заявку?","acceptedAnswer":{"@type":"Answer","text":"Отвечу в течение одного рабочего дня в том канале, куда вы отправили сообщение. Если у вас есть дата запуска, укажите её в заявке."}},{"@type":"Question","name":"Что делать, если тексты и фото задерживаются?","acceptedAnswer":{"@type":"Answer","text":"Пришлите то, что уже есть. Вместе отметим, чего не хватает для старта, и уточним дату запуска. Срок работы считаем с момента, когда готовы материалы и внесена предоплата."}},{"@type":"Question","name":"Что входит в поддержку после запуска?","acceptedAnswer":{"@type":"Answer","text":"Проверка перед запуском и два круга правок входят в разработку. Сопровождение после запуска стоит от 10 000 ₽ в месяц. Заранее согласуем объём и время ответа. Хостинг, внешние сервисы и новые функции оплачиваются отдельно."}},{"@type":"Question","name":"Сколько времени занимает работа?","acceptedAnswer":{"@type":"Answer","text":"Лендинг обычно занимает 7–10 рабочих дней, бот с одним диалогом 5–7. Отсчёт начинается, когда внесена предоплата и готовы тексты и фотографии. Для большого сайта, интеграций и мини-приложения срок назову после знакомства с задачей."}},{"@type":"Question","name":"Как проходит оплата?","acceptedAnswer":{"@type":"Answer","text":"До старта согласуем полную смету и график. Небольшие проекты обычно оплачиваете в два приёма — 50% перед стартом и 50% перед запуском. Крупные проекты оплачиваете по этапам. Бронь 5 000 ₽ по желанию. Вычту её из стоимости проекта, а если до начала работ не договоримся, верну полностью. Для заказов через Kwork действуют правила площадки."}},{"@type":"Question","name":"Сколько правок входит?","acceptedAnswer":{"@type":"Answer","text":"Два круга. Первый по дизайну или сценарию, второй по готовому проекту. Круг — это все замечания одним списком. Новые блоки и сценарии, которых не было в договорённости, считаю отдельно."}},{"@type":"Question","name":"От чего зависит цена?","acceptedAnswer":{"@type":"Answer","text":"У каждого пакета есть базовый объём. Если тексты и фото готовы и нужна форма заявки, подойдёт START. Если заявки должны сразу попадать в CRM, рекомендую BUSINESS. На итоговую сумму влияют дополнительные функции, интеграции и подготовка материалов. Уточним всё до начала работ."}},{"@type":"Question","name":"Кто оплачивает домен и хостинг?","acceptedAnswer":{"@type":"Answer","text":"Вы оплачиваете домен, хостинг и необходимые платные сервисы отдельно. До старта уточним, что из этого понадобится."}},{"@type":"Question","name":"Сайт будет удобен на телефоне?","acceptedAnswer":{"@type":"Answer","text":"Да. Версия для телефона входит в стоимость любого сайта. Посмотрите, как это выглядит, в кейсе Юли. Там можно пройти подбор прямо на странице и менять ширину экрана."}},{"@type":"Question","name":"Что выбрать, сайт или бота?","acceptedAnswer":{"@type":"Answer","text":"Сайт лучше рассказывает о вас и ваших услугах. Бот удобен, когда человеку нужно быстро что-то подобрать, записаться или получать сообщения. Если сомневаетесь, опишите задачу и выберите «Пока не знаю»."}},{"@type":"Question","name":"Можно оформить заказ через Kwork?","acceptedAnswer":{"@type":"Answer","text":"Да, можно обсудить проект и оформить его на Kwork."}}],"@id":"https://nastasya.space/#faq"}]}</script>
   <script defer src="source.js?v=price27"></script>
-  <script defer src="brief.js?v=world1"></script>
-  <script defer src="lens.js?v=world1"></script>
+  <script defer src="brief.js?v=plan1"></script>
+  <script defer src="lens.js?v=flight2"></script>
   <script defer src="closing.js?v=world1"></script>
   <script defer src="show.js?v=neon2"></script>
-  <script defer src="site.js?v=world1"></script>
-  <script defer src="motion.js?v=folio3"></script>
+  <script defer src="site.js?v=gallery2"></script>
+  <script defer src="motion.js?v=observe2"></script>
   <link rel="stylesheet" href="collection.css?v=3">
   <template id="preview-styles">
     <link rel="stylesheet" href="lab/quick.css?v=44">
@@ -61,20 +70,22 @@
     <link rel="stylesheet" href="projects/fonts/nunito-sans.css">
     <link rel="stylesheet" href="projects/fonts/sofia-sans-extra-condensed.css">
     <link rel="stylesheet" href="projects/fonts/oswald.css">
+    <script defer src="lab/soku.js"></script>
+    <script defer src="lab/pelago.js"></script>
+    <script defer src="lab/miette.js"></script>
+    <script defer src="lab/edition.js"></script>
+    <script defer src="lab/quick.js?v=studio1"></script>
   </template>
   <style>#tryout .live-stage:has(nv-study){background:transparent;justify-items:center}#tryout .live-stage nv-study.device{margin:auto;display:block;container-type:inline-size;width:min(100%,435px);padding:0;min-height:0;height:auto;overflow:hidden;align-self:center;border:0;border-radius:20px}</style>
-  <link rel="stylesheet" href="contacts.css?v=nv27">
-  <link rel="stylesheet" href="focus.css?v=folio3">
+  <link rel="stylesheet" href="contacts.css?v=heading2">
+  <link rel="stylesheet" href="focus.css?v=heading2">
   <link rel="stylesheet" href="motion.css?v=name1">
   <link rel="stylesheet" href="sales.css?v=folio3">
-  <link rel="stylesheet" href="product.css?v=name1">
+  <link rel="stylesheet" href="product.css?v=heading2">
   <link rel="stylesheet" href="assets/trial.css?v=1">
   <script defer src="assets/trial.js?v=2"></script>
-  <script defer src="lab/soku.js"></script>
-  <script defer src="lab/pelago.js"></script>
-  <script defer src="lab/miette.js"></script>
-  <script defer src="lab/edition.js"></script>
-  <script defer src="lab/quick.js?v=studio1"></script>
+
+<meta name="robots" content="max-image-preview:large">
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -103,7 +114,7 @@
       <a class="nav-bio" href="#about">Обо мне</a>
       <a href="#prices">Цены</a>
     </nav>
-    <div class="nav-actions"><a class="language" lang="en" hreflang="en" href="en.html?lang=en" aria-label="English">EN</a>
+    <div class="nav-actions"><a class="language" lang="en" hreflang="en" href="en.html" aria-label="English">EN</a>
       <a class="talk" href="#contact" aria-label="Обсудить проект, выбрать способ связи">
         <span class="long">Обсудить проект</span><span class="short">Связаться</span>
         <svg class="conversation" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 18 3 21V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4Z"/><path d="M8 9h8M8 13h5"/></svg>
@@ -112,7 +123,6 @@
     </div>
   </header>
   <main>
-    <h1 class="sr-only">Сайты, Telegram-боты и Mini Apps для экспертов и школ — Настасья Баклыкова</h1>
     <div class="story">
       <div class="stage">
         <section class="intro" aria-label="Знакомство">
@@ -131,7 +141,7 @@
             <a class="pupil-target" href="#work" tabindex="-1" aria-label="Пролететь через глаз к работам"><i></i></a>
             <span class="mobile-role">Дизайн и разработка</span>
             <div class="lead">
-              <p><span>Сайты, боты</span><em>и Mini Apps</em></p>
+              <h1><span>Сайты, боты</span> <em>и Mini Apps</em></h1>
               <p class="lead-facts">Для экспертов, школ и клубов. Клиент платит на сайте и получает доступ в Telegram.</p>
               <div class="intro-actions">
                 <a class="estimate" href="#solutions">Подобрать решение<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="m4 4 12 12M4 16h12V4"/></svg></a>
@@ -225,7 +235,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/astroday.html" aria-label="Читать кейс «Astroday»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="https://t.me/Lizty666bot" aria-label="Открыть бота, Astroday">Открыть бота<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=astroday#brief-product" data-example="astroday" aria-label="Обсудить · Astroday">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=astroday#brief-product" data-example="astroday" aria-label="Обсудить · Astroday">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -248,7 +258,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/liza.html" aria-label="Читать кейс «Лиза, что делать?»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="https://lizty666.site/" aria-label="Открыть сайт, Лиза, что делать?">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=liza#brief-website" data-example="liza" aria-label="Обсудить · Лиза, что делать?">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=liza#brief-website" data-example="liza" aria-label="Обсудить · Лиза, что делать?">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -271,7 +281,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/yulia.html" aria-label="Читать кейс «Юля онлайн»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="https://mynameisnastasya.github.io/yulia-training/peach/" aria-label="Сайт Юли, Юля онлайн">Сайт Юли<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=yulia#brief-duo" data-example="yulia" aria-label="Обсудить · Юля онлайн">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=yulia#brief-duo" data-example="yulia" aria-label="Обсудить · Юля онлайн">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -295,7 +305,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/lyub.html" aria-label="Читать кейс L’YUB"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="https://mynameisnastasya.github.io/lyub-jwlr/" aria-label="Открыть сайт L’YUB">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=lyub#brief-catalog" data-example="lyub" aria-label="Обсудить · L’YUB">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=lyub#brief-catalog" data-example="lyub" aria-label="Обсудить · L’YUB">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
               <button class="presentation" type="button" aria-label="Вертикальный ролик 0:23, L’YUB" aria-haspopup="dialog" aria-controls="cinema"><span class="play-spot"></span>Вертикальный ролик <small>0:23</small></button>
             </div>
@@ -318,7 +328,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/lepestok.html" aria-label="Читать кейс «Лепесток»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/bots/lepestok/" aria-label="Попробовать, Лепесток">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=lepestok#brief-bot" data-example="lepestok" aria-label="Обсудить · Лепесток">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=lepestok#brief-bot" data-example="lepestok" aria-label="Обсудить · Лепесток">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -336,7 +346,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/miette.html" aria-label="Читать кейс Miette"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/miette.html#demo" aria-label="Попробовать Miette">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=miette#brief-app" data-example="miette" aria-label="Обсудить · Miette">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=miette#brief-app" data-example="miette" aria-label="Обсудить · Miette">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -353,7 +363,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/sirra.html" aria-label="Читать кейс SIRRA"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/sirra.html#demo" aria-label="Попробовать SIRRA">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=sirra#brief-website" data-example="sirra" aria-label="Обсудить · SIRRA">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=sirra#brief-website" data-example="sirra" aria-label="Обсудить · SIRRA">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -370,7 +380,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/pelago.html" aria-label="Читать кейс PELAGO"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pelago.html#demo" aria-label="Попробовать PELAGO">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=pelago#brief-app" data-example="pelago" aria-label="Обсудить · PELAGO">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=pelago#brief-app" data-example="pelago" aria-label="Обсудить · PELAGO">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -387,7 +397,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/noctil.html" aria-label="Читать кейс NOCTIL"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/noctil.html#demo" aria-label="Попробовать NOCTIL">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=noctil#brief-website" data-example="noctil" aria-label="Обсудить · NOCTIL">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=noctil#brief-website" data-example="noctil" aria-label="Обсудить · NOCTIL">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -404,7 +414,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/rytm.html" aria-label="Читать кейс RYTM 08"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/rytm.html#demo" aria-label="Попробовать RYTM 08">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=rytm#brief-app" data-example="rytm" aria-label="Обсудить · RYTM 08">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=rytm#brief-app" data-example="rytm" aria-label="Обсудить · RYTM 08">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -421,7 +431,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/murmi.html" aria-label="Читать кейс MURMI"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/murmi.html#demo" aria-label="Попробовать MURMI">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=murmi#brief-app" data-example="murmi" aria-label="Обсудить · MURMI">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=murmi#brief-app" data-example="murmi" aria-label="Обсудить · MURMI">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -438,7 +448,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/ponzu.html" aria-label="Читать кейс PONZU"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/ponzu.html#demo" aria-label="Попробовать PONZU">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=ponzu#brief-app" data-example="ponzu" aria-label="Обсудить · PONZU">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=ponzu#brief-app" data-example="ponzu" aria-label="Обсудить · PONZU">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -455,7 +465,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/soku.html" aria-label="Читать кейс SOKU 08"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/soku.html#demo" aria-label="Попробовать SOKU 08">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=soku#brief-catalog" data-example="soku" aria-label="Обсудить · SOKU 08">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=soku#brief-catalog" data-example="soku" aria-label="Обсудить · SOKU 08">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -472,7 +482,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/flux.html" aria-label="Читать кейс FLUX"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/flux.html#demo" aria-label="Попробовать FLUX">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=flux#brief-app" data-example="flux" aria-label="Обсудить · FLUX">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=flux#brief-app" data-example="flux" aria-label="Обсудить · FLUX">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -489,7 +499,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/puff.html" aria-label="Читать кейс Puff"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/puff.html#demo" aria-label="Попробовать Puff">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=puff#brief-app" data-example="puff" aria-label="Обсудить · Puff">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=puff#brief-app" data-example="puff" aria-label="Обсудить · Puff">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -506,7 +516,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/taktrun.html" aria-label="Читать кейс Такт.Run"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/taktrun.html#demo" aria-label="Попробовать Такт.Run">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=taktrun#brief-app" data-example="taktrun" aria-label="Обсудить · Такт.Run">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=taktrun#brief-app" data-example="taktrun" aria-label="Обсудить · Такт.Run">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -523,7 +533,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/arcolume.html" aria-label="Читать кейс Arcolume"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/arcolume.html#demo" aria-label="Попробовать Arcolume">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=arcolume#brief-catalog" data-example="arcolume" aria-label="Обсудить · Arcolume">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=arcolume#brief-catalog" data-example="arcolume" aria-label="Обсудить · Arcolume">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -540,7 +550,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/kroma.html" aria-label="Читать кейс KROMA"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/kroma.html#demo" aria-label="Попробовать KROMA">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=kroma#brief-catalog" data-example="kroma" aria-label="Обсудить · KROMA">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=kroma#brief-catalog" data-example="kroma" aria-label="Обсудить · KROMA">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -557,7 +567,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/frazzi.html" aria-label="Читать кейс Фраззи"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/frazzi.html#demo" aria-label="Попробовать Фраззи">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=frazzi#brief-app" data-example="frazzi" aria-label="Обсудить · Фраззи">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=frazzi#brief-app" data-example="frazzi" aria-label="Обсудить · Фраззи">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -574,7 +584,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/typeplay.html" aria-label="Читать кейс TYPEPLAY"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/typeplay.html#demo" aria-label="Попробовать TYPEPLAY">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=typeplay#brief-website" data-example="typeplay" aria-label="Обсудить · TYPEPLAY">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=typeplay#brief-website" data-example="typeplay" aria-label="Обсудить · TYPEPLAY">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -591,7 +601,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/tiholes.html" aria-label="Читать кейс Тихолес"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/tiholes.html#demo" aria-label="Попробовать Тихолес">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=tiholes#brief-landing" data-example="tiholes" aria-label="Обсудить · Тихолес">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=tiholes#brief-landing" data-example="tiholes" aria-label="Обсудить · Тихолес">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -608,7 +618,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/bort.html" aria-label="Читать кейс Борт"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/bort.html#demo" aria-label="Попробовать Борт">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=bort#brief-dashboard" data-example="bort" aria-label="Обсудить · Борт">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=bort#brief-dashboard" data-example="bort" aria-label="Обсудить · Борт">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -625,7 +635,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/pozdno.html" aria-label="Читать кейс Поздно"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pozdno.html#demo" aria-label="Попробовать Поздно">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=pozdno#brief-app" data-example="pozdno" aria-label="Обсудить · Поздно">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=pozdno#brief-app" data-example="pozdno" aria-label="Обсудить · Поздно">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -642,7 +652,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/hoyde.html" aria-label="Читать кейс HØYDE"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/hoyde.html#demo" aria-label="Попробовать HØYDE">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=hoyde#brief-app" data-example="hoyde" aria-label="Обсудить · HØYDE">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=hoyde#brief-app" data-example="hoyde" aria-label="Обсудить · HØYDE">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -659,7 +669,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/orfe.html" aria-label="Читать кейс ORFÉ"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/orfe.html#demo" aria-label="Попробовать ORFÉ">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=orfe#brief-catalog" data-example="orfe" aria-label="Обсудить · ORFÉ">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=orfe#brief-catalog" data-example="orfe" aria-label="Обсудить · ORFÉ">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -676,7 +686,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/ombre.html" aria-label="Читать кейс Ombre de Sel"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/ombre.html#demo" aria-label="Попробовать Ombre de Sel">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=ombre#brief-catalog" data-example="ombre" aria-label="Обсудить · Ombre de Sel">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=ombre#brief-catalog" data-example="ombre" aria-label="Обсудить · Ombre de Sel">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -693,7 +703,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/clay.html" aria-label="Читать кейс Линия корта"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/clay.html#demo" aria-label="Попробовать Линия корта">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=clay#brief-app" data-example="clay" aria-label="Обсудить · Линия корта">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=clay#brief-app" data-example="clay" aria-label="Обсудить · Линия корта">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -710,7 +720,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/pulp.html" aria-label="Читать кейс Мякоть"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pulp.html#demo" aria-label="Попробовать Мякоть">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=pulp#brief-catalog" data-example="pulp" aria-label="Обсудить · Мякоть">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=pulp#brief-catalog" data-example="pulp" aria-label="Обсудить · Мякоть">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -727,7 +737,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/timbre.html" aria-label="Читать кейс Тембр"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/timbre.html#demo" aria-label="Попробовать Тембр">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=timbre#brief-catalog" data-example="timbre" aria-label="Обсудить · Тембр">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=timbre#brief-catalog" data-example="timbre" aria-label="Обсудить · Тембр">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -749,7 +759,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/layer.html" aria-label="Читать кейс «Слой за слоем»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/layer.html" aria-label="Попробовать, Слой за слоем">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=layer#brief-app" data-example="layer" aria-label="Обсудить · Слой за слоем">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=layer#brief-app" data-example="layer" aria-label="Обсудить · Слой за слоем">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -772,7 +782,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/window.html" aria-label="Читать кейс «Стол у окна»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/window.html" aria-label="Попробовать, Стол у окна">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=window#brief-app" data-example="window" aria-label="Обсудить · Стол у окна">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=window#brief-app" data-example="window" aria-label="Обсудить · Стол у окна">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -790,7 +800,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/prism.html" aria-label="Читать кейс Prismatica"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/prism.html#demo" aria-label="Попробовать Prismatica">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=prism#brief-dashboard" data-example="prism" aria-label="Обсудить · Prismatica">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=prism#brief-dashboard" data-example="prism" aria-label="Обсудить · Prismatica">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -807,7 +817,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/lidera.html" aria-label="Читать кейс Lidéra"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/lidera.html#demo" aria-label="Попробовать Lidéra">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=lidera#brief-catalog" data-example="lidera" aria-label="Обсудить · Lidéra">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=lidera#brief-catalog" data-example="lidera" aria-label="Обсудить · Lidéra">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -824,7 +834,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/swellist.html" aria-label="Читать кейс Swellist"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/swellist.html#demo" aria-label="Попробовать Swellist">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=swellist#brief-landing" data-example="swellist" aria-label="Обсудить · Swellist">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=swellist#brief-landing" data-example="swellist" aria-label="Обсудить · Swellist">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -841,7 +851,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/usuha.html" aria-label="Читать кейс Usuha"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/usuha.html#demo" aria-label="Попробовать Usuha">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=usuha#brief-catalog" data-example="usuha" aria-label="Обсудить · Usuha">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=usuha#brief-catalog" data-example="usuha" aria-label="Обсудить · Usuha">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -858,7 +868,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/thorn.html" aria-label="Читать кейс Шип"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/thorn.html#demo" aria-label="Попробовать Шип">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=thorn#brief-landing" data-example="thorn" aria-label="Обсудить · Шип">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=thorn#brief-landing" data-example="thorn" aria-label="Обсудить · Шип">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -875,7 +885,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/perron.html" aria-label="Читать кейс Перрон"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/perron.html#demo" aria-label="Попробовать Перрон">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=perron#brief-app" data-example="perron" aria-label="Обсудить · Перрон">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=perron#brief-app" data-example="perron" aria-label="Обсудить · Перрон">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -897,7 +907,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/lunka.html" aria-label="Читать кейс «Лунка»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/lunka.html" aria-label="Открыть сайт, Лунка">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=lunka#brief-landing" data-example="lunka" aria-label="Обсудить · Лунка">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=lunka#brief-landing" data-example="lunka" aria-label="Обсудить · Лунка">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -920,7 +930,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/beat.html" aria-label="Читать кейс «128»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/beat.html" aria-label="Открыть сайт, 128">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=beat#brief-landing" data-example="beat" aria-label="Обсудить · 128">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=beat#brief-landing" data-example="beat" aria-label="Обсудить · 128">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -938,7 +948,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/float.html" aria-label="Читать кейс Над землёй"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/float.html#demo" aria-label="Попробовать Над землёй">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=float#brief-app" data-example="float" aria-label="Обсудить · Над землёй">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=float#brief-app" data-example="float" aria-label="Обсудить · Над землёй">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -955,7 +965,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/negativ.html" aria-label="Читать кейс Кадр 17"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/negativ.html#demo" aria-label="Попробовать Кадр 17">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=negativ#brief-app" data-example="negativ" aria-label="Обсудить · Кадр 17">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=negativ#brief-app" data-example="negativ" aria-label="Обсудить · Кадр 17">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -972,7 +982,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/volt.html" aria-label="Читать кейс Станция 8"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/volt.html#demo" aria-label="Попробовать Станция 8">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=volt#brief-app" data-example="volt" aria-label="Обсудить · Станция 8">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=volt#brief-app" data-example="volt" aria-label="Обсудить · Станция 8">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -989,7 +999,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/grip.html" aria-label="Читать кейс Зацеп"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/grip.html#demo" aria-label="Попробовать Зацеп">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=grip#brief-app" data-example="grip" aria-label="Обсудить · Зацеп">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=grip#brief-app" data-example="grip" aria-label="Обсудить · Зацеп">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1011,7 +1021,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/kadr.html" aria-label="Читать кейс «Кадр за кадром»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/bots/kadr/" aria-label="Попробовать, Кадр за кадром">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=kadr#brief-bot" data-example="kadr" aria-label="Обсудить · Кадр за кадром">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=kadr#brief-bot" data-example="kadr" aria-label="Обсудить · Кадр за кадром">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1034,7 +1044,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/vinyl.html" aria-label="Читать кейс «33 оборота»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/vinyl.html" aria-label="Открыть сайт, 33 оборота">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=vinyl#brief-website" data-example="vinyl" aria-label="Обсудить · 33 оборота">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=vinyl#brief-website" data-example="vinyl" aria-label="Обсудить · 33 оборота">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1052,7 +1062,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/mare.html" aria-label="Читать кейс Casa Bruma"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/mare.html#demo" aria-label="Попробовать Casa Bruma">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=mare#brief-landing" data-example="mare" aria-label="Обсудить · Casa Bruma">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=mare#brief-landing" data-example="mare" aria-label="Обсудить · Casa Bruma">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1069,7 +1079,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/tint.html" aria-label="Читать кейс Lacca"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/tint.html#demo" aria-label="Попробовать Lacca">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=tint#brief-app" data-example="tint" aria-label="Обсудить · Lacca">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=tint#brief-app" data-example="tint" aria-label="Обсудить · Lacca">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1086,7 +1096,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/nordwind.html" aria-label="Читать кейс Анемо"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/nordwind.html#demo" aria-label="Попробовать Анемо">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=nordwind#brief-dashboard" data-example="nordwind" aria-label="Обсудить · Анемо">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=nordwind#brief-dashboard" data-example="nordwind" aria-label="Обсудить · Анемо">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1103,7 +1113,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/glisse.html" aria-label="Читать кейс FIRN"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/glisse.html#demo" aria-label="Попробовать FIRN">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=glisse#brief-app" data-example="glisse" aria-label="Обсудить · FIRN">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=glisse#brief-app" data-example="glisse" aria-label="Обсудить · FIRN">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1125,7 +1135,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/04-ceramics.html" aria-label="Читать кейс «Тёплая глина»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/04-ceramics.html" aria-label="Открыть сайт, Тёплая глина">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=04-ceramics#brief-landing" data-example="04-ceramics" aria-label="Обсудить · Тёплая глина">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=04-ceramics#brief-landing" data-example="04-ceramics" aria-label="Обсудить · Тёплая глина">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1148,7 +1158,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/valeria.html" aria-label="Читать кейс «Валерия»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/valeria/" aria-label="Открыть сайт, Валерия">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=valeria#brief-landing" data-example="valeria" aria-label="Обсудить · Валерия">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=valeria#brief-landing" data-example="valeria" aria-label="Обсудить · Валерия">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1166,7 +1176,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/forest.html" aria-label="Читать кейс Пластинки"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/forest.html#demo" aria-label="Попробовать Пластинки">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=forest#brief-landing" data-example="forest" aria-label="Обсудить · Пластинки">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=forest#brief-landing" data-example="forest" aria-label="Обсудить · Пластинки">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1183,7 +1193,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/zest.html" aria-label="Читать кейс Цедра"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/zest.html#demo" aria-label="Попробовать Цедра">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=zest#brief-catalog" data-example="zest" aria-label="Обсудить · Цедра">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=zest#brief-catalog" data-example="zest" aria-label="Обсудить · Цедра">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1205,7 +1215,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/level.html" aria-label="Читать кейс «По уровню»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/level.html" aria-label="Открыть сайт, По уровню">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=level#brief-landing" data-example="level" aria-label="Обсудить · По уровню">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=level#brief-landing" data-example="level" aria-label="Обсудить · По уровню">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1223,7 +1233,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/ryzh.html" aria-label="Читать кейс Усатый"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/ryzh.html#demo" aria-label="Попробовать Усатый">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=ryzh#brief-app" data-example="ryzh" aria-label="Обсудить · Усатый">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=ryzh#brief-app" data-example="ryzh" aria-label="Обсудить · Усатый">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1240,7 +1250,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/pas.html" aria-label="Читать кейс АНТРАКТ"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pas.html#demo" aria-label="Попробовать АНТРАКТ">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=pas#brief-landing" data-example="pas" aria-label="Обсудить · АНТРАКТ">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=pas#brief-landing" data-example="pas" aria-label="Обсудить · АНТРАКТ">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1257,7 +1267,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/fronda.html" aria-label="Читать кейс Под листом"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/fronda.html#demo" aria-label="Попробовать Под листом">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=fronda#brief-app" data-example="fronda" aria-label="Обсудить · Под листом">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=fronda#brief-app" data-example="fronda" aria-label="Обсудить · Под листом">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1274,7 +1284,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/modul.html" aria-label="Читать кейс Ligne 04"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/modul.html#demo" aria-label="Попробовать Ligne 04">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=modul#brief-catalog" data-example="modul" aria-label="Обсудить · Ligne 04">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=modul#brief-catalog" data-example="modul" aria-label="Обсудить · Ligne 04">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1291,7 +1301,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/chrona.html" aria-label="Читать кейс ÉCHELLE"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/chrona.html#demo" aria-label="Попробовать ÉCHELLE">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=chrona#brief-landing" data-example="chrona" aria-label="Обсудить · ÉCHELLE">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=chrona#brief-landing" data-example="chrona" aria-label="Обсудить · ÉCHELLE">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1313,7 +1323,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/interior.html" aria-label="Читать кейс «Форма»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/interior.html" aria-label="Открыть сайт, Форма">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=interior#brief-landing" data-example="interior" aria-label="Обсудить · Форма">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=interior#brief-landing" data-example="interior" aria-label="Обсудить · Форма">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1331,7 +1341,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/sunny.html" aria-label="Читать кейс Глазунья"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/sunny.html#demo" aria-label="Попробовать Глазунья">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=sunny#brief-app" data-example="sunny" aria-label="Обсудить · Глазунья">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=sunny#brief-app" data-example="sunny" aria-label="Обсудить · Глазунья">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1348,7 +1358,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/kosmos.html" aria-label="Читать кейс Зенит"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/kosmos.html#demo" aria-label="Попробовать Зенит">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=kosmos#brief-app" data-example="kosmos" aria-label="Обсудить · Зенит">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=kosmos#brief-app" data-example="kosmos" aria-label="Обсудить · Зенит">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1370,7 +1380,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/crack.html" aria-label="Читать кейс «Второй крек»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/crack.html" aria-label="Открыть сайт, Второй крек">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=crack#brief-landing" data-example="crack" aria-label="Обсудить · Второй крек">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=crack#brief-landing" data-example="crack" aria-label="Обсудить · Второй крек">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1388,7 +1398,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/pereplet.html" aria-label="Читать кейс Корешок"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pereplet.html#demo" aria-label="Попробовать Корешок">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=pereplet#brief-landing" data-example="pereplet" aria-label="Обсудить · Корешок">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=pereplet#brief-landing" data-example="pereplet" aria-label="Обсудить · Корешок">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1405,7 +1415,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/axis.html" aria-label="Читать кейс Ось 06"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/axis.html#demo" aria-label="Попробовать Ось 06">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=axis#brief-dashboard" data-example="axis" aria-label="Обсудить · Ось 06">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=axis#brief-dashboard" data-example="axis" aria-label="Обсудить · Ось 06">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1422,7 +1432,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/marina.html" aria-label="Читать кейс Киль"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/marina.html#demo" aria-label="Попробовать Киль">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=marina#brief-landing" data-example="marina" aria-label="Обсудить · Киль">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=marina#brief-landing" data-example="marina" aria-label="Обсудить · Киль">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1439,7 +1449,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/pool.html" aria-label="Читать кейс Дорожка"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/pool.html#demo" aria-label="Попробовать Дорожка">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=pool#brief-app" data-example="pool" aria-label="Обсудить · Дорожка">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=pool#brief-app" data-example="pool" aria-label="Обсудить · Дорожка">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1456,7 +1466,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/freddo.html" aria-label="Читать кейс Крошка льда"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/freddo.html#demo" aria-label="Попробовать Крошка льда">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=freddo#brief-catalog" data-example="freddo" aria-label="Обсудить · Крошка льда">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=freddo#brief-catalog" data-example="freddo" aria-label="Обсудить · Крошка льда">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1478,7 +1488,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/points.html" aria-label="Читать кейс «По пунктам»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/lab/points.html" aria-label="Попробовать, По пунктам">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=points#brief-bot" data-example="points" aria-label="Обсудить · По пунктам">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=points#brief-bot" data-example="points" aria-label="Обсудить · По пунктам">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1496,7 +1506,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/horizon.html" aria-label="Читать кейс Вольно"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/horizon.html#demo" aria-label="Попробовать Вольно">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=horizon#brief-landing" data-example="horizon" aria-label="Обсудить · Вольно">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=horizon#brief-landing" data-example="horizon" aria-label="Обсудить · Вольно">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1518,7 +1528,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/05-photo.html" aria-label="Читать кейс «Свет и тень»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/05-photo.html" aria-label="Открыть сайт, Свет и тень">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=05-photo#brief-landing" data-example="05-photo" aria-label="Обсудить · Свет и тень">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=05-photo#brief-landing" data-example="05-photo" aria-label="Обсудить · Свет и тень">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1536,7 +1546,7 @@
               <div class="project-actions">
                 <a class="project-link" href="lab/tierra.html" aria-label="Читать кейс Сосуд"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" href="lab/tierra.html#demo" aria-label="Попробовать Сосуд">Попробовать<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=tierra#brief-catalog" data-example="tierra" aria-label="Обсудить · Сосуд">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=tierra#brief-catalog" data-example="tierra" aria-label="Обсудить · Сосуд">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
           </article>
@@ -1558,7 +1568,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/03-bicycle.html" aria-label="Читать кейс «Спица»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/03-bicycle.html" aria-label="Открыть сайт, Спица">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=03-bicycle#brief-landing" data-example="03-bicycle" aria-label="Обсудить · Спица">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=03-bicycle#brief-landing" data-example="03-bicycle" aria-label="Обсудить · Спица">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1581,7 +1591,7 @@
               <div class="project-actions">
                 <a class="project-link" href="cases/02-grooming.html" aria-label="Читать кейс «Лапки»"><span class="read"><span><span class="action-verb">Читать </span><span class="case-noun">кейс</span></span> <span class="outbound" aria-hidden="true"></span></span></a>
                 <a class="demo" target="_blank" rel="noopener noreferrer" href="projects/web/02-grooming.html" aria-label="Открыть сайт, Лапки">Открыть сайт<span class="outbound" aria-hidden="true"></span></a>
-                <a href="./?lang=ru&amp;from=02-grooming#brief-landing" data-example="02-grooming" aria-label="Обсудить · Лапки">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+                <a href="./?from=02-grooming#brief-landing" data-example="02-grooming" aria-label="Обсудить · Лапки">Обсудить<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
               </div>
 
             </div>
@@ -1672,7 +1682,7 @@
         <div class="detail"><img src="assets/look.jpg" alt="Портрет Настасьи крупным планом" loading="lazy" width="1227" height="1280"></div>
       </div>
       <section id="prices" class="rates" tabindex="-1">
-        <div class="rates-title"><h2>Услуги <em>и цены</em></h2><div><p>Сравните три пакета для сайта или перейдите к другим услугам. Полную смету, сроки и график платежей согласуем до старта.</p><a class="price-skip" href="#all-services">Telegram, приложения и поддержка <span aria-hidden="true">↓</span></a></div></div>
+        <div class="rates-title"><h2>Услуги <em>и цены</em></h2><div><p>Сравните три пакета для сайта или <a href="guides/cost.html" class="budget-link">рассчитайте бюджет проекта</a>. Полную смету, сроки и график платежей согласуем до старта.</p><a class="price-skip" href="#all-services">Telegram, приложения и поддержка <span aria-hidden="true">↓</span></a></div></div>
         <div class="nv-packages">
           <a class="nv-package" href="#price-landing">
             <span class="package-no">01 <i></i> START</span>
@@ -1717,7 +1727,7 @@
                 <p class="rates-lead">Из ваших текстов и фотографий соберу компактный лендинг. На одной странице клиент увидит предложение и оставит заявку. Проверю форму на телефоне и компьютере.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Подойдёт, если материалы уже готовы. Для индивидуальной структуры, аналитики и связи с CRM выбирайте BUSINESS.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-landing" data-pick="Сайт START">Обсудить задачу</a><a class="text-link book" href="pay.html?service=landing">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/landing.html">Подробнее</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-landing" data-pick="Сайт START">Обсудить задачу</a><a class="text-link book" href="pay.html?service=landing">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/landing.html" aria-label="Подробнее · Сайт START">Подробнее</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="cases/valeria.html"><span class="rates-by">Пример интерфейса<b>Валерия <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/valeria.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1731,7 +1741,7 @@
                 <p class="rates-lead">Спроектирую структуру и индивидуальный дизайн, адаптирую сайт для телефона и компьютера. Подключу одну интеграцию, например передачу заявок в CRM, и базовую аналитику.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Перед стартом зафиксируем, какой сервис подключаем и какие действия отслеживаем. Дополнительные интеграции оценю отдельно.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-sitebiz" data-pick="Сайт BUSINESS">Обсудить задачу</a><a class="text-link" href="services/landing.html#sitebiz">Подробнее</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-sitebiz" data-pick="Сайт BUSINESS">Обсудить задачу</a><a class="text-link" href="services/landing.html#sitebiz" aria-label="Подробнее · Сайт BUSINESS">Подробнее</a></div>
               </div>
               <div class="rates-examples"><ol class="rate-steps"><li>Спроектировать сайт</li><li>Подключить сервис</li><li>Настроить аналитику</li></ol></div>
             </div></div>
@@ -1745,7 +1755,7 @@
                 <p class="rates-lead">Соберу многостраничный сайт с каталогом услуг. Спроектирую путь от выбора до заявки, добавлю расширенную анимацию, адаптивную вёрстку и согласованные интеграции.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Список страниц, анимаций и подключений закрепим в смете. Если нужны склад, доставка и учёт остатков, отдельно оценю интернет-магазин.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-website" data-pick="Сайт SIGNATURE">Обсудить задачу</a><a class="text-link book" href="pay.html?service=website">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/website.html">Подробнее</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-website" data-pick="Сайт SIGNATURE">Обсудить задачу</a><a class="text-link book" href="pay.html?service=website">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/website.html" aria-label="Подробнее · Сайт SIGNATURE">Подробнее</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="cases/liza.html"><span class="rates-by">Фрагмент проекта<b>Сайт Лизы <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/liza.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1759,7 +1769,7 @@
                 <p class="rates-lead">Опишем, как покупатель выбирает товар, оплачивает заказ и получает подтверждение. В смете выделю каталог, корзину, оплату и управление заказами.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Итог зависит от объёма каталога, доставки, складского учёта и обмена с другими системами.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-store" data-pick="Интернет-магазин">Обсудить задачу</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-store" data-pick="Интернет-магазин">Обсудить задачу</a><a class="text-link" href="services/online-store.html" aria-label="Подробнее · Интернет-магазин">Подробнее</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="cases/lyub.html"><span class="rates-by">Пример интерфейса<b>Украшения LYUB <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/lyub.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1773,7 +1783,7 @@
                 <p class="rates-lead">Настрою один диалог. Бот задаст несколько вопросов, соберёт контакт и передаст вам заявку в Telegram.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Для приёма оплаты, проверки подписки или записи в CRM нужен бот с интеграциями.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-bot" data-pick="Простой бот">Обсудить задачу</a><a class="text-link book" href="pay.html?service=bot">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/telegram-bot.html">Подробнее</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-bot" data-pick="Простой бот">Обсудить задачу</a><a class="text-link book" href="pay.html?service=bot">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/telegram-bot.html" aria-label="Подробнее · Простой бот">Подробнее</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="cases/yulia.html"><span class="rates-by">Фрагмент проекта<b>Юля онлайн <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/yulia.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1787,7 +1797,7 @@
                 <p class="rates-lead">Свяжу сценарий бота с внешней системой. Например, после выбора услуги контакт и ответы клиента попадут в CRM. Проверю повторную отправку заявки.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Заранее согласуем сценарии и доступ к сервисам. Итог зависит от числа подключений и возможностей API.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-crm" data-pick="Бот с интеграциями">Обсудить задачу</a><a class="text-link book" href="pay.html?service=crm">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/telegram-bot.html#crm">Подробнее</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-crm" data-pick="Бот с интеграциями">Обсудить задачу</a><a class="text-link book" href="pay.html?service=crm">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/telegram-bot.html#crm" aria-label="Подробнее · Бот с интеграциями">Подробнее</a></div>
               </div>
               <div class="rates-examples"><button type="button" class="rates-shot rates-crm" data-example-crm aria-haspopup="dialog"><span class="rates-by">Как это работает</span><span class="crm-mini" aria-hidden="true"><i>На какое занятие вас записать?</i><i>Йога</i><span><small>Новая заявка</small><b>Йога</b><small>Анна · Из Telegram</small></span></span><span class="crm-try">Попробовать демо</span></button></div>
             </div></div>
@@ -1801,7 +1811,7 @@
                 <p class="rates-lead">Соберу мини-приложение на 1–3 экрана с входом через Telegram. Клиент выполнит одно действие, например выберет дату и отправит заявку.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Если нужно сохранить историю заказов, принять оплату и показать личный кабинет, подойдёт Mini App BUSINESS.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-app" data-pick="Mini App START">Обсудить задачу</a><a class="text-link book" href="pay.html?service=app">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/mini-app.html">Подробнее</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-app" data-pick="Mini App START">Обсудить задачу</a><a class="text-link book" href="pay.html?service=app">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/mini-app.html" aria-label="Подробнее · Mini App START">Подробнее</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="cases/layer.html"><span class="rates-by">Пример интерфейса<b>Layer <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/layer.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1815,7 +1825,7 @@
                 <p class="rates-lead">Сделаю каталог или запись, личный кабинет и серверную часть. Подключу один платёжный сервис. Клиент увидит оплаченный заказ, даже если закрыл страницу банка.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Проверю успешный и отменённый платёж. Хостинг, комиссии и дополнительные подключения обсудим до запуска.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-business" data-pick="Mini App BUSINESS">Обсудить задачу</a><a class="text-link book" href="pay.html?service=business">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/mini-app.html#business">Подробнее</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-business" data-pick="Mini App BUSINESS">Обсудить задачу</a><a class="text-link book" href="pay.html?service=business">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/mini-app.html#business" aria-label="Подробнее · Mini App BUSINESS">Подробнее</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="cases/lunka.html"><span class="rates-by">Пример интерфейса<b>Запись в Lunka <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/lunka.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1829,7 +1839,7 @@
                 <p class="rates-lead">Как в ASTRODAY, у каждого участника будет свой контент, календарь и срок доступа. Настрою подписку, уведомления и редактор для команды.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">В демо можно выбрать дату и пройти путь к подписке без списаний. Персональные расчёты и интеграции для вашего проекта согласуем по отдельному заданию.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-product" data-pick="PLATFORM">Обсудить задачу</a><a class="text-link book" href="pay.html?service=product">Внести предоплату 5 000 ₽</a><a class="text-link" href="#demo">Демо ASTRODAY</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-product" data-pick="PLATFORM">Обсудить задачу</a><a class="text-link book" href="pay.html?service=product">Внести предоплату 5 000 ₽</a><a class="text-link" href="#demo">Демо ASTRODAY</a><a class="text-link" href="services/mini-app.html#product" aria-label="Подробнее · PLATFORM">Подробнее</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="cases/astroday.html"><span class="rates-by">Фрагмент проекта<b>ASTRODAY <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/astroday.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1843,7 +1853,7 @@
                 <p class="rates-lead">Сначала оценю архитектуру. Согласуем платформы, ключевые действия пользователей и серверную часть. Подготовлю интерфейс, разработаю приложение и протестирую сборку.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Точная смета зависит от архитектуры. Решение о публикации и сроки модерации определяют App Store и Google Play.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-mobile" data-pick="Приложение с нуля">Обсудить задачу</a><a class="text-link book" href="pay.html?service=mobile">Внести предоплату 5 000 ₽</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-mobile" data-pick="Приложение с нуля">Обсудить задачу</a><a class="text-link book" href="pay.html?service=mobile">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/mobile-app.html" aria-label="Подробнее · Приложение с нуля">Подробнее</a></div>
               </div>
               <div class="rates-examples"><ol class="rate-steps"><li>Прототип</li><li>Разработка</li><li>Тестирование</li></ol></div>
             </div></div>
@@ -1857,7 +1867,7 @@
                 <p class="rates-lead">Изучу действующий сервис и API. Определю, какие части можно сохранить и что нужно адаптировать для телефона. Подготовлю отдельную смету.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Стоимость переноса зависит от текущей архитектуры и объёма доработок. Публикация зависит от модерации магазинов.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-ios" data-pick="Перенос сервиса">Обсудить задачу</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-ios" data-pick="Перенос сервиса">Обсудить задачу</a><a class="text-link" href="services/mobile-app.html#migration" aria-label="Подробнее · Перенос сервиса">Подробнее</a></div>
               </div>
               <div class="rates-examples"><ol class="rate-steps"><li>Проверить API</li><li>Выбрать платформу</li><li>Оценить перенос</li></ol></div>
             </div></div>
@@ -1871,7 +1881,7 @@
                 <p class="rates-lead">Разберу путь клиента, покажу ключевой сценарий на прототипе и подготовлю смету по этапам. Вы сможете оценить решение до начала разработки.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Стоимость этапа фиксированная. По согласованию зачту 9 000 ₽ в разработку, если этот этап входит в смету.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-audit" data-pick="Аудит + прототип">Обсудить задачу</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-audit" data-pick="Аудит + прототип">Обсудить задачу</a><a class="text-link" href="services/audit.html" aria-label="Подробнее · Аудит + прототип">Подробнее</a></div>
               </div>
               <div class="rates-examples"><ol class="rate-steps"><li>Проверить путь</li><li>Собрать прототип</li><li>Подготовить смету</li></ol></div>
             </div></div>
@@ -1885,7 +1895,7 @@
                 <p class="rates-lead">Зафиксируем ежемесячный объём и время ответа. Согласуем, что проверять, как часто делать резервные копии и какие мелкие правки входят в поддержку.</p>
                 <h3>Что учесть</h3>
                 <p class="rates-more">Хостинг, внешние сервисы и новые функции оплачиваются отдельно.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-care" data-pick="Сопровождение">Обсудить задачу</a><a class="text-link book" href="pay.html?service=care">Внести предоплату 5 000 ₽</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-care" data-pick="Сопровождение">Обсудить задачу</a><a class="text-link book" href="pay.html?service=care">Внести предоплату 5 000 ₽</a><a class="text-link" href="services/support.html" aria-label="Подробнее · Сопровождение">Подробнее</a></div>
               </div>
               <div class="rates-examples"><ol class="rate-steps"><li>План на месяц</li><li>Проверки</li><li>Отчёт</li></ol></div>
             </div></div>
@@ -1979,6 +1989,7 @@
       <section class="field-notes" aria-labelledby="field-title">
         <h2 id="field-title">Разборы <em>из практики</em></h2>
         <div>
+          <a href="guides/cost.html">Калькулятор стоимости разработки<i class="outbound" aria-hidden="true"></i></a>
           <a href="guides/site-or-bot.html">Что выбрать для записи клиентов — сайт, бот или Mini App?<i class="outbound" aria-hidden="true"></i></a>
           <a href="learn.html" hreflang="ru">Бесплатный урок · Первый экран сайта для клиента<i class="outbound" aria-hidden="true"></i></a>
           <a href="guides/trainer.html">Как помочь клиенту выбрать тренировку<i class="outbound" aria-hidden="true"></i></a>
@@ -2024,7 +2035,7 @@
     <nav class="profile-links" aria-label="Контакты и профили">
       <div class="email-link"><span>Почта</span><a href="mailto:Nastasyabaklykova@gmail.com">Nastasyabaklykova@gmail.com</a></div>
       <div><span>Написать</span><a href="https://t.me/April1Joke" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://wa.me/79964141253?s=p" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
-      <div class="services"><span>Услуги</span><a href="services/telegram-bot.html">Telegram-боты</a><a href="services/landing.html">Лендинги</a><a href="services/website.html">Сайты</a><a href="services/mini-app.html">Мини-приложения</a></div>
+      <div class="services"><span>Услуги</span><a href="services/telegram-bot.html">Telegram-боты</a><a href="services/landing.html">Лендинги</a><a href="services/website.html">Сайты</a><a href="services/mini-app.html">Мини-приложения</a><a href="services/online-store.html">Интернет-магазины</a><a href="services/mobile-app.html">Мобильные приложения</a><a href="services/audit.html">Аудит</a><a href="services/support.html">Сопровождение</a></div>
       <div><span>Профили</span><a href="https://www.behance.net/nastasyandnd" target="_blank" rel="noopener noreferrer">Behance</a><a href="https://www.linkedin.com/in/nastasya-baklykova-166927457/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
     </nav>
     <div class="credits">
@@ -2061,7 +2072,7 @@
       <div class="suggestion" aria-live="polite" aria-atomic="true">
         <div class="suggestion-title"><h3></h3><span></span></div>
         <p></p>
-        <a class="sample"><img width="400" height="225" alt=""><span></span><span class="outbound" aria-hidden="true"></span></a>
+        <a class="sample" href="./#work"><img width="400" height="225" alt=""><span></span><span class="outbound" aria-hidden="true"></span></a>
         <button class="example-launch" data-example-crm type="button" hidden>Попробовать демо</button>
         <div class="guide-next"><a class="contact" href="#brief">Подготовить сообщение</a><a class="text-link" href="#prices">Что входит</a></div>
       </div>
@@ -2197,8 +2208,8 @@
           <button type="button" class="previous" aria-label="Предыдущее видео">←</button>
           <button type="button" class="following" aria-label="Следующее видео">→</button>
         </div>
-        <a class="player-case">Читать кейс <span class="outbound" aria-hidden="true"></span></a>
-        <a class="player-demo" target="_blank" rel="noopener noreferrer"><span></span><span class="outbound" aria-hidden="true"></span></a>
+        <a class="player-case" href="./#work">Читать кейс <span class="outbound" aria-hidden="true"></span></a>
+        <a class="player-demo" href="./#demo" target="_blank" rel="noopener noreferrer"><span></span><span class="outbound" aria-hidden="true"></span></a>
       </div>
     </div>
   </dialog>
@@ -2238,8 +2249,8 @@
         </div>
       </div>
       <div class="show-actions">
-        <a class="show-quote"><span>Хочу такой сайт</span> <span class="outbound" aria-hidden="true"></span></a>
-        <a class="show-read">Читать кейс <span class="outbound" aria-hidden="true"></span></a>
+        <a class="show-quote" href="./#brief"><span>Хочу такой сайт</span> <span class="outbound" aria-hidden="true"></span></a>
+        <a class="show-read" href="./#work">Читать кейс <span class="outbound" aria-hidden="true"></span></a>
       </div>
       <span role="status" class="show-alert sr-only"></span>
     </div>
@@ -2264,7 +2275,7 @@
       <div class="live-stage"></div>
     </div>
     <div class="live-footer">
-      <a class="live-open">Читать кейс <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
+      <a class="live-open" href="./#work">Читать кейс <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
       <span class="live-label">Выберите вариант в демо. Данные условные.</span>
       <div class="live-skip">
         <button class="live-prev" aria-label="Предыдущее демо" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3L10 5M3 12L10 19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>

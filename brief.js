@@ -36,6 +36,19 @@
   ]);
   const goalKey=new URLSearchParams(location.search).get('goal');
   const context=goals.get(goalKey);
+  // Carry the calculator choices into an editable enquiry. Never copy
+  // arbitrary query text or replace anything the visitor has already written.
+  const planUrl=new URL(location.href);
+  const plan=planUrl.searchParams.get('plan');
+  if(plan && planUrl.hash==='#brief' && !about.value && !text.value){
+    const match=/^(landing|sitebiz|website|store)\.(bot|crm|app|business|product)$/.exec(plan);
+    if(match && options.has(match[1]) && options.has(match[2])){
+      about.value=t('В калькуляторе выбраны ','My calculator selection is ')+
+        options.get(match[1]).title+' + '+options.get(match[2]).title+'.';
+      planUrl.searchParams.delete('plan');
+      history.replaceState(history.state,'',planUrl);
+    }
+  }
   const budget=$('#budget'), reply=$('#reply');
   const confirm=$('.draft-confirm');
   const chosenModules=()=>$$('input[name=modules]:checked');

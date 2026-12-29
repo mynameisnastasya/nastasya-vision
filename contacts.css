@@ -37,8 +37,8 @@
 /* Give the portrait, the rotating seal and the two actions separate space. */
 @media(orientation:portrait) and (max-width:680px) {
   .intro .lead {bottom:max(10%,66px);width:calc(100% - 2 * var(--pad))}
-  .lead p {font-size:min(5.5vw,3.1svh);line-height:1.1}
-  .lead p em {line-height:1.06}
+  .lead :is(p,h1) {font-size:min(5.5vw,3.1svh);line-height:1.1}
+  .lead :is(p,h1) em {line-height:1.06}
   .intro .seal {bottom:calc(max(10%,66px) + 56px);width:min(23vw,12svh)}
   .lead .intro-actions {gap:clamp(10px,4vw,22px);margin-top:clamp(12px,2svh,22px)}
   .lead .intro-actions .choose {margin:0;gap:.48em;font-size:clamp(13px,3.8vw,17px)}
@@ -94,7 +94,7 @@ html[lang=en] .directory [aria-current] small:after {content:' · current projec
 }
 .profile-links {display:grid;grid-template-columns:minmax(0,2.9fr) 1fr 1fr;gap:4vw;color:var(--paper)}
 .profile-links:has(>:nth-child(4)) {grid-template-columns:minmax(0,2.35fr) .85fr 1.35fr .85fr;gap:3vw}
-@media(min-width:741px) {.profile-links .services a {white-space:nowrap}}
+@media(min-width:741px) {.profile-links .services a {text-wrap:balance}}
 .profile-links > div {display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .profile-links span {font-size:13px;letter-spacing:.09em;font-weight:500;text-transform:uppercase;color:var(--leaf);margin-bottom:14px}
 .profile-links a {display:inline-flex;align-items:center;gap:.48em;min-height:44px;max-width:100%;font-size:clamp(18px,1.6vw,30px);letter-spacing:-.04em}
@@ -121,4 +121,14 @@ html[lang=en] .directory [aria-current] small:after {content:' · current projec
   .credits > p {float:none;line-height:1.45}
   .credits summary {margin:6px 0 0}
   .terms {grid-template-columns:1fr;padding-top:12px}
+}
+
+.rates-title .budget-link{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.profile-links .services a{overflow-wrap:anywhere}
+@media(max-width:480px){
+  .profile-links:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-links .services{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw}
+  .profile-links .services span{grid-column:1/-1}
+  .profile-links .services a{font-size:clamp(15px,4.3vw,18px);letter-spacing:-.045em}
+  .profile-links .services+div{grid-area:2/2}
 }

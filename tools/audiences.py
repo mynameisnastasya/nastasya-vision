@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape
 import json
-from pricing import RATES, catalog
+from pricing import RATES, catalog, service_url
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://nastasya.space/'
@@ -139,23 +139,28 @@ def build(slug, data, en):
         scope = item.goal[en] if en else data['rates'][id]
         rates+=f"""        <article>
           <div><h3>{item.title[en]}</h3><p>{scope}</p></div>
-          <a class="nl-scope" href="{home}#price-{id}">{price(id)}<span>{tr("Что входит","Included scope")}</span></a>
+          <a class="nl-scope" href="{base}{service_url(id, en)}">{price(id)}<span>{tr("Что входит","Included scope")}</span></a>
           <a class="nl-brief" href="{to_brief(id)}" aria-label="{tr("Обсудить","Discuss")} · {item.title[en]}">{tr("Обсудить","Discuss")} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
         </article>
 """
     links=''.join('<a href="../'+k+'/">'+DATA[k]['who'][en]+'</a>' for k in DATA if k!=slug)
     service={"@context":"https://schema.org","@type":"Service","name":phrase('title'),"url":url,"description":intro,
-                 "image":picture,"provider":{"@type":"Person","name":tr("Настасья Баклыкова","Nastasya Baklykova"),"url":SITE},
+                 "image":picture,"provider":{"@type":"Person","@id":SITE+"#person","name":tr("Настасья Баклыкова","Nastasya Baklykova"),"url":SITE},
                  "audience":{"@type":"Audience","audienceType":tr({"experts":"Эксперты","schools":"Онлайн-школы","clubs":"Клубы"}[slug],phrase('who'))}}
+    service['@id'] = url + '#service'
+    offers = catalog(en)['itemListElement']
+    service['offers'] = [row for row in offers if row['url'].split('#price-')[-1] in keys]
     terms = ''
     if not en:
-        offers = catalog(False)['itemListElement']
-        urls = {SITE + '#price-' + key for key in keys}
-        service['offers'] = [row for row in offers if row['url'] in urls]
         terms = ('\n      <p>Сначала пришлю полную смету. Небольшие проекты обычно оплачивают двумя равными частями (50/50), крупные — по этапам. '
                  'Бронь по желанию — 5 000 ₽. Эту сумму зачту в стоимость проекта. Хостинг, платные сервисы и новые функции оплачиваются отдельно.</p>'
                  '\n      <a href="../terms.html#booking">Условия работы и брони</a>')
-    jsonld=json.dumps(service,ensure_ascii=False,separators=(',',':'))
+    crumbs = {"@type":"BreadcrumbList","itemListElement":[
+        {"@type":"ListItem","position":1,"name":tr("Главная","Home"),"item":SITE + tr("", "en.html")},
+        {"@type":"ListItem","position":2,"name":phrase('who'),"item":url}
+    ]}
+    graph = {"@context": service.pop("@context"), "@graph": [service, crumbs]}
+    jsonld=json.dumps(graph,ensure_ascii=False,separators=(',',':'))
     package=''
     if slug=='clubs':
         package=f'<a class="nl-bundle" href="{to_brief("suite")}">{tr("Нужны сайт, бот и подписка","Combine website, bot and subscription")} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 17 17 3M4 3h13v13"/></svg></a>'
@@ -170,6 +175,9 @@ def build(slug, data, en):
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(intro)}">
   <meta property="og:title" content="{escape(title)}">
+  <meta property="og:site_name" content="stays space">
+  <meta property="og:locale" content="{tr('ru_RU','en_US')}">
+  <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{picture}">
@@ -244,6 +252,7 @@ def build(slug, data, en):
   <footer>
     <a href="{home}">{tr('Настасья Баклыкова','Nastasya Baklykova')}</a>
     {links}
+    <a href="{base}{tr("guides/cost.html","en/cost.html")}">{tr("Калькулятор стоимости","Cost calculator")}</a>
     <a href="{home}#contact">{tr("Связаться","Contact")}</a>
   </footer>
 </body>

@@ -4,6 +4,8 @@
 
 Рублёвые цены «от» указаны за описанный объём. Полную смету и график согласуют до старта. Небольшие проекты обычно оплачивают 50/50, крупные по этапам. Необязательная бронь 5 000 ₽ входит в стоимость. Аудит с прототипом можно зачесть в разработку по согласованию, если он входит в смету. В разработку включены два круга правок. Домен, хостинг и внешние сервисы оплачиваются отдельно. Для международных проектов есть отдельные ориентиры в USD.
 
+[Калькулятор стоимости](https://nastasya.space/guides/cost.html) · [Стоимость по всем услугам](https://nastasya.space/#prices)
+
 ## Решения
 
 - [Запись на консультации](https://nastasya.space/experts/)
@@ -13,19 +15,19 @@
 
 ## Услуги
 
-- [Сайт START](https://nastasya.space/#price-landing) — от 29 000 ₽ / $400–$900
-- [Сайт BUSINESS](https://nastasya.space/#price-sitebiz) — от 49 000 ₽
-- [Сайт SIGNATURE](https://nastasya.space/#price-website) — от 85 000 ₽ / $900–$1,800
-- [Интернет-магазин](https://nastasya.space/#price-store) — По смете / $1,500–$3,500+
-- [Простой бот](https://nastasya.space/#price-bot) — от 15 000 ₽ / $200–$700
-- [Бот с интеграциями](https://nastasya.space/#price-crm) — от 35 000 ₽ / $650–$1,400
-- [Mini App START](https://nastasya.space/#price-app) — от 49 000 ₽ / $800–$1,500
-- [Mini App BUSINESS](https://nastasya.space/#price-business) — от 99 000 ₽ / $2,000–$4,000
-- [PLATFORM](https://nastasya.space/#price-product) — от 179 000 ₽ / $3,000–$7,000+
-- [Приложение с нуля](https://nastasya.space/#price-mobile) — от 250 000 ₽ / $4,000–$12,000+
-- [Перенос сервиса](https://nastasya.space/#price-ios) — По смете / $1,000–$3,000+
-- [Аудит + прототип](https://nastasya.space/#price-audit) — 9 000 ₽ / $100–$250
-- [Сопровождение](https://nastasya.space/#price-care) — от 10 000 ₽/мес. / $200–$750/mo
+- [Сайт START](https://nastasya.space/services/landing.html) — от 29 000 ₽ / $400–$900
+- [Сайт BUSINESS](https://nastasya.space/services/landing.html#sitebiz) — от 49 000 ₽
+- [Сайт SIGNATURE](https://nastasya.space/services/website.html) — от 85 000 ₽ / $900–$1,800
+- [Интернет-магазин](https://nastasya.space/services/online-store.html) — По смете / $1,500–$3,500+
+- [Простой бот](https://nastasya.space/services/telegram-bot.html) — от 15 000 ₽ / $200–$700
+- [Бот с интеграциями](https://nastasya.space/services/telegram-bot.html#crm) — от 35 000 ₽ / $650–$1,400
+- [Mini App START](https://nastasya.space/services/mini-app.html) — от 49 000 ₽ / $800–$1,500
+- [Mini App BUSINESS](https://nastasya.space/services/mini-app.html#business) — от 99 000 ₽ / $2,000–$4,000
+- [PLATFORM](https://nastasya.space/services/mini-app.html#product) — от 179 000 ₽ / $3,000–$7,000+
+- [Приложение с нуля](https://nastasya.space/services/mobile-app.html) — от 250 000 ₽ / $4,000–$12,000+
+- [Перенос сервиса](https://nastasya.space/services/mobile-app.html#migration) — По смете / $1,000–$3,000+
+- [Аудит + прототип](https://nastasya.space/services/audit.html) — 9 000 ₽ / $100–$250
+- [Сопровождение](https://nastasya.space/services/support.html) — от 10 000 ₽/мес. / $200–$750/mo
 
 ## Работы для клиентов
 
@@ -41,6 +43,11 @@
 - [From checkout to lesson one](https://nastasya.space/en/schools/)
 - [Memberships and renewals](https://nastasya.space/en/clubs/)
 - [Explore the subscription demo](https://nastasya.space/en/astroday.html#demo)
+- [Estimate a project in USD](https://nastasya.space/en/cost.html)
+- [Ecommerce websites](https://nastasya.space/en/services/online-store.html)
+- [iOS and Android development](https://nastasya.space/en/services/mobile-app.html)
+- [Product audit](https://nastasya.space/en/services/audit.html)
+- [Website and bot maintenance](https://nastasya.space/en/services/support.html)
 - [Full price list](https://nastasya.space/en.html#prices)
 
 - [Landing page design](https://nastasya.space/en/services/landing.html)

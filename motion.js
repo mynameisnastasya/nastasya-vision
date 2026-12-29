@@ -103,10 +103,17 @@
     });
   }, {rootMargin:'0px 0px -9% 0px', threshold:.08});
 
+  // Read bounds before setting any animation classes to avoid alternating
+  // style changes and forced layouts for every portfolio card.
+  let initial = [];
   function prepare(el, kind, always) {
     // Whatever is already on screen stays as it is, including a card the
     // visitor has just come back to.
     if (!always && el.getBoundingClientRect().top < innerHeight) return;
+    if (initial) { initial.push([el, kind]); return; }
+    observeScene(el, kind);
+  }
+  function observeScene(el, kind) {
     watch.unobserve(el);
     scenes.set(el, kind);
     el.classList.add(waiting[kind]);
@@ -139,6 +146,9 @@
     if (!calm.matches) card(e.target);
   });
   if (priceList.classList.contains('side')) all('.rates details[open] .rates-card').forEach(el => prepare(el, 'rise'));
+
+  for (const [el, kind] of initial) observeScene(el, kind);
+  initial = null;
 
   // The estimate answers each choice.
   const fee = document.querySelector('.ticket-fee'), mark = document.querySelector('.ticket-top svg');

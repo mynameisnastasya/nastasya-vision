@@ -3,10 +3,11 @@ from collections import defaultdict
 import datetime
 import json
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as XML
 
 from sitemap import Page, SITE, NS, IMG
+from offer_pages import pages as generated_pages
 
 
 class Metadata(Page):
@@ -14,11 +15,27 @@ class Metadata(Page):
         super().__init__(url)
         self.tags = defaultdict(list)
         self.alternates = {}
+        self.destinations = set()
+        self.files = set()
+        self.missing_hrefs = 0
         self.active = None
 
     def handle_starttag(self, name, pairs):
         super().handle_starttag(name, pairs)
         attrs = dict(pairs)
+        if name == 'meta' and attrs.get('property','').startswith('og:'):
+            self.tags[attrs['property']].append(attrs.get('content',''))
+        if name == 'a':
+            if not attrs.get('href'):
+                self.missing_hrefs += 1
+            else:
+                link = urljoin(self.url, attrs['href']).split('#')[0].split('?')[0]
+                if link.startswith(SITE):
+                    self.destinations.add(link)
+        if name in ('img', 'script', 'video', 'source', 'iframe') and attrs.get('src'):
+            self.files.add(urljoin(self.url, attrs['src']))
+        if name == 'link' and attrs.get('rel') in ('stylesheet', 'icon','preload'):
+            self.files.add(urljoin(self.url, attrs['href']))
         if name in ('html', 'h1'):
             self.tags[name].append(attrs.get('lang', ''))
         if name == 'title' or (name == 'script' and attrs.get('type') == 'application/ld+json'):
@@ -68,6 +85,21 @@ def main():
             previous = seen.setdefault((key, value), url)
             if previous != url:
                 errors.append(f'{url} and {previous} share their {key}')
+        if page.missing_hrefs:
+            errors.append(f'{url} has {page.missing_hrefs} links without an href')
+        for key, expected in [('og:title', page.tags['title']), ('og:description', page.tags['description']),
+                              ('og:site_name', ['stays space']), ('og:url', [url])]:
+            if page.tags[key] != expected:
+                errors.append(f'{url} inconsistent or repeated {key}')
+        if len(page.tags['og:image']) != 1 or not page.tags['og:image'][0].startswith(SITE):
+            errors.append(f'{url} missing local preview image')
+        for src in page.destinations | page.files | set(page.tags['og:image']):
+            if src.startswith(SITE):
+                path = unquote(urlsplit(src).path).lstrip('/')
+                if not path or path.endswith('/'):
+                    path += 'index.html'
+                if not Path(path).is_file():
+                    errors.append(f'{url} points to missing {src}')
         for script in page.tags['script']:
             try:
                 json.loads(script)
@@ -78,6 +110,19 @@ def main():
             errors.append(f'{url} sitemap images are out of date')
     if not pages or SITE not in pages:
         errors.append('No homepage in sitemap')
+    for path, content in generated_pages():
+        if SITE + path not in pages or Path(path).read_text(encoding='utf-8') != content:
+            errors.append(f'{path} out of sync, run tools/offer_pages.py then tools/sitemap.py')
+    visited = set()
+    frontier = {SITE}
+    while frontier:
+        link = frontier.pop()
+        if link in visited or link not in pages:
+            continue
+        visited.add(link)
+        frontier.update(pages[link].destinations - visited)
+    for missing in sorted(pages.keys() - visited):
+        errors.append(f'{missing} has no link path from the homepage')
     for url, page in pages.items():
         links = page.alternates
         if not links:

@@ -74,10 +74,8 @@
     priceList.style.removeProperty('--card');
     if (!wide.matches) return;
     priceList.classList.add('gauge');
-    const tallest = Math.max(...visible.map(item => {
-      visible.forEach(other => other.open = other === item);
-      return item.querySelector('.rates-scope').offsetHeight;
-    }));
+    visible.forEach(item => item.open = true);
+    const tallest = Math.max(...visible.map(item => item.querySelector('.rates-scope').offsetHeight));
     visible.forEach(item => item.open = item === (current || visible[0]));
     priceList.classList.remove('gauge');
     priceList.style.setProperty('--card', Math.ceil(tallest) + 'px');
@@ -192,7 +190,7 @@
   });
   dmList.addEventListener('scroll', showDM, {passive:true});
   addEventListener('resize', showDM);
-  showDM();
+  // Initialise the visible step with the first gallery measurement.
 
   let width, height, run, closeStart, closeEnd, head, pageBottom, priceTop, solutionsTop;
   let frame, animation, focusOnArrival, progress = 0, closing = 0, dirty = true;
@@ -464,7 +462,7 @@
     let matches=0;
     $$('.kinds button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.show === kind)));
     $$('#works-list .directory a').forEach(a => {
-      const needle=a.innerText||a.textContent;
+      const needle=a.textContent;
       a.hidden = (!!kind && !a.dataset.kind.split(' ').includes(kind)) || !needle.toLocaleLowerCase('ru').replaceAll('ё','е').includes(query);
       if(!a.hidden)matches++;
     });
@@ -737,20 +735,42 @@
   }
   // Preview widgets are an enhancement. Until their styles are available,
   // gallery links go directly to the full examples, including on a failed load.
-  document.addEventListener('DOMContentLoaded', async () => {
+  async function loadPreviews() {
     const template = $('#preview-styles');
-    if (!template || typeof createPreviews !== 'function') return;
-    const pending = Array.from(template.content.querySelectorAll('link'), link =>
+    if (!template) return;
+    const assets = template.content;
+    const pending = Array.from(assets.querySelectorAll('link,script[src]'), node =>
       new Promise(resolve => {
-        link.onload = () => resolve(true);
-        link.onerror = () => resolve(false);
+        const script = node.tagName === 'SCRIPT';
+        const resource = script ? document.createElement('script') : node;
+        resource.onload = () => resolve(true);
+        resource.onerror = () => resolve(false);
+        if (script) {
+          resource.async = false;
+          resource.src = node.src;
+        }
+        document.head.append(resource);
       }));
-    template.replaceWith(template.content);
-    if ((await Promise.all(pending)).every(Boolean)) {
+    template.remove();
+    if ((await Promise.all(pending)).every(Boolean) && typeof createPreviews === 'function') {
       updatePreviews = createPreviews({cards, remember, reduce});
       measure();
     }
-  }, {once:true});
+  }
+  // Keep native case links until preview code and fonts have loaded.
+  const previewWatch = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    previewWatch.disconnect();
+    loadPreviews();
+  }, {rootMargin:'200px 0px'});
+  previewWatch.observe($('.own-ideas'));
+  if (location.hash && location.hash !== '#top') loadPreviews();
+  addEventListener('scroll', loadPreviews, {passive:true, once:true});
+  work.addEventListener('focusin', loadPreviews, {once:true});
+  for (const link of document.querySelectorAll('a[href="#work"]')) {
+    link.addEventListener('pointerenter', loadPreviews, {once:true});
+    link.addEventListener('focus', loadPreviews, {once:true});
+  }
   // WebKit can report a failed stylesheet after deferred scripts start.
   function staticLayout() {
     stillCover = stillContact = true;
@@ -763,6 +783,7 @@
   galleryOpen = !!history.state?.galleryOpen;
   work.dataset.category = category;
   layoutProjects();
+  showDM();
   resize();
   const route = location.hash;
   const finale = route.startsWith('#finale');

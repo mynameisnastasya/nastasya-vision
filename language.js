@@ -12,6 +12,7 @@
     const current = new URL(location.href);
     const next = new URL(lang === 'en' ? 'en.html' : './', current);
     next.search = current.search;
+    next.searchParams.delete('lang');
     next.hash = current.hash;
     // The ruble-only BUSINESS site has no equivalent in the USD catalogue.
     if (lang === 'en' && ['#price-sitebiz','#all-services'].includes(next.hash)) next.hash = '#prices';
@@ -26,7 +27,6 @@
     const link = document.querySelector('.language');
     const lang = link.hreflang;
     const next = destination(lang);
-    next.searchParams.set('lang', lang);
     link.href = next.href;
   }
   function bind() {

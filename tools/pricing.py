@@ -192,6 +192,20 @@ PACKAGES = {
                   "Personal calendars, reminders and subscription access, as in ASTRODAY."))
 }
 
+DETAILS = {
+    'landing': 'landing.html', 'sitebiz': 'landing.html#sitebiz',
+    'website': 'website.html', 'store': 'online-store.html',
+    'bot': 'telegram-bot.html', 'crm': 'telegram-bot.html#crm',
+    'app': 'mini-app.html', 'business': 'mini-app.html#business', 'product': 'mini-app.html#product',
+    'mobile': 'mobile-app.html', 'ios': 'mobile-app.html#migration',
+    'audit': 'audit.html', 'care': 'support.html',
+}
+
+
+def service_url(key, en):
+    return ('en/' if en else '') + 'services/' + DETAILS[key]
+
+
 def render(en, crm):
     def tr(ru, eng):
         return eng if en else ru
@@ -211,18 +225,16 @@ def render(en, crm):
                 f'<img src="cases/phone/small/{slug}.webp" alt="" loading="lazy" width="480" height="1039"></a></div>')
 
     def detail(key,rate):
-        guide = {'landing':'landing', 'sitebiz':'landing', 'website':'website', 'app':'mini-app', 'product':'mini-app','business':'mini-app','bot':'telegram-bot','crm':'telegram-bot'}.get(key)
-        href = ('en/' if en else '') + 'services/' + str(guide) + '.html' + ({'crm':'#crm', 'sitebiz':'#sitebiz'}.get(key,''))
-        if not en and key == 'business':
-            href += '#business'
-        more = f'<a class="text-link" href="{href}">{tr("Подробнее","Learn more")}</a>' if guide else ''
+        href = service_url(key, en)
+        label = tr("Подробнее", "Learn more")
+        more = f'<a class="text-link" href="{href}" aria-label="{label} · {rate.title[en]}">{label}</a>'
         group = 'telegram' if key=='product' and not en else rate.group
         book = f'<a class="text-link book" href="pay.html?service={key}">{tr("Внести предоплату 5 000 ₽","Book for RUB 5,000")}</a>'
         # Existing booking server accepts only the original service codes.
         if key not in BOOKABLE or (not en and key in ('ios','store','audit')):
             book = ''
         if key == 'product' and not en:
-            more = '<a class="text-link" href="#demo">Демо ASTRODAY</a>'
+            more = '<a class="text-link" href="#demo">Демо ASTRODAY</a>' + more
         return f"""          <details id="price-{key}" data-family="{group}">
             <summary><span class="rates-name">{rate.title[en]}<small>{rate.goal[en]}</small></span><span class="rates-fee">{rate.price(en)}</span><span class="rates-toggle" aria-hidden="true"></span></summary>
             <div class="rates-scope"><div class="rates-card">
@@ -289,7 +301,9 @@ def catalog(en):
     home = "https://nastasya.space/" + ("en.html" if en else "")
     def offer(key,rate):
         row = {"@type":"Offer","url":home+"#price-"+key,
-               "itemOffered":{"@type":"Service","name":rate.title[en],"description":rate.scope[en]}}
+               "itemOffered":{"@type":"Service","name":rate.title[en],"description":rate.scope[en],
+                              "url":"https://nastasya.space/" + service_url(key, en),
+                              "provider":{"@id":"https://nastasya.space/#person"}}}
         if not en and rate.rub is None:
             return row
         price = {"@type":"UnitPriceSpecification"}
@@ -310,7 +324,7 @@ def catalog(en):
 
 def service_links():
     return "\n".join(
-        f"- [{rate.title[0]}](https://nastasya.space/#price-{key}) — {rate.price().replace(chr(160), ' ')}"
+        f"- [{rate.title[0]}](https://nastasya.space/{service_url(key, False)}) — {rate.price().replace(chr(160), ' ')}"
         + (f" / {rate.price(True)}" if rate.usd else "")
         for key, rate in RATES.items()
     )

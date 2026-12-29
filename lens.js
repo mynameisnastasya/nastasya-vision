@@ -34,9 +34,18 @@ function createLens(canvas, portrait, redraw) {
     if(eye.src || still.matches || !portrait.naturalWidth)return;
     eye.src="assets/eye.webp";iris.src="assets/iris.webp";
   }
-  portrait.addEventListener('load',closeups);
-  still.addEventListener('change',closeups);
-  closeups();
+  // Begin the macro layers on navigation intent. Deep links and a static
+  // first screen need neither large texture. The portrait stays as fallback.
+  function warm() {
+    if (still.matches || scrollY > innerHeight) return;
+    if (portrait.naturalWidth) closeups();
+    else portrait.addEventListener('load', closeups, {once:true});
+  }
+  for (const type of ['pointerdown','wheel','touchstart','keydown']) {
+    addEventListener(type, warm, {passive:true, once:true});
+  }
+  document.querySelector('.pupil-target')?.addEventListener('pointerenter',warm,{once:true});
+  still.addEventListener('change',warm);
   const pupil=[704.2,373.5], nativeDiameter=37.8;
   function resize(){
     const box=canvas.getBoundingClientRect(), face=portrait.getBoundingClientRect();
@@ -55,6 +64,7 @@ function createLens(canvas, portrait, redraw) {
     ctx.restore();
   }
   function render(p){
+    if (p > 0 && p < 1 && !eye.src) closeups();
     const near=smooth(0,.325,p);
     const start=side*nativeDiameter/1254;
     const progress=(p<.08?p*p/.16:p-.04)/.929;

@@ -3,21 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="format-detection" content="telephone=no">
-  <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-  <script async src="language.js?v=world1"></script>
+  <script>
+    // Avoid laying out the entire archive before the initial three projects.
+    // On a failed script load the full archive remains available.
+    document.documentElement.classList.add('starting');
+    addEventListener('load', () => document.documentElement.classList.remove('starting'), {once:true});
+  </script>
+  <style>
+    html.starting:not(.js) #work .project[data-group~="ideas"]{display:none}
+    @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+  <script async src="language.js?v=world2"></script>
   <link rel="alternate" hreflang="ru" href="https://nastasya.space/">
   <link rel="alternate" hreflang="en" href="https://nastasya.space/en.html">
   <link rel="alternate" hreflang="x-default" href="https://nastasya.space/">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f7f7f5">
-  <title>Websites & Telegram Mini Apps for coaches and schools | Nastasya Baklykova</title>
-  <meta name="description" content="I design and build websites, bots and Telegram Mini Apps for coaches, course creators and membership businesses. Try ASTRODAY and explore project budgets in USD.">
+  <title>Websites, Telegram bots &amp; Mini Apps | Nastasya Baklykova</title>
+  <meta name="description" content="I build websites, bots and Telegram Mini Apps for coaches, course creators and membership businesses. Explore client work and estimate your project in USD.">
   <link rel="canonical" href="https://nastasya.space/en.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="stays space">
-  <meta property="og:title" content="Websites & Telegram Mini Apps for coaches and schools | Nastasya Baklykova">
-  <meta property="og:description" content="I design and build websites, bots and Telegram Mini Apps for coaches, course creators and membership businesses. Try ASTRODAY and explore project budgets in USD.">
+  <meta property="og:title" content="Websites, Telegram bots &amp; Mini Apps | Nastasya Baklykova">
+  <meta property="og:description" content="I build websites, bots and Telegram Mini Apps for coaches, course creators and membership businesses. Explore client work and estimate your project in USD.">
   <meta property="og:url" content="https://nastasya.space/en.html">
   <meta property="og:image" content="https://nastasya.space/assets/og/index-en.jpg?v=stays1">
   <meta property="og:image:width" content="1200">
@@ -40,14 +48,14 @@
   <link rel="stylesheet" href="work.css?v=nv3">
   <link rel="stylesheet" href="vision.css?v=world1">
   <link rel="stylesheet" href="show.css?v=1">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nastasya.space/#website","url":"https://nastasya.space/","name":"stays space","alternateName":["Настасья Баклыкова","nastasya.space","Nastasya Baklykova"],"inLanguage":["ru","en"],"publisher":{"@id":"https://nastasya.space/#person"}},{"@type":"Person","name":"Nastasya Baklykova","jobTitle":"Digital product designer and developer","url":"https://nastasya.space/","image":"https://nastasya.space/assets/look.jpg","sameAs":["https://www.behance.net/nastasyandnd","https://www.linkedin.com/in/nastasya-baklykova-166927457/","https://t.me/April1Joke","https://kwork.ru/user/nastasyabaklykova"],"knowsAbout":["Marketing","Web design","Web development","Telegram bots","Telegram Mini Apps"],"@id":"https://nastasya.space/#person","alternateName":"Настасья Баклыкова","hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","url":"https://nastasya.space/en.html#price-audit","itemOffered":{"@type":"Service","name":"Product audit","description":"I’ll review your customer journey or idea. You get a flow map, priorities and an estimate by phase that you can take to any developer."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":100,"priceCurrency":"USD","maxPrice":250}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-landing","itemOffered":{"@type":"Service","name":"Landing page","description":"One page with your offer, examples, price and enquiry form. I handle the structure, design, responsive build and basic event tracking."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":400,"priceCurrency":"USD","maxPrice":900}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-website","itemOffered":{"@type":"Service","name":"Multi-page website","description":"A responsive 5–10 page site where people can compare services, courses and consultations. Includes a service catalogue, enquiry or order form and on-page SEO basics."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":900,"priceCurrency":"USD","maxPrice":1800}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-store","itemOffered":{"@type":"Service","name":"Online shop","description":"A catalogue, shopping basket and checkout with one payment provider. We’ll agree on the tools for managing inventory and orders."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":1500,"priceCurrency":"USD"}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-bot","itemOffered":{"@type":"Service","name":"Simple Telegram bot","description":"A menu and one guided conversation. The bot asks questions, collects answers in a form and notifies you when an enquiry is ready."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":200,"priceCurrency":"USD","maxPrice":700}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-crm","itemOffered":{"@type":"Service","name":"Connected bot","description":"Two to four conversation flows, a database, customer segments and one integration, such as sending a new enquiry to your sales team’s CRM."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":650,"priceCurrency":"USD","maxPrice":1400}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-app","itemOffered":{"@type":"Service","name":"Mini App Start","description":"One to three screens inside Telegram with Telegram sign-in, a form and a basic backend for handling submissions."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":800,"priceCurrency":"USD","maxPrice":1500}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-business","itemOffered":{"@type":"Service","name":"Mini App Business","description":"A catalogue or booking flow, customer account, backend and one payment integration. I’ll test the journey from selection to confirmation."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":2000,"priceCurrency":"USD","maxPrice":4000}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-product","itemOffered":{"@type":"Service","name":"Subscription product","description":"Like ASTRODAY, each member gets a calendar, personal data and subscription access. Includes a content editor for your team, notifications and testing of renewals."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":3000,"priceCurrency":"USD"}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-ios","itemOffered":{"@type":"Service","name":"iOS companion app","description":"For an existing product with a reusable API, I’ll build the iOS interface, native sign-in and app build, then test it on devices."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":1000,"priceCurrency":"USD"}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-mobile","itemOffered":{"@type":"Service","name":"New mobile app","description":"Product flows, UI design, app development, the agreed backend and testing for the platform we choose."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":4000,"priceCurrency":"USD"}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-care","itemOffered":{"@type":"Service","name":"Maintenance","description":"We’ll set a monthly limit, response times and a checklist. This can cover updates, monitoring, backups and small changes."},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":200,"priceCurrency":"USD","maxPrice":750,"unitCode":"MON"}}]},"email":"Nastasyabaklykova@gmail.com","telephone":"+79964141253"},{"@type":"WebPage","@id":"https://nastasya.space/en.html#page","name":"Websites & Telegram Mini Apps for coaches and schools | Nastasya Baklykova","description":"I design and build websites, bots and Telegram Mini Apps for coaches, course creators and membership businesses. Try ASTRODAY and explore project budgets in USD.","url":"https://nastasya.space/en.html","inLanguage":"en","mainEntity":{"@id":"https://nastasya.space/#person"},"isPartOf":{"@id":"https://nastasya.space/#website"},"image":"https://nastasya.space/assets/og/index-en.jpg?v=stays1"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When will I hear back?","acceptedAnswer":{"@type":"Answer","text":"I’ll reply within one business day through the channel you used. Include your preferred launch date if you have one."}},{"@type":"Question","name":"What if my copy or photos are delayed?","acceptedAnswer":{"@type":"Answer","text":"Send what you have. We’ll identify anything missing and adjust the launch date. The timeline starts once the materials and deposit are in."}},{"@type":"Question","name":"What about support after launch?","acceptedAnswer":{"@type":"Answer","text":"Launch checks and two revision rounds are included in a build. Ongoing maintenance is $200–$750 per month with agreed limits, tasks and response times. New features are separate."}},{"@type":"Question","name":"How long will it take?","acceptedAnswer":{"@type":"Answer","text":"A landing page usually takes 7–10 business days and a simple bot takes 5–7. Work starts once I have the deposit, copy and photos. I’ll estimate larger sites, integrations and Mini Apps after we discuss the scope."}},{"@type":"Question","name":"How do payments work?","acceptedAnswer":{"@type":"Answer","text":"The RUB 5,000 booking payment counts towards the total. I’ll refund it in full if we don’t agree on the project."}},{"@type":"Question","name":"How many revisions are included?","acceptedAnswer":{"@type":"Answer","text":"Two rounds. The first covers design or conversation flow, the second covers the finished project. Please send one consolidated list per round. New sections and flows are quoted separately."}},{"@type":"Question","name":"How do you work out the price?","acceptedAnswer":{"@type":"Answer","text":"The number of screens, payment flows, user roles and integrations affect the quote. Mini App Start covers a form on up to three screens. An account and checkout fit Business. A “+” means more complex work may exceed the top of the range."}},{"@type":"Question","name":"Who pays for the domain and hosting?","acceptedAnswer":{"@type":"Answer","text":"You pay for the domain, hosting and any paid services separately. We’ll review what you need before we start."}},{"@type":"Question","name":"Will my site work on phones?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every website includes a mobile layout. See Yulia’s case study. You can try the workout finder and change the screen width."}},{"@type":"Question","name":"Do I need a website or a bot?","acceptedAnswer":{"@type":"Answer","text":"A website introduces your services. A bot helps people choose, book or receive updates. If you’re unsure, describe your project and select “Not sure yet”."}}],"@id":"https://nastasya.space/en.html#faq"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nastasya.space/#website","url":"https://nastasya.space/","name":"stays space","alternateName":["Настасья Баклыкова","nastasya.space","Nastasya Baklykova"],"inLanguage":["ru","en"],"publisher":{"@id":"https://nastasya.space/#person"}},{"@type":"Person","name":"Nastasya Baklykova","jobTitle":"Digital product designer and developer","url":"https://nastasya.space/","image":"https://nastasya.space/assets/look.jpg","sameAs":["https://www.behance.net/nastasyandnd","https://www.linkedin.com/in/nastasya-baklykova-166927457/","https://t.me/April1Joke","https://kwork.ru/user/nastasyabaklykova"],"knowsAbout":["Marketing","Web design","Web development","Telegram bots","Telegram Mini Apps"],"@id":"https://nastasya.space/#person","alternateName":"Настасья Баклыкова","hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","url":"https://nastasya.space/en.html#price-audit","itemOffered":{"@type":"Service","name":"Product audit","description":"I’ll review your customer journey or idea. You get a flow map, priorities and an estimate by phase that you can take to any developer.","url":"https://nastasya.space/en/services/audit.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":100,"priceCurrency":"USD","maxPrice":250}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-landing","itemOffered":{"@type":"Service","name":"Landing page","description":"One page with your offer, examples, price and enquiry form. I handle the structure, design, responsive build and basic event tracking.","url":"https://nastasya.space/en/services/landing.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":400,"priceCurrency":"USD","maxPrice":900}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-website","itemOffered":{"@type":"Service","name":"Multi-page website","description":"A responsive 5–10 page site where people can compare services, courses and consultations. Includes a service catalogue, enquiry or order form and on-page SEO basics.","url":"https://nastasya.space/en/services/website.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":900,"priceCurrency":"USD","maxPrice":1800}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-store","itemOffered":{"@type":"Service","name":"Online shop","description":"A catalogue, shopping basket and checkout with one payment provider. We’ll agree on the tools for managing inventory and orders.","url":"https://nastasya.space/en/services/online-store.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":1500,"priceCurrency":"USD"}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-bot","itemOffered":{"@type":"Service","name":"Simple Telegram bot","description":"A menu and one guided conversation. The bot asks questions, collects answers in a form and notifies you when an enquiry is ready.","url":"https://nastasya.space/en/services/telegram-bot.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":200,"priceCurrency":"USD","maxPrice":700}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-crm","itemOffered":{"@type":"Service","name":"Connected bot","description":"Two to four conversation flows, a database, customer segments and one integration, such as sending a new enquiry to your sales team’s CRM.","url":"https://nastasya.space/en/services/telegram-bot.html#crm","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":650,"priceCurrency":"USD","maxPrice":1400}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-app","itemOffered":{"@type":"Service","name":"Mini App Start","description":"One to three screens inside Telegram with Telegram sign-in, a form and a basic backend for handling submissions.","url":"https://nastasya.space/en/services/mini-app.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":800,"priceCurrency":"USD","maxPrice":1500}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-business","itemOffered":{"@type":"Service","name":"Mini App Business","description":"A catalogue or booking flow, customer account, backend and one payment integration. I’ll test the journey from selection to confirmation.","url":"https://nastasya.space/en/services/mini-app.html#business","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":2000,"priceCurrency":"USD","maxPrice":4000}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-product","itemOffered":{"@type":"Service","name":"Subscription product","description":"Like ASTRODAY, each member gets a calendar, personal data and subscription access. Includes a content editor for your team, notifications and testing of renewals.","url":"https://nastasya.space/en/services/mini-app.html#product","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":3000,"priceCurrency":"USD"}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-ios","itemOffered":{"@type":"Service","name":"iOS companion app","description":"For an existing product with a reusable API, I’ll build the iOS interface, native sign-in and app build, then test it on devices.","url":"https://nastasya.space/en/services/mobile-app.html#migration","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":1000,"priceCurrency":"USD"}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-mobile","itemOffered":{"@type":"Service","name":"New mobile app","description":"Product flows, UI design, app development, the agreed backend and testing for the platform we choose.","url":"https://nastasya.space/en/services/mobile-app.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":4000,"priceCurrency":"USD"}},{"@type":"Offer","url":"https://nastasya.space/en.html#price-care","itemOffered":{"@type":"Service","name":"Maintenance","description":"We’ll set a monthly limit, response times and a checklist. This can cover updates, monitoring, backups and small changes.","url":"https://nastasya.space/en/services/support.html","provider":{"@id":"https://nastasya.space/#person"}},"priceSpecification":{"@type":"UnitPriceSpecification","minPrice":200,"priceCurrency":"USD","maxPrice":750,"unitCode":"MON"}}]},"email":"Nastasyabaklykova@gmail.com","telephone":"+79964141253"},{"@type":"WebPage","@id":"https://nastasya.space/en.html#page","name":"Websites, Telegram bots & Mini Apps | Nastasya Baklykova","description":"I build websites, bots and Telegram Mini Apps for coaches, course creators and membership businesses. Explore client work and estimate your project in USD.","url":"https://nastasya.space/en.html","inLanguage":"en","mainEntity":{"@id":"https://nastasya.space/#person"},"isPartOf":{"@id":"https://nastasya.space/#website"},"image":"https://nastasya.space/assets/og/index-en.jpg?v=stays1"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When will I hear back?","acceptedAnswer":{"@type":"Answer","text":"I’ll reply within one business day through the channel you used. Include your preferred launch date if you have one."}},{"@type":"Question","name":"What if my copy or photos are delayed?","acceptedAnswer":{"@type":"Answer","text":"Send what you have. We’ll identify anything missing and adjust the launch date. The timeline starts once the materials and deposit are in."}},{"@type":"Question","name":"What about support after launch?","acceptedAnswer":{"@type":"Answer","text":"Launch checks and two revision rounds are included in a build. Ongoing maintenance is $200–$750 per month with agreed limits, tasks and response times. New features are separate."}},{"@type":"Question","name":"How long will it take?","acceptedAnswer":{"@type":"Answer","text":"A landing page usually takes 7–10 business days and a simple bot takes 5–7. Work starts once I have the deposit, copy and photos. I’ll estimate larger sites, integrations and Mini Apps after we discuss the scope."}},{"@type":"Question","name":"How do payments work?","acceptedAnswer":{"@type":"Answer","text":"The RUB 5,000 booking payment counts towards the total. I’ll refund it in full if we don’t agree on the project."}},{"@type":"Question","name":"How many revisions are included?","acceptedAnswer":{"@type":"Answer","text":"Two rounds. The first covers design or conversation flow, the second covers the finished project. Please send one consolidated list per round. New sections and flows are quoted separately."}},{"@type":"Question","name":"How do you work out the price?","acceptedAnswer":{"@type":"Answer","text":"The number of screens, payment flows, user roles and integrations affect the quote. Mini App Start covers a form on up to three screens. An account and checkout fit Business. A “+” means more complex work may exceed the top of the range."}},{"@type":"Question","name":"Who pays for the domain and hosting?","acceptedAnswer":{"@type":"Answer","text":"You pay for the domain, hosting and any paid services separately. We’ll review what you need before we start."}},{"@type":"Question","name":"Will my site work on phones?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every website includes a mobile layout. See Yulia’s case study. You can try the workout finder and change the screen width."}},{"@type":"Question","name":"Do I need a website or a bot?","acceptedAnswer":{"@type":"Answer","text":"A website introduces your services. A bot helps people choose, book or receive updates. If you’re unsure, describe your project and select “Not sure yet”."}}],"@id":"https://nastasya.space/en.html#faq"}]}</script>
   <script defer src="source.js?v=price27"></script>
-  <script defer src="brief.js?v=world1"></script>
-  <script defer src="lens.js?v=world1"></script>
+  <script defer src="brief.js?v=plan1"></script>
+  <script defer src="lens.js?v=flight2"></script>
   <script defer src="closing.js?v=world1"></script>
   <script defer src="show.js?v=neon2"></script>
-  <script defer src="site.js?v=world1"></script>
-  <script defer src="motion.js?v=folio3"></script>
+  <script defer src="site.js?v=gallery2"></script>
+  <script defer src="motion.js?v=observe2"></script>
   <link rel="stylesheet" href="collection.css?v=3">
   <template id="preview-styles">
     <link rel="stylesheet" href="lab/quick.css?v=44">
@@ -60,20 +68,22 @@
     <link rel="stylesheet" href="projects/fonts/nunito-sans.css">
     <link rel="stylesheet" href="projects/fonts/sofia-sans-extra-condensed.css">
     <link rel="stylesheet" href="projects/fonts/oswald.css">
+    <script defer src="lab/soku.js"></script>
+    <script defer src="lab/pelago.js"></script>
+    <script defer src="lab/miette.js"></script>
+    <script defer src="lab/edition.js"></script>
+    <script defer src="lab/quick.js?v=studio1"></script>
   </template>
   <style>#tryout .live-stage:has(nv-study){background:transparent;justify-items:center}#tryout .live-stage nv-study.device{margin:auto;display:block;container-type:inline-size;width:min(100%,435px);padding:0;min-height:0;height:auto;overflow:hidden;align-self:center;border:0;border-radius:20px}</style>
-  <link rel="stylesheet" href="contacts.css?v=nv27">
-  <link rel="stylesheet" href="focus.css?v=folio3">
+  <link rel="stylesheet" href="contacts.css?v=heading2">
+  <link rel="stylesheet" href="focus.css?v=heading2">
   <link rel="stylesheet" href="motion.css?v=name1">
   <link rel="stylesheet" href="sales.css?v=folio3">
-  <link rel="stylesheet" href="product.css?v=name1">
+  <link rel="stylesheet" href="product.css?v=heading2">
   <link rel="stylesheet" href="assets/trial.css?v=1">
   <script defer src="assets/trial.js?v=2"></script>
-  <script defer src="lab/soku.js"></script>
-  <script defer src="lab/pelago.js"></script>
-  <script defer src="lab/miette.js"></script>
-  <script defer src="lab/edition.js"></script>
-  <script defer src="lab/quick.js?v=studio1"></script>
+
+<meta name="robots" content="max-image-preview:large">
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -102,7 +112,7 @@
       <a class="nav-bio" href="#about">About</a>
       <a href="#prices">Pricing</a>
     </nav>
-    <div class="nav-actions"><a class="language" lang="ru" hreflang="ru" href="./?lang=ru" aria-label="Русский">RU</a>
+    <div class="nav-actions"><a class="language" lang="ru" hreflang="ru" href="./" aria-label="Русский">RU</a>
       <a class="talk" href="#contact" aria-label="Let’s talk, choose how to get in touch">
         <span class="long">Let’s talk</span><span class="short">Contact</span>
         <svg class="conversation" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 18 3 21V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4Z"/><path d="M8 9h8M8 13h5"/></svg>
@@ -111,7 +121,6 @@
     </div>
   </header>
   <main>
-    <h1 class="sr-only">Websites & Telegram Mini Apps for coaches and schools | Nastasya Baklykova</h1>
     <div class="story">
       <div class="stage">
         <section class="intro" aria-label="Introduction">
@@ -130,7 +139,7 @@
             <a class="pupil-target" href="#work" tabindex="-1" aria-label="Fly through the eye to the portfolio"><i></i></a>
             <span class="mobile-role">Design & development</span>
             <div class="lead">
-              <p><span>Websites, bots</span><em>&amp; Mini Apps</em></p>
+              <h1><span>Websites, bots</span> <em>&amp; Mini Apps</em></h1>
               <p class="lead-facts">For coaches, schools and clubs. Customers pay online and get access in Telegram.</p>
               <div class="intro-actions">
                 <a class="estimate" href="#solutions">Find my fit<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="m4 4 12 12M4 16h12V4"/></svg></a>
@@ -1671,7 +1680,7 @@
         <div class="detail"><img src="assets/look.jpg" alt="Close-up portrait of Nastasya" loading="lazy" width="1227" height="1280"></div>
       </div>
       <section id="prices" class="rates" tabindex="-1">
-        <div class="rates-title"><h2>Services <em>&amp; rates</em></h2><div><p>Three ways to start. Choose one to see what’s included. Estimates are in USD. We’ll agree on scope, timing and price in writing before work starts. Booking is in RUB.</p></div></div>
+        <div class="rates-title"><h2>Services <em>&amp; rates</em></h2><div><p>Compare the three options or <a href="en/cost.html" class="budget-link">estimate your project in USD</a>. We’ll agree on scope, timing and price in writing before work starts. Booking is in RUB.</p></div></div>
         <div class="nv-packages">
           <a class="nv-package" href="#price-landing">
             <span class="package-no">01 <i></i> Landing page</span>
@@ -1716,7 +1725,7 @@
                 <p class="rates-lead">I’ll review your customer journey or idea. You get a flow map, priorities and an estimate by phase that you can take to any developer.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">Development is separate. We can agree to credit the audit towards a larger build.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-audit" data-pick="Product audit">Discuss this project</a><a class="text-link book" href="pay.html?service=audit">Book for RUB 5,000</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-audit" data-pick="Product audit">Discuss this project</a><a class="text-link book" href="pay.html?service=audit">Book for RUB 5,000</a><a class="text-link" href="en/services/audit.html" aria-label="Learn more · Product audit">Learn more</a></div>
               </div>
               <div class="rates-examples"><ol class="rate-steps"><li>Review the brief</li><li>Map the flows</li><li>Set a budget</li></ol></div>
             </div></div>
@@ -1730,7 +1739,7 @@
                 <p class="rates-lead">One page with your offer, examples, price and enquiry form. I handle the structure, design, responsive build and basic event tracking.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">Original copywriting, CRM setup and complex payment flows are quoted separately.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-landing" data-pick="Landing page">Discuss this project</a><a class="text-link book" href="pay.html?service=landing">Book for RUB 5,000</a><a class="text-link" href="en/services/landing.html">Learn more</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-landing" data-pick="Landing page">Discuss this project</a><a class="text-link book" href="pay.html?service=landing">Book for RUB 5,000</a><a class="text-link" href="en/services/landing.html" aria-label="Learn more · Landing page">Learn more</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="en/valeria.html"><span class="rates-by">Interface concept<b>Valeria <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/valeria.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1744,7 +1753,7 @@
                 <p class="rates-lead">A responsive 5–10 page site where people can compare services, courses and consultations. Includes a service catalogue, enquiry or order form and on-page SEO basics.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">Content editing, legal copy and integrations, including payments, are priced separately.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-website" data-pick="Multi-page website">Discuss this project</a><a class="text-link book" href="pay.html?service=website">Book for RUB 5,000</a><a class="text-link" href="en/services/website.html">Learn more</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-website" data-pick="Multi-page website">Discuss this project</a><a class="text-link book" href="pay.html?service=website">Book for RUB 5,000</a><a class="text-link" href="en/services/website.html" aria-label="Learn more · Multi-page website">Learn more</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="en/liza.html"><span class="rates-by">From a client project<b>Liza’s website <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/liza.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1758,7 +1767,7 @@
                 <p class="rates-lead">A catalogue, shopping basket and checkout with one payment provider. We’ll agree on the tools for managing inventory and orders.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">Large imports, delivery, warehouse and ERP integrations and complex discounts cost extra.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-store" data-pick="Online shop">Discuss this project</a><a class="text-link book" href="pay.html?service=store">Book for RUB 5,000</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-store" data-pick="Online shop">Discuss this project</a><a class="text-link book" href="pay.html?service=store">Book for RUB 5,000</a><a class="text-link" href="en/services/online-store.html" aria-label="Learn more · Online shop">Learn more</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="en/lyub.html"><span class="rates-by">Interface concept<b>LYUB jewellery <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/lyub.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1772,7 +1781,7 @@
                 <p class="rates-lead">A menu and one guided conversation. The bot asks questions, collects answers in a form and notifies you when an enquiry is ready.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">Custom server logic, CRM connections and payments are separate.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-bot" data-pick="Simple Telegram bot">Discuss this project</a><a class="text-link book" href="pay.html?service=bot">Book for RUB 5,000</a><a class="text-link" href="en/services/telegram-bot.html">Learn more</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-bot" data-pick="Simple Telegram bot">Discuss this project</a><a class="text-link book" href="pay.html?service=bot">Book for RUB 5,000</a><a class="text-link" href="en/services/telegram-bot.html" aria-label="Learn more · Simple Telegram bot">Learn more</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="en/yulia.html"><span class="rates-by">From a client project<b>Yulia Online <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/yulia.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1786,7 +1795,7 @@
                 <p class="rates-lead">Two to four conversation flows, a database, customer segments and one integration, such as sending a new enquiry to your sales team’s CRM.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">Hosting, third-party subscriptions and additional integrations are separate.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-crm" data-pick="Connected bot">Discuss this project</a><a class="text-link book" href="pay.html?service=crm">Book for RUB 5,000</a><a class="text-link" href="en/services/telegram-bot.html#crm">Learn more</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-crm" data-pick="Connected bot">Discuss this project</a><a class="text-link book" href="pay.html?service=crm">Book for RUB 5,000</a><a class="text-link" href="en/services/telegram-bot.html#crm" aria-label="Learn more · Connected bot">Learn more</a></div>
               </div>
               <div class="rates-examples"><button type="button" class="rates-shot rates-crm" data-example-crm aria-haspopup="dialog"><span class="rates-by">How it works</span><span class="crm-mini" aria-hidden="true"><i>Which class would you like to book?</i><i>Yoga</i><span><small>New enquiry</small><b>Yoga</b><small>Anna · via Telegram</small></span></span><span class="crm-try">Try the demo</span></button></div>
             </div></div>
@@ -1800,7 +1809,7 @@
                 <p class="rates-lead">One to three screens inside Telegram with Telegram sign-in, a form and a basic backend for handling submissions.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">Accounts, complex payments, role management and subscriptions require a separate estimate.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-app" data-pick="Mini App Start">Discuss this project</a><a class="text-link book" href="pay.html?service=app">Book for RUB 5,000</a><a class="text-link" href="en/services/mini-app.html">Learn more</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-app" data-pick="Mini App Start">Discuss this project</a><a class="text-link book" href="pay.html?service=app">Book for RUB 5,000</a><a class="text-link" href="en/services/mini-app.html" aria-label="Learn more · Mini App Start">Learn more</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="en/layer.html"><span class="rates-by">Interface concept<b>Layer <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/layer.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1814,7 +1823,7 @@
                 <p class="rates-lead">A catalogue or booking flow, customer account, backend and one payment integration. I’ll test the journey from selection to confirmation.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">Complex calculations, a content editor and multi-level permissions are quoted separately.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-business" data-pick="Mini App Business">Discuss this project</a><a class="text-link book" href="pay.html?service=business">Book for RUB 5,000</a><a class="text-link" href="en/services/mini-app.html">Learn more</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-business" data-pick="Mini App Business">Discuss this project</a><a class="text-link book" href="pay.html?service=business">Book for RUB 5,000</a><a class="text-link" href="en/services/mini-app.html#business" aria-label="Learn more · Mini App Business">Learn more</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="en/lunka.html"><span class="rates-by">Interface concept<b>Lunka booking <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/lunka.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1828,7 +1837,7 @@
                 <p class="rates-lead">Like ASTRODAY, each member gets a calendar, personal data and subscription access. Includes a content editor for your team, notifications and testing of renewals.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">A technical review comes first. Content production, hosting, third-party APIs and ongoing operations are separate.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-product" data-pick="Subscription product">Discuss this project</a><a class="text-link book" href="pay.html?service=product">Book for RUB 5,000</a><a class="text-link" href="en/services/mini-app.html">Learn more</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-product" data-pick="Subscription product">Discuss this project</a><a class="text-link book" href="pay.html?service=product">Book for RUB 5,000</a><a class="text-link" href="en/services/mini-app.html#product" aria-label="Learn more · Subscription product">Learn more</a></div>
               </div>
               <div class="rates-examples"><a class="rates-shot" href="en/astroday.html"><span class="rates-by">From a client project<b>ASTRODAY <i class="outbound" aria-hidden="true"></i></b></span><img src="cases/phone/small/astroday.webp" alt="" loading="lazy" width="480" height="1039"></a></div>
             </div></div>
@@ -1842,7 +1851,7 @@
                 <p class="rates-lead">For an existing product with a reusable API, I’ll build the iOS interface, native sign-in and app build, then test it on devices.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">StoreKit and data migration need a review first. The developer account and App Store review are separate.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-ios" data-pick="iOS companion app">Discuss this project</a><a class="text-link book" href="pay.html?service=ios">Book for RUB 5,000</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-ios" data-pick="iOS companion app">Discuss this project</a><a class="text-link book" href="pay.html?service=ios">Book for RUB 5,000</a><a class="text-link" href="en/services/mobile-app.html#migration" aria-label="Learn more · iOS companion app">Learn more</a></div>
               </div>
               <div class="rates-examples"><ol class="rate-steps"><li>Review API</li><li>Build iOS version</li><li>Test on iPhone</li></ol></div>
             </div></div>
@@ -1856,7 +1865,7 @@
                 <p class="rates-lead">Product flows, UI design, app development, the agreed backend and testing for the platform we choose.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">Platforms, screen count, backend complexity, payments and security requirements affect the quote.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-mobile" data-pick="New mobile app">Discuss this project</a><a class="text-link book" href="pay.html?service=mobile">Book for RUB 5,000</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-mobile" data-pick="New mobile app">Discuss this project</a><a class="text-link book" href="pay.html?service=mobile">Book for RUB 5,000</a><a class="text-link" href="en/services/mobile-app.html" aria-label="Learn more · New mobile app">Learn more</a></div>
               </div>
               <div class="rates-examples"><ol class="rate-steps"><li>Prototype</li><li>Build</li><li>Test</li></ol></div>
             </div></div>
@@ -1870,7 +1879,7 @@
                 <p class="rates-lead">We’ll set a monthly limit, response times and a checklist. This can cover updates, monitoring, backups and small changes.</p>
                 <h3>Before you start</h3>
                 <p class="rates-more">Major changes and new features are scoped separately.</p>
-                <div class="rates-go"><a class="contact rates-ask" href="#brief-care" data-pick="Maintenance">Discuss this project</a><a class="text-link book" href="pay.html?service=care">Book for RUB 5,000</a></div>
+                <div class="rates-go"><a class="contact rates-ask" href="#brief-care" data-pick="Maintenance">Discuss this project</a><a class="text-link book" href="pay.html?service=care">Book for RUB 5,000</a><a class="text-link" href="en/services/support.html" aria-label="Learn more · Maintenance">Learn more</a></div>
               </div>
               <div class="rates-examples"><ol class="rate-steps"><li>Monthly plan</li><li>Checks</li><li>Report</li></ol></div>
             </div></div>
@@ -1964,6 +1973,7 @@
       <section class="field-notes" aria-labelledby="field-title">
         <h2 id="field-title">Practical <em>guides</em></h2>
         <div>
+          <a href="en/cost.html">Project cost calculator<i class="outbound" aria-hidden="true"></i></a>
           <a href="en/site-or-bot.html">Website, Telegram bot or Mini App for bookings?<i class="outbound" aria-hidden="true"></i></a>
           <a href="learn.html" hreflang="ru">Free lesson · Design a client’s first screen (RU)<i class="outbound" aria-hidden="true"></i></a>
           <a href="guides/trainer.html" hreflang="ru">Helping a client choose a workout (RU)<i class="outbound" aria-hidden="true"></i></a>
@@ -2009,7 +2019,7 @@
     <nav class="profile-links" aria-label="Contact and profiles">
       <div class="email-link"><span>Email</span><a href="mailto:Nastasyabaklykova@gmail.com">Nastasyabaklykova@gmail.com</a></div>
       <div><span>Message me</span><a href="https://wa.me/79964141253?s=p" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://t.me/April1Joke" target="_blank" rel="noopener noreferrer">Telegram</a></div>
-      <div class="services"><span>Services</span><a href="en/services/telegram-bot.html">Telegram bots</a><a href="en/services/landing.html">Landing pages</a><a href="en/services/website.html">Websites</a><a href="en/services/mini-app.html">Mini Apps</a></div>
+      <div class="services"><span>Services</span><a href="en/services/telegram-bot.html">Telegram bots</a><a href="en/services/landing.html">Landing pages</a><a href="en/services/website.html">Websites</a><a href="en/services/mini-app.html">Mini Apps</a><a href="en/services/online-store.html">Online shops</a><a href="en/services/mobile-app.html">Mobile apps</a><a href="en/services/audit.html">Product audit</a><a href="en/services/support.html">Maintenance</a></div>
       <div><span>Profiles</span><a href="https://www.behance.net/nastasyandnd" target="_blank" rel="noopener noreferrer">Behance</a><a href="https://www.linkedin.com/in/nastasya-baklykova-166927457/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
     </nav>
     <div class="credits">
@@ -2045,7 +2055,7 @@
       <div class="suggestion" aria-live="polite" aria-atomic="true">
         <div class="suggestion-title"><h3></h3><span></span></div>
         <p></p>
-        <a class="sample"><img width="400" height="225" alt=""><span></span><span class="outbound" aria-hidden="true"></span></a>
+        <a class="sample" href="en.html#work"><img width="400" height="225" alt=""><span></span><span class="outbound" aria-hidden="true"></span></a>
         <button class="example-launch" data-example-crm type="button" hidden>Try the demo</button>
         <div class="guide-next"><a class="contact" href="#brief">Draft a message</a><a class="text-link" href="#prices">What’s included</a></div>
       </div>
@@ -2181,8 +2191,8 @@
           <button type="button" class="previous" aria-label="Previous video">←</button>
           <button type="button" class="following" aria-label="Next video">→</button>
         </div>
-        <a class="player-case">Case study <span class="outbound" aria-hidden="true"></span></a>
-        <a class="player-demo" target="_blank" rel="noopener noreferrer"><span></span><span class="outbound" aria-hidden="true"></span></a>
+        <a class="player-case" href="en.html#work">Case study <span class="outbound" aria-hidden="true"></span></a>
+        <a class="player-demo" href="en.html#demo" target="_blank" rel="noopener noreferrer"><span></span><span class="outbound" aria-hidden="true"></span></a>
       </div>
     </div>
   </dialog>
@@ -2222,8 +2232,8 @@
         </div>
       </div>
       <div class="show-actions">
-        <a class="show-quote"><span>I want a site like this</span> <span class="outbound" aria-hidden="true"></span></a>
-        <a class="show-read">Case study <span class="outbound" aria-hidden="true"></span></a>
+        <a class="show-quote" href="en.html#brief"><span>I want a site like this</span> <span class="outbound" aria-hidden="true"></span></a>
+        <a class="show-read" href="en.html#work">Case study <span class="outbound" aria-hidden="true"></span></a>
       </div>
       <span role="status" class="show-alert sr-only"></span>
     </div>
@@ -2248,7 +2258,7 @@
       <div class="live-stage"></div>
     </div>
     <div class="live-footer">
-      <a class="live-open">Case study <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
+      <a class="live-open" href="en.html#work">Case study <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
       <span class="live-label">Choose an option. Sample data only.</span>
       <div class="live-skip">
         <button class="live-prev" aria-label="Previous demo" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3L10 5M3 12L10 19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
