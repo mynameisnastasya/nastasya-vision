@@ -1,7 +1,7 @@
-@font-face{font-family:CG;src:url(assets/font1.ttf);font-weight:500;font-display:swap}
-@font-face{font-family:CG;src:url(assets/font0.ttf);font-weight:500;font-style:italic;font-display:swap}
-@font-face{font-family:MR;src:url(assets/font2.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:MR;src:url(assets/font4.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:CG;src:url(assets/font1.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:CG;src:url(assets/font0.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:MR;src:url(assets/font2.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:MR;src:url(assets/font4.woff2) format('woff2');font-weight:600;font-display:swap}
 :root{--ink:#101c28;--navy:#07121b;--cream:#faf7f0;--line:#dbd8cf;--soft:#efece4;--text:#4c565b;--gold:#f5ce92;--copper:#875829;--radius:7px;--space:clamp(70px,7vw,116px);--header:88px}
 *{box-sizing:border-box}
 html{scroll-padding-top:20px}
@@ -109,6 +109,7 @@ footer{padding:65px 0 20px}
 .events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%}
 .event{display:flex;align-items:center;gap:22px;padding:22px 0;border-top:1px solid var(--line)}
 .event img{width:26%;aspect-ratio:1.25;border-radius:12px}.event svg{margin-left:auto}
+.event>div{min-width:0;overflow-wrap:anywhere}
 .event h3{font-size:clamp(24px,1.95vw,34px);margin-top:7px}
 .dark h2{color:var(--gold);margin-bottom:17px}
 .dark p{color:#e3e6ea;max-width:860px;margin-top:14px}
@@ -285,7 +286,7 @@ dialog::backdrop{background:#071320ab;backdrop-filter:blur(4px)}
 .stage{position:absolute;left:calc(50% + min(22vw,345px));bottom:0;width:min(53vw,860px);height:100%;transform:translateX(-50%)}
 .stage:before{content:"";position:absolute;inset:10% -12% 0;background:radial-gradient(closest-side,#ffb07082,rgba(221,133,58,.16) 48%,transparent)}
 .stage svg{position:absolute}
-.wheel{width:100%;position:absolute;top:55%;transform:translate(calc(var(--dx) * .55),calc(-50% + var(--dy) * .55));transition:transform 1s ease-out;aspect-ratio:1}
+.wheel{width:100%;position:absolute;top:55%;translate:0 -50%;transform:translate(calc(var(--dx) * .55),calc(var(--dy) * .55));transition:transform 1s ease-out;aspect-ratio:1}
 .dial{color:#ffdaa0;inset:0;width:100%;height:100%;opacity:.94}
 .marina{left:50%;top:23%;width:auto;height:85%;aspect-ratio:520/690;transform:translateX(-50%);filter:drop-shadow(0 -2px 12px rgba(255,184,104,.33));mask-image:linear-gradient(black 69%,transparent 89%)}
 .glints{transform:translate(var(--dx),var(--dy));transition:transform .8s ease-out;mask-image:radial-gradient(ellipse 14% 31% at 72% 44%,transparent 70%,black)}
@@ -507,7 +508,7 @@ dialog::backdrop{background:#071320ab;backdrop-filter:blur(4px)}
 .rate h3{font-size:clamp(32px,3.2vw,54px)}
 .code strong{margin-left:8px}
 .dark .price{color:var(--copper)}
-#events img{aspect-ratio:1.6;border-radius:var(--radius)}
+#events img{flex:none;aspect-ratio:1.6;border-radius:var(--radius)}
 .product:hover .textlink{color:var(--copper)}
 .photobox img{aspect-ratio:1.54}
 .detail>img{aspect-ratio:1.16}
@@ -516,7 +517,7 @@ dialog::backdrop{background:#071320ab;backdrop-filter:blur(4px)}
 .request-fields{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin:22px 0}
 .request-fields label,#draft label{font-size:14px;display:block;min-width:0;color:var(--text)}
 .request-fields input,#draft textarea{display:block;width:100%;font:400 16px/1.5 MR,Arial,sans-serif;border:1px solid #9c9890;background:#fff;color:var(--ink);border-radius:6px;min-height:49px;margin-top:8px;padding:11px 14px}
-#draft textarea{resize:vertical}
+#draft textarea{resize:vertical;field-sizing:content;min-height:8em;max-height:40vh}
 #enquiry .inline,#draft .inline{margin:24px 0 0}
 #draft .actions{margin-top:13px}
 .mod small+h2{margin-top:14px}
@@ -610,3 +611,8 @@ dialog::backdrop{background:#071320ab;backdrop-filter:blur(4px)}
  html:not(.still) .product:hover img{transform:scale(1.06)}
 }
 @media print{.approach{opacity:1!important}*{animation:none!important}}
+
+html.still .firmament,html.still .wheel,html.still .glints{transform:none!important;rotate:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.firmament,.wheel,.glints{transform:none!important;rotate:none!important}}
+#content>.hit:last-of-type+.textlink{margin-top:16px}
+@media(max-height:700px){.mod{padding-block:27px}.mod .hit{padding-block:14px}}

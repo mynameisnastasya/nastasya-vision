@@ -152,7 +152,7 @@ function clubPage(){
  ${promo?'<div class="code">Промокод <strong>CLUB'+offer+'</strong></div>':''}
  <p>Продление — ${standard} € ${year?'в год':'в месяц'}</p>
  ${link(base+'club/#price','Условия на сайте клуба','btn')}</div>`;
- const events=[['25 декабря','2026-12-24','club3.png'],['18 декабря','2026-12-16','club4.png'],['25 ноября','2026-11-25','club5.jpg'],['18 ноября','2026-11-17','club6.png']];
+ const events=[['25 декабря','2026-12-24','club3.webp'],['18 декабря','2026-12-16','club4.webp'],['25 ноября','2026-11-25','club5.webp'],['18 ноября','2026-11-17','club6.webp']];
  return `<section class="club-sky"><div class="wrap">${breadcrumbs('club')}
  <div class="club-cover" aria-hidden="true"><div class="solar"></div></div>
  <div class="club-intro">${kicker('Закрытое сообщество')}<h1>Astro Woman <em>Club</em></h1>
@@ -299,7 +299,7 @@ function libraryPage(bookmarks){
 }
 function videoBlock(){
  return '<section class="panel"><div class="wrap pad"><div class="sectionbar"><h2>Открытые видео</h2>'+link('https://www.youtube.com/c/AstroWoman','Канал Марины')+'</div><div class="grid videos">'+
- [['xkeAwcJNvQ0','school2.png'],['3Me_c-rme6w','school3.png'],['W-c4A_-XtNo','school4.jpg']].map(([id,poster],i)=>
+ [['xkeAwcJNvQ0','school2.webp'],['3Me_c-rme6w','school3.webp'],['W-c4A_-XtNo','school4.webp']].map(([id,poster],i)=>
  '<a class="video" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener noreferrer"><div class="videopic">'+pic(poster)+'<span>'+icon('play')+'</span></div><div class="textlink">Прогноз 0'+(i+1)+' · YouTube '+icon('out')+'</div></a>').join('')+'</div></div></section>';
 }
 let page=1,reverse=false;
@@ -315,7 +315,7 @@ function listResults(){
  filters.forEach(k=>{if(byId(k).value)params.set(k,byId(k).value)});
  if(page>1)params.set('p',page);
  if(reverse)params.set('order','asc');
- try{history.replaceState(null,'','#'+route()+(params.toString()?'?'+params:''))}catch{}
+ try{history.replaceState(history.state,'','#'+route()+(params.toString()?'?'+params:''))}catch{}
  byId('count').textContent='Публикаций · '+items.length;
  byId('sort').innerHTML=reverse?'Сначала ранние ↑':'Сначала новые ↓';
  byId('results').innerHTML=items.slice((page-1)*N,page*N).map(row).join('')||
@@ -395,6 +395,10 @@ function render(){
  main.focus({preventScroll:true});window.scrollTo(0,0);if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView()}
  sky.mount();
  if(route()==='start')start();
+ // Restore the actual reading position after a visit to another section.
+ if(!target && history.state?.awPosition && history.state.section===location.hash){
+   window.scrollTo(0,history.state.awPosition);
+ }
 }
 $('[data-search]').innerHTML=icon('search');byId('saves').innerHTML=icon('mark');
 $('.account').insertAdjacentHTML('afterbegin',icon('user'));
@@ -420,6 +424,9 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-step')){page+=+b.dataset.step;listResults();$('.archive').scrollIntoView();$('.count button').focus({preventScroll:true})}
  if(b.tagName==='A'&&b.getAttribute('href')?.startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
    if(box.open)box.close();
+   if(location.hash!==b.hash){
+     try{history.replaceState({awPosition:window.scrollY,section:location.hash},'',location.href)}catch{}
+   }
    if(['#forecasts','#events','#plans'].includes(b.hash)&&byId(b.hash.slice(1))){
      e.preventDefault();
      const section=byId(b.hash.slice(1));

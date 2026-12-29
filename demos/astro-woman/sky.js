@@ -78,11 +78,13 @@ const sky = (() => {
       e.target.classList.add('arrived');
       onScreen.unobserve(e.target);
     }
-  }), {rootMargin:'0px 0px -2% 0px'});
+  }), {rootMargin:'0px 0px 14% 0px'});
   const visibility = new IntersectionObserver(entries=>entries.forEach(e=>{
     e.target.classList.toggle('rest',!e.isIntersecting);
   }));
+  let detach=()=>{};
   function mount(){
+    detach();
     onScreen.disconnect();visibility.disconnect();reflect();
     document.querySelectorAll('.story,.format,.observatory,.bio,.product,.splitfaq,.columns>div,.rate,.event,.review,.gridweek,.video').forEach((el,i)=>{
       if(el.getBoundingClientRect().top < window.innerHeight*.88) return;
@@ -92,10 +94,26 @@ const sky = (() => {
     const hero = document.querySelector('.hero');
     if (!hero) return;
     visibility.observe(hero);
+    // Use composited transforms around the stationary portrait. Do no work
+    // while the scene is outside the viewport or motion is disabled.
+    const wheel=hero.querySelector('.wheel'),skyLayer=hero.querySelector('.firmament');
+    let scrollFrame=0;
+    function parallax(){
+      if(scrollFrame||document.documentElement.classList.contains('still')||hero.classList.contains('rest')&&scrollY>hero.clientHeight)return;
+      scrollFrame=requestAnimationFrame(()=>{
+        const progress=Math.min(1,Math.max(0,scrollY/hero.clientHeight));
+        wheel.style.rotate=(progress*42)+'deg';
+        skyLayer.style.transform='translateY('+progress*9+'%) scale('+(1+progress*.06)+')';
+        scrollFrame=0;
+      });
+    }
+    window.addEventListener('scroll',parallax,{passive:true});
+    detach=()=>{window.removeEventListener('scroll',parallax);cancelAnimationFrame(scrollFrame)};
     document.getElementById('motion').onclick=()=>{
       stopped=stopped==='yes'?'no':'yes';
       try {localStorage.setItem('aw-still',stopped);} catch {}
       reflect();
+      if(stopped==='no')parallax();
     };
     let raf = 0;
     hero.onpointermove=e=>{

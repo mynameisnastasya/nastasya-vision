@@ -65,6 +65,25 @@ const almanac = (() => {
    prev.onclick=()=>monthJump(+year.value,+month.value-1);
    next.onclick=()=>monthJump(+year.value,+month.value+1);
    if(byId('today'))byId('today').onclick=()=>choose(today());
+   let drawn=cycle(key), frame;
+   function shade(){
+     cancelAnimationFrame(frame);
+     const disk=document.querySelector('#phasePanel .phase-face path');
+     const target=cycle(key);
+     if(document.documentElement.classList.contains('still') || drawn===target){drawn=target;return}
+     // Cross the new-moon boundary in the shorter direction.
+     const delta=target-drawn-Math.round(target-drawn);
+     const start=drawn, began=performance.now();
+     function paint(t){
+       if(!disk.isConnected)return;
+       const progress=Math.max(0,Math.min(1,(t-began)/540));
+       drawn=(start+delta*(1-(1-progress)**3)+1)%1;
+       disk.setAttribute('d',shadow(drawn));
+       if(progress<1)frame=requestAnimationFrame(paint);
+       else drawn=target;
+     }
+     paint(began);
+   }
    function choose(value,focus=false){
      key=clamp(value);
      const day=noon(key),y=day.getFullYear(),m=day.getMonth();
@@ -86,6 +105,7 @@ const almanac = (() => {
      byId('phasePanel').innerHTML=moon(key)+'<div class="phase-text"><small>'+shortDate(key)+'</small><h2>'+name+'</h2><p>'+subline+'</p>'+
        (phase&&!exact?'<button class="inline" id="jumpPhase">К ближайшей фазе '+icon('right')+'</button>':'')+
        (exact?'<button class="phase-download" id="exportPhase">Скачать событие .ics '+icon('down')+'</button>':'')+'</div>';
+     shade();
      if(byId('jumpPhase'))byId('jumpPhase').onclick=()=>{choose(iso(phase.date));byId('exportPhase').focus({preventScroll:true})};
      if(exact)byId('exportPhase').onclick=()=>exportPhase(exact);
      const items=(postsByDate.get(key)||[]).slice();

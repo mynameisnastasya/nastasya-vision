@@ -21,10 +21,10 @@ function prepareEnquiry(index) {
  const reset=()=>date.setCustomValidity('');
  date.oninput=time.oninput=reset;
  function preview(wish){
-   letter.value='Марина, здравствуйте! Хочу записаться на консультацию «'+service.title+'». '+wish+' Подскажите, пожалуйста, как согласовать встречу и оплатить её?';
+   letter.value='Марина, здравствуйте! Хочу записаться на консультацию «'+service.title+'». '+wish+' Как согласовать встречу и оплатить её?';
    form.hidden=true;draft.hidden=false;byId('copyLetter').textContent='Скопировать';
    byId('requestNote').textContent='Сообщение ещё не отправлено. Скопируйте текст и перейдите к записи на сайте Марины.';
-   letter.focus();letter.select();
+   byId('copyLetter').focus({preventScroll:true});letter.scrollTop=0;
  }
  byId('flexible').onclick=()=>preview('Какие даты у вас свободны?');
  form.onsubmit=e=>{
@@ -35,7 +35,7 @@ function prepareEnquiry(index) {
      date.reportValidity();return;
    }
    const offset=d.toLocaleTimeString('en-GB',{timeZoneName:'longOffset'}).split(' ').at(-1).replace('GMT','UTC');
-   preview('Мне было бы удобно '+shortDate(date.value)+' в '+time.value+' ('+tz+', '+offset+'). Если это время занято, предложите, пожалуйста, другое.');
+   preview('Мне было бы удобно '+shortDate(date.value)+' в '+time.value+' ('+tz+', '+offset+'). Если это время занято, можно выбрать другое.');
  };
  byId('changeDate').onclick=()=>{draft.hidden=true;form.hidden=false;date.focus()};
  byId('copyLetter').onclick=async()=>{
