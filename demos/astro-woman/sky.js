@@ -65,6 +65,12 @@ const sky = (() => {
   function reflect(){
     const pause = reduced.matches || stopped==='yes';
     document.documentElement.classList.toggle('still',pause);
+    if(pause){
+      const scene=document.querySelector('.hero');
+      scene?.style.removeProperty('--dx');scene?.style.removeProperty('--dy');
+      scene?.querySelector('.wheel')?.style.removeProperty('rotate');
+      scene?.querySelector('.firmament')?.style.removeProperty('transform');
+    }
     const btn = document.getElementById('motion');
     if (!btn) return;
     btn.hidden = reduced.matches;
@@ -73,20 +79,21 @@ const sky = (() => {
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+(pause?'M7 4L20 12 7 20Z':'M7 5H10V19H7ZM14 5H17V19H14Z')+'"/></svg>';
   }
   reduced.addEventListener('change', reflect);
-  const onScreen = new IntersectionObserver(entries=>entries.forEach(e=>{
+  const Observer = window.IntersectionObserver || class {observe(){} unobserve(){} disconnect(){}};
+  const onScreen = new Observer(entries=>entries.forEach(e=>{
     if (e.isIntersecting) {
       e.target.classList.add('arrived');
       onScreen.unobserve(e.target);
     }
   }), {rootMargin:'0px 0px 14% 0px'});
-  const visibility = new IntersectionObserver(entries=>entries.forEach(e=>{
+  const visibility = new Observer(entries=>entries.forEach(e=>{
     e.target.classList.toggle('rest',!e.isIntersecting);
   }));
   let detach=()=>{};
   function mount(){
     detach();
     onScreen.disconnect();visibility.disconnect();reflect();
-    document.querySelectorAll('.story,.format,.observatory,.bio,.product,.splitfaq,.columns>div,.rate,.event,.review,.gridweek,.video').forEach((el,i)=>{
+    document.querySelectorAll('.stories,.formats,.observatory,.bio,.journey-art').forEach((el,i)=>{
       if(el.getBoundingClientRect().top < window.innerHeight*.88) return;
       el.style.setProperty('--delay',(i%3)*65+'ms');
       el.classList.add('approach');onScreen.observe(el);
@@ -101,6 +108,7 @@ const sky = (() => {
     function parallax(){
       if(scrollFrame||document.documentElement.classList.contains('still')||hero.classList.contains('rest')&&scrollY>hero.clientHeight)return;
       scrollFrame=requestAnimationFrame(()=>{
+        if(document.documentElement.classList.contains('still')){scrollFrame=0;return}
         const progress=Math.min(1,Math.max(0,scrollY/hero.clientHeight));
         wheel.style.rotate=(progress*42)+'deg';
         skyLayer.style.transform='translateY('+progress*9+'%) scale('+(1+progress*.06)+')';

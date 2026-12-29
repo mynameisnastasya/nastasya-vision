@@ -1,4 +1,9 @@
 'use strict';
+// A decorative script must never block access to the catalogue.
+const backdrop=typeof sky!=='undefined'?sky:{
+ scene:()=>'<div class="sky static-sky" aria-hidden="true"><div class="firmament"></div><div class="static-portrait"></div></div>',
+ mount:()=>{document.documentElement.classList.add('still');const motion=document.getElementById('motion');if(motion)motion.hidden=true;}
+};
 const $=s=>document.querySelector(s), byId=id=>document.getElementById(id);
 const all=s=>Array.from(document.querySelectorAll(s));
 const lib=window.AW_LIBRARY, consult=window.AW_CONSULT, school=window.AW_SCHOOL;
@@ -23,10 +28,10 @@ const pic=(file,alt='',lazy=true)=>'<img '+(lazy?'loading="lazy"':'fetchpriority
 const faq=items=>'<div class="faq">'+items.map(([q,a])=>'<details><summary>'+q+icon('plus')+'</summary><div>'+a+'</div></details>').join('')+'</div>';
 const shortDate=s=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}).replace(' г.','');
 const images={school:['neptune.webp','venus.webp','lilith.webp'],consult:['career.webp','family.webp','identity.webp','match.webp','turning.webp','time.webp']};
-const pages={calendar:'Лунный календарь',library:'Библиотека',club:'Astro Woman Club',school:'Школа',consult:'Консультации',about:'Марина Вергелес',bookmarks:'Закладки',help:'Вопросы и ответы',week:'Моя неделя',home:'Астрология с Мариной Вергелес'};
-const tabs={calendar:'Фазы Луны, даты статей, напоминания',help:'Поддержка, оплата и доступ',bookmarks:'Сохранённые публикации',library:'Прогнозы и статьи',club:'Регулярная подписка',school:'Лекции и вебинары',consult:'Личные встречи',about:'Об авторе',week:'Личная карточка'};
+const pages={mine:'Моя страница',guide:'Итоги года',month:'Месяц в клубе',compare:'Сравнить форматы',calendar:'Лунный календарь',library:'Библиотека',club:'Astro Woman Club',school:'Школа',consult:'Консультации',about:'Марина Вергелес',bookmarks:'Закладки',help:'Вопросы и ответы',week:'Моя неделя',home:'Астрология с Мариной Вергелес'};
+const tabs={mine:'Закладки и сохранённые практики',guide:'После выпуска, открытый прогноз и практика',month:'Пример декабря, прогнозы и эфиры',compare:'Клуб, школа или консультация. Цены и отличия',calendar:'Фазы Луны, даты статей, напоминания',help:'Поддержка, оплата и доступ',bookmarks:'Сохранённые публикации',library:'Прогнозы и статьи',club:'Регулярная подписка',school:'Лекции и вебинары',consult:'Личные встречи',about:'Об авторе',week:'Личная карточка'};
 const breadcrumbs=(page,extra='')=>'<div class="crumb"><a href="#home">Главная</a><span>/</span>'+(extra?'<a href="#'+page+'">'+pages[page]+'</a><span>/</span>'+h(extra):pages[page])+'</div>';
-const lead=(page,title,desc)=>'<div class="pagehead wrap">'+breadcrumbs(page)+'<h1>'+title+'</h1><p>'+desc+'</p></div>';
+const lead=(page,title,desc,extra='')=>'<div class="pagehead wrap">'+breadcrumbs(page)+'<h1>'+title+'</h1><p>'+desc+'</p>'+extra+'</div>';
 const questions={
  general:[
  ['С чего начать, если я здесь впервые?','Попробуйте открытый прогноз на неделю. Если хочется изучить одну тему, загляните в школу. Для регулярных разборов есть клуб, а конкретный вопрос можно обсудить с Мариной на личной встрече. <button class="inline" data-start>Помочь с выбором</button>'],
@@ -74,6 +79,12 @@ function bookmark(b){
  all('[data-mark="'+b.dataset.mark+'"]').forEach(btn=>{btn.setAttribute('aria-pressed',saved.has(a.url));btn.setAttribute('aria-label',saved.has(a.url)?'Убрать из закладок':'Сохранить в закладки')});
  message((saved.has(a.url)?'В закладках':'Убрано из закладок')+(persist?'':' · до перезагрузки страницы'));
  if(route()==='bookmarks')listResults();
+ if(route()==='mine'){
+   const before=all('#latest [data-mark]').indexOf(b);
+   refreshMine();
+   const links=all('#latest [data-mark]');
+   (links[Math.min(before,links.length-1)]||$('#latest a'))?.focus({preventScroll:true});
+ }
 }
 const editions = {
  '2026-12-28':['28 декабря — 7 января','door','2027-01-07'],
@@ -86,31 +97,25 @@ function forecast(a){
  return '<article class="story"><div class="storypic"><a href="'+a.url+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'+pic(cover+'.webp')+'</a>'+markButton(a)+'</div><div class="meta">'+period+'</div>'+link(a.url,h(a.title.split(': ').at(-1)),'storylink')+'</article>';
 }
 function shelf(){
- return '<section class="wrap pad forecast" id="forecasts"><div class="sectionbar"><div>'+kicker('Можно читать без подписки')+'<h2>Открытые <em>прогнозы</em></h2></div>'+link('#library','Вся библиотека')+'</div><div class="stories">'+openItems.filter(a=>editions[a.date]).map(forecast).join('')+'</div></section>';
+ return '<section class="wrap pad forecast" id="forecasts"><div class="sectionbar"><div>'+kicker('Можно читать без подписки')+'<h2>Открытые <em>прогнозы</em></h2></div>'+link('#library','Вся библиотека')+'</div><div class="stories">'+openItems.filter(a=>editions[a.date]).map(forecast).join('')+'</div><div class="reading-note"><span>Подводите итоги года?</span>'+link('#guide','Открыть прогноз и практику')+'</div></section>';
 }
 function home(){
  const a=openItems.find(item=>editions[item.date]), until=editions[a.date][2];
  const active=Date.now()>=Date.parse(a.date+'T00:00:00+05:00')&&Date.now()<=Date.parse(until+'T23:59:59+05:00');
- return `<section class="hero">${sky.scene()}
+ return `<section class="hero">${backdrop.scene()}
  <div class="wrap copy">
  ${kicker('Астрология с Мариной Вергелес')}
  <h1><span>Навигация</span> <em>во времени</em></h1>
- <p>Когда начинать новое, а когда взять паузу? Посмотрите прогноз на неделю или обсудите свой вопрос с Мариной на личной встрече.</p>
- <div class="actions">${link(a.url,active?'Прогноз недели':'Открытый прогноз','btn gold')}<button class="faint" data-start>${icon('compass')}С чего начать</button></div>
+ <p>Когда начинать новое, а когда взять паузу? <span>Прогноз с ${almanac.display(new Date(a.date+'T12:00:00'))} по ${almanac.display(new Date(until+'T12:00:00'))} доступен без подписки.</span></p>
+ <div class="actions">${link(a.url,active?'Читать прогноз':'Прогноз из архива','btn gold')}<button class="faint" data-start>${icon('compass')}С чего начать</button></div>
  </div>
  <div class="wrap deck">
  <a class="decklink" href="#forecasts"><span class="circle">${icon('down')}</span>К прогнозам</a>
- <div class="quick">${link('#calendar','Календарь')}${link('#week','Моя неделя')}</div>
+ <div class="quick">${link('#calendar','Календарь')}${link('#mine','Моя страница')}</div>
  <button class="icon" id="motion" aria-label="Остановить анимацию"></button>
  </div></section>
  ${shelf()}
- <section class="panel choices"><div class="wrap pad"><div class="sectionbar"><div>${kicker('Astro Woman')}<h2>Как <em>продолжить?</em></h2></div><button class="textlink" data-start>Помочь с выбором ${icon('right')}</button></div>
- <div class="formats">${[
- ['club','Клуб','Прогнозы и эфиры','Следите за событиями месяца и обсуждайте их с Мариной на закрытых встречах.','eclipse.webp'],
- ['school','Школа','Лекции в записи','Выберите одну тему и научитесь работать со своей картой в удобном темпе.','instrument.webp'],
- ['consult','Консультации','Личная встреча','Обсудите с Мариной вопрос о карьере, отношениях или планах на год в Zoom.','chair.webp']
- ].map(([id,name,tag,desc,img])=>`<a class="format" href="#${id}">${pic(img)}<div><small>${tag}</small><h3>${name}</h3><p>${desc}</p></div><span class="circle">${icon('right')}</span></a>`).join('')}</div>
- </div></section>
+ ${compareFormats()}
  ${lunarFeature()}
  <section class="wrap pad bio">${pic('home7.jpeg','Марина Вергелес')}<div>${kicker('Автор Astro Woman')}<h2>Марина <em>Вергелес</em></h2>
  <p>Практикующий астролог и журналист. С 2012 года Марина развивает Astro Woman, пишет прогнозы и объясняет, как соотнести общие астрологические циклы с личными вопросами.</p>
@@ -145,7 +150,7 @@ function showReview(n){
 }
 const bottomFAQ=k=>'<section class="wrap pad splitfaq"><div><h2>Вопросы и ответы</h2>'+link('#help','Все вопросы')+'</div>'+faq(questions[k])+'</section>';
 function clubPage(){
- const promo=Date.now()>=Date.parse('2026-12-01T00:00:00+05:00')&&Date.now()<Date.parse('2027-01-01T00:00:00+05:00');
+ const promo=clubOffer();
  const price=(year,standard,offer)=>`<div class="rate"><h3>${year?'Год':'Месяц'}</h3>
  <div class="price">${promo?offer:standard} € ${promo?'<s>'+standard+' €</s>':''}</div>
  <p>${year?'Доступ на 12 месяцев, включая архив за весь период.':'Доступ к материалам и встречам на один месяц.'}</p>
@@ -157,14 +162,10 @@ function clubPage(){
  <div class="club-cover" aria-hidden="true"><div class="solar"></div></div>
  <div class="club-intro">${kicker('Закрытое сообщество')}<h1>Astro Woman <em>Club</em></h1>
  <p>На встречах с Мариной можно задать вопрос по своей карте. Между эфирами вас ждут прогнозы, общение в Telegram и библиотека из 300+ материалов.</p>
- <div class="actions"><a href="#plans" class="btn gold">Тарифы ${icon('down')}</a>${link(base+'club-main/','Я в клубе')}</div></div>
+ <div class="actions"><a href="#month" class="btn gold">Пример месяца ${icon('down')}</a> <a href="#plans" class="textlink">Тарифы ${icon('down')}</a>${link(base+'club-main/','Я в клубе')}</div></div>
  </div></section>
  <div class="wrap member-links">${link('#library?type=Месяц','Прогнозы месяца')}${link('#events','Записи эфиров')}${link('#calendar','Лунный календарь')}${link(acct,'Мой кабинет')}</div>
- <section class="panel"><div class="wrap pad"><h2>Как устроен клуб</h2><div class="columns">${[
- ['Читать','С прогнозов на месяц и неделю можно перейти к статьям о планетарных циклах, затмениях и ключевых датах.',link('#forecasts','Открытые прогнозы')],
- ['Участвовать','На закрытых встречах Марина отвечает на вопросы и разбирает натальные карты участников. Ссылки публикуются на сайте.',link('#events','Посмотреть эфиры')],
- ['Обсуждать','В закрытом Telegram-сообществе можно сравнивать наблюдения, обсуждать материалы и задавать вопросы.',link('#help','Как получить доступ')]
- ].map(([t,d,a],i)=>'<div><small>0'+(i+1)+'</small><h3>'+t+'</h3><p>'+d+'</p>'+a+'</div>').join('')}</div></div></section>
+ ${monthExample()}
  <section class="wrap pad" id="events"><div class="sectionbar"><h2>Прошедшие эфиры</h2>${link('#library?type=Эфиры','Архив эфиров')}</div><div class="events">${events.map(([when,date,img])=>{
  const item=lib.find(a=>a.date===date&&a.kind==='Эфиры');
  return '<a class="event" target="_blank" rel="noopener" href="'+h(item.url)+'">'+pic(img)+'<div><small>'+when+' 2026 · Клуб</small><h3>'+h(item.title)+'</h3></div>'+icon('out')+'</a>';
@@ -180,10 +181,10 @@ function clubPage(){
 }
 function catalogue(k){
  const isSchool=k==='school', data=isSchool?school:consult;
- return lead(k,isSchool?'Astro Woman <em>School</em>':'Личные <em>консультации</em>',isSchool?'Лекции и практические вебинары Марины Вергелес в записи. Каждую программу можно приобрести отдельно. Материалы открываются в GetCourse.':'Выберите, что хотите обсудить с Мариной. Встречи проходят в Zoom. Время и формат вы согласуете с Мариной до оплаты.')+
+ return lead(k,isSchool?'Astro Woman <em>School</em>':'Личные <em>консультации</em>',isSchool?'Лекции и практические вебинары Марины Вергелес в записи. Каждую программу можно приобрести отдельно. Материалы открываются в GetCourse.':'Выберите, что хотите обсудить с Мариной. Встречи проходят в Zoom. Время и формат вы согласуете с Мариной до оплаты.',`<div class="picker-row"><button class="btn" data-match="${k}">${isSchool?'Подобрать лекцию':'Выбрать по вопросу'} ${icon('compass')}</button>${link('#compare','Сравнить форматы')}</div>`)+
  '<section class="wrap grid products">'+data.map((item,i)=>`<a class="product" href="#${k}/${i+1}">
  <div class="photobox" style="view-transition-name:cover-${k}-${i}">${pic(images[k][i])}</div><div class="bar"><small>${isSchool?'В записи':'Zoom'} · ${item.duration}</small><strong>${item.price}</strong></div>
- <h2 class="title3">${h(item.title)}</h2><p>${h(item.subtitle)}</p><span class="textlink">Подробнее ${icon('right')}</span></a>`).join('')+'</section>'+
+ <h2 class="title3">${h(item.title)}</h2><p>${h(item.subtitle)}</p><span class="textlink">${isSchool?'Что в программе':'Как проходит встреча'} ${icon('right')}</span></a>`).join('')+'</section>'+
  '<div class="wrap noteRow"><p>'+(isSchool?'Программы оплачиваются один раз. На странице каждой лекции указано, что входит в комплект.':'Цены указаны в евро. Платёж проходит в тенге по курсу банка. Сумму уточните при записи.')+'</p>'+link(base+(isSchool?'astro-woman-school/':'consult/'),'Раздел на сайте Марины')+'</div>'+
  reviews(k)+bottomFAQ(k);
 }
@@ -223,9 +224,8 @@ function weekPage(){
  <div id="dayView" aria-live="polite"><small id="practiceDate"></small><h2 class="title3" id="question"></h2><p id="practice"></p></div>
  <button class="btn" id="save"></button></div>
  <div class="weektext">${kicker('Практика на каждый день')}<h2 class="title3">Ваши ориентиры</h2><p class="note">Здесь собраны вопросы для самостоятельной работы. Выбранные практики и закладки остаются в этом браузере. Натальная карта не рассчитывается.</p>
- ${link('#calendar','Открыть лунный календарь')}${link('#bookmarks','Открыть закладки')}${link('bot.html','Попробовать макет бота')}${link('#consult/6','Личный прогноз на год')}</div></section>`;
+ ${link('#calendar','Открыть лунный календарь')}${link('#mine','Моя страница')}${link('bot.html','Попробовать макет бота')}${link('#consult/6','Личный прогноз на год')}</div></section>`;
 }
-function weekSetup(){
 const practices=[
  ['Пн','Что важнее всего на этой неделе?','Оставьте в списке одно дело, которое хочется завершить к пятнице. Выделите для него полчаса сегодня.'],
  ['Вт','На что уже хватает сил?','Вспомните задачу, которую вы откладываете. Выберите часть, с которой можете справиться за десять минут.'],
@@ -235,9 +235,10 @@ const practices=[
  ['Сб','Как вы восстанавливаете силы?','Оставьте час без заранее составленного плана. Вечером отметьте, что помогло отдохнуть.'],
  ['Вс','Что взять с собой в новую неделю?','Вернитесь к записям за семь дней. Выберите одно наблюдение, которое важно сохранить.']
 ];
-const key='astro-woman-week-v1';
-let favorites=[],day=(new Date().getDay()+6)%7,only=false;
-try {favorites=Array.from(new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<7)));}catch{}
+const weekKey='astro-woman-week-v1';
+function weekSetup(){
+const preferred=new URLSearchParams(location.hash.split('?')[1]).get('day');
+let favorites=favoriteDays(),day=/^[0-6]$/.test(preferred)?Number(preferred):(new Date().getDay()+6)%7,only=false;
 function draw() {
   if(only&&!favorites.includes(day)) day=favorites[0]??0;
   const empty=only&&!favorites.length;
@@ -265,7 +266,7 @@ byId('saved').onclick=()=>{only=!only;draw()};
 byId('save').onclick=()=>{
   if(only&&!favorites.length){only=false;draw();return;}
   favorites=favorites.includes(day)?favorites.filter(i=>i!==day):[...favorites,day];
-  try {localStorage.setItem(key,JSON.stringify(favorites))} catch{document.querySelector('.note').textContent='В этом браузере сохранение доступно только до обновления страницы. Это пример без расчёта натальной карты.'}
+  try {localStorage.setItem(weekKey,JSON.stringify(favorites))} catch{temporaryDays=favorites.slice();persist=false;document.querySelector('.weektext .note').textContent='В этом браузере сохранение доступно только до обновления страницы. Это пример без расчёта натальной карты.'}
   draw();
 };
 draw();
@@ -359,16 +360,16 @@ function showSearch(){
  input.oninput();
 }
 const startOptions=[
- ['Почитать открытый прогноз','Знакомство с подходом Марины','Начните с одного материала','Откройте прогноз на неделю. Отметьте одну дату, к которой хочется вернуться, и сохраните статью в закладках.','#library?access=open','Показать открытые прогнозы'],
- ['Получать регулярные разборы','Статьи, закрытые эфиры и сообщество','Astro Woman Club','По подписке вы читаете прогнозы месяца, участвуете в закрытых трансляциях и обсуждаете вопросы с другими участниками.','#club','Посмотреть клуб'],
- ['Научиться читать карту','Записи лекций и вебинаров','Школа Astro Woman','Выберите одну тему, посмотрите, что входит в программу, и изучайте запись в GetCourse. Подписка на клуб для этого не нужна.','#school','Выбрать программу'],
- ['Обсудить свою ситуацию','Индивидуальная встреча в Zoom','Личный разбор с Мариной','Определите, с каким вопросом вы идёте на встречу. Сравните направления, стоимость и то, что получите после разговора.','#consult','Подобрать встречу'],
- ['Я уже в клубе','Найти эфир или войти в кабинет','Вход для участников','Войдите под тем же аккаунтом, на который оформили подписку. Ссылка на трансляцию находится в анонсе на сайте.',base+'club-main/','Открыть клуб']
+ ['Почитать открытый прогноз','Бесплатно, без регистрации','Начните с одного материала','Откройте прогноз на неделю. Отметьте одну дату, к которой хочется вернуться, и сохраните статью в закладках.','#forecasts','Показать открытые прогнозы'],
+ ['Получать регулярные разборы','Подписка на месяц или год','Astro Woman Club','Посмотрите, как связаны прогноз на месяц, открытая статья и две встречи с Мариной. Полные записи эфиров доступны участникам.','#month','Посмотреть пример месяца'],
+ ['Научиться читать карту','Одна лекция от '+minimumPrice(school)+' без подписки','Школа Astro Woman','Выберите одну тему, посмотрите, что входит в программу, и изучайте запись в GetCourse. Подписка на клуб для этого не нужна.','#school','Выбрать программу'],
+ ['Обсудить свою ситуацию','Встреча в Zoom от '+minimumPrice(consult),'Личный разбор с Мариной','Определите, с каким вопросом вы идёте на встречу. Сравните направления, стоимость и то, что получите после разговора.','#consult','Подобрать встречу'],
+ ['Я уже в клубе','Найти эфир или войти в кабинет','Вход для участников','В разделе «Моя страница» найдутся ваши закладки, записи эфиров и вход в кабинет клуба. Для закрытых материалов войдите на сайт под своей учётной записью.','#mine','Моя страница']
 ];
 function start(i){
  const v=startOptions[i];
  modal(v?'<button class="inline" data-start>← Другой вариант</button><h2 id="boxtitle">'+v[2]+'</h2><p>'+v[3]+'</p>'+link(v[4],v[5],'btn'):
- '<h2 id="boxtitle">С чего начать?</h2><p>Что вам хочется сделать сейчас?</p>'+startOptions.map(([title,desc],n)=>'<button class="hit" data-path="'+n+'">'+title+'<small>'+desc+'</small>'+icon('right')+'</button>').join('')+link('bot.html#home','Попробовать демо бота'));
+ '<h2 id="boxtitle">С чего начать?</h2><p>Что вам хочется сделать сейчас?</p>'+startOptions.map(([title,desc],n)=>'<button class="hit" data-path="'+n+'">'+title+'<small>'+desc+'</small>'+icon('right')+'</button>').join('')+link('#compare','Сравнить форматы и цены'));
  const el=$('#content button, #content a');if(el)el.focus({preventScroll:true});
 }
 function menu(show){
@@ -379,21 +380,24 @@ function render(){
  menu(false);
  if(box.open)box.close();
  let current=route(),id=parseInt(location.hash.split('/')[1],10)-1;
- if(current==='plans'||current==='events')current='club';
+ if(['plans','events','month'].includes(current))current='club';
+ if(current==='compare')current='home';
  if(!Object.prototype.hasOwnProperty.call(pages,current))current='home';
  document.title=pages[current]+' — Astro Woman';
  document.body.className=current==='home'?'home':'inner';
  all('#nav a').forEach(el=>{if(el.hash==='#'+current)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  const main=byId('main');
  document.body.dataset.page=current;
- main.innerHTML=({home,calendar:almanac.page,club:clubPage,about:aboutPage,week:weekPage,school:()=>detail('school',id),consult:()=>detail('consult',id),help:helpPage,library:()=>libraryPage(false),bookmarks:()=>libraryPage(true)})[current]();
+ main.innerHTML=({home,mine:minePage,guide:readingGuide,calendar:almanac.page,club:clubPage,about:aboutPage,week:weekPage,school:()=>detail('school',id),consult:()=>detail('consult',id),help:helpPage,library:()=>libraryPage(false),bookmarks:()=>libraryPage(true)})[current]();
  if(current==='calendar')almanac.setup();
+ if(current==='club')mountMonth();
  if(current==='week')weekSetup();
+ if(current==='mine')refreshMine();
  if(['bookmarks','library'].includes(current))setupList();
  if($('[data-reviews]'))showReview(0);
- const target=['plans','events','forecasts'].includes(route())?byId(route()):null;
+ const target=['plans','events','forecasts','compare','month'].includes(route())?byId(route()):null;
  main.focus({preventScroll:true});window.scrollTo(0,0);if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView()}
- sky.mount();
+ backdrop.mount();
  if(route()==='start')start();
  // Restore the actual reading position after a visit to another section.
  if(!target && history.state?.awPosition && history.state.section===location.hash){
@@ -414,6 +418,7 @@ document.addEventListener('click',e=>{
    menu(show);
    if(show)$('#nav a').focus({preventScroll:true});
  }
+ if(b.hasAttribute('data-match'))pickTopic(b.dataset.match,Number(b.dataset.option));
  if(b.hasAttribute('data-enquire'))prepareEnquiry(+b.dataset.enquire);
  if(b.hasAttribute('data-search'))showSearch();
  if(b.hasAttribute('data-start'))start();
@@ -423,13 +428,16 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-turn'))showReview(+$('.review [data-reviews]').dataset.current + +b.dataset.turn);
  if(b.hasAttribute('data-step')){page+=+b.dataset.step;listResults();$('.archive').scrollIntoView();$('.count button').focus({preventScroll:true})}
  if(b.tagName==='A'&&b.getAttribute('href')?.startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+   if(b.hash==='#month/21' && byId('journey')){
+     e.preventDefault();showStop(2,true);byId('journey').querySelector('a').focus();return;
+   }
    if(box.open)box.close();
    if(location.hash!==b.hash){
      try{history.replaceState({awPosition:window.scrollY,section:location.hash},'',location.href)}catch{}
    }
-   if(['#forecasts','#events','#plans'].includes(b.hash)&&byId(b.hash.slice(1))){
+   if(['#forecasts','#events','#plans','#compare','#month'].includes(b.hash)&&byId(b.hash.slice(1))){
      e.preventDefault();
-     const section=byId(b.hash.slice(1));
+     const section=byId(b.hash.slice(1));if(b.hash==='#month')showStop(0);
      if(location.hash!==b.hash)history.pushState(null,'',b.hash);
      section.tabIndex=-1;
      section.focus({preventScroll:true});
