@@ -253,6 +253,7 @@ def build(slug, data, en):
     <a href="{home}">{tr('Настасья Баклыкова','Nastasya Baklykova')}</a>
     {links}
     <a href="{base}{tr("guides/cost.html","en/cost.html")}">{tr("Калькулятор стоимости","Cost calculator")}</a>
+    <a href="{base}{tr("offer.html","en/offer.html")}">{tr("Публичная оферта","Public offer")}</a>
     <a href="{home}#contact">{tr("Связаться","Contact")}</a>
   </footer>
 </body>

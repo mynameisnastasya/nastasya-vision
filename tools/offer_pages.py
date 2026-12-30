@@ -77,7 +77,7 @@ def page(en, paths, title, description, label, heading, picture, alt, body, acti
   </article>
   <nav class="more" aria-label="{tr('Смотрите также','Related pages')}">{nav}</nav>
 </main>
-<footer>{person['name']} · {tr('Цены ориентировочные и не являются публичной офертой','Prices are indicative and do not constitute a public offer')} · <a href="{base}terms.html" hreflang="ru">{tr('Условия работы','Terms (RU)')}</a> · <a href="{base}privacy.html" hreflang="ru">{tr('Обработка данных','Privacy (RU)')}</a> · <a href="#top">{tr('Наверх','Top')} ↑</a></footer>
+<footer>{person['name']} · {tr('Цены ориентировочные и не являются публичной офертой','Prices are indicative and do not constitute a public offer')} · <a href="{base}{tr('offer.html','en/offer.html')}">{tr('Публичная оферта','Public offer')}</a> · <a href="{base}terms.html" hreflang="ru">{tr('Условия работы','Terms (RU)')}</a> · <a href="{base}privacy.html" hreflang="ru">{tr('Обработка данных','Privacy (RU)')}</a> · <a href="#top">{tr('Наверх','Top')} ↑</a></footer>
 </body>
 </html>
 '''
