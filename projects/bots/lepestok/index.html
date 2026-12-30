@@ -2,15 +2,16 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff4e8">
   <meta name="description" content="Соберите букет под настроение, сохраните пожелания для флориста и открытку с личной подписью.">
-  <title>Демо бота для подбора букета — Лепесток</title>
+  <title>Лепесток — букет и открытка по вашему настроению</title>
   <link rel="canonical" href="https://nastasya.space/projects/bots/lepestok/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="stays space">
-  <meta property="og:title" content="Демо бота для подбора букета — Лепесток">
+  <meta property="og:title" content="Лепесток — букет и открытка по вашему настроению">
   <meta property="og:description" content="Соберите букет под настроение, сохраните пожелания для флориста и открытку с личной подписью.">
   <meta property="og:url" content="https://nastasya.space/projects/bots/lepestok/">
   <meta property="og:image" content="https://nastasya.space/assets/og/lepestok.jpg">
@@ -23,6 +24,8 @@
   <link rel="stylesheet" href="../../fonts/onest.css">
   <link rel="preload" as="image" href="coral.webp">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../lab/paper.css">
+  <script src="../../lab/paper.js"></script>
   <script defer src="app.js"></script>
 
 <meta name="robots" content="max-image-preview:large">
@@ -32,6 +35,11 @@
     <img width="718" height="724" class="flowers" data-photo="coral" src="coral.webp" alt="Коралловые пионы и огненные маки" fetchpriority="high">
     <img width="718" height="724" class="flowers muted" data-photo="milk" src="milk.webp" alt="Белые ранункулюсы и розы цвета пудры" aria-hidden="true">
     <img width="718" height="724" class="flowers muted" data-photo="lilac" src="lilac.webp" alt="Лиловый дельфиниум и сиреневые розы" aria-hidden="true">
+    <div class="palette-switch" role="group" aria-label="Посмотреть палитры">
+      <button data-look="coral" aria-label="Коралл и персик" aria-pressed="true"></button>
+      <button data-look="milk" aria-label="Молоко и румянец" aria-pressed="false"></button>
+      <button data-look="lilac" aria-label="Сирень и лаванда" aria-pressed="false"></button>
+    </div>
     <h1 class="wordmark">Лепесток</h1>
     <div class="caption">
       <span class="stem" aria-hidden="true"></span>
@@ -40,13 +48,13 @@
   </aside>
   <main>
     <header>
-      <div class="brand"><img src="bud.svg" width="38" height="38" alt=""><span>Бот-флорист</span></div>
-      <nav aria-label="Портфолио">
+      <a class="brand" aria-label="Бот-флорист в портфолио" href="../../../index.html#case-lepestok"><img src="bud.svg" width="38" height="38" alt=""><span>Бот-флорист<small>← Портфолио</small></span></a>
+      <nav aria-label="О проекте и бот">
         <a href="../../../cases/lepestok.html">О проекте</a>
-        <a class="back" href="../../../index.html#case-lepestok">К портфолио</a>
+        <a class="back" href="https://t.me/LepestokSelectBot" rel="noopener" target="_blank">В Telegram</a>
       </nav>
     </header>
-    <section class="consultation" aria-label="Подбор букета">
+    <section class="consultation" id="flowers" aria-label="Подбор букета">
       <div id="scene"></div>
       <noscript>Чтобы подобрать букет, включите JavaScript.</noscript>
     </section>

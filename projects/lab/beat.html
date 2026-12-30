@@ -2,16 +2,17 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#0a0216">
   <title>128 — ночь электроники</title>
-  <meta name="description" content="Выберите артистов и нарисуйте билет со своим именем.">
+  <meta name="description" content="Выберите артистов в трёх залах и сохраните афишу со своим именем и расписанием.">
   <link rel="canonical" href="https://nastasya.space/projects/lab/beat.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="128 — ночь электроники">
-  <meta property="og:description" content="Выберите артистов и нарисуйте билет со своим именем.">
+  <meta property="og:description" content="Выберите артистов в трёх залах и сохраните афишу со своим именем и расписанием.">
   <meta property="og:url" content="https://nastasya.space/projects/lab/beat.html">
   <meta property="og:image" content="https://nastasya.space/assets/og/beat.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -35,25 +36,145 @@ header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:s
 .kinds{border:0;padding:0;margin:0 0 1.4rem;display:grid;gap:.4rem;max-width:30rem}.kinds label{margin:0!important;display:flex!important;justify-content:space-between;border:2px solid #f2edff55;padding:.75rem 1rem;cursor:pointer;font-size:1.5rem}#ticket .kinds input{position:absolute;opacity:0;width:1px;height:1px;padding:0}.kinds label:has(:checked){border-color:var(--l);color:var(--l)}.kinds label:has(:focus-visible){outline:3px solid var(--v)}
 @media(max-width:800px){header{padding:.5rem 1rem}header nav a:first-child{display:none}.hero{height:min(100svh,844px)}.hero img{width:164%;height:auto;max-width:none;inset:13% auto auto -25%;mask:linear-gradient(transparent,#000 16%,#000 74%,transparent)}.tick div{font-size:1.9rem}.hero .a{left:1rem;bottom:8.4rem;font-size:3.5rem}.hero .b{left:1rem;right:1rem;bottom:2.4rem}.hero .b a{width:100%}#line{padding:3.4rem 1rem 2rem}#line h2{font-size:33vw}.acts button{grid-template-columns:3.6rem 1fr;gap:.4rem}.acts span{display:none}.acts b{font-size:14.5vw}#ticket{grid-template-columns:1fr;padding:2rem 1rem 3rem}#ticket h2{font-size:27vw}}
   </style>
+  <link rel="stylesheet" href="paper.css">
+  <script src="paper.js"></script>
+  <style>
+#ticket canvas{aspect-ratio:auto;max-height:none}
+#ticket #plan{margin-top:0}
+.hero .cta:after{content:"↘";font-family:sans-serif;font-size:1.2rem;margin-left:.8rem}
+#plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;margin:1.25rem 0 0}
+#plan button{padding:.7rem .9rem;font:inherit;display:flex;align-items:center;gap:.55rem;border:0;text-align:left;color:var(--k);background:var(--l)}
+#plan button:after{content:'×';margin-left:auto;font:500 1.6rem/1 Arial}
+#plan button:hover{background:white}
+#plan span{display:block;font-size:1rem}
+#plan time{align-self:stretch;display:flex;align-items:center;font-size:1.45rem;border-right:1px solid #0a021633;padding-right:.65rem}
+#plan button:focus-visible{outline-color:#fff;outline-offset:2px}
+#night{display:flex;align-items:center;justify-content:space-between;font-size:1.4rem;margin-top:1rem;gap:.65rem}
+#night a{color:var(--l);min-height:44px;display:inline-flex;align-items:center}
+#clash{color:#ffb7db;margin:0 0 1rem;text-wrap:pretty}
+#save:disabled{background:#332a42;color:#ebe4ff}
+#ticket .kinds legend{margin-bottom:.4rem;padding:0}
+#ticket .kinds label{gap:.7rem}
+#ticket [role=status]{max-width:30rem;color:#d5c7ff;font-size:1.12rem}
+.acts [aria-pressed=true] b:after{content:' +';color:var(--p)}
+.acts button:focus-visible{z-index:1}
+@media(max-width:800px){
+ header nav a:first-child{display:flex}
+ header nav{gap:1rem}
+ .hero img{width:144%;left:-22%;top:12%}
+ .hero .a{font-size:clamp(2.7rem,7.3svh,4.25rem)}
+ .acts button:hover b{translate:0}
+ #line h2{font-size:24vw}
+ #ticket h2{font-size:23vw}
+ #ticket .cta{width:100%}
+ #ticket>div{min-width:0}
+ #plan{grid-template-columns:1fr}
+ #plan button{padding:.6rem .9rem}
+ #night{font-size:1.16rem}
+ #ticket{gap:.6rem}
+}
+@media(min-width:550px) and (max-width:800px){.hero img{width:130%;left:-15%;top:4%}}
+@media(max-width:360px){header{font-size:1.15rem}.rooms button{padding:.15rem 1rem}.acts button{grid-template-columns:3.5rem minmax(0,1fr)}}
+  .hero .cta:after{content:'';height:.77rem;width:.77rem;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;align-self:center;translate:0 -3px}
+.hero .b{display:flex;align-items:center;gap:1.8rem}
+.hero .pulse{display:flex;gap:3px;align-items:center;height:50px;min-width:68px;pointer-events:none}
+.hero .pulse i{display:block;height:var(--h);width:3px;background:var(--l);transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.hero .pulse i{animation:bpm .9375s ease-in-out infinite;animation-delay:var(--delay)}@keyframes bpm{0%,56%,100%{transform:scaleY(.28)}20%,77%{transform:scaleY(1)}}}
+@media(max-width:800px){
+ .hero img{width:136%;left:-18%;top:13%}
+ .hero .pulse{display:none}
+ .hero .a{font-size:clamp(2.7rem,7.7svh,4.9rem)}
+}
+@media(min-width:490px) and (max-width:800px){.hero img{top:4%;width:128%;left:-14%}}
+  @media(min-width:801px){
+ #ticket{min-height:100svh;padding-block:3.5svh}
+ #ticket canvas{width:auto;height:auto;max-width:100%;max-height:91svh}
+ #ticket h2{font-size:clamp(4rem,min(9vw,14svh),10rem)}
+ #ticket div>label{margin-top:.85rem}
+ #ticket input{font-size:clamp(2.45rem,6.2svh,3.5rem)}
+ #ticket .kinds label{padding-block:.54rem}
+}
+  </style>
 </head>
 <body id="top">
-<header><a href="#top">Ночь электроники</a><nav aria-label="Разделы"><a href="#line">Кто играет</a><a href="#ticket">Билет</a><a href="../../index.html#case-beat">К портфолио</a></nav></header>
+<header><a href="#top">Ночь электроники</a><nav aria-label="Разделы"><a href="#line">Кто играет</a><a href="#ticket">Афиша</a></nav></header>
 <main>
-<section class="hero"><h1 class="sr">128, ночь электроники</h1><img src="img/beat.webp" alt="Хромированные цифры 128 в цветном свете" fetchpriority="high"><p class="a">Одна ночь.<br>Три зала.<br>128 ударов.</p><p class="b"><a class="cta" href="#ticket">Нарисовать билет</a></p></section>
+<section class="hero"><h1 class="sr">128, ночь электроники</h1><img src="img/beat.webp" alt="Хромированные цифры 128 в цветном свете" fetchpriority="high"><p class="a">Одна ночь.<br>Три зала.<br>128 ударов.</p><p class="b"><span class="pulse" aria-hidden="true"></span><a class="cta" href="#line">Собрать свою ночь</a></p></section>
 <div class="tick" aria-hidden="true"><div></div></div>
-<section id="line"><h2>Кто играет</h2><div class="rooms" role="group" aria-label="Зал"></div><div class="acts" role="group" aria-label="Отметьте, кого хотите услышать"></div><p id="plan" aria-live="polite"></p></section>
-<section id="ticket"><div><h2>Билет с&nbsp;вашим пульсом</h2><label>Имя на билете<input id="nm" maxlength="12" value="Аня" autocomplete="off" spellcheck="false"></label><fieldset class="kinds"><legend class="sr">Тип билета</legend><label><input type="radio" name="k" value="1800" checked>Вся ночь <span>1 800 ₽</span></label><label><input type="radio" name="k" value="1200">После двух <span>1 200 ₽</span></label><label><input type="radio" name="k" value="3000">На двоих <span>3 000 ₽</span></label></fieldset><button class="cta" id="save">Сохранить билет</button> <p role="status" style="min-height:1.4em"></p></div><canvas width="720" height="1000" role="img" aria-label="Ваш билет"></canvas></section>
+<section id="line"><h2>Кто играет</h2><div class="rooms" role="group" aria-label="Зал"></div><div class="acts" role="group" aria-label="Отметьте, кого хотите услышать"></div><div id="night"><strong>Ваш маршрут · <span id="count" aria-live="polite"></span></strong><a href="#ticket">К афише ↓</a></div><div id="plan"></div></section>
+<section id="ticket"><div><h2>Ваша<br>афиша</h2><label>Имя на афише<input id="nm" maxlength="12" placeholder="Ваше имя" autocomplete="off" spellcheck="false"></label><fieldset class="kinds"><legend>Бюджет на вход</legend><label><input type="radio" name="k" value="1800" checked>Вся ночь <span>1 800 ₽</span></label><label><input type="radio" name="k" value="1200">После двух <span>1 200 ₽</span></label><label><input type="radio" name="k" value="3000">На двоих <span>3 000 ₽</span></label></fieldset><p id="clash" role="status" hidden></p><button class="cta" id="save">Скачать афишу · PNG</button> <p role="status" style="min-height:1.4em"></p></div><canvas width="720" height="1000" role="img" aria-label="Ваша персональная афиша"></canvas></section>
 </main>
-<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/beat.html">Как это сделано</a></footer>
+<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/beat.html">Как это сделано</a><a href="../../index.html#case-beat">К портфолио</a></footer>
 <script>
-const $=s=>document.querySelector(s),A={'Цех':[['23:00','Маша Ток','хаус'],['00:30','Север 9','техно'],['02:00','Низкий Том','техно'],['04:00','Рассвет в четыре','эмбиент']],'Двор':[['22:00','Полина Лампа','диско'],['23:30','Кассетный клуб','электро'],['01:30','Тётя Бас','брейкбит']],'Крыша':[['21:00','Лёгкий Дым','даунтемпо'],['00:00','Шум Моря','эмбиент'],['03:30','Соня Ноль','дип-хаус']]};let room='Цех',like=new Set(['Север 9']);
+const $=s=>document.querySelector(s),A={'Цех':[['23:00','Маша Ток','хаус'],['00:30','Север 9','техно'],['02:00','Низкий Том','техно'],['04:00','Рассвет в четыре','эмбиент']],'Двор':[['22:00','Полина Лампа','диско'],['23:30','Кассетный клуб','электро'],['01:30','Тётя Бас','брейкбит']],'Крыша':[['21:00','Лёгкий Дым','даунтемпо'],['00:00','Шум Моря','эмбиент'],['03:30','Соня Ноль','дип-хаус']]};let room='Цех',like=new Set(['Север 9','Полина Лампа','Соня Ноль']);
 $('.tick div').textContent='128 ударов в минуту / три зала / от заката до рассвета / '.repeat(8);
 Object.keys(A).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{room=k;draw()};$('.rooms').append(b)});
-function draw(f){[...$('.rooms').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===room));const L=$('.acts');L.innerHTML='';A[room].forEach(([t,n,g])=>{const b=document.createElement('button');b.innerHTML=`<time>${t}</time><b>${n}</b><span>${g}</span>`;b.setAttribute('aria-pressed',like.has(n));b.onclick=()=>{like.has(n)?like.delete(n):like.add(n);draw(n);paint(0)};L.append(b);if(f===n)b.focus({preventScroll:true})});$('#plan').textContent=like.size?'Ваша ночь: '+Object.values(A).flat().filter(a=>like.has(a[1])).map(a=>a[0]+' '+a[1]).join(', '):'Отметьте артистов, они появятся на билете.'}
+function draw(f){[...$('.rooms').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===room));const L=$('.acts');L.innerHTML='';A[room].forEach(([t,n,g])=>{const b=document.createElement('button');b.innerHTML=`<time>${t}</time><b>${n}</b><span>${g}</span>`;b.setAttribute('aria-pressed',like.has(n));b.onclick=()=>{like.has(n)?like.delete(n):like.add(n);draw(n);paint(0)};L.append(b);if(f===n)b.focus({preventScroll:true})});route()}
+[9,28,49,23,35,15,44,64,25,42,21,75,54,72,33,15,26,53,29,16,6].forEach((h,index)=>{
+ const bar=document.createElement('i');bar.style.setProperty('--h',h+'%');
+ bar.style.setProperty('--delay',index*(-.061)+'s');$('.pulse').append(bar);
+});
+const schedule=Object.entries(A).flatMap(([hall,list])=>list.map(([time,name,kind])=>({
+ time,name,hall,kind,minute:(parseInt(time.slice(0,2))+6)%24*60+Number(time.slice(3))
+}))).sort((a,b)=>a.minute-b.minute);
+const chosen=()=>schedule.filter(a=>like.has(a.name));
+const late=a=>a.minute<8*60;
+function route(){
+ const list=chosen();
+ $('#count').textContent=String(list.length).padStart(2,'0');
+ const plan=$('#plan');
+ plan.replaceChildren();
+ list.forEach(a=>{
+  const button=document.createElement('button');
+  button.innerHTML=`<time>${a.time}</time><div>${a.name}<span>${a.hall} · ${a.kind}</span></div>`;
+  button.setAttribute('aria-label','Убрать из маршрута — '+a.time+' '+a.name+', '+a.hall);
+  button.onclick=()=>{
+   const index=[...plan.children].indexOf(button);
+   like.delete(a.name);draw();paint(0);
+   (plan.children[Math.max(0,index-1)]||$('.rooms [aria-pressed=true]')).focus({preventScroll:true});
+  };
+  plan.append(button);
+ });
+ if(!list.length)plan.textContent='Отметьте артистов в одном или нескольких залах.';
+ const conflict=$('[name=k]:checked').value==='1200'&&list.some(late);
+ $('#clash').hidden=!conflict;
+ $('#clash').textContent=conflict?'До двух играют '+list.filter(late).map(a=>a.name).join(', ')+'. Смените время входа или уберите ранние сеты из маршрута.':'';
+ $('#save').disabled=conflict||!list.length;
+ $('[role=status]:not(#clash)').textContent=list.length?'На афише будут все выбранные сеты по времени и залам.':'Нужен хотя бы один сет. Выберите артиста выше.';
+ if(!list.length||conflict){
+   const back=document.createElement('a');back.href='#line';back.textContent=' К артистам ↑';
+   $('[role=status]:not(#clash)').append(back);
+ }
+}
 const cv=$('canvas'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function paint(t){const n=($('#nm').value||'гость').toUpperCase(),s=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=i=>((s>>(i%20))%97)/97,W=720,H=1000;g.fillStyle='#0a0216';g.fillRect(0,0,W,H);const C=['#ff2e88','#c9ff3d','#8d7bff','#ff6a1f'],a=C[s%4],b=C[(s>>3)%4===s%4?(s+1)%4:(s>>3)%4],P=.5+.5*Math.sin(t/60000*128*2*Math.PI);g.lineWidth=7;for(let i=0;i<34;i++){const q=i/34;g.strokeStyle=i%3?a:b;g.globalAlpha=.35+.65*(1-Math.abs(q-.5)*1.6);g.beginPath();for(let x=0;x<=W;x+=12){const e=Math.exp(-(((x-W*(.3+.4*r(2)))/190)**2)),y=210+q*460-e*(60+90*r(i+1))*(1+.35*P*r(i+5))*Math.abs(Math.sin(x*.02*(1+r(4))+i*.35+t/900));x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.globalAlpha=1;g.fillStyle='#f2edff';g.textBaseline='alphabetic';g.font='900 190px "Sofia Sans Extra Condensed"';g.fillText('128',36,168);g.font='700 34px "Sofia Sans Extra Condensed"';g.textAlign='right';g.fillText('ночь электроники',W-36,62);g.fillText($('[name=k]:checked').parentNode.textContent.trim().split(' ').slice(0,2).join(' ').toLowerCase(),W-36,100);g.textAlign='left';let z=230;do{g.font=`900 ${z}px "Sofia Sans Extra Condensed"`;z-=6}while(g.measureText(n).width>W-72);g.fillStyle=b;g.fillText(n,36,900);g.fillStyle='#f2edff';g.font='700 32px "Sofia Sans Extra Condensed"';g.fillText((like.size?[...like].slice(0,3).join(' / '):'три зала до рассвета').slice(0,58),36,956);cv.setAttribute('aria-label','Билет на имя '+n)}
-let vis=false;new IntersectionObserver(([e])=>{vis=e.isIntersecting;vis&&loop(performance.now())}).observe(cv);function loop(t){if(!vis)return;paint(still?0:t);still||requestAnimationFrame(loop)}
-$('#nm').oninput=()=>paint(0);document.querySelectorAll('[name=k]').forEach(i=>i.onchange=()=>paint(0));$('#save').onclick=()=>{paint(400);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bilet-128.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)});$('[role=status]').textContent='Картинка сохранена. Это демо, пройти по ней нельзя.'};document.fonts?.ready.then(()=>paint(0));draw();
+function paint(t){const n=($('#nm').value.trim()||'МОЯ НОЧЬ').toUpperCase(),s=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=i=>((s>>>(i%20))%97)/97,W=720,H=1010+chosen().length*62;
+ if(cv.height!==H)cv.height=H;
+ g.textAlign='left';g.fillStyle='#0a0216';g.fillRect(0,0,W,H);const C=['#ff2e88','#c9ff3d','#8d7bff','#ff6a1f'],a=C[s%4],b=C[(s>>>3)%4===s%4?(s+1)%4:(s>>>3)%4],P=.5+.5*Math.sin(t/60000*128*2*Math.PI);g.lineWidth=7;for(let i=0;i<34;i++){const q=i/34;g.strokeStyle=i%3?a:b;g.globalAlpha=.35+.65*(1-Math.abs(q-.5)*1.6);g.beginPath();for(let x=0;x<=W;x+=12){const e=Math.exp(-(((x-W*(.3+.4*r(2)))/190)**2)),y=210+q*460-e*(60+90*r(i+1))*(1+.35*P*r(i+5))*Math.abs(Math.sin(x*.02*(1+r(4))+i*.35+t/900));x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.globalAlpha=1;g.fillStyle='#f2edff';g.textBaseline='alphabetic';g.font='900 190px "Sofia Sans Extra Condensed"';g.fillText('128',36,168);g.font='700 34px "Sofia Sans Extra Condensed"';g.textAlign='right';g.fillText('ночь электроники',W-36,62);g.fillText($('[name=k]:checked').parentNode.textContent.trim().toLowerCase(),W-36,100);g.textAlign='left';let z=230;do{g.font=`900 ${z}px "Sofia Sans Extra Condensed"`;z-=6}while(g.measureText(n).width>W-72);g.fillStyle=b;g.fillText(n,36,900);g.fillStyle='#f2edff';g.font='700 32px "Sofia Sans Extra Condensed"';g.fillText('АФИША   /   МОЙ МАРШРУТ',36,962);
+ chosen().forEach(({time,name,hall},i)=>{
+   const y=1026+i*62;
+   g.fillStyle='#f2edff55';g.fillRect(36,y-43,648,1);
+   g.fillStyle=a;g.fillText(time,36,y);
+   g.fillStyle='#f2edff';g.fillText(name,150,y,350);
+   g.textAlign='right';g.fillText(hall,684,y);g.textAlign='left';
+ });
+ cv.setAttribute('aria-label','Афиша — '+n+'. '+chosen().map(a=>a.time+' '+a.name+', '+a.hall).join('. '));
+}
+let frame=0,lastFrame=0;
+function loop(t){if(t-lastFrame>33){paint(t);lastFrame=t}frame=requestAnimationFrame(loop)}
+new IntersectionObserver(([entry])=>{
+ cancelAnimationFrame(frame);
+ if(entry.isIntersecting&&!still)frame=requestAnimationFrame(loop);
+}).observe(cv);
+$('#nm').oninput=()=>paint(0);
+document.querySelectorAll('[name=k]').forEach(i=>i.onchange=()=>{route();paint(0)});
+$('#save').onclick=()=>{
+ paint(400);
+ cv.toBlob(blob=>{
+   if(blob)Paper.download('afisha-128.png',blob);
+   else $('[role=status]:not(#clash)').textContent='Не удалось собрать файл. Попробуйте ещё раз.';
+ });
+};
+document.fonts?.ready.then(()=>paint(0));draw();
 </script>
 </body>
 </html>

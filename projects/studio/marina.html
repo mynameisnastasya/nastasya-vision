@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#00284a">
+  <meta name="description" content="Пройти вдоль скал, встать у белого маяка или остаться на воде до вечера. Наметьте маршрут от причала и обратно.">
+  <title>Киль · Парусная яхта с капитаном</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%2300284a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%203%206%2020h9ZM19%207l7%2013h-7ZM3%2023h26l-5%205H8Z%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="atelier.css?v=1">
+  <script defer src="atelier.js?v=1"></script>
+  <script defer src="atelier-away.js?v=1"></script>
+</head>
+<body id="top" data-project="marina" class="away marina wide" style="--ink:#00284a;--paper:#f4f2e7;--accent:#9fcdf7;--fx:75%;--round:24px;--face:Playfair;--weight:520">
+<header>
+  <a class="wordmark" href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3 6 20h9ZM19 7l7 13h-7ZM3 23h26l-5 5H8Z"/></svg><span>Киль</span></a>
+  <nav aria-label="Разделы"><a href="#notes">Перед выходом</a><a href="#use" class="action">Построить маршрут <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></nav>
+</header>
+<main>
+  <section class="hero" aria-label="Парусная яхта с капитаном"><div class="copy"><p class="eyebrow">Парусная яхта с капитаном</p><h1>День <i>под парусом</i></h1><p class="lead">Пройти вдоль скал, встать у белого маяка или остаться на воде до вечера. Наметьте маршрут от причала и обратно.</p><a href="#use" class="go">Построить маршрут <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></div><figure class="scene"><img fetchpriority="high" src="../../lab/art/marina.webp" alt=""></figure><div class="horizon-line">Стоянка C · Причал 03<i></i><svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2v28M2 16h28M16 5l-4 11 4-2 4 2ZM16 4a12 12 0 1 0 .1 0Z"/></svg></div></section>
+  <section id="use" tabindex="-1" aria-label="Курс от причала">
+    <h2>Курс от причала</h2>
+    <noscript>Для интерактивного подбора включите JavaScript.</noscript>
+    <div class="bench">
+      <div class="inputs">
+<fieldset data-control="radio" id="f0"><legend>Время на воде</legend><div class="options"><label><input type="radio" name="f0" value="0"><span>2 часа</span></label><label><input type="radio" name="f0" value="1" checked><span>4 часа</span></label><label><input type="radio" name="f0" value="2"><span>Весь день</span></label></div></fieldset>
+<fieldset data-control="time" id="f1"><legend>Выход из марины</legend><input type="time" aria-label="Выход из марины" value="10:00" required></fieldset>
+<fieldset data-control="range" id="f2"><legend>Гостей на борту</legend><output for="x2" data-unit="">2</output><input type="range" aria-label="Гостей на борту" min="1" max="6" step="1" value="2" id="x2"></fieldset>
+        <div id="extra"></div>
+        <a class="jump" href="#result">К результату ↓</a>
+      </div>
+      <div class="result" id="result" tabindex="-1">
+
+        <div id="picture" aria-hidden="true"></div>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <h3 id="answer"></h3><p id="explain"></p><dl id="stats"></dl>
+        </div>
+        <div class="tools">
+          <button type="button" id="save">Сохранить маршрут <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v16m-7-7 7 7 7-7M5 21v6h22v-6"/></svg></button>
+          <a class="back" href="#use">Изменить ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notes" tabindex="-1" aria-label="Перед выходом">
+    <h2>Перед выходом</h2>
+    <div class="notes-layout"><figure><img class="detail" src="../../lab/art/marina.webp" loading="lazy" alt=""></figure><div class="stories"><article><span>01</span><div><h3><a href="#use" data-pick="0,0">Бухта <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Выйдем за волнолом и возьмём курс на тихую восточную бухту. Этот короткий маршрут оставляет время привыкнуть к качке.</p></div></article>
+<article><span>02</span><div><h3><a href="#use" data-pick="0,1">Маяк <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>За скалистым мысом открывается вид на башню. Если море спокойное, капитан подберёт защищённое место для купания.</p></div></article>
+<article><span>03</span><div><h3><a href="#use" data-pick="0,2">Берег <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Восемь часов под парусом с двумя остановками. Возьмите с собой воду и лёгкий обед. Итоговый курс определяет капитан с учётом погоды.</p></div></article></div></div>
+    <a href="#use" class="return">Построить маршрут <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a>
+  </section>
+</main>
+<footer><a href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3 6 20h9ZM19 7l7 13h-7ZM3 23h26l-5 5H8Z"/></svg> Наверх ↑</a><a href="../../lab/marina.html">Дизайн · Настасья</a></footer>
+</body>
+</html>

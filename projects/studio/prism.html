@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#102b51">
+  <meta name="description" content="Сравните три канала привлечения и оцените, сколько встреч получит студия при другом числе обращений.">
+  <title>Prismatica · Аналитика студии · Май</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%23102b51%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%203%202%2027h28ZM16%203l4%2015-18%209M20%2018l10%209M10%2013h12%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="atelier.css?v=1">
+  <script defer src="atelier.js?v=1"></script>
+  <script defer src="atelier-ops.js?v=1"></script>
+</head>
+<body id="top" data-project="prism" class="ops prism glass" style="--ink:#102b51;--paper:#effbfc;--accent:#73e2d2;--fx:74%;--round:4px;--face:Manrope;--weight:700">
+<header>
+  <a class="wordmark" href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 2 27h28ZM16 3l4 15-18 9M20 18l10 9M10 13h12"/></svg><span>Prismatica</span></a>
+  <nav aria-label="Разделы"><a href="#notes">Как читать отчёт</a><a href="#use" class="action">Сравнить каналы <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></nav>
+</header>
+<main>
+  <section class="hero" aria-label="Аналитика студии · Май"><figure class="scene"><img fetchpriority="high" src="../../lab/art/prism.webp" alt=""></figure><div class="copy"><p class="eyebrow">Аналитика студии · Май</p><h1>От заявки <i>до встречи</i></h1><p class="lead">Сравните три канала привлечения и оцените, сколько встреч получит студия при другом числе обращений.</p><a href="#use" class="go">Сравнить каналы <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></div><div class="report"><span>1—31 мая</span><b>50 заявок</b><b>21 встреча</b><b>42% в среднем</b></div></section>
+  <section id="use" tabindex="-1" aria-label="Воронка обращений">
+    <h2>Воронка обращений</h2>
+    <noscript>Для интерактивного подбора включите JavaScript.</noscript>
+    <div class="bench">
+      <div class="inputs">
+<fieldset data-control="radio" id="f0"><legend>Источник</legend><div class="options"><label><input type="radio" name="f0" value="0" checked><span>Сайт</span></label><label><input type="radio" name="f0" value="1"><span>Telegram</span></label><label><input type="radio" name="f0" value="2"><span>Партнёры</span></label></div></fieldset>
+<fieldset data-control="range" id="f1"><legend>Прогноз новых обращений</legend><output for="x1" data-unit="">40</output><input type="range" aria-label="Прогноз новых обращений" min="4" max="100" step="4" value="40" id="x1"></fieldset>
+        <div id="extra"></div>
+        <a class="jump" href="#result">К результату ↓</a>
+      </div>
+      <div class="result" id="result" tabindex="-1">
+
+        <div id="picture" aria-hidden="true"></div>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <h3 id="answer"></h3><p id="explain"></p><dl id="stats"></dl>
+        </div>
+        <div class="tools">
+          <button type="button" id="save">Выгрузить отчёт <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v16m-7-7 7 7 7-7M5 21v6h22v-6"/></svg></button>
+          <a class="back" href="#use">Изменить ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notes" tabindex="-1" aria-label="Как читать отчёт">
+    <h2>Как читать отчёт</h2>
+    <div class="notes-layout"><figure><img class="detail" src="../../lab/art/prism.webp" loading="lazy" alt=""></figure><div class="stories"><article><span>01</span><div><h3>Обращения</h3><p>За май поступило 50 заявок. В этом отчёте каждое обращение относится к одному источнику.</p></div></article>
+<article><span>02</span><div><h3>Встречи</h3><p>Из обращений до первой встречи дошёл 21 клиент. Делим число встреч на число заявок внутри канала.</p></div></article>
+<article><span>03</span><div><h3>Прогноз</h3><p>Для оценки умножаем выбранное число обращений на майскую конверсию. У партнёров самая маленькая выборка, поэтому прогноз чувствителен к каждой заявке.</p></div></article></div></div>
+    <a href="#use" class="return">Сравнить каналы <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a>
+  </section>
+</main>
+<footer><a href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 2 27h28ZM16 3l4 15-18 9M20 18l10 9M10 13h12"/></svg> Наверх ↑</a><a href="../../lab/prism.html">Дизайн · Настасья</a></footer>
+</body>
+</html>

@@ -3,6 +3,7 @@
 <head>
   <link rel="icon" href="bonjour-stamp.svg">
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#e2ecfc">
@@ -27,13 +28,46 @@
   <link rel="stylesheet" href="french.css">
   <script defer src="../motion.js"></script>
   <script defer src="sites.js"></script>
+  <link rel="stylesheet" href="../lab/paper.css">
+  <script src="../lab/paper.js"></script>
+  <style>
+.french{--page:#fffaf0;--print:#142e5a;--stamp:#ae301f;--desk:#dae7f7;--corner:.25rem;--title-face:playfair-display,Georgia,serif;--title-weight:550}
+.quick-trip{display:inline-flex;gap:.8rem 1.45rem;align-items:center;flex-wrap:wrap}
+#to-metro{display:inline-flex;align-items:center;gap:.65rem;color:var(--blue);border-bottom:1.5px solid;font-weight:530}
+#to-metro:before{content:'M';display:grid;place-items:center;border:1.5px solid;width:23px;height:23px;border-radius:50%;font:700 14px/1 Arial}
+#to-metro:hover{color:var(--red)}
+#practice{padding:var(--pad) var(--g);display:grid;grid-template-columns:.98fr 1.15fr;gap:7vw;background:var(--sky);align-items:center}
+#practice h2{font-size:clamp(2.6rem,5.6vw,6.5rem);margin-bottom:1.4rem}
+#practice p{max-width:36ch}
+#practice .stamp{display:inline-flex;align-items:center;justify-content:center;border:1px solid;padding:.35rem .8rem;color:var(--red);font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;rotate:-4deg;margin-bottom:1.25rem}
+#take-phrases{display:inline-flex;align-items:center;min-height:44px;gap:.5rem;color:var(--blue);border-bottom:1px solid;margin-top:1rem;font-weight:650}
+#phrase-card{position:relative;background:#fffdf9;padding:clamp(1.4rem,3.6vw,4.4rem);box-shadow:0 18px 34px #142e5a22;min-width:0}
+#phrase-card:before{content:'';position:absolute;inset:0 0 auto;background:var(--band);height:10px}
+#phrase-card small{display:block;letter-spacing:.06em;text-transform:uppercase;font-size:.79rem;font-weight:650}
+#phrase-card p{font:550 clamp(1.75rem,3.2vw,3.4rem)/1.15 var(--type);letter-spacing:-.04em;min-height:2.2em;margin:1rem 0}
+#phrase-card p[lang=fr]{font-style:italic;color:var(--red)}
+#phrase-card .controls{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#phrase-card #reveal{min-height:48px;background:var(--blue);color:white;padding:.5rem 1.1rem;border-radius:.25rem}
+#phrase-card #forward{font-weight:600}
+#review-hint{margin-top:.9rem;color:var(--red);font-size:.98rem}
+#review-hint:empty{display:none}
+@media(max-width:740px){
+ .hero{gap:1.8rem;padding-top:2rem}
+ .quick-trip{gap:.7rem 1rem}
+ .quick-trip a{font-size:1rem;padding:.85rem 1.1rem}
+ #practice{grid-template-columns:1fr;padding-block:3.4rem;gap:2rem}
+ #phrase-card .controls{gap:.65rem;flex-wrap:wrap}
+ #phrase-card{padding:1.5rem 1.25rem}
+ #phrase-card #reveal{padding-inline:.75rem}
+}
+  </style>
 </head>
 <body class="french" id="start">
   <header>
     <a class="bonjour" href="#start" lang="fr">Bonjour!</a>
     <nav aria-label="Разделы">
       <a href="#booking">Мини-урок</a><a href="#phrases">Разговорник</a>
-      <a class="back" href="../../index.html#case-01-language">К портфолио</a>
+      <a class="back" href="#practice">Карточки ↓</a>
     </nav>
   </header>
   <main>
@@ -42,7 +76,7 @@
         <div class="kicker"><span class="flag"></span> Французский с нуля</div>
         <h1>Французский<br><i>в Париже<svg viewBox="0 0 430 25" aria-hidden="true"><path d="M4 21C123 5 268 3 425 13M115 22Q232 8 326 16"/></svg></i></h1>
         <p>Закажите кофе с круассаном и узнайте дорогу к метро. Два коротких диалога для первой поездки во Францию.</p>
-        <a class="cta" href="#booking">Начать мини-урок</a>
+        <div class="quick-trip"><a class="cta" href="#booking">Зайти в кафе</a><button id="to-metro">Найти метро</button></div>
       </div>
       <div class="cards">
         <figure class="postcard">
@@ -89,6 +123,20 @@
         </div>
       </div>
     </section>
+    <section id="practice">
+      <div>
+        <span class="stamp" lang="fr">Souvenir de Paris</span>
+        <h2>Фразы <i>с собой</i></h2>
+        <p>Вспомните слова, а потом откройте перевод. Если в диалоге было сложно, нужная фраза окажется первой.</p>
+        <p id="review-hint" role="status"></p>
+        <button id="take-phrases">Сохранить открытку ↓</button>
+      </div>
+      <div id="phrase-card">
+        <small id="current"></small>
+        <div aria-live="polite"><p id="front"></p><p id="translation" lang="fr" hidden></p></div>
+        <div class="controls"><button id="reveal" aria-expanded="false" aria-controls="translation">Проверить себя</button><button id="forward">Дальше →</button></div>
+      </div>
+    </section>
     <section class="book" id="phrases">
       <div class="intro" data-lift>
         <div class="kicker"><span class="flag"></span> В дорогу</div>
@@ -113,7 +161,7 @@
     <a class="bonjour" href="#start" lang="fr">Bonjour!</a>
     <a href="#booking">К уроку</a>
     <a href="../../cases/01-language.html">О проекте</a>
-    <a href="../../index.html#case-01-language">К портфолио</a>
+    <a href="../../index.html#work">К портфолио</a>
   </footer>
   <script>
   (() => {
@@ -211,6 +259,7 @@
         b.setAttribute('aria-pressed','false');
         b.addEventListener('click',()=>{
           const good = i===r.right;
+          if(!good){difficult.add(scene*3+stage);position=0;updateCard()}
           feedback.textContent=r.reply[i];
           feedback.classList.toggle('right',good);
           [...answers.children].forEach(el=>el.setAttribute('aria-pressed',el===b?'true':'false'));
@@ -243,7 +292,7 @@
         $('h3').textContent=done?'Оба диалога пройдены!':scene?'Вы нашли метро!':'Завтрак заказан!';
         $('.meter .kicker').textContent='Диалог завершён';
         $('.progress .now').classList.add('done');
-        feedback.textContent=done?'Скачайте разговорник, чтобы повторить фразы в дороге.':'Попробуйте второй диалог или повторите этот.';
+        feedback.textContent=done?'Повторите фразы на карточках и сохраните открытку с переводом.':'Попробуйте второй диалог или повторите этот.';
         answers.replaceChildren();
         const recap=document.createElement('ol');
         recap.lang='fr';
@@ -252,15 +301,53 @@
           li.textContent=r.phrases[r.right];recap.append(li);
         }
         answers.append(recap);
-        next.textContent=done?'К разговорнику':scene?'В кафе':'На улицу';
+        next.textContent=done?'Повторить фразы':scene?'В кафе':'На улицу';
         restart.hidden=false;
         $('h3').focus({preventScroll:true});
         next.scrollIntoView({block:'nearest'});
       }else if(complete.every(Boolean)){
-        $('#phrases').scrollIntoView();
-        $('.download').focus({preventScroll:true});
+        $('#practice').scrollIntoView();
+        $('#reveal').focus({preventScroll:true});
       }else choose(1-scene);
     };
+    const difficult=new Set();
+    const translations=['Мне кофе, пожалуйста.','Нет, спасибо, без молока.','Круассан, пожалуйста.','Где метро?','Налево?','Спасибо, хорошего дня!'];
+    const lines=tasks.flat().map((q,i)=>[translations[i],q.phrases[q.right]]);
+    const order=()=>[...difficult,...lines.map((row,i)=>i).filter(i=>!difficult.has(i))];
+    let position=0;
+    function updateCard(){
+      const [ru,fr]=lines[order()[position]];
+      $('#front').textContent=ru;
+      $('#translation').textContent=fr;
+      $('#translation').hidden=true;
+      $('#reveal').setAttribute('aria-expanded','false');
+      $('#reveal').textContent='Проверить себя';
+      $('#forward').textContent=position===5?'Сначала ↻':'Дальше →';
+      $('#current').textContent='Реплика 0'+(position+1)+' из 06 · '+(order()[position]<3?'В кафе':'На улице');
+      $('#review-hint').textContent=difficult.size?'Повторить в первую очередь — '+difficult.size+' из 6.':'';
+    }
+    $('#to-metro').onclick=()=>choose(1);
+    $('#reveal').onclick=()=>{
+      const reveal=$('#translation').hidden;
+      $('#translation').hidden=!reveal;
+      $('#reveal').textContent=reveal?'Скрыть ответ':'Проверить себя';
+      $('#reveal').setAttribute('aria-expanded',reveal);
+    };
+    $('#forward').onclick=()=>{position=(position+1)%lines.length;updateCard()};
+    $('#take-phrases').onclick=()=>{
+      const rows=order().map(i=>lines[i]);
+      Paper.open({brand:'Bonjour! · Paris',title:'В кафе и на улице',rows,file:'bonjour-paris',
+        tip:'Откройте открытку в телефоне без интернета. Чтобы потренироваться, прикройте французскую колонку.',
+        footer:'Bonjour! · Шесть реплик для поездки',height:400,
+        art:async(ctx,w,h)=>{
+          const photos=[$('.postcard img'),$('.espresso img')];
+          await Promise.all(photos.map(img=>img.decode()));
+          Paper.fillPhoto(ctx,photos[0],0,0,584,h,.5,.34);
+          Paper.fillPhoto(ctx,photos[1],596,0,w-596,h);
+        }
+      });
+    };
+    updateCard();
     // The offline copy needs a same-origin download when opened directly from disk.
     if(location.protocol==='file:'){
       const pairs=[...document.querySelectorAll('.lexicon details')].map(row=>

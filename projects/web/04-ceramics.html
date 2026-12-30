@@ -3,17 +3,18 @@
 <head>
   <link rel="icon" href="earthen-mark.svg">
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#faf3e6">
   <title>Тёплая глина — гончарная мастерская</title>
-  <meta name="description" content="Выберите занятие, примерьте глазурь и сохраните билет для компании.">
+  <meta name="description" content="Выберите занятие, примерьте глазурь и сохраните эскиз. Время встречи можно добавить в календарь.">
   <link rel="canonical" href="https://nastasya.space/projects/web/04-ceramics.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Настасья · Веб-дизайнер">
   <meta property="og:title" content="Тёплая глина — гончарная мастерская">
-  <meta property="og:description" content="Выберите занятие, примерьте глазурь и сохраните билет для компании.">
+  <meta property="og:description" content="Выберите занятие, примерьте глазурь и сохраните эскиз. Время встречи можно добавить в календарь.">
   <meta property="og:url" content="https://nastasya.space/projects/web/04-ceramics.html">
   <meta property="og:image" content="https://nastasya.space/assets/og/04-ceramics.jpg">
   <meta property="og:image:width" content="1200">
@@ -26,14 +27,33 @@
   <link rel="stylesheet" href="earth.css">
   <script defer src="../motion.js"></script>
   <script defer src="sites.js"></script>
+  <link rel="stylesheet" href="../lab/paper.css">
+  <script src="../lab/paper.js"></script>
+  <style>
+.clay-date,.maker{display:flex;align-items:center;gap:1rem;justify-content:space-between;border-block-end:1px solid var(--stroke);padding:.7rem 0;font-weight:600}
+.clay-date select,.maker input{width:min(58%,15rem);min-height:45px;font:inherit;font-size:.98rem;color:var(--ink);background:none;border:1px solid var(--stroke);border-radius:.4rem;padding:.5rem}
+.maker input{width:6rem;text-align:center;letter-spacing:.12em;text-transform:uppercase}
+.maker input::placeholder{font-size:.85rem;letter-spacing:0;text-transform:none}
+#receipt #to-calendar{font:600 .98rem Manrope,sans-serif;text-decoration:underline;text-underline-offset:.25em;padding:.55rem 1rem;color:var(--clay);min-height:44px}
+#receipt .drawing svg{filter:drop-shadow(0 6px 12px #4d1b100a)}
+#receipt .notice:empty{display:none}
+#receipt #when{font-weight:650}
+#receipt .save{margin-top:.65rem;min-height:48px}
+#receipt small{display:block;color:#6c422d;font-size:.87rem}
+.earth .hero h1 i{position:relative;display:inline-block}
+.earth .hero h1 i:after{content:'';position:absolute;inset:95% 0 auto .14em;height:.065em;background:currentColor;clip-path:polygon(0 70%,16% 50%,34% 30%,68% 13%,88% 14%,100% 31%,93% 55%,72% 47%,30% 54%,17% 71%,3% 85%);rotate:-2deg;opacity:.78}
+.sketch svg{filter:drop-shadow(0 10px 16px #4d1b1011)}
+@media(max-width:740px){.clay-date select{font-size:.94rem;padding:.42rem}.maker,.clay-date{font-size:.94rem}.hero .copy p{margin-bottom:1.25em}.hero .copy h1{margin-bottom:.25em}}
+@media(max-height:720px){#receipt .drawing{width:32%;max-width:136px;margin:.25rem auto}#receipt .ticket{padding-block:1rem}}
+  </style>
 </head>
 <body class="earth" id="start">
   <header>
     <a href="#start" class="brand"><img src="earthen-mark.svg" alt="">Гончарная<br>мастерская</a>
     <nav aria-label="Разделы">
       <a href="#studio">Мастерская</a>
-      <a href="#booking">Расписание</a>
-      <a class="back" href="../../index.html#case-04-ceramics">К портфолио</a>
+
+      <a class="back" href="#booking">Расписание ↓</a>
     </nav>
   </header>
   <main>
@@ -93,6 +113,8 @@
         <div class="choice">
           <h3 id="option">Чашка с ручкой</h3>
           <p class="method"></p>
+          <label class="clay-date">Суббота <select id="clay-date" aria-label="Суббота для занятия"></select></label>
+          <label class="maker">Ваша подпись <input id="initials" maxlength="3" placeholder="АБ" autocapitalize="characters" autocomplete="off" aria-label="Инициалы на изделии, до трёх букв"></label>
           <div class="count">
             <div><strong>Сколько вас будет?</strong><small>От 1 до 6 человек</small></div>
             <div class="stepper">
@@ -100,8 +122,8 @@
             </div>
           </div>
           <div class="total" role="status"><span></span><strong></strong></div>
-          <button class="submit" aria-haspopup="dialog">Посмотреть билет</button>
-          <small>Можно сохранить план занятия. Билет не бронирует места.</small>
+          <button class="submit" aria-haspopup="dialog">Мой план занятия</button>
+          <small>Сохраните эскиз и дату. Наличие мест уточните в мастерской.</small>
         </div>
       </div>
     </section>
@@ -123,7 +145,7 @@
     <a href="../../index.html#case-04-ceramics">К портфолио</a>
   </footer>
   <dialog id="receipt" aria-labelledby="ticket-title">
-    <button class="close" aria-label="Закрыть билет" autofocus>×</button>
+    <button class="close" aria-label="Закрыть план" autofocus>×</button>
     <div class="ticket">
       <div class="cut">Тёплая глина</div>
       <div class="drawing" aria-hidden="true"></div>
@@ -131,9 +153,10 @@
       <p id="when"></p>
       <p id="glaze"></p>
       <p id="sum"></p>
-      <small>План занятия без бронирования</small>
+      <small>Дату и места подтвердит мастерская</small>
     </div>
-    <button class="save">Сохранить билет</button>
+    <button class="save">Скачать эскиз и план</button>
+    <button id="to-calendar">Добавить в календарь</button>
     <span role="status" class="notice"></span>
   </dialog>
   <script>
@@ -150,7 +173,22 @@
       '<path d="M18 67Q112 42 242 66Q226 152 168 160L165 171Q130 179 95 171L92 160Q34 152 18 67Z"/><ellipse cx="130" cy="68" rx="107" ry="15" fill="#241207" opacity=".35"/><path d="M24 70Q112 99 236 71M43 89Q52 111 65 120" fill="none" stroke="#fff" stroke-width="3" opacity=".44"/>',
       '<path d="M16 117Q15 42 131 24Q246 20 244 89Q239 164 118 175Q10 175 16 117Z"/><ellipse cx="130" cy="100" rx="99" ry="56" fill="#321708" opacity=".14" transform="rotate(-13 130 100)"/><path fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".72" stroke-width="2" d="M72 139L180 58M136 91Q141 61 180 58Q179 85 136 91ZM94 122Q117 97 153 119Q119 137 94 122ZM103 115Q76 102 96 75Q115 93 103 115Z"/>'
     ];
-    const draw=()=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" width="520" height="400" color="'+colours[glaze].style.getPropertyValue('--color')+'" fill="currentColor"><ellipse cx="132" cy="171" rx="89" ry="8" fill="#4f1c08" opacity=".09"/>'+shapes[index]+'</svg>';
+    const saturdays=Array.from({length:8},(_,i)=>{
+      const date=new Date();date.setHours(12,0,0,0);
+      date.setDate(date.getDate()+(6-date.getDay()||7)+i*7);
+      return date;
+    });
+    const dateLabel=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+    saturdays.forEach((d,i)=>$('#clay-date').append(new Option(dateLabel(d),i)));
+    const date=()=>saturdays[$('#clay-date').selectedIndex];
+    const signature=()=>$('#initials').value.toUpperCase().replace(/[^А-ЯЁA-Z0-9]/g,'').slice(0,3);
+    const draw=()=>{
+      const col=colours[glaze].style.getPropertyValue('--color');
+      const stamp=signature()?'<text x="'+(index===0?118:130)+'" y="'+[120,131,134][index]+'" text-anchor="middle" font-family="Georgia,serif" font-size="23" letter-spacing="2" font-style="italic" fill="'+(glaze===3?'#553925':'#fff6e9')+'">'+signature()+'</text>':'';
+      const shading='<defs><linearGradient id="kiln" x2="100%" y2="28%"><stop stop-color="#fff7e6" stop-opacity=".42"/><stop offset=".40" stop-color="#ffffff" stop-opacity=".06"/><stop offset=".83" stop-color="#241308" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".05"/></linearGradient></defs>';
+      const glow=shapes[index].replaceAll('currentColor','url(#kiln)');
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" width="520" height="400" color="'+col+'" fill="currentColor">'+shading+'<ellipse cx="132" cy="171" rx="89" ry="8" fill="#4f1c08" opacity=".09"/>'+shapes[index]+'<g fill="url(#kiln)">'+glow+'</g>'+stamp+'</svg>';
+    };
     let index=0,n=1,glaze=0;
     const name=()=>sessions[index].querySelector('.name').textContent;
     const shade=()=>colours[glaze].getAttribute('aria-label');
@@ -177,12 +215,18 @@
     colours.forEach((b,i)=>b.onclick=()=>{glaze=i;colour()});
     controls[0].onclick=()=>{n=Math.max(1,n-1);count()};
     controls[1].onclick=()=>{n=Math.min(6,n+1);count()};
+    $('#initials').oninput=()=>{$('#initials').value=signature();$('.sketch').innerHTML=draw()};
+    $('#to-calendar').onclick=()=>{
+      const start=new Date(date()),end=new Date(date());
+      start.setHours(lessons[index].start,0,0,0);end.setHours(lessons[index].start+2,0,0,0);
+      Paper.calendar('teplaya-glina',start,end,'План занятия · '+name(),'Глазурь «'+shade()+'». '+place()+' · '+cost()+'. Согласуйте места с мастерской.');
+    };
     select(0);
     $('.submit').onclick=()=>{
-      $('.drawing').innerHTML=draw();
+      $('.drawing').innerHTML=draw().replaceAll('kiln','kiln-final');
       $('#ticket-title').textContent=name();
-      $('#when').textContent='Суббота, '+time();
-      $('#glaze').textContent='Глазурь «'+shade()+'»';
+      $('#when').textContent=dateLabel(date())+' · '+time();
+      $('#glaze').textContent='Глазурь «'+shade()+'»'+(signature()?' · '+signature():'');
       $('#sum').textContent=place()+' · '+cost();
       $('.notice').textContent='';
       dialog.showModal();
@@ -210,7 +254,7 @@
         g.font='500 48px Manrope, Arial, sans-serif';
         ['#when','#glaze','#sum'].forEach((id,i)=>g.fillText($(id).textContent,540,893+78*i,925));
         g.font='500 35px Manrope, Arial, sans-serif';
-        g.fillText('План занятия без бронирования',540,1210,930);
+        g.fillText('Дату и места подтвердит мастерская',540,1210,930);
         const link=document.createElement('a');
         link.href=canvas.toDataURL('image/png');link.download='Тёплая глина — '+name()+'.png';link.click();
       };

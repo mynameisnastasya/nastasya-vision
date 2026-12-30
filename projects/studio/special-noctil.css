@@ -1,0 +1,61 @@
+:root{--paper:#000;--ink:#ebf3ff;--pale:#a7ceff;--accent:#9aceff;--line:#96bde342;--face:cormorant-garamond,Georgia,serif}
+.mast{border-bottom:1px solid var(--line)}
+.mark{font:540 clamp(26px,2.5vw,48px)/1 var(--face);letter-spacing:.035em}
+.mark svg{width:1.26em;color:var(--pale)}
+.kicker{font-size:clamp(10px,.81vw,15px);color:var(--pale);letter-spacing:.11em}
+.exhibit{display:grid;grid-template-columns:31% minmax(0,1fr);align-content:center;gap:0 2.5%;align-items:center;min-height:calc(100svh - clamp(76px,7vw,116px));padding:5vw var(--edge)}
+.label{align-self:end}
+.label .kicker{display:flex;align-items:center;gap:12px}
+.label i{background:var(--pale);height:8px;width:8px;box-shadow:0 0 18px #4690ff;border-radius:50%}
+h1,h2,h3{font-family:var(--face);font-weight:450;letter-spacing:-.055em}
+h1{font-size:clamp(74px,min(8.6vw,14svh),182px);line-height:.79;margin:.29em 0 .35em}
+em{font-weight:430;color:var(--pale)}
+.label p{font-size:clamp(16px,1.24vw,22px);color:#c5ccda;max-width:25em}
+.table{grid-area:1/2/3;align-self:center;user-select:none}
+.board{position:relative;touch-action:none;cursor:crosshair}
+.board:focus-visible{outline-offset:6px}
+.insect{width:100%;user-select:none;pointer-events:none}
+.lens{position:absolute;top:26%;left:16%;width:26%;aspect-ratio:1;border-radius:50%;background:#000 url(../../lab/art/noctil.webp) no-repeat;translate:-50% -50%;box-shadow:0 0 0 1px #ecf7ff,0 0 0 6px #d4f5ff2b,0 5px 55px #05060bd6,inset 4px 0 22px #96d4ff3b;cursor:grab;pointer-events:none}
+.lens::before,.lens::after{content:"";background:white;position:absolute;top:50%;left:50%;translate:-50% -50%;width:15px;height:1px;box-shadow:0 0 2px #000}
+.lens::after{rotate:90deg}
+.scale{margin-top:6%;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;gap:18px;font-size:14px}
+.scale span{margin-right:auto}
+.scale input{max-width:26%}
+.scale output{min-width:5.4em;text-align:end;color:var(--pale)}
+.selector{align-self:start;margin-top:clamp(25px,3vw,68px)}
+.targets{display:flex;gap:1.3em;border-bottom:1px solid var(--line);white-space:nowrap;font-size:clamp(15px,1.16vw,20px)}
+.targets button{color:#acb4c6;position:relative}
+.targets button[aria-pressed=true]{color:var(--pale)}
+.targets button[aria-pressed=true]::after{content:'';position:absolute;inset:auto 0 -1px;height:2px;background:currentColor}
+#detail{color:#bdc7d3;font-size:clamp(14px,1.08vw,18px);min-height:3em;margin:1em 0}
+.take{border:1px solid #9acaff89;min-height:54px;padding:.9em 1.35em;border-radius:50px;color:var(--pale);gap:2em;font-weight:490;line-height:1.15;font-size:clamp(15px,1.15vw,21px)}
+.take:hover{background:var(--pale);color:#010610}
+#atlas{padding:clamp(70px,8vw,160px) var(--edge);background:#e0edfb;color:#0a1629}
+#atlas .kicker{color:#21446f}
+#atlas em{color:#21446f}
+h2{font-size:clamp(60px,7vw,140px);margin:.26em 0 .65em;line-height:.94}
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+.plates h3{font-size:clamp(46px,4vw,88px);margin:.53em 0 .32em}
+.sample{width:100%;aspect-ratio:1.5;background:#091126 url(../../lab/art/noctil.webp) no-repeat;background-size:320%;background-position:6% 13%}
+article:first-child .sample{background-size:440%;background-position:0% 32%}
+article:nth-child(2) .sample{background-position:73% 31%}
+article:nth-child(3) .sample{background-position:33% 77%}
+article a{display:inline-flex;align-items:center;min-height:44px;margin-top:1em;font-size:.95em;color:#112f59;text-decoration:underline}
+@media(max-width:960px){.exhibit{grid-template-columns:36% minmax(0,1fr)}.targets{gap:1.1em}.scale{gap:10px}.scale span{display:none}.scale input{max-width:none;flex:1}.mast>.kicker{display:none}}
+@media(max-width:760px){
+ .exhibit{display:flex;flex-direction:column;align-items:stretch;padding-block:36px 55px;min-height:0}
+ .label,.selector{align-self:stretch}
+ h1{font-size:clamp(50px,14.8vw,89px);line-height:.93;margin:.22em 0 .31em}
+ h1 br{display:none}h1 em::before{content:" "}
+ .label p{max-width:none}
+ .table{width:100%;margin:30px 0 0}
+ .lens{width:29%}
+ .scale{margin-top:9%}
+ .selector{margin-top:9px}
+ .targets{gap:0;justify-content:space-between;font-size:16px}
+ #detail{min-height:0;margin:.95em 0 1.3em}
+ .plates{grid-template-columns:1fr;gap:48px}
+ .take{width:100%;justify-content:space-between}
+ .mark svg{width:28px}
+}
+@media(max-width:355px){.mark{font-size:21px}.mark svg{width:24px}.mast nav a{font-size:13px}h1{font-size:14.7vw}}

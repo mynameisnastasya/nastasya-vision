@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#161617">
+<meta name="description" content="Соберите постер из своего слова. Меняйте движение, палитру и темп, остановите кадр и скачайте PNG размером 1080 × 1350.">
+<title>TYPEPLAY — Кинетические постеры</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23161617"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23dcff38">T</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/dela-gothic-one.css">
+<link rel="stylesheet" href="../fonts/martian-mono.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-typeplay.css">
+<script src="special.js" defer></script>
+<script src="special-typeplay.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a class="mark" href="#top"><span aria-hidden="true">T</span> TYPEPLAY</a>
+  <nav><a href="#use">Редактор</a><a href="#about">Эффекты</a></nav>
+</header>
+<main>
+  <section id="use">
+    <div class="desk">
+      <h1>Слово<br> в движении<span>.</span></h1>
+      <div class="text">
+        <label class="kicker" for="word">01 / Текст</label>
+        <input id="word" value="ВОЛНА" maxlength="10" spellcheck="false" autocomplete="off" placeholder="ВОЛНА">
+        <span class="mono" id="length">5/10</span>
+      </div>
+      <fieldset><legend class="kicker">02 / Эффект</legend>
+        <div class="motions"><button aria-pressed="true">Волна</button><button aria-pressed="false">Сдвиг</button><button aria-pressed="false">Пульс</button></div>
+      </fieldset>
+      <fieldset><legend class="kicker">03 / Цвет</legend>
+        <div class="palettes">
+          <button aria-label="Лайм" title="Лайм" aria-pressed="true"><i></i></button>
+          <button aria-label="Кобальт" title="Кобальт" aria-pressed="false"><i></i></button>
+          <button aria-label="Роза" title="Роза" aria-pressed="false"><i></i></button>
+        </div>
+      </fieldset>
+      <label class="speed"><span class="kicker">04 / Темп</span><output for="rate" class="mono" id="tempo">5 из 12</output><input type="range" id="rate" min="1" max="12" value="5"></label>
+      <button id="save">Скачать постер <span>PNG ↓</span></button>
+    </div>
+    <div class="print">
+      <canvas id="poster" width="1080" height="1350" role="img" aria-label="Кинетический постер со словом ВОЛНА"></canvas>
+      <div class="transport"><button id="pause">Пауза</button><button id="frame" aria-label="Остановить и сдвинуть на один кадр">+1 кадр</button><span class="mono">1080 × 1350</span></div>
+    </div>
+  </section>
+  <section id="about">
+    <h2>Три эффекта<span>.</span></h2>
+    <dl>
+      <div><dt>Волна</dt><dd>Буквы вытягиваются одна за другой. Попробуйте короткое слово с разными гласными.</dd></div>
+      <div><dt>Сдвиг</dt><dd>Каждая строка наклоняется в свою сторону. Для сильного контраста оставьте три или четыре буквы.</dd></div>
+      <div><dt>Пульс</dt><dd>Строки растут по очереди. Нажмите «+1 кадр» несколько раз, чтобы поймать точную пропорцию.</dd></div>
+    </dl>
+    <a class="link" href="#use">К редактору ↑</a>
+  </section>
+</main>
+<footer class="imprint"><span>TYPEPLAY · 4 : 5</span><a class="credit" href="../../lab/typeplay.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

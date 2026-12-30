@@ -67,12 +67,12 @@
   dialog:not([open]),dialog:not([open])::backdrop{opacity:0}
   dialog:not([open]){pointer-events:none}
   :is(#guide,#works-list,#flow):not([open]){translate:0 34px}
-  :is(#cinema,#show,#inspect,#tryout):not([open]){scale:.975}
+  :is(#cinema,#show,#inspect):not([open]){scale:.975}
   #works-list[open],.sheet[open]{animation:none}
   @starting-style{
     dialog[open],dialog[open]::backdrop{opacity:0}
     :is(#guide,#works-list,#flow)[open]{translate:0 34px}
-    :is(#cinema,#show,#inspect,#tryout)[open]{scale:.975}
+    :is(#cinema,#show,#inspect)[open]{scale:.975}
   }
   @media(max-width:620px){
     :is(#guide,#works-list,#flow):not([open]){translate:0 100%}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#102578">
+  <meta name="description" content="Присмотритесь к рельефу, выберите линию и записывайте попытки. Для каждой стены ведётся отдельный счёт.">
+  <title>Зацеп · Боулдеринг · Зацеп</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%23102578%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2027Q2%2023%205%2018L15%205Q21%200%2027%206q4%204%200%2010L16%2027Q11%2032%206%2027ZM5%2018l7-7%204%204-7%207Z%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="atelier.css?v=1">
+  <script defer src="atelier.js?v=1"></script>
+  <script defer src="atelier-race.js?v=1"></script>
+</head>
+<body id="top" data-project="grip" class="race grip grit" style="--ink:#102578;--paper:#eeeefb;--accent:#ff6523;--fx:74%;--round:24px;--face:Unbounded;--weight:660">
+<header>
+  <a class="wordmark" href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 27Q2 23 5 18L15 5Q21 0 27 6q4 4 0 10L16 27Q11 32 6 27ZM5 18l7-7 4 4-7 7Z"/></svg><span>Зацеп</span></a>
+  <nav aria-label="Разделы"><a href="#notes">Сектора зала</a><a href="#use" class="action">Выбрать трассу <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></nav>
+</header>
+<main>
+  <section class="hero" aria-label="Боулдеринг · Зацеп"><figure class="scene"><img fetchpriority="high" src="../../lab/art/grip.webp" alt=""></figure><div class="copy"><p class="eyebrow">Боулдеринг · Зацеп</p><h1>Найди <i>свою стену</i></h1><p class="lead">Присмотритесь к рельефу, выберите линию и записывайте попытки. Для каждой стены ведётся отдельный счёт.</p><a href="#use" class="go">Выбрать трассу <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></div><div class="lane-mark"><span>3 сектора · 9 трасс</span><svg aria-hidden="true" viewBox="0 0 144 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 28L29 16 44 22 70 6 93 17 110 9 139 4M29 12a4 4 0 1 0 .1 0ZM70 2a4 4 0 1 0 .1 0ZM110 5a4 4 0 1 0 .1 0Z"/></svg></div></section>
+  <section id="use" tabindex="-1" aria-label="Карта скалодрома">
+    <h2>Карта скалодрома</h2>
+    <noscript>Для интерактивного подбора включите JavaScript.</noscript>
+    <div class="bench">
+      <div class="inputs">
+<fieldset data-control="radio" id="f0"><legend>Опыт</legend><div class="options"><label><input type="radio" name="f0" value="0" checked><span>Впервые</span></label><label><input type="radio" name="f0" value="1"><span>Есть опыт</span></label><label><input type="radio" name="f0" value="2"><span>Спорт</span></label></div></fieldset>
+<fieldset data-control="radio" id="f1"><legend>Линия</legend><div class="options"><label><input type="radio" name="f1" value="0" checked><span>01</span></label><label><input type="radio" name="f1" value="1"><span>02</span></label><label><input type="radio" name="f1" value="2"><span>03</span></label></div></fieldset>
+        <div id="extra"></div>
+        <a class="jump" href="#result">К результату ↓</a>
+      </div>
+      <div class="result" id="result" tabindex="-1">
+
+        <div id="picture" aria-hidden="true"></div>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <h3 id="answer"></h3><p id="explain"></p><dl id="stats"></dl>
+        </div>
+        <div class="tools">
+          <button type="button" id="save">Скачать дневник <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v16m-7-7 7 7 7-7M5 21v6h22v-6"/></svg></button>
+          <a class="back" href="#use">Изменить ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notes" tabindex="-1" aria-label="Сектора зала">
+    <h2>Сектора зала</h2>
+    <div class="notes-layout"><figure><img class="detail" src="../../lab/art/grip.webp" loading="lazy" alt=""></figure><div class="stories"><article><span>01</span><div><h3><a href="#use" data-pick="0,0">A · Наклон <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Пологая плоскость и крупные зацепы. Перед первым подходом пройдите вводный инструктаж у тренера.</p></div></article>
+<article><span>02</span><div><h3><a href="#use" data-pick="0,1">C · Вертикаль <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Точно поставить ноги здесь важнее, чем сильно тянуть руками. Сначала посмотрите с пола, где можно остановиться.</p></div></article>
+<article><span>03</span><div><h3><a href="#use" data-pick="0,2">D · Нависание <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Длинные перехваты под отрицательным углом. Между подходами оставляйте достаточно времени на восстановление.</p></div></article></div></div>
+    <a href="#use" class="return">Выбрать трассу <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a>
+  </section>
+</main>
+<footer><a href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 27Q2 23 5 18L15 5Q21 0 27 6q4 4 0 10L16 27Q11 32 6 27ZM5 18l7-7 4 4-7 7Z"/></svg> Наверх ↑</a><a href="../../lab/grip.html">Дизайн · Настасья</a></footer>
+</body>
+</html>

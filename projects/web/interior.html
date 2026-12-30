@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Форма — студия дизайна интерьера</title>
@@ -24,6 +25,31 @@
   <link rel="stylesheet" href="forma.css">
   <script defer src="../motion.js"></script>
   <script defer src="sites.js"></script>
+  <link rel="stylesheet" href="../lab/paper.css">
+  <script src="../lab/paper.js"></script>
+  <style>
+.forma{--page:#f7f2e8;--print:#2c2118;--title-face:inherit;--stamp:#71432c;--desk:#705541;--corner:.35rem}
+.forma .paper{--title-face:Manrope,Arial,sans-serif}
+#add-detail{display:inline-flex;align-items:center;margin-top:.7rem;background:transparent;color:var(--dark);font-weight:600;padding:0 1rem;border:1px solid;border-radius:3rem}
+#add-detail[aria-pressed=true]{color:var(--paper);background:var(--dark)}
+#add-detail:hover{background:var(--wood);color:var(--paper)}
+#details-board{padding:clamp(2.5rem,5.2vw,6rem) var(--g);color:var(--paper);background:var(--dark)}
+#details-board h2{font-size:clamp(2.3rem,4.7vw,5rem);letter-spacing:-.055em;font-weight:450}
+#details-board p{max-width:44rem;margin-top:1rem}
+#saved-details{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,2.4vw,2.8rem);margin-top:2rem;padding:0;list-style:none}
+#saved-details li{position:relative}
+#saved-details img{width:100%;aspect-ratio:1.24;object-fit:cover}
+#saved-details div{font-size:clamp(1rem,1.45vw,1.5rem);margin-top:.75rem}
+#saved-details div span{display:block;font-size:.9rem;margin-top:.2rem;color:#ded1bf}
+#saved-details button{position:absolute;right:.8rem;top:.8rem;width:44px;height:44px;display:grid;place-items:center;background:var(--paper);color:var(--dark);border-radius:50%;font:400 1.8rem Arial}
+#details-board a{display:inline-flex;align-items:center;min-height:44px}
+#save-spec{display:block;width:100%;margin-top:1rem;min-height:52px;border:1px solid;padding:.8em;border-radius:3rem;font-weight:600}
+#save-spec:hover{background:var(--dark);color:var(--paper)}
+#save-spec:disabled{opacity:.5}
+#materials{margin-top:.9rem;font-size:.98rem}
+@media(max-width:720px){#saved-details{grid-template-columns:repeat(2,1fr)}#saved-details img{aspect-ratio:.9}#saved-details button{top:.35rem;right:.35rem}}
+@media print{#save-spec{display:none}}
+  </style>
 </head>
 <body class="forma" id="top">
 <header>
@@ -40,8 +66,8 @@
           <path d="M4 36V4H48V36ZM4 36L17 23V17L4 4M48 36L35 23V17L48 4M17 17H35V23H17Z" /></svg
         >Форма</a
       >
-  <nav aria-label="Разделы"><a href="#rooms">Проект</a><a href="#formats">Услуги</a><a href="#pick">Стоимость</a></nav>
-  <a class="back" href="../../index.html#case-interior">К портфолио</a>
+  <nav aria-label="Разделы"><a href="#rooms">Проект</a><a href="#formats">Услуги</a></nav>
+  <a class="back" href="#pick">Стоимость ↓</a>
 </header>
 <main>
   <section class="hero origin">
@@ -102,7 +128,15 @@
     <div class="note" role="status" aria-live="polite">
       <h3>Бумажный светильник</h3>
       <p id="detail">Тонкая бумага рассеивает свет над журнальным столиком. Сквозь неё видны кольца каркаса.</p>
+      <button id="add-detail" aria-pressed="false">+ В мою подборку</button>
+      <a id="go-board" href="#details-board" hidden>К подборке ↓</a>
     </div>
+  </section>
+  <section id="details-board" hidden>
+    <h2>Мои детали</h2>
+    <p>Соберите то, что хочется повторить у себя. Выбранные материалы и предметы войдут в расчёт как пожелания к дизайну.</p>
+    <ul id="saved-details"></ul>
+    <a href="#pick">К расчёту проекта ↓</a>
   </section>
   <section id="formats">
     <h2>Состав проекта</h2>
@@ -155,6 +189,8 @@
         <ul></ul>
         <div class="sum"><span id="rate"></span><output id="price"></output></div>
       </div>
+      <p id="materials" hidden></p>
+      <button id="save-spec">Сохранить расчёт с подборкой</button>
       <button id="print">Распечатать расчёт</button>
     </div>
   </section>
@@ -198,9 +234,48 @@
       [62,73,'Льняное покрывало','Терракотовый лён связывает тёплое дерево с белым постельным бельём. Мягкие складки смягчают линии изголовья.']
     ]
   ];
-  let room=0;
+  let room=0,detail=0;
+  const favorite=new Set();
+  const pinKey=()=>room*3+detail;
+  const point=key=>details[Math.floor(key/3)][key%3];
+  function updateFlag(){
+    const selected=favorite.has(pinKey());
+    $('#add-detail').textContent=selected?'✓ В подборке':'+ В мою подборку';
+    $('#add-detail').setAttribute('aria-pressed',selected);
+    $('#go-board').hidden=!favorite.size;
+    $('#go-board').style.marginLeft='.8rem';
+    $('#go-board').textContent='К подборке · '+favorite.size+' ↓';
+  }
+  function updateBoard(){
+    updateFlag();
+    const list=$('#saved-details');
+    list.replaceChildren();
+    $('#details-board').hidden=$('#materials').hidden=!favorite.size;
+    $('#materials').textContent='Пожелания — '+[...favorite].map(key=>point(key)[2].toLowerCase()).join(', ')+'.';
+    favorite.forEach(key=>{
+      const [x,y,title]=point(key),id=Math.floor(key/3);
+      const item=document.createElement('li');
+      const image=document.createElement('img');image.src=images[id].src;image.alt=title;
+      image.style.objectPosition=x+'% '+y+'%';
+      const name=document.createElement('div');
+      name.textContent=title;
+      const caption=document.createElement('span');caption.textContent=rooms[id].textContent;name.append(caption);
+      const remove=document.createElement('button');remove.textContent='×';remove.setAttribute('aria-label','Убрать — '+title);
+      remove.onclick=()=>{
+        favorite.delete(key);updateBoard();
+        ($('#saved-details button')||$('#add-detail')).focus();
+      };
+      item.append(image,name,remove);list.append(item);
+    });
+  }
+  $('#add-detail').onclick=()=>{
+    const key=pinKey();
+    if(favorite.has(key))favorite.delete(key);else favorite.add(key);
+    updateBoard();
+  };
   const pressed=(items,index)=>items.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
   function focusItem(index){
+    detail=index;updateFlag();
     const [, , title,text]=details[room][index];
     $('.note h3').textContent=title;
     $('#detail').textContent=text;
@@ -271,7 +346,7 @@
     }));
     $('#rate').textContent=valid?num(size)+' м² × '+num(+format.value)+' ₽/м²':'Введите от 1 до 1 000 м² с точностью до десятых.';
     $('#price').textContent=valid?num(Math.round(size*format.value))+' ₽':'';
-    $('#print').disabled=!valid;
+    $('#print').disabled=$('#save-spec').disabled=!valid;
     if(valid){scale.max=Math.max(300,Math.ceil(size/100)*100);scale.value=size}
   }
   all('.offers a').forEach((link,i)=>link.onclick=()=>{format.selectedIndex=i;render()});
@@ -280,6 +355,32 @@
     if(e.target===scale)area.value=scale.value;
     if(e.target===space)area.value=space.selectedIndex?18:56;
     render();
+  };
+  $('#save-spec').onclick=()=>{
+    if(!area.reportValidity())return;
+    const selected=[...favorite];
+    const sources=selected.length?selected.map(key=>Math.floor(key/3)):[room];
+    const rows=[['Объект',space.value],['Площадь и ставка',$('#rate').textContent],['Стоимость дизайна',$('#price').textContent]];
+    if(selected.length)rows.push(['Пожелания',selected.map(key=>point(key)[2]).join(' · ')]);
+    const content=$('#estimate h3').textContent;
+    const text=['Форма · '+content,...rows.map(row=>row.join(' — ')),'Состав проекта',...all('#estimate li').map(li=>li.textContent)].join('\\n');
+    const cols=Math.min(sources.length,3),height=selected.length>3?Math.ceil(selected.length/3)*228:480;
+    Paper.open({brand:'Форма · Интерьер',title:content,file:'forma-interior',rows,text,
+      tip:'В тексте для копирования есть состав проекта. Подборка передаёт пожелания по интерьеру. Стоимость материалов в расчёт не входит.',
+      footer:'Предварительный расчёт стоимости дизайна',height,
+      art:async(ctx,w,h)=>{
+        const cell=(w-(cols-1)*12)/cols,rows=Math.ceil(sources.length/cols),high=(h-(rows-1)*12)/rows;
+        for(const [idx,source] of sources.entries()){
+          const photo=images[source];await photo.decode();
+          const px=(idx%cols)*(cell+12),py=Math.floor(idx/cols)*(high+12);
+          const [x,y]=selected.length?point(selected[idx]):[50,50];
+          const zoom=selected.length?1.8:1;
+          ctx.save();ctx.beginPath();ctx.rect(px,py,cell,high);ctx.clip();
+          Paper.fillPhoto(ctx,photo,px-(zoom-1)*cell*x/100,py-(zoom-1)*high*y/100,cell*zoom,high*zoom,x/100,y/100);
+          ctx.restore();
+        }
+      }
+    });
   };
   $('#print').onclick=()=>window.print();
   render();

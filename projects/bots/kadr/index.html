@@ -2,15 +2,16 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101013">
-  <title>Демо бота для сценариев коротких видео — Кадр за кадром</title>
+  <title>Кадр за кадром — сценарий и субтитры для короткого видео</title>
   <meta name="description" content="Сценарий короткого видео за четыре шага. Тема, цель, сюжет и хронометраж превращаются в съёмочный лист.">
   <link rel="canonical" href="https://nastasya.space/projects/bots/kadr/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="stays space">
-  <meta property="og:title" content="Демо бота для сценариев коротких видео — Кадр за кадром">
+  <meta property="og:title" content="Кадр за кадром — сценарий и субтитры для короткого видео">
   <meta property="og:description" content="Сценарий короткого видео за четыре шага. Тема, цель, сюжет и хронометраж превращаются в съёмочный лист.">
   <meta property="og:url" content="https://nastasya.space/projects/bots/kadr/">
   <meta property="og:image" content="https://nastasya.space/assets/og/kadr.jpg">
@@ -23,6 +24,7 @@
   <link rel="stylesheet" href="../../fonts/oswald.css">
   <link rel="stylesheet" href="../../fonts/cormorant-garamond.css">
   <link rel="stylesheet" href="kadr.css">
+  <script src="../../lab/paper.js"></script>
   <script type="module" src="./studio.mjs"></script>
 
 <meta name="robots" content="max-image-preview:large">
@@ -33,14 +35,15 @@
     <div class="still">
       <img width="617" height="617" id="hero" src="../../web/film0.webp" alt="">
       <div class="top">
-        <a class="back" href="../../../index.html#case-kadr"><span data-icon="left"></span> К портфолио</a>
+        <a class="back" href="https://t.me/KadrReelsBot" rel="noopener" target="_blank">Бот в Telegram <span data-icon="out"></span></a>
         <span class="mono format">REELS &nbsp; / &nbsp; 9:16</span>
       </div>
       <div class="cover">
+        <div class="slate mono"><i></i> <span id="frame-number">01A</span> <span> / </span> <span id="frame-title">Портрет</span></div>
         <h1>Кадр <em>за</em> <span>кадром</span></h1>
       </div>
       <section class="player" aria-label="Таймер сцен" hidden>
-        <p class="mono" id="take"></p>
+        <div class="read-bar"><p class="mono" id="take"></p><button id="mirror" aria-pressed="false" title="Отразить текст для телесуфлёра">Зеркало</button></div>
         <h2 id="cue" aria-live="polite"></h2>
         <div class="time"><strong id="counter">00:00</strong> <span id="total"></span></div>
         <div class="rail"><div id="cuts"></div><input type="range" id="progress" min="0" max="30" step=".1" value="0" aria-label="Перейти к моменту"></div>
@@ -55,9 +58,9 @@
       <div class="reel" aria-label="Выбрать фото для обложки" role="group"></div>
     </div>
   </section>
-  <section class="desk" aria-label="Чат с режиссёром">
+  <section id="script" class="desk" aria-label="Чат с режиссёром">
     <div class="head">
-      <div class="mark"><span data-icon="clap"></span> Бот-режиссёр</div>
+      <a class="mark" href="../../../index.html#case-kadr" aria-label="Бот-режиссёр в портфолио"><span data-icon="clap"></span><b>Бот-режиссёр<small>← Портфолио</small></b></a>
       <a href="../../../cases/kadr.html">О кейсе <span data-icon="out"></span></a>
     </div>
     <div class="work">

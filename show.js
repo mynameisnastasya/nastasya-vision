@@ -247,6 +247,12 @@ function createShowcase(options){
     cinema.close();
     open(item,item.querySelector('.watch'));
   };
+  const introLink=document.querySelector('.lead-reel');
+  introLink?.addEventListener('click',e=>{
+    if(!simple(e))return;
+    e.preventDefault();
+    open(null,introLink,true);
+  });
   teaser.hidden=false;
   teaser.onclick=()=>open(null,teaser,true);
   const checkLink=()=>{if(fullLink())open(null,teaser,true)};

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#ff6812">
+<meta name="description" content="Соберите собственный ритм на сетке из восьми шагов. Три дорожки ударных, темп и свинг.">
+<title>RYTM 08 — Карманная драм-машина</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23ff6812"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23161513">R</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/unbounded.css">
+<link rel="stylesheet" href="../fonts/martian-mono.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-rytm.css">
+<script src="special.js" defer></script>
+<script src="special-rytm.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a class="mark" href="#top"><i></i>RYTM<span>08</span></a>
+  <nav><a href="#use">Секвенсор</a><a href="#notes">Как играть</a></nav>
+</header>
+<main>
+  <section class="cover">
+    <div class="headline"><p class="kicker">Карманная драм-машина / 08</p>
+      <h1>RYTM<br> 08<span>●</span></h1>
+      <p>Три дорожки ударных. Восемь шагов. Соберите свой ритм и меняйте его прямо во время игры.</p>
+      <a href="#use">За пульт <span>↓</span></a>
+    </div>
+    <figure><img src="../../lab/art/rytm.webp" width="1254" height="1254" alt="Оранжевая драм-машина с тремя рядами клавиш"><figcaption class="mono">3 CH × 8 STEP</figcaption></figure>
+  </section>
+  <section class="machine" id="use" aria-label="Секвенсор">
+    <div class="rim">
+      <div class="toolbar"><h2>RYTM 08</h2><span class="light" aria-hidden="true"></span><output id="status" role="status">Готов к игре</output><button class="start">Играть</button></div>
+      <div class="sliders">
+        <label>Темп <output id="speed" for="bpm">108 BPM</output><input type="range" id="bpm" value="108" min="65" max="165"></label>
+        <label>Свинг <output id="delay" for="swing">0%</output><input type="range" id="swing" value="0" min="0" max="50"></label>
+      </div>
+      <div class="sequencer"></div>
+      <div class="program"><div class="patterns" role="group" aria-label="Ритмический рисунок"><button aria-pressed="true">Пульс</button><button aria-pressed="false">Брейк</button><button aria-pressed="false">Синкопа</button></div><button id="clear">Очистить</button><button id="export">Схема ↓ PNG</button></div>
+    </div>
+    <p class="hint">Нажмите на название дорожки, чтобы выключить её. Пробел запускает и останавливает ритм.</p>
+  </section>
+  <section class="notes" id="notes"><h2>Первые шаги</h2>
+    <div><b>01</b><h3>Выберите основу</h3><p>Запустите «Пульс» и прислушайтесь к низкому удару. Это бочка. Нажимайте клавиши в верхнем ряду, чтобы убрать или добавить акцент.</p></div>
+    <div><b>02</b><h3>Сдвиньте ритм</h3><p>Свинг задерживает каждый второй шаг. Сначала добавьте его совсем немного, затем попробуйте выставить 50% и сравните.</p></div>
+    <div><b>03</b><h3>Заберите схему</h3><p>Сохраните изображение с темпом, свингом и расположением ударов. По нему можно воссоздать свой ритм на любом восьмишаговом секвенсоре.</p></div>
+  </section>
+</main>
+<footer class="imprint"><span>RYTM 08 · Синтез в браузере</span><a class="credit" href="../../lab/rytm.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#cdb4f2">
@@ -33,25 +34,117 @@ header{display:flex;justify-content:space-between;padding:1.1rem 3vw;position:ab
 #time{background:var(--k);color:var(--c);padding:5vw 3vw;display:grid;grid-template-columns:1fr 1.4fr;gap:4vw}#time h2{font-size:clamp(2.6rem,5.4vw,5.8rem)}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}.slots button{min-height:66px;border:1px solid #fff8f166;background:none;color:inherit;border-radius:1rem;font:300 1.4rem Geologica}.slots button:hover:not(:disabled){background:#ffffff1c}.slots button:disabled{opacity:.42;text-decoration:line-through}.slots [aria-pressed=true]{background:var(--l);color:var(--k)}
 @media(max-width:800px){header{padding:.6rem 1.1rem}header nav a:first-child{display:none}.hero{height:min(100svh,844px)}.hero h1{left:1.1rem;top:10%;font-size:29vw}.hero p{left:1.1rem;right:auto;top:calc(10% + 29vw);width:20rem;font-size:1.08rem}.hero img{height:66%;width:auto;min-width:210%}#try{padding:3rem 1.1rem 2.4rem}.hd p{display:none}.nails{height:250px}.tools{grid-template-columns:1fr;gap:1.5rem}#time{grid-template-columns:1fr;padding:3rem 1.1rem}.slots{grid-template-columns:repeat(3,1fr)}}
   </style>
+  <link rel="stylesheet" href="paper.css">
+  <script src="paper.js"></script>
+  <style>
+:root{--page:#faf3ff;--print:#24122f;--desk:#bfb0db;--stamp:#ba1121;--title-face:Geologica,sans-serif;--title-weight:300;--corner:2rem}
+.hero p{max-width:calc(100% - 2.2rem)}
+#shade{display:inline-flex;align-items:center;gap:.5rem;color:#702454;font-weight:500}
+#shade:before{content:'';display:inline-block;width:.8rem;height:.8rem;background:var(--shade);border-radius:50%;box-shadow:0 0 0 1px #25152944}
+#save-look{min-height:56px;padding:.6rem 1.3rem;width:100%;margin-top:1rem;color:var(--k);background:var(--c);border:none;border-radius:3rem;font-size:1.06rem;font-weight:500}
+#save-look:hover{background:var(--l)}
+#end{font-variant-numeric:tabular-nums}
+.slot-caption{font-size:1rem;margin:.8rem 0}
+@media(max-width:800px){
+ header nav a:first-child{display:flex}
+ header nav a:last-child{display:none}
+ header>a{max-width:55%}
+ .hd{display:block}
+ .hd p{display:block;margin-top:1rem!important;font-size:1rem}
+ .nails{height:auto;max-height:290px;aspect-ratio:760/330;margin:1rem 0}
+ .hero p{font-size:1.05rem}
+ .slots button{font-size:1.2rem}
+ .hero{min-height:610px}
+}
+  </style>
+  <style>
+.slots button[aria-pressed=true]:hover{background:var(--l);color:var(--k)}
+@media(max-width:800px){
+ .cols{display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem}
+ .cols button{width:100%;height:auto;aspect-ratio:1}
+}
+  .hero .swatches{position:absolute;bottom:10%;left:50%;translate:-50% 0;display:flex;align-items:center;gap:1rem;padding:.5rem .7rem .5rem 1.2rem;color:var(--k);background:#fff9f3f7;border:1px solid #24122f38;border-radius:4rem;box-shadow:0 .6rem 2rem #29142f26;white-space:nowrap}
+.hero .swatches b{font-weight:450;letter-spacing:-.02em}
+.hero .swatches div{display:flex;gap:.35rem}
+.hero .swatches button{padding:0;position:relative;width:44px;height:44px;aspect-ratio:1;border:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff9 0 8%,#fff0 26%),var(--swatch);transition:transform .2s}
+.hero .swatches button:hover{transform:scale(1.08) translateY(-4px)}
+@media(min-width:801px) and (max-height:690px){.hero p{top:12%;width:23rem;font-size:1.13rem}}
+@media(max-width:800px){
+ .hero .swatches{bottom:9%;padding:.6rem;border-radius:3rem}
+ .hero .swatches b{display:none}
+ .hero .swatches button{width:min(10.6vw,44px);height:auto}
+ .hero .swatches div{gap:.32rem}
+ .hero h1{top:11.4%}
+ .hero p{top:calc(11.4% + 29vw)}
+ .hero img{object-position:center;mask:linear-gradient(transparent,#000 12%);height:63%}
+}
+@media(max-width:450px) and (max-height:720px){.hero img{height:56%}.hero p{font-size:.98rem}.hero h1{font-size:26vw}}
+@media(min-width:501px) and (max-width:800px){.hero h1{font-size:18vw}.hero p{top:calc(11.4% + 18vw)}.hero img{height:57%}.hero .swatches b{display:block;font-size:.98rem;padding-left:.6rem}}
+  @media(min-width:801px){
+ .hero h1{top:10%;font-size:min(15.2vw,25svh,16.6rem)}
+ .hero p{right:3vw;top:max(12%,4.8rem);width:min(36vw,24rem);font-size:clamp(1.04rem,1.32vw,1.35rem);line-height:1.4}
+}
+  </style>
 </head>
 <body id="top">
-<header><a href="#top">Лунка, студия маникюра</a><nav aria-label="Разделы"><a href="#try">Примерить</a><a href="../../index.html#case-lunka">К портфолио</a></nav></header>
+<header><a href="#top">Лунка, студия маникюра</a><nav aria-label="Разделы"><a href="#try">Примерить</a><a href="#time">Время</a></nav></header>
 <main>
-<section class="hero"><img src="img/lunka.webp" alt="Ряд лаков и образцы ногтей на сиреневом фоне" fetchpriority="high"><h1>Лунка</h1><p>Соберите маникюр до&nbsp;визита. Сразу увидите, сколько он стоит и&nbsp;во&nbsp;сколько вы&nbsp;освободитесь.</p></section>
+<section class="hero"><img src="img/lunka.webp" alt="Ряд лаков и образцы ногтей на сиреневом фоне" fetchpriority="high"><h1>Лунка</h1><p>Соберите маникюр до&nbsp;визита. Сразу увидите, сколько он стоит и&nbsp;во&nbsp;сколько вы&nbsp;освободитесь.</p><div class="swatches"><b>Примерить цвет</b><div role="group" aria-label="Выберите первый оттенок"></div></div></section>
 <section id="try"><div class="hd"><h2>Покрасьте<br>каждый ноготь</h2><p style="max-width:20rem;margin:0">Выберите цвет и&nbsp;нажмите на&nbsp;ноготь. Можно сделать все пять разными.</p></div>
 <svg class="nails" viewBox="0 0 760 330" role="group" aria-label="Пять ногтей"></svg>
-<div class="tools"><div><h3>Цвет</h3><div class="cols" role="group" aria-label="Цвет"></div><button id="all" style="background:none;border:0;border-bottom:1px solid;padding:.6rem 0 .1rem;color:inherit;font:inherit;min-height:44px">Покрасить все</button></div><div><h3>Форма</h3><div class="ch" data-k="shape"></div></div><div><h3>Длина и покрытие</h3><div class="ch" data-k="len"></div><div class="ch" data-k="fin" style="margin-top:.5rem"></div></div><div class="bill" aria-live="polite"><span id="what"></span><b id="cost"></b><button id="next">Выбрать время</button></div></div></section>
-<section id="time"><div><h2>Завтра<br>у Киры</h2><p id="end">Выберите начало, и&nbsp;мы посчитаем, во&nbsp;сколько вы&nbsp;освободитесь.</p></div><div><div class="slots" role="group" aria-label="Время"></div><p role="status" style="min-height:1.6em"></p></div></section>
+<div class="tools"><div><h3>Цвет · <span id="shade"></span></h3><div class="cols" role="group" aria-label="Цвет"></div><button id="all" style="background:none;border:0;border-bottom:1px solid;padding:.6rem 0 .1rem;color:inherit;font:inherit;min-height:44px">Покрасить все</button></div><div><h3>Форма</h3><div class="ch" data-k="shape"></div></div><div><h3>Длина и покрытие</h3><div class="ch" data-k="len"></div><div class="ch" data-k="fin" style="margin-top:.5rem"></div></div><div class="bill" aria-live="polite"><span id="what"></span><b id="cost"></b><button id="next">Выбрать время</button></div></div></section>
+<section id="time"><div><h2>Когда<br>закончим?</h2><p id="end">Выберите начало, и&nbsp;мы посчитаем, во&nbsp;сколько вы&nbsp;освободитесь.</p></div><div><div class="slots" role="group" aria-label="Время"></div><button id="save-look">Сохранить дизайн</button><p class="slot-caption">Это расчёт по длительности процедуры. Время визита согласуйте с мастером.</p></div></section>
 </main>
-<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/lunka.html">Как это сделано</a></footer>
+<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/lunka.html">Как это сделано</a><a href="../../index.html#case-lunka">К портфолио</a></footer>
 <script>
-const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',K=[['Рябина','#e0182d'],['Персик','#ff7a59'],['Пудра','#f0b7c4'],['Слива','#5b1a3c'],['Молоко','#f3ece1'],['Ель','#1f5c4a'],['Синий кит','#3b50d6']],O={shape:['Миндаль','Овал','Квадрат','Балерина'],len:['Короткие','Средние','Длинные'],fin:['Глянец','Мат','Френч']};let st={shape:0,len:1,fin:0,c:0,n:[0,2,0,2,3],t:null};
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',K=[['Рябина','#e0182d'],['Персик','#ff7a59'],['Пудра','#f0b7c4'],['Слива','#5b1a3c'],['Молоко','#f3ece1'],['Ель','#1f5c4a'],['Синий кит','#3b50d6']],O={shape:['Миндаль','Овал','Квадрат','Балерина'],len:['Короткие','Средние','Длинные'],fin:['Глянец','Мат','Френч']};let st={shape:0,len:1,fin:0,c:0,n:[0,2,0,2,3],t:14.5};
+K.forEach(([title,color],i)=>{
+ const button=document.createElement('button');
+ button.setAttribute('aria-label','Примерить оттенок «'+title+'»');
+ button.title=title;
+ button.style.setProperty('--swatch',color);
+ button.onclick=()=>{
+   st.c=i;st.n=st.n.map(()=>i);draw();
+   $('#try').scrollIntoView();
+   $('.cols').children[i].focus({preventScroll:true});
+ };
+ $('.swatches div').append(button);
+});
 K.forEach((k,i)=>{const b=document.createElement('button');b.style.setProperty('--c1',k[1]);b.setAttribute('aria-label',k[0]);b.title=k[0];b.onclick=()=>{st.c=i;draw()};$('.cols').append(b)});document.querySelectorAll('[data-k]').forEach(d=>O[d.dataset.k].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{st[d.dataset.k]=i;draw()};d.append(b)}));
 function path(w,h,s){const x=w/2,b=`M${-x} 0Q0 ${26} ${x} 0`;if(s===2)return `${b}L${x*.97} ${-h+9}Q${x*.95} ${-h} ${x*.8} ${-h}L${-x*.8} ${-h}Q${-x*.95} ${-h} ${-x*.97} ${-h+9}Z`;if(s===3)return `${b}C${x*1.02} ${-h*.5} ${x*.62} ${-h*.8} ${x*.5} ${-h}L${-x*.5} ${-h}C${-x*.62} ${-h*.8} ${-x*1.02} ${-h*.5} ${-x} 0Z`;if(s===1)return `${b}C${x*1.04} ${-h*.72} ${x*.66} ${-h} 0 ${-h}C${-x*.66} ${-h} ${-x*1.04} ${-h*.72} ${-x} 0Z`;return `${b}C${x*1.08} ${-h*.5} ${x*.44} ${-h*.95} 0 ${-h}C${-x*.44} ${-h*.95} ${-x*1.08} ${-h*.5} ${-x} 0Z`}
 const dur=()=>60+st.len*15+(st.fin===2?20:0)+(new Set(st.n).size-1)*8,sum=()=>2100+st.len*300+(st.fin===2?400:st.fin*150)+(new Set(st.n).size-1)*120,hm=m=>`${Math.floor(m/60)} ч${m%60?' '+m%60+' мин':''}`;
-function draw(f){const s=$('.nails');s.innerHTML='<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".26" stop-color="#000" stop-opacity="0"/><stop offset=".74" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="2.6"/></filter></defs>';[[0,104,.86,-9],[1,112,.97,-4],[2,116,1.04,0],[3,110,.97,4],[4,88,.8,9]].forEach(([i,w,k,r])=>{const h=(138+st.len*48)*k,g=document.createElementNS(NS,'g'),p=path(w,h,st.shape),c=K[st.n[i]][1];g.setAttribute('transform',`translate(${92+i*144} ${292-Math.abs(i-2)**1.5*-5}) rotate(${r})`);g.setAttribute('tabindex',0);g.setAttribute('role','button');g.setAttribute('aria-label',`Ноготь ${i+1}, ${K[st.n[i]][0]}`);const fr=st.fin===2;g.innerHTML=`<clipPath id="c${i}"><path d="${p}"/></clipPath><path d="${p}" transform="translate(0 9)" fill="#24122f" opacity=".2" filter="url(#bl)"/><path class="rim" d="${p}" fill="${fr?'#f7d9d2':c}"/><g clip-path="url(#c${i})">${fr?`<path d="M${-w} ${-h*.74}Q0 ${-h*.56} ${w} ${-h*.74}V${-h-40}H${-w}Z" fill="${c}"/>`:''}<path d="${p}" fill="url(#sh)"/>${st.fin===1?'':`<path d="M${-w*.27} ${-h*.2}C${-w*.34} ${-h*.5} ${-w*.24} ${-h*.74} ${-w*.1} ${-h*.83}" fill="none" stroke="#fff" stroke-width="${w*.1}" stroke-linecap="round" opacity=".72" filter="url(#bl)"/><ellipse cx="${w*.26}" cy="${-h*.16}" rx="4" ry="13" fill="#fff" opacity=".4" filter="url(#bl)"/>`}</g>`;const go=()=>{st.n[i]=st.c;draw(i)};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};s.append(g);if(f===i)g.focus({preventScroll:true})});
+function draw(f){
+ $('#shade').textContent=K[st.c][0];
+ $('#shade').style.setProperty('--shade',K[st.c][1]);
+ const s=$('.nails');s.innerHTML='<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".26" stop-color="#000" stop-opacity="0"/><stop offset=".74" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="2.6"/></filter></defs>';[[0,104,.86,-9],[1,112,.97,-4],[2,116,1.04,0],[3,110,.97,4],[4,88,.8,9]].forEach(([i,w,k,r])=>{const h=(138+st.len*48)*k,g=document.createElementNS(NS,'g'),p=path(w,h,st.shape),c=K[st.n[i]][1];g.setAttribute('transform',`translate(${92+i*144} ${292-Math.abs(i-2)**1.5*-5}) rotate(${r})`);g.setAttribute('tabindex',0);g.setAttribute('role','button');g.setAttribute('aria-label',`Ноготь ${i+1}, ${K[st.n[i]][0]}`);const fr=st.fin===2;g.innerHTML=`<clipPath id="c${i}"><path d="${p}"/></clipPath><path d="${p}" transform="translate(0 9)" fill="#24122f" opacity=".2" filter="url(#bl)"/><path class="rim" d="${p}" fill="${fr?'#f7d9d2':c}"/><g clip-path="url(#c${i})">${fr?`<path d="M${-w} ${-h*.74}Q0 ${-h*.56} ${w} ${-h*.74}V${-h-40}H${-w}Z" fill="${c}"/>`:''}<path d="${p}" fill="url(#sh)"/>${st.fin===1?'':`<path d="M${-w*.27} ${-h*.2}C${-w*.34} ${-h*.5} ${-w*.24} ${-h*.74} ${-w*.1} ${-h*.83}" fill="none" stroke="#fff" stroke-width="${w*.1}" stroke-linecap="round" opacity=".72" filter="url(#bl)"/><ellipse cx="${w*.26}" cy="${-h*.16}" rx="4" ry="13" fill="#fff" opacity=".4" filter="url(#bl)"/>`}</g>`;const go=()=>{st.n[i]=st.c;draw(i)};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};s.append(g);if(f===i)g.focus({preventScroll:true})});
 [...$('.cols').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===st.c));document.querySelectorAll('[data-k]').forEach(d=>[...d.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===st[d.dataset.k])));$('#what').textContent=`${O.shape[st.shape]}, ${O.len[st.len].toLowerCase()}, ${hm(dur())}`;$('#cost').textContent=sum().toLocaleString('ru-RU')+' ₽';slots()}
-function slots(){const z=$('.slots');z.innerHTML='';[10,11.5,13,14.5,16,17.5,19,20].forEach((t,i)=>{const b=document.createElement('button');b.textContent=Math.floor(t)+(t%1?':30':':00');b.disabled=i===1||i===4;b.setAttribute('aria-pressed',st.t===t);b.onclick=()=>{st.t=t;slots()};z.append(b)});if(st.t!==null){const e=st.t*60+dur();$('#end').textContent=`Начнём в ${Math.floor(st.t)}${st.t%1?':30':':00'}, вы свободны в ${Math.floor(e/60)}:${String(e%60).padStart(2,'0')}.`;$('[role=status]').textContent='Время отмечено. Это демо, запись не создаётся.'}}
+const hour=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const times=[10,11.5,13,14.5,16,17.5,19,20];
+times.forEach(t=>{
+ const button=document.createElement('button');
+ button.textContent=hour(t*60);
+ button.onclick=()=>{st.t=t;slots()};
+ $('.slots').append(button);
+});
+function slots(){
+ [...$('.slots').children].forEach((b,i)=>b.setAttribute('aria-pressed',times[i]===st.t));
+ $('#end').textContent='Если начать в '+hour(st.t*60)+', вы освободитесь примерно в '+hour(st.t*60+dur())+'.';
+}
+$('#end').setAttribute('aria-live','polite');
+$('#save-look').onclick=()=>{
+ const colors=st.n.map(i=>K[i][0]).join(' · ');
+ Paper.open({brand:'Лунка',title:'Мой маникюр',file:'lunka-palette',
+  rows:[['Оттенки слева направо',colors],['Форма и длина',O.shape[st.shape]+' · '+O.len[st.len]],['Покрытие',O.fin[st.fin]],['Время',hour(st.t*60)+' – '+hour(st.t*60+dur())+' · '+hm(dur())],['Стоимость',$('#cost').textContent]],
+  tip:'Покажите картинку мастеру. Уточните, есть ли у него нужные оттенки и подходит ли время.',
+  footer:'Расчёт для мастера · Время визита по договорённости',height:490,
+  art:async(ctx,w,h)=>{
+    ctx.fillStyle='#ddd2ed';ctx.fillRect(0,0,w,h);
+    const img=await Paper.vector($('.nails'),1520,660);
+    ctx.drawImage(img,0,0,w,w*330/760);
+    st.n.forEach((i,j)=>{ctx.fillStyle=K[i][1];ctx.fillRect(48+j*180,433,140,18)});
+  }
+ });
+};
 $('#all').onclick=()=>{st.n=st.n.map(()=>st.c);draw()};$('#next').onclick=()=>$('#time').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});draw();
 </script>
 </body>

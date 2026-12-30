@@ -51,7 +51,76 @@ const buttons=topics.map((_,i)=>{
  };
  return b;
 });
+const journal=topics.map(()=>({answer:'',action:''}));
+const reflection=$('#reflection'),nextAction=$('#next-action');
+reflection.oninput=()=>{journal[selected].answer=reflection.value};
+nextAction.oninput=()=>{journal[selected].action=nextAction.value};
+$('#save-journal').onclick=async()=>{
+ const [topic,question,exercise]=row(selected);
+ const answer=journal[selected].answer.trim(),action=journal[selected].action.trim();
+ const footer=t('Валерия  /  Карьерный коучинг','Valeria  /  Career coaching');
+ const text=[topic,question,exercise,t('Мой ответ','My answer'),answer||'______________________',t('Мой первый шаг','My first step'),action||'______________________',footer].join('\n\n');
+ const journalStatus=$('#journal-status');
+ try{
+   await document.fonts.ready;
+   const canvas=document.createElement('canvas');
+   const ctx=canvas.getContext('2d');
+   const wrap=(text,font,width)=>{
+     ctx.font=font;const lines=[];
+     for(const para of text.split('\n')){
+       let line='';
+       for(const word of para.split(/\s+/)){
+         if(line&&ctx.measureText(line+' '+word).width>width){lines.push(line);line=''}
+         if(line)line+=' ';
+         for(const char of word){
+           if(ctx.measureText(line+char).width>width){lines.push(line);line=''}
+           line+=char;
+         }
+       }
+       lines.push(line);
+     }
+     return lines;
+   };
+   const heading='italic 550 78px cormorant-garamond,Georgia,serif';
+   const bodyFont='500 35px Manrope,sans-serif';
+   const q=wrap(question,heading,914),hint=wrap(exercise,bodyFont,904);
+   const a=answer?wrap(answer,bodyFont,904):['','',''];
+   const next=action?wrap(action,bodyFont,904):['',''];
+   canvas.width=1080;canvas.height=556+84*q.length+52*(hint.length+a.length+next.length);
+   ctx.fillStyle='#faf3e9';ctx.fillRect(0,0,1080,canvas.height);
+   ctx.fillStyle='#530f1e';ctx.fillRect(0,0,1080,154);
+   ctx.fillStyle='#faf3e9';ctx.font='600 32px Manrope,sans-serif';
+   ctx.fillText('0'+(selected+1)+'    /    '+topic.toUpperCase(),72,91,930);
+   let y=250;
+   ctx.fillStyle='#530f1e';
+   ctx.font=heading;for(const line of q){ctx.fillText(line,72,y);y+=84}
+   ctx.font=bodyFont;for(const line of hint){ctx.fillText(line,74,y);y+=52}
+   for(const [label,values] of [[t('Мой ответ','My answer'),a],[t('Мой первый шаг','My first step'),next]]){
+     y+=39;ctx.font='750 27px Manrope,sans-serif';
+     ctx.fillText(label.toUpperCase(),74,y);y+=58;
+     ctx.font=bodyFont;
+     for(const line of values){
+       ctx.fillText(line,74,y);ctx.fillStyle='#530f1e35';ctx.fillRect(74,y+12,932,1);
+       ctx.fillStyle='#530f1e';y+=52;
+     }
+   }
+   ctx.font='italic 600 43px cormorant-garamond,Georgia,serif';ctx.fillText(footer,74,canvas.height-58);
+   const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+   if(!blob)throw new Error();
+   Paper.download('valeria-'+(en?'exercise':'praktika')+'-'+(selected+1)+'.png',blob);
+   journalStatus.textContent=t('Карточка подготовлена в PNG.','Your PNG is ready.');
+ }catch{
+   Paper.download('valeria.txt',text);
+   journalStatus.textContent=t('Сохраните упражнение в текстовом файле.','Use the text file for this exercise.');
+ }
+};
 function choose(i,suggest=false){
+ reflection.value=journal[i].answer;
+ nextAction.value=journal[i].action;
+ reflection.placeholder=t('Что первым приходит на ум?','What comes to mind first?');
+ nextAction.placeholder=t('Что я могу сделать завтра?','What could I do tomorrow?');
+ $('#journal-status').textContent='';
+
  selected=i;
  if(suggest)session=best[i];
  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===selected)));
@@ -92,7 +161,7 @@ function language(english){
  format.replaceChildren(...formats.map((x,i)=>new Option(x[Number(en)],i)));
  choose(selected);
 }
-goal.onchange=()=>choose(Number(goal.value));
+goal.onchange=()=>choose(Number(goal.value),true);
 format.onchange=()=>{session=Number(format.value);compose()};
 notes.oninput=compose;
 $('#recommend').onclick=()=>{session=best[selected];format.value=session;compose()};
@@ -137,5 +206,5 @@ window.addEventListener('scroll',scroll,{passive:true});
 scroll();
 $('#ru').onclick=()=>language(false);
 $('#en').onclick=()=>language(true);
-language(false);
+language(Paper.englishPortfolio);
 })();

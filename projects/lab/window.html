@@ -2,15 +2,16 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#123a2b">
-  <title>Стол у окна — бронь столика</title>
+  <title>Стол у окна — план зала</title>
   <meta name="description" content="Выберите стол на плане зала и узнайте, что оттуда видно.">
   <link rel="canonical" href="https://nastasya.space/projects/lab/window.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Стол у окна — бронь столика">
+  <meta property="og:title" content="Стол у окна — план зала">
   <meta property="og:description" content="Выберите стол на плане зала и узнайте, что оттуда видно.">
   <meta property="og:url" content="https://nastasya.space/projects/lab/window.html">
   <meta property="og:image" content="https://nastasya.space/assets/og/window.jpg">
@@ -30,20 +31,119 @@ h1,h2,h2,.o{font-family:Oranienbaum,Georgia,serif;font-weight:400;line-height:.9
 .go{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid #f6ecd780;padding-top:1.1rem}.go b{font:400 2rem/1 Oranienbaum,serif}.go button{border:0;background:var(--y);color:#123a2b;min-height:60px;padding:.4rem 1.8rem;border-radius:.4rem;font-weight:750;white-space:nowrap}.go button:hover:not(:disabled){background:#ffd08a}.go button:disabled{background:#f6ecd733;color:var(--c)}.say{margin:0;min-height:1.5em}
 @media(max-width:860px){.view h1 br{display:none}.app{grid-template-columns:1fr}.view{min-height:0;height:min(35svh,300px)}.view header{padding:.4rem 1.1rem}.view h1{left:1.1rem;top:3.3rem;font-size:14.4vw;white-space:nowrap}.view p{left:1.1rem;bottom:.9rem;font-size:1.06rem}.book{padding:1.3rem 1.1rem;gap:1rem}.row{gap:.9rem}.row>div{flex-basis:100%}.row h2{display:none}.plan{min-height:0;height:300px;flex:none}.go{position:sticky;bottom:0;background:var(--g);padding-block:.8rem}.go b{font-size:1.5rem}.go button{padding-inline:1.2rem}}
   </style>
+  <link rel="stylesheet" href="paper.css">
+  <script src="paper.js"></script>
+  <style>
+:root{--page:#123a2b;--print:#fff7e5;--stamp:#ffcf83;--title-face:Oranienbaum,Georgia,serif;--desk:#07281f;--corner:.45rem}
+.book{gap:clamp(.6rem,1.5vh,1.5rem);min-width:0}
+.row{gap:.8rem}
+.when{display:flex;align-items:center;gap:.6rem 1rem;justify-content:space-between;flex-wrap:wrap}
+.when label{display:flex;align-items:center;gap:.6rem;font:400 1.55rem/1 Oranienbaum,serif}
+.when input{background:#1a4b38;color:var(--c);color-scheme:dark;padding:.3rem .7rem;border:1px solid #f6ecd788;border-radius:.4rem;min-height:44px;font:600 1rem/1.3 Manrope,Arial,sans-serif}
+.when span{font-size:.9rem;display:flex;align-items:center;gap:.45rem}
+.when span:before{content:"";width:.85rem;height:.85rem;border:1px solid;border-radius:50%;background:#1f5a43}
+.tb[aria-disabled=true] text{opacity:.54}
+.plan text{font-size:23px}
+.book .go button{padding:.5rem 1.2rem}
+.say{min-height:0;font-size:.94rem}
+.view header a:last-child{font-weight:600}
+@media(max-width:860px){
+ .book{padding-top:.75rem}
+ .view{height:clamp(250px,37svh,340px)}
+ .row h2{display:block;font-size:1.3rem;margin-bottom:.4rem}
+ .row{gap:.6rem}
+ .row>div{min-width:0}
+ .plan{height:auto;max-height:390px;aspect-ratio:640/470}
+ .ch button{min-height:44px}
+ .book .go{gap:.6rem}
+ .book .go button{font-size:.94rem;padding:.55rem .9rem}
+ .when{gap:.6rem}
+ .when label{font-size:1.3rem}
+ .when span{font-size:.79rem}
+ .go b{font-size:1.4rem}
+}
+@media(max-width:360px){.ch{gap:.3rem}.when span{display:none}.go b{font-size:1.2rem}}
+  </style>
+  <style>
+.ch button[aria-pressed=true]:hover{background:var(--c);color:var(--g)}
+.when span{max-width:100%}
+#echo{display:none}
+@media(max-width:860px){
+ .go{position:static}
+ #echo{display:block;margin:0;min-height:2.6em}
+ .view{height:clamp(236px,33svh,318px)}
+ .plan text{font-size:26px}
+}
+  .when label{position:relative;cursor:pointer;display:flex;justify-content:space-between;min-width:0}
+.when .date-label{display:flex;align-items:center;gap:.65rem;min-height:44px;padding:.4rem .8rem;font:500 1.02rem/1.3 Manrope,sans-serif;background:#1a4b38;border:1px solid #f6ecd788;border-radius:.4rem}
+.when label:focus-within .date-label{outline:2px solid var(--y);outline-offset:3px}
+.when label input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%}
+.when label input::-webkit-calendar-picker-indicator{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.when label svg{width:20px;height:20px;flex:none}
+.when span{font-size:.86rem}
+.when .date-label output{font-size:1rem}
+@media(max-width:580px){.when span{display:none}.when label{width:100%}}
+  @media(min-width:861px){
+ .book{padding-block:clamp(.85rem,2.5svh,2rem);gap:clamp(.55rem,1.35svh,1.15rem)}
+ .book .plan{min-height:290px;max-height:61svh}
+ .app .view{height:100svh;min-height:580px;position:sticky;top:0}
+ .book .go{padding-top:.85rem}
+}
+  </style>
 </head>
 <body id="top">
-<main class="app"><section class="view"><img src="img/window.webp" alt="Накрытый стол у большого окна на закате" fetchpriority="high"><header><a class="o" style="font-size:1.5rem" href="#top">Стол у окна</a><a href="../../index.html#case-window">К портфолио</a></header><h1>Где вам <br>сесть?</h1><p id="see" aria-live="polite"></p></section>
-<section class="book"><div class="row"><div><h2>Сколько вас?</h2><div class="ch" id="ppl" role="group" aria-label="Сколько гостей"></div></div><div><h2>Во сколько?</h2><div class="ch" id="tm" role="group" aria-label="Время"></div></div></div>
-<svg class="plan" viewBox="0 0 640 470" role="group" aria-label="План зала"></svg>
-<div class="go"><b id="pick" aria-live="polite"></b><button disabled>Занять стол</button></div><p class="say" role="status"></p></section></main>
-<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/window.html">Как это сделано</a></footer>
+<main class="app"><section class="view"><img src="img/window.webp" alt="Накрытый стол у большого окна на закате" fetchpriority="high"><header><a class="o" style="font-size:1.5rem" href="#top">Стол у окна</a><a href="#hall">План зала ↓</a></header><h1>Где вам <br>сесть?</h1><p id="see" aria-live="polite"></p></section>
+<section class="book" id="hall"><div class="row"><div><h2>Сколько вас?</h2><div class="ch" id="ppl" role="group" aria-label="Сколько гостей"></div></div><div><h2>Во сколько?</h2><div class="ch" id="tm" role="group" aria-label="Время"></div></div></div>
+<div class="when"><label>Дата <b class="date-label"><output id="date-label"></output><svg viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 1v6m8-6v6M2 9h16"/></svg></b><input aria-label="Дата визита" type="date" id="date" required></label><span>Подходит по числу мест</span></div>
+<svg class="plan"  viewBox="0 0 640 470" role="group" aria-label="План зала"></svg>
+<p id="echo"></p><div class="go"><b id="pick" aria-live="polite"></b><button disabled>Текст для брони</button></div><p class="say">Возможность брони уточните в ресторане.</p></section></main>
+<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/window.html">Как это сделано</a><a href="../../index.html#case-window">К портфолио</a></footer>
 <script>
-const $=s=>document.querySelector(s),T=[[1,90,92,2,'r','У окна. Закат прямо над тарелкой, солнце садится в 18:40.'],[2,222,92,2,'r','У окна. Видно площадь и трамваи.'],[3,354,92,4,'q','У окна, для компании. Лучший свет в зале до семи вечера.'],[4,520,92,4,'q','Угол с двумя окнами. Самый тихий стол.'],[5,110,232,4,'q','В середине зала. Слышно музыку, видно всех.'],[6,262,232,2,'r','Круглый стол на двоих рядом с пианино.'],[7,400,232,6,'l','Длинный стол для шестерых. Можно передавать тарелки.'],[8,104,372,2,'r','Возле книжной полки. Меню можно забыть, книгу нет.'],[9,262,372,4,'q','Рядом с открытой кухней. Видно, как готовят ваш ужин.'],[10,420,372,2,'r','Барная стойка кухни. Повар сам расскажет про блюдо.']],H=['17:00','18:30','20:00','21:30'];let n=2,h='18:30',p=1;
-const free=t=>t[3]>=n&&t[3]<=n+2&&(t[0]*5+H.indexOf(h)*3)%7>1;
-[1,2,3,4,5,6].forEach(i=>{const b=document.createElement('button');b.textContent=i;b.onclick=()=>{n=i;fix();draw()};$('#ppl').append(b)});H.forEach(i=>{const b=document.createElement('button');b.textContent=i;b.onclick=()=>{h=i;fix();draw()};$('#tm').append(b)});const fix=()=>{if(p&&!free(T[p-1]))p=null};
-function draw(f){[...$('#ppl').children].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));[...$('#tm').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===h));let s='<rect x="4" y="20" width="632" height="446" rx="4" fill="none" stroke="#f6ecd7" stroke-opacity=".7" stroke-width="2"/>';[40,172,304,470].forEach((x,i)=>s+=`<path d="M${x} 20h${i>2?130:104}" stroke="#f0b65a" stroke-width="9"/>`);s+='<path d="M636 60v110" stroke="#f0b65a" stroke-width="9"/><path d="M500 330h136v136H500z" fill="#0d2c20" stroke="#f6ecd7" stroke-opacity=".5"/><text x="568" y="405" text-anchor="middle">кухня</text><path d="M590 300v-70" stroke="#123a2b" stroke-width="6"/><text x="606" y="268" transform="rotate(90 606 268)" text-anchor="middle">вход</text><path d="M176 296h70q14 0 14 14v12h-84z" fill="#0d2c20" stroke="#f6ecd7" stroke-opacity=".5" transform="translate(0 -14)"/>';const v=$('.plan');v.innerHTML=s;T.forEach(t=>{const [id,x,y,c,k]=t,ok=free(t),g=document.createElementNS('http://www.w3.org/2000/svg','g');const w=k==='l'?128:k==='q'?76:64,hh=k==='l'?60:k==='q'?64:64;let q='';const seat=(a,b)=>q+=`<circle class="ch1" cx="${a}" cy="${b}" r="9"/>`;if(k==='l')[-40,0,40].forEach(d=>{seat(x+d,y-42);seat(x+d,y+42)});else if(k==='q')[-18,18].forEach(d=>{seat(x+d,y-44);seat(x+d,y+44)});else{seat(x-44,y);seat(x+44,y)}g.innerHTML=q+(k==='r'?`<circle class="s" cx="${x}" cy="${y}" r="31"/>`:`<rect class="s" x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="8"/>`)+`<text x="${x}" y="${y+6}" text-anchor="middle">${id}</text>`;g.setAttribute('class','tb');g.setAttribute('role','button');g.setAttribute('aria-label',`Стол ${id}, мест: ${c}${ok?'':', недоступен'}`);g.setAttribute('aria-disabled',!ok);g.setAttribute('aria-pressed',p===id);if(ok){g.setAttribute('tabindex',0);const go=()=>{p=id;draw(id)};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}v.append(g);if(f===id)g.focus({preventScroll:true})});
-$('#see').textContent=p?T[p-1][5]:'Нажмите на свободный стол, и мы расскажем, что оттуда видно.';$('#pick').textContent=p?`Стол ${p}, сегодня в ${h}`:'Выберите стол';$('.go button').disabled=!p;$('.say').textContent=''}
-$('.go button').onclick=()=>$('.say').textContent=`Стол ${p} ждёт вас в ${h}. Это демо, бронь не создаётся.`;draw();
+const $=s=>document.querySelector(s),T=[[1,90,92,2,'r','У окна. Вечером солнце садится за крышами, прямо над тарелкой.'],[2,222,92,2,'r','У окна. Видно площадь и трамваи.'],[3,354,92,4,'q','У окна, для компании. Лучший свет в зале до семи вечера.'],[4,520,92,4,'q','Угол с двумя окнами. Самый тихий стол.'],[5,110,232,4,'q','В середине зала. Слышно музыку, видно всех.'],[6,262,232,2,'r','Круглый стол на двоих рядом с пианино.'],[7,400,232,6,'l','Длинный стол для шестерых. Можно передавать тарелки.'],[8,104,372,2,'r','Возле книжной полки. Меню можно забыть, книгу нет.'],[9,262,372,4,'q','Рядом с открытой кухней. Видно, как готовят ваш ужин.'],[10,420,372,2,'r','Барная стойка кухни. Повар сам расскажет про блюдо.']],H=['17:00','18:30','20:00','21:30'];let n=2,h='18:30',p=1;
+const date=$('#date'), tomorrow=new Date();
+date.min=Paper.dateKey(tomorrow);
+tomorrow.setDate(tomorrow.getDate()+1);
+date.value=Paper.dateKey(tomorrow);
+date.onchange=()=>{date.setCustomValidity('');draw()};
+const free=t=>t[3]>=n;
+[1,2,3,4,5,6].forEach(i=>{const b=document.createElement('button');b.textContent=i;b.onclick=()=>{n=i;fix();draw()};$('#ppl').append(b)});H.forEach(i=>{const b=document.createElement('button');b.textContent=i;b.onclick=()=>{h=i;date.setCustomValidity('');fix();draw()};$('#tm').append(b)});const fix=()=>{if(p&&!free(T[p-1]))p=T.find(free)[0]};
+function draw(f){
+ $('#date-label').textContent=date.value?Paper.dateLabel(new Date(date.value+'T12:00:00')):'Выберите дату';
+ [...$('#ppl').children].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));[...$('#tm').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===h));let s='<rect x="4" y="20" width="632" height="446" rx="4" fill="none" stroke="#f6ecd7" stroke-opacity=".7" stroke-width="2"/>';[40,172,304,470].forEach((x,i)=>s+=`<path d="M${x} 20h${i>2?130:104}" stroke="#f0b65a" stroke-width="9"/>`);s+='<path d="M636 60v110" stroke="#f0b65a" stroke-width="9"/><path d="M500 330h136v136H500z" fill="#0d2c20" stroke="#f6ecd7" stroke-opacity=".5"/><text x="568" y="405" text-anchor="middle">кухня</text><path d="M590 300v-70" stroke="#123a2b" stroke-width="6"/><text x="606" y="268" transform="rotate(90 606 268)" text-anchor="middle">вход</text><path d="M176 296h70q14 0 14 14v12h-84z" fill="#0d2c20" stroke="#f6ecd7" stroke-opacity=".5" transform="translate(0 -14)"/>';const v=$('.plan');v.innerHTML=s;T.forEach(t=>{const [id,x,y,c,k]=t,ok=free(t),g=document.createElementNS('http://www.w3.org/2000/svg','g');const w=k==='l'?128:k==='q'?76:64,hh=k==='l'?60:k==='q'?64:64;let q=`<rect x="${x-55}" y="${y-55}" width="110" height="110" fill="transparent"/>`;const seat=(a,b)=>q+=`<circle class="ch1" cx="${a}" cy="${b}" r="9"/>`;if(k==='l')[-40,0,40].forEach(d=>{seat(x+d,y-42);seat(x+d,y+42)});else if(k==='q')[-18,18].forEach(d=>{seat(x+d,y-44);seat(x+d,y+44)});else{seat(x-44,y);seat(x+44,y)}g.innerHTML=q+(k==='r'?`<circle class="s" cx="${x}" cy="${y}" r="31"/>`:`<rect class="s" x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="8"/>`)+`<text x="${x}" y="${y+6}" text-anchor="middle">${id}</text>`;g.setAttribute('class','tb');g.setAttribute('role','button');g.setAttribute('aria-label',`Стол ${id}, мест: ${c}${ok?', '+t[5]:', мало мест'}`);g.setAttribute('aria-disabled',!ok);g.setAttribute('aria-pressed',p===id);if(ok){g.setAttribute('tabindex',0);const go=()=>{p=id;draw(id)};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}v.append(g);if(f===id)g.focus({preventScroll:true})});
+$('#see').textContent=T[p-1][5];$('#echo').textContent=T[p-1][5];
+$('#pick').textContent=`Стол ${p} · ${h}`;
+$('.go button').disabled=!p;
+}
+$('.go button').onclick=()=>{
+ date.setCustomValidity('');
+ if(!date.reportValidity())return;
+ const start=new Date(date.value+'T'+h+':00');
+ if(start<=new Date()){
+   date.setCustomValidity('Выберите дату и время в будущем.');
+   date.reportValidity();
+   return;
+ }
+ const count=n+' '+(n<5?'человека':'человек');
+ const label=Paper.dateLabel(start);
+ const text=`Добрый день! Можно забронировать стол № ${p} на ${count}? Дата — ${label}, время — ${h}. Подскажите, пожалуйста, свободен ли он.`;
+ Paper.open({brand:'Стол у окна',title:'Ужин в '+h,file:'stol-'+p,
+  rows:[['Дата',label],['Гостей',n],['Стол № '+p,T[p-1][5]]],
+  tip:'Скопируйте запрос и отправьте в ресторан. Дождитесь ответа о наличии мест.',
+  text,copyLabel:'Скопировать запрос',footer:'Запрос на бронь · Ожидает подтверждения ресторана',height:540,
+  art:async(ctx,w,h)=>{
+    const plan=$('.plan').cloneNode(true);
+    plan.querySelectorAll('*').forEach((el,i)=>{
+      const style=getComputedStyle($('.plan').querySelectorAll('*')[i]);
+      for(const k of ['fill','stroke','stroke-width','opacity','font-size','font-family','stroke-dasharray']){
+        el.style.setProperty(k,style.getPropertyValue(k));
+      }
+    });
+    const img=await Paper.vector(plan,1280,940);
+    ctx.drawImage(img,(w-h*640/470)/2,0,h*640/470,h);
+  }
+ });
+};
+draw();
 </script>
 </body>
 </html>

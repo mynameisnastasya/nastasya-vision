@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Свет и тень — портретная серия</title>
@@ -25,14 +26,28 @@
   <link rel="stylesheet" href="film.css">
   <script defer src="../motion.js"></script>
   <script defer src="sites.js"></script>
+  <link rel="stylesheet" href="../lab/paper.css">
+  <script src="../lab/paper.js"></script>
+  <style>
+#gridlines{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;position:absolute;top:1rem;right:1rem;z-index:2;background:#141412b8;color:#fff;padding:.5rem .9rem;border:1px solid #fff7;font:500 .95rem Manrope,sans-serif;backdrop-filter:blur(6px)}
+#gridlines[aria-pressed=true]{background:#faf7f2;color:#191815}
+.frame.grid:after{opacity:1}
+#series-strip{border-top:1px solid #fff5;padding-top:.9rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;margin-top:1.2rem}
+#series-strip button{display:inline-flex;align-items:center;gap:.6rem;text-decoration:underline;text-underline-offset:.25em;color:inherit;min-height:44px;font-weight:600}
+#series-strip span{font-size:.91rem;color:#deddd8}
+.roll button{position:relative}
+.roll .adjusted:after{content:'';position:absolute;bottom:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#f09d7d;border:1px solid #111}
+.crop>*,.selector{min-width:0}
+@media(max-width:750px){#gridlines{top:.5rem;right:.5rem;padding:.45rem .68rem}#series-strip{padding-top:.75rem}}
+  </style>
 </head>
 <body class="film">
 <header>
   <a href="#series" class="sign">Портретная серия</a>
   <nav aria-label="Меню">
-    <a href="#booking">Кадрирование</a>
+
     <a href="#before">Перед съёмкой</a>
-    <a class="back" href="../../index.html#case-05-photo">К портфолио</a>
+    <a class="back" href="#booking">Кадрировать ↓</a>
   </nav>
 </header>
 <main>
@@ -69,11 +84,12 @@
   <section id="booking">
     <div class="brief">
       <h2>В границах <i>кадра</i></h2>
-      <p>Выберите снимок и формат. Перетащите фотографию внутри рамки или подвиньте её ползунками.</p>
+      <p>Выберите снимок и формат. Перетащите фотографию или подвиньте её ползунками. Для каждого формата можно собрать лист из пяти кадров. Точки отмечают изменённые снимки.</p>
     </div>
     <div class="crop">
       <div class="canvas">
         <div class="frame"><img src="portrait.webp" draggable="false" alt="Боковой свет"></div>
+        <button id="gridlines" aria-pressed="false"><svg width="18" height="18" stroke="currentColor" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="17" height="17"/><path d="M6 1v16m6-16v16M1 6h16M1 12h16"/></svg>Сетка</button>
         <div class="canvas-note"><span id="caption">Боковой свет</span><span id="dimensions"></span></div>
       </div>
       <div class="selector">
@@ -90,6 +106,7 @@
           <label>По горизонтали <input type="range" min="0" max="100" id="pan" value="50"></label>
         </div>
         <div class="actions"><button id="save">Скачать фото</button><button id="reset">Сбросить</button></div>
+        <div id="series-strip"><span id="sheet-info">5 кадров · 4 × 5</span><button id="contact-sheet">Скачать всю серию ↓</button></div>
         <p id="status" role="status"></p>
       </div>
     </div>
@@ -180,6 +197,22 @@
   const frame=$('.frame'), img=$('.frame img'), shift=$('#shift'), pan=$('#pan'), zoom=$('#zoom');
   const formats=all('.options button'), ratios=[[4,5],[1,1],[16,9],[9,16]];
   let chosen=1,format=0,drag=null;
+  const camera=new Map();
+  const preset=(photo,ratio)=>camera.get(photo+'-'+ratio)||[115,50,[32,35,0,0,32][photo]];
+  function remember(){
+    camera.set(chosen+'-'+format,[+zoom.value,+pan.value,+shift.value]);
+    rolls[chosen].classList.add('adjusted');
+  }
+  function restore(){
+    [zoom.value,pan.value,shift.value]=preset(chosen,format);
+    $('#sheet-info').textContent='5 кадров · '+ratios[format].join(' × ');
+    rolls.forEach((button,i)=>button.classList.toggle('adjusted',camera.has(i+'-'+format)));
+    draw();
+  }
+  $('#gridlines').onclick=()=>{
+    const visible=frame.classList.toggle('grid');
+    $('#gridlines').setAttribute('aria-pressed',visible);
+  };
   function crop() {
     const [a,b]=ratios[format], w=img.naturalWidth,h=img.naturalHeight;
     const unit=Math.min(w/a,h/b)*100/zoom.value;
@@ -195,24 +228,21 @@
     $('#dimensions').textContent=Math.round(width)+' × '+Math.round(height)+' px';
     $('#status').textContent='';
   }
-  function reset(){
-    zoom.value=115;pan.value=50;shift.value=[32,35,0,0,32][chosen];draw();
-  }
   function useImage(i){
     chosen=i;mark(rolls,i);
     img.src=photos[i].src;img.alt=$('#caption').textContent=photos[i].alt;
-    reset();
+    restore();
   }
   function chooseFormat(i){
     format=i;mark(formats,i);
     const [a,b]=ratios[i];frame.style.setProperty('--ratio',a/b);
-    draw();
+    restore();
   }
   img.onload=draw;
   rolls.forEach((b,i)=>b.onclick=()=>useImage(i));
   formats.forEach((b,i)=>b.onclick=()=>chooseFormat(i));
-  for(const input of [shift,pan,zoom])input.oninput=draw;
-  $('#reset').onclick=()=>{chooseFormat(0);reset()};
+  for(const input of [shift,pan,zoom])input.oninput=()=>{remember();draw()};
+  $('#reset').onclick=()=>{camera.delete(chosen+'-'+format);restore()};
   frame.onpointerdown=e=>{
     if(e.button!==0||!img.naturalWidth)return;
     frame.setPointerCapture(e.pointerId);
@@ -223,7 +253,7 @@
     const dx=img.clientWidth-frame.clientWidth,dy=img.clientHeight-frame.clientHeight;
     if(dx>0)pan.value=drag.h-(e.clientX-drag.x)*100/dx;
     if(dy>0)shift.value=drag.v-(e.clientY-drag.y)*100/dy;
-    draw();
+    remember();draw();
   };
   frame.onlostpointercapture=()=>drag=null;
   $('#save').onclick=async()=>{
@@ -238,6 +268,41 @@
     }catch{
       $('#status').textContent='Браузер не дал сохранить кадр. Откройте онлайн-версию сайта и повторите.';
     }
+  };
+  $('#contact-sheet').onclick=async()=>{
+    const button=$('#contact-sheet');
+    button.disabled=true;
+    const which=format,[a,b]=ratios[which];
+    const presets=photos.map((p,i)=>preset(i,which));
+    try{
+      await Promise.all(photos.map(p=>p.decode()));
+      const canvas=document.createElement('canvas');
+      const g=canvas.getContext('2d');
+      const wide=a>b,side=wide?920:576,gap=30,pad=66,cols=wide?2:3;
+      const height=Math.round(side*b/a);
+      canvas.width=pad*2+side*cols+(cols-1)*gap;
+      canvas.height=pad*2+Math.ceil(6/cols)*(height+85)-25;
+      g.fillStyle='#181816';g.fillRect(0,0,canvas.width,canvas.height);
+      for(const [i,photo] of photos.entries()){
+        const x=pad+(i%cols)*(side+gap),y=pad+Math.floor(i/cols)*(height+85);
+        const [z,horiz,vert]=presets[i];
+        const unit=Math.min(photo.naturalWidth/a,photo.naturalHeight/b)*100/z;
+        const w=a*unit,h=b*unit;
+        g.drawImage(photo,(photo.naturalWidth-w)*horiz/100,(photo.naturalHeight-h)*vert/100,w,h,x,y,side,height);
+        g.fillStyle='#f3efe9';g.font='500 28px Manrope,sans-serif';
+        g.fillText('0'+(i+1)+'   /   '+photo.alt,x,y+height+43,side);
+      }
+      const left=canvas.width-pad-side,top=canvas.height-pad-height-60;
+      g.fillStyle='#faf7ed';
+      g.font='400 100px Georgia,serif';g.fillText('Свет',left,top+height*.5,side);
+      g.font='italic 400 106px Georgia,serif';g.fillText('и тень',left,top+height*.5+105,side);
+      g.fillStyle='#f09d7d';g.font='500 28px Manrope,sans-serif';
+      g.fillText('05   /   Серия   ·   '+a+' × '+b,left,top+height+43,side);
+      const blob=await new Promise(res=>canvas.toBlob(res,'image/jpeg',.95));
+      if(!blob)throw new Error();
+      Paper.download('svet-i-ten-series-'+a+'x'+b+'.jpg',blob);
+    }catch{$('#status').textContent='Не удалось сохранить серию. Проверьте загрузку всех пяти снимков.'}
+    finally{button.disabled=false}
   };
   useImage(1);
 })();

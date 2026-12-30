@@ -165,3 +165,20 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--ink) 64%,
   .save-row{flex-direction:row;gap:7px}
   .save-row button{flex:1 1 auto;font-size:.92rem;padding-inline:.6rem}
 }
+
+body{--page:var(--paper);--print:var(--ink);--stamp:var(--red);--title-face:cormorant-garamond,Georgia,serif;--title-weight:550;--desk:var(--soft);--corner:1.4rem}
+body:has(.paper[open]){overflow:hidden}
+.brand{text-decoration:none;min-height:44px}.brand small{display:block;font:500 .75rem/1.15 Onest,Arial,sans-serif;letter-spacing:-.01em;margin-top:.18em}
+.palette-switch{position:absolute;top:clamp(1.3rem,3vw,3.4rem);left:clamp(1.25rem,3.3vw,4.4rem);display:flex;align-items:center;padding:.35rem .4rem;border:1px solid #fff8;background:#4d221e33;border-radius:3rem;backdrop-filter:blur(12px)}
+.palette-switch[hidden]{display:none}
+.palette-switch button{display:grid;place-items:center;width:44px;min-height:44px;border-radius:50%}
+.palette-switch button:before{content:'';display:block;width:29px;height:29px;border-radius:inherit;background:linear-gradient(110deg,#ffd0b0 45%,#ef7254 47%,#ef7254 70%,#c4413d 72%)}
+.palette-switch button[data-look=milk]:before{background:linear-gradient(110deg,#fff3df 45%,#ebc8b9 47%,#ebc8b9 70%,#bc777b 72%)}
+.palette-switch button[data-look=lilac]:before{background:linear-gradient(110deg,#e2d4e5 45%,#ad91bf 47%,#ad91bf 70%,#725380 72%)}
+.palette-switch button[aria-pressed=true]:before{outline:1px solid white;outline-offset:4px}
+.palette-switch button:hover:before{transform:scale(1.1)}
+.note-length{display:block;font-size:.89rem;text-align:right;margin-top:.4rem}
+.note-length.over{color:var(--red)}
+#scene .save-row button{padding:.82em 1.05em;font-size:1rem}
+@media(max-width:850px){.palette-switch{left:auto;right:var(--edge);top:.8rem;padding:0 .2rem}.palette-switch button:before{width:25px;height:25px}.wordmark{font-size:clamp(3.4rem,16vw,7.5rem)}}
+@media(max-width:390px){header nav{gap:.6rem}header a:not(.brand){font-size:.88rem}.brand{gap:.5rem}.brand span{font-size:.91rem}.save-row button{width:100%}}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f6f6f5">
+<meta name="description" content="Посмотрите материалы SOKU 08, подберите размер по длине стопы и сохраните свой список.">
+<title>SOKU 08 / Серебро и киноварь</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23f6f6f5"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23cc1d13">S</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/sofia-sans-extra-condensed.css">
+<link rel="stylesheet" href="../fonts/martian-mono.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-soku.css">
+<script src="special.js" defer></script>
+<script src="special-soku.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a class="mark" href="#top"><svg viewBox="0 0 54 29" aria-hidden="true"><path fill="currentColor" d="M13 0H54L19 13 0 29 8 12 32 6 10 8Z"/></svg>SOKU</a>
+  <nav><a href="#use">Модель</a><a href="#measure">Размер</a>
+   <button id="bag" aria-haspopup="dialog">Корзина <b>0</b></button></nav>
+</header>
+<main>
+  <section id="use">
+    <div class="gallery">
+      <div class="photo">
+        <img width="1536" height="1024" src="../../lab/art/soku.webp" alt="SOKU 08 в профиль. Серебристая сетка, изогнутая подошва с красными вставками" id="shoe" fetchpriority="high">
+        <template id="macro"><img width="1536" height="1024" src="../../lab/art/soku-detail.webp" alt="Сетчатый верх, фактурный шнурок и петля цвета киновари" aria-hidden="true" id="detail"></template>
+      </div>
+      <span class="edition kicker">SOKU &nbsp; / &nbsp; Серия 08</span>
+      <div class="looks"><span class="mono" id="page">01 — 02</span>
+        <button id="look" aria-pressed="false"><span>Материал</span><b aria-hidden="true">+</b></button>
+      </div>
+    </div>
+    <div class="product">
+      <span class="model kicker">Низкие кроссовки · Унисекс</span>
+      <h1>SOKU <i>08</i></h1>
+      <div class="finish"><span>Серебро / Киноварь</span><b>16 900 ₽</b></div>
+      <div class="fitting">
+        <label for="length">Длина стопы</label>
+        <div class="stepper"><button id="minus" aria-label="Уменьшить на миллиметр">−</button><output for="length" id="length-value">24,7 см</output><button id="plus" aria-label="Увеличить на миллиметр">+</button></div>
+      </div>
+      <input type="range" id="length" min="225" max="290" value="247" step="1">
+      <div class="scale mono"><span>22,5 см</span><a href="#measure">Как измерить?</a><span>29 см</span></div>
+      <div class="recommend"><span>Размер EU</span><strong id="advice">Подойдёт 39</strong></div>
+      <div id="sizes" role="group" aria-label="Размер EU"><button data-eu="36">36</button><button data-eu="37">37</button><button data-eu="38">38</button><button data-eu="39">39</button><button data-eu="40">40</button><button data-eu="41">41</button><button data-eu="42">42</button><button data-eu="43">43</button><button data-eu="44">44</button><button data-eu="45">45</button></div>
+      <button id="add">В корзину · EU 39</button>
+      <button id="cancel" hidden>Отменить изменение</button>
+    </div>
+  </section>
+  <section id="measure">
+    <div><p class="kicker">Сетка SOKU / EU 36—45</p><h2>Как измерить<br>стопу?</h2></div>
+    <div>
+      <ol>
+        <li>Положите лист на твёрдый пол вплотную к стене. Встаньте на него пяткой к стене.</li>
+        <li>Отметьте край самого длинного пальца. Измерьте расстояние от стены до отметки.</li>
+        <li>Повторите со второй стопой. Для подбора возьмите большее значение.</li>
+      </ol>
+      <p>Рекомендация основана на размерной сетке SOKU 08. Ширину стопы и высоту подъёма лучше проверить при примерке.</p>
+      <a class="link" href="#use">Подобрать размер ↑</a>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="cart-title">
+  <div class="cart">
+    <div class="bar"><h2 id="cart-title">Корзина</h2><button data-close aria-label="Закрыть">×</button></div>
+    <p id="empty">В корзине пока нет пар. Подберите размер по длине стопы или выберите его вручную.</p>
+    <ul id="list"></ul>
+    <div class="sum"><span>Итого</span><b id="cost"></b></div>
+    <button id="download">Скачать список ↓</button>
+    <button id="more" data-close>Вернуться к модели</button>
+  </div>
+</dialog>
+<footer class="imprint"><span>SOKU 08 · Серебро / Киноварь</span><a class="credit" href="../../lab/soku.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

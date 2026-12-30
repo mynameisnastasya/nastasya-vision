@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#061839">
+  <meta name="description" content="Клиент ждёт посылку к 16:00. Сравните, кто успеет на склад и сколько времени останется в запасе.">
+  <title>Борт · Доставка · Склад 3</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%23061839%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h16v17H3ZM19%2012h6l4%206v5H19M4%2011h10M10%2016h4M7%2026h5m10%200h4%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="atelier.css?v=1">
+  <script defer src="atelier.js?v=1"></script>
+  <script defer src="atelier-ops.js?v=1"></script>
+</head>
+<body id="top" data-project="bort" class="ops bort dispatch" style="--ink:#061839;--paper:#edf1f9;--accent:#ffd546;--fx:76%;--round:4px;--face:Unbounded;--weight:660">
+<header>
+  <a class="wordmark" href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h16v17H3ZM19 12h6l4 6v5H19M4 11h10M10 16h4M7 26h5m10 0h4"/></svg><span>Борт</span></a>
+  <nav aria-label="Разделы"><a href="#notes">Маршрут заказа</a><a href="#use" class="action">Сравнить курьеров <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></nav>
+</header>
+<main>
+  <section class="hero" aria-label="Доставка · Склад 3"><figure class="scene"><img fetchpriority="high" src="../../lab/art/bort.webp" alt=""></figure><div class="copy"><p class="eyebrow">Доставка · Склад 3</p><h1>Заказ <i>№ 148</i></h1><p class="lead">Клиент ждёт посылку к 16:00. Сравните, кто успеет на склад и сколько времени останется в запасе.</p><a href="#use" class="go">Сравнить курьеров <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></div><div class="report"><span>Срез на 15:24</span><b>48 заказов</b><b>32 доставлено</b><b>2 без курьера</b></div></section>
+  <section id="use" tabindex="-1" aria-label="Назначение маршрута">
+    <h2>Назначение маршрута</h2>
+    <noscript>Для интерактивного подбора включите JavaScript.</noscript>
+    <div class="bench">
+      <div class="inputs">
+<fieldset data-control="radio" id="f0"><legend>Курьер</legend><div class="options"><label><input type="radio" name="f0" value="0" checked><span>Илья К.</span></label><label><input type="radio" name="f0" value="1"><span>Вера А.</span></label><label><input type="radio" name="f0" value="2"><span>Олег П.</span></label></div></fieldset>
+<fieldset data-control="range" id="f1"><legend>От склада до двери</legend><output for="x1" data-unit=" мин">19 мин</output><input type="range" aria-label="От склада до двери" min="5" max="60" step="1" value="19" id="x1"></fieldset>
+<fieldset data-control="time" id="f2"><legend>Доставить до</legend><input type="time" aria-label="Доставить до" value="16:00" required></fieldset>
+        <div id="extra"></div>
+        <a class="jump" href="#result">К результату ↓</a>
+      </div>
+      <div class="result" id="result" tabindex="-1">
+
+        <div id="picture" aria-hidden="true"></div>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <h3 id="answer"></h3><p id="explain"></p><dl id="stats"></dl>
+        </div>
+        <div class="tools">
+          <button type="button" id="save">Скачать маршрут <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v16m-7-7 7 7 7-7M5 21v6h22v-6"/></svg></button>
+          <a class="back" href="#use">Изменить ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notes" tabindex="-1" aria-label="Маршрут заказа">
+    <h2>Маршрут заказа</h2>
+    <div class="notes-layout"><figure><span class="crop" style="--ratio:149/160;--scale:214.7651%;--left:-112.7517%;--top:-532.5000%"><img src="../../lab/art/bort-case.webp" width="1440" height="6120" loading="lazy" alt=""></span></figure><div class="stories"><article><span>01</span><div><h3>Склад 3</h3><p>Заказ собран и ждёт передачи курьеру. На проверку маркировки и загрузку отвели одну минуту.</p></div></article>
+<article><span>02</span><div><h3>Лесная, 12</h3><p>Плановое время в пути от склада — девятнадцать минут. При изменении дорожной обстановки скорректируйте прогноз.</p></div></article>
+<article><span>03</span><div><h3>Резерв</h3><p>Сравните ожидаемое прибытие с последней минутой интервала. Если запас отрицательный, посмотрите маршрут другого курьера.</p></div></article></div></div>
+    <a href="#use" class="return">Сравнить курьеров <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a>
+  </section>
+</main>
+<footer><a href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h16v17H3ZM19 12h6l4 6v5H19M4 11h10M10 16h4M7 26h5m10 0h4"/></svg> Наверх ↑</a><a href="../../lab/bort.html">Дизайн · Настасья</a></footer>
+</body>
+</html>

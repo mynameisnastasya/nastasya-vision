@@ -1,0 +1,59 @@
+:root{--paper:#161617;--ink:#fafaf5;--accent:#dcff38;--contrast:#131419;--edge:max(5vw,(100vw - 1440px)/2);--display:'Dela Gothic One',Onest,Arial,sans-serif}
+.mast{min-height:clamp(72px,5.8vw,106px);border-bottom:1px solid #444}
+.mark{font:400 clamp(20px,1.8vw,40px)/1 var(--display);letter-spacing:-.08em}
+.mark span{display:grid;place-items:center;width:1.48em;height:1.48em;font-size:.9em;transform:skewX(-12deg);background:var(--accent);color:var(--contrast)}
+#use{display:grid;grid-template-columns:40% 50%;gap:10%;align-items:center;padding:clamp(28px,3.1vw,78px) var(--edge) clamp(38px,5vw,120px)}
+.desk{display:flex;flex-direction:column;gap:clamp(17px,1.75vw,38px)}
+h1,h2{font:400 min(4.8vw,85px)/.99 var(--display);letter-spacing:-.077em;margin-bottom:.15em}
+h1 span,h2 span{color:var(--accent)}
+.text{position:relative}
+.kicker{display:block;color:#b8b8b8;font-weight:420;margin-bottom:.7em}
+#word{background:none;border:0;border-bottom:2px solid var(--ink);width:100%;font-size:clamp(21px,2.4vw,54px);font-weight:760;text-transform:uppercase;letter-spacing:-.045em;padding:0 2.7em .35em 0;border-radius:0}
+#length{position:absolute;right:0;bottom:1.12em;color:var(--accent)}
+.motions,.palettes,.transport{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.motions button,.palettes button,.transport button{flex:1;padding:.7em;border:1px solid #727272;font-size:clamp(14px,1.12vw,23px);font-weight:540;border-radius:3px}
+.motions [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.palettes button{padding:4px;border:2px solid transparent;display:grid}
+.palettes [aria-pressed=true]{border-color:var(--ink)}
+.palettes i{display:block;background:linear-gradient(112deg,#dcff38 65%,#222bf4 65%);width:100%;height:clamp(35px,3vw,80px);border-radius:1px}
+.palettes button{display:block}
+.palettes button:nth-child(2) i{background:linear-gradient(112deg,#1923de 65%,#fff4de 65%)}
+.palettes button:nth-child(3) i{background:linear-gradient(112deg,#ffc3dd 65%,#970d38 65%)}
+.speed{display:flex;justify-content:space-between;flex-wrap:wrap}
+.speed span{margin:0}
+.speed output{color:var(--accent)}
+#save{background:var(--accent);color:var(--contrast);justify-content:space-between;padding:1em 1.24em;border-radius:3px;font-weight:670}
+.print{width:min(45vw,62svh,790px);min-width:min(42vw,440px);justify-self:center}
+canvas{width:100%;height:auto;aspect-ratio:4/5;background:#dcff38}
+.transport{margin-top:14px}
+.transport button{flex:0 1 8em;white-space:nowrap;padding-inline:.6em}
+.transport .mono{margin-left:auto;color:#ccc}
+#about{padding:6vw var(--edge);background:#262627}
+#about dl{display:grid;grid-template-columns:repeat(3,1fr);gap:4.8vw;margin:4vw 0 2.5vw}
+#about dt{border-top:1px solid #888;padding-top:.9em;margin-bottom:.54em;font-size:clamp(22px,2vw,51px);font-weight:650}
+#about dd{color:#dedede;max-width:29em}
+#about a{color:var(--accent)}
+@media(hover:hover){.motions button:hover,.transport button:hover,.palettes button:hover{border-color:var(--accent)}#save:hover{background:white;color:#121212}}
+@media(max-width:1000px){
+ #use{gap:6%;grid-template-columns:44% 50%}
+ .print{width:100%}
+ .transport button{flex:0 1 6em}
+}
+@media(max-width:760px){
+ :root{--edge:5vw}
+ #use{display:flex;flex-direction:column;gap:24px;padding-block:22px 48px}
+ .print{order:-1;max-width:min(65svh,100%,420px);min-width:0}
+ .desk{width:100%;max-width:500px;gap:20px}
+ h1,h2{font-size:clamp(25px,6.8vw,42px);letter-spacing:-.065em}
+ h1 br{display:none}h1 br+span{display:inline}
+ #word{font-size:26px}
+ .transport{margin-top:10px}
+ .transport .mono{font-size:10px;letter-spacing:-.07em}
+ .transport button{font-size:14px}
+ #about{padding-block:54px}
+ #about dl{grid-template-columns:1fr;gap:24px;margin-block:32px}
+}
+@media(max-width:390px){.mast{min-height:63px;gap:6px}.mast nav{gap:11px}.mark{font-size:18px}.mast nav a{font-size:13px}.transport button{flex-basis:5.6em}.print{max-width:100%}}
+
+h1,h2{word-spacing:.07em}
+@media(min-width:1001px){.print{width:min(45vw,58svh,790px)}}

@@ -104,7 +104,7 @@ RATES = {
          'Deliver a personal calendar and content'),
         ('Как в ASTRODAY, у каждого участника будет свой контент, календарь и срок доступа. Настрою подписку, уведомления и редактор для команды.',
          'Like ASTRODAY, each member gets a calendar, personal data and subscription access. Includes a content editor for your team, notifications and testing of renewals.'),
-        ('В демо можно выбрать дату и пройти путь к подписке без списаний. Персональные расчёты и интеграции для вашего проекта согласуем по отдельному заданию.',
+        ('Проверю, что после продления доступ в Telegram сохраняется. Персональные расчёты и интеграции для вашего проекта согласуем по отдельному заданию.',
          'A technical review comes first. Content production, hosting, third-party APIs and ongoing operations are separate.'), more=True),
     "mobile": Rate("apps", 250000, (4000, 12000),
         ('Приложение с нуля',
@@ -171,6 +171,7 @@ SCREENS = {
     "product": ("astroday","ASTRODAY","ASTRODAY")
 }
 STEPS = {
+    "crm": (("Собрать ответы","Передать в CRM","Назначить менеджера"),("Collect answers","Sync with CRM","Assign an owner")),
     "sitebiz": (("Спроектировать сайт","Подключить сервис","Настроить аналитику"), ()),
     "ios": (("Проверить API","Выбрать платформу","Оценить перенос"),("Review API","Build iOS version","Test on iPhone")),
     "mobile": (("Прототип","Разработка","Тестирование"),("Prototype","Build","Test")),
@@ -206,15 +207,13 @@ def service_url(key, en):
     return ('en/' if en else '') + 'services/' + DETAILS[key]
 
 
-def render(en, crm):
+def render(en):
     def tr(ru, eng):
         return eng if en else ru
     def action(key):
         return f'<a class="contact rates-ask" href="#brief-{key}" data-pick="{RATES[key].title[en]}">{tr("Обсудить задачу","Discuss this project")}</a>'
 
     def example(key):
-        if key=="crm":
-            return crm
         if key in STEPS:
             steps = ''.join(f'<li>{step}</li>' for step in STEPS[key][en])
             return f'<div class="rates-examples"><ol class="rate-steps">{steps}</ol></div>'
@@ -233,9 +232,9 @@ def render(en, crm):
         # Existing booking server accepts only the original service codes.
         if key not in BOOKABLE or (not en and key in ('ios','store','audit')):
             book = ''
-        if key == 'product' and not en:
-            more = '<a class="text-link" href="#demo">Демо ASTRODAY</a>' + more
-        return f"""          <details id="price-{key}" data-family="{group}">
+        low, high = rate.usd if en else (rate.rub, None)
+        bounds = f'data-min="{low or ""}" data-max="{high or ""}" data-plus="{int(rate.more)}"'
+        return f"""          <details id="price-{key}" data-family="{group}" {bounds}>
             <summary><span class="rates-name">{rate.title[en]}<small>{rate.goal[en]}</small></span><span class="rates-fee">{rate.price(en)}</span><span class="rates-toggle" aria-hidden="true"></span></summary>
             <div class="rates-scope"><div class="rates-card">
               <div class="rates-text">
@@ -341,9 +340,8 @@ def main():
     for en,h in enumerate(("index.html","en.html")):
         file=root/h
         src=file.read_text()
-        crm=next(line.strip() for line in src.splitlines() if 'class="rates-examples"' in line and 'data-example-crm' in line)
         start='        <div class="nv-packages">' if 'class="nv-packages"' in src else '        <div class="rates-list">'
-        src=src[:src.index(start)]+render(en,crm)+'\n'+src[src.index('        <div class="rates-note">'):]
+        src=src[:src.index(start)]+render(en)+'\n'+src[src.index('        <div class="rates-note">'):]
         raw=re.search(r'ld\+json">(.*?)</script>',src)[1]
         data=json.loads(raw)
         next(item for item in data["@graph"] if item["@type"]=="Person")["hasOfferCatalog"]=catalog(en)

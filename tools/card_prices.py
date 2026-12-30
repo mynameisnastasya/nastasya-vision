@@ -1,4 +1,4 @@
-"""Render static gallery prices and Russian case estimates from the service list."""
+"""Render static gallery prices and case estimates from the service list."""
 import argparse
 from html import escape
 from pathlib import Path
@@ -46,10 +46,11 @@ def price(slug, service, en):
     return f'<span class="cost-label">{lines}</span>'
 
 
-# Restrict edits to the order block. Demos and client stories contain unrelated
+# Restrict edits to the order block. The apps and client stories contain unrelated
 # prices. Three older cases are not in the gallery but still have a brief link.
 ORDER = re.compile(r'(<p class="order-price">)<span>[^<]*</span><b>[^<]*</b>')
-LAB = re.compile(r'(<div class="for-you"><h2>[^<]*</h2><p>[^<]*</p><p>)[^<]*(?=</p></div>)')
+LAB = re.compile(r'(<h2 id="start">)[^<]*(?=</h2>)')
+EN_ORDER = re.compile(r'(<section class="panel"><div><small>For your project</small><h2>)[^<]*(?=</h2>)')
 
 
 def detail(path, page):
@@ -61,28 +62,35 @@ def detail(path, page):
         return page  # These custom estimates have no numeric price.
     if 'name="format-detection" content="telephone=no"' not in page:
         raise ValueError(f'Missing phone-number detection guard in {path}')
-    offers = rows(path.stem, service, False)
-    lab = path.parent.name == 'lab'
-    pattern = LAB if lab else ORDER
+    en = path.parent.name == 'en'
+    offers = rows(path.stem, service, en)
+    lab = 'lab/folio.js' in page
+    pattern = LAB if lab else EN_ORDER if en else ORDER
     if len(pattern.findall(page)) != len(offers):
         raise ValueError(f'Unexpected number of price rows in {path}')
     entries = iter(offers)
 
     def replace(match):
         label, fee = map(escape, next(entries))
-        row = f'{label} {fee}' if lab else f'<span>{label}</span><b>{fee}</b>'
+        row = f'{label} {fee}' if lab or en else f'<span>{label}</span><b>{fee}</b>'
         return match[1] + row
 
-    return pattern.sub(replace, page)
+    # Avoid rewriting typographic non-breaking spaces in existing case titles.
+    updated = pattern.sub(replace, page)
+    return page if updated.replace('\u00a0', ' ') == page.replace('\u00a0', ' ') else updated
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--details-only', action='store_true', help='Leave both home pages untouched')
     args = parser.parse_args()
-    for folder in ('cases', 'lab'):
+    for folder in ('cases', 'lab', 'en'):
         changed = 0
         for path in sorted((ROOT / folder).glob('*.html')):
+            if folder == 'en' and not any((ROOT / name / path.name).exists() for name in ('lab', 'cases')):
+                continue
+            if folder == 'en' and path.stem in ('liza','yulia','astroday'):
+                continue  # bespoke client presentations with independent copy
             page = path.read_text(encoding='utf-8')
             updated = detail(path, page)
             if updated != page:

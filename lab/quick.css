@@ -29,6 +29,10 @@ html:has(#tryout[open]){overflow:hidden}
 #tryout .live-stage .device .answers button{min-height:46px;overflow-wrap:anywhere}
 #tryout .live-stage .device .answers button:focus-visible{outline:2px solid var(--on);outline-offset:3px}
 #tryout .live-footer{border-top:1px solid #ffffff26}
+.live-actions{display:flex;align-items:center;gap:18px;white-space:nowrap}
+.live-quote{background:var(--leaf);color:var(--ink);font-weight:520;border-radius:99px;min-height:44px;padding:.78em 1.15em;text-align:center;transition:background .2s}
+.live-quote:is(:hover,:focus-visible){background:var(--paper)}
+.live-actions a:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
 .live-open{font-weight:480;color:var(--leaf);display:inline-flex;align-items:center;gap:10px;min-height:44px}
 .live-open:hover{text-decoration:underline;text-underline-offset:5px}
 .live-label{font-size:14px;color:#c4c5ba}
@@ -62,6 +66,18 @@ html:has(#tryout[open]){overflow:hidden}
   .live-name{font-size:23px}
   .live-why{font-size:15px}
   .live-flex{gap:14px}
+}
+@media(max-width:460px){
+  #tryout .live-footer,.live-actions{gap:12px}
+  .live-actions{font-size:15px}
+  .live-quote{padding-inline:1em}
+  .live-quote span{display:none}
+  .live-open{gap:4px}
+}
+@media(max-width:365px){
+  #tryout .live-footer,.live-actions{gap:8px}
+  .live-actions{font-size:14px}
+  .live-open svg{display:none}
 }
 @media(prefers-reduced-motion:no-preference){#tryout[open]{animation:demo-in .29s cubic-bezier(.24,.9,.37,1) both}@keyframes demo-in{from{opacity:0;transform:translateY(15px) scale(.99)}}}
 /* Keep the project controls reachable when a demo grows or reveals a transcript. */

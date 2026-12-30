@@ -1,0 +1,79 @@
+:root{--paper:#fff5e6;--ink:#981527;--rose:#ffc2cf;--serif:cormorant-garamond,Georgia,serif;--edge:max(5vw,(100vw - 1520px)/2)}
+.mast{min-height:clamp(78px,7vw,125px);border-bottom:1px solid #a4122a3b}
+.mark{font:italic 700 clamp(36px,3.65vw,66px)/1 var(--serif);letter-spacing:-.065em;gap:.3em!important}
+.cherries{width:1.15em}
+.showcase{min-height:max(525px,76svh);padding:6vw var(--edge) 8vw;display:grid;grid-template-columns:40% 56%;gap:4%;align-items:center}
+.copy{text-align:center}
+.accent{display:block;font:600 clamp(38px,4vw,78px)/1 Caveat,cursive;rotate:-8deg}
+h1,h2{font:italic 650 min(13.5vw,246px)/.85 var(--serif);letter-spacing:-.07em;margin:.075em 0 .12em -.08em}
+.copy p{font:520 clamp(28px,2.9vw,58px)/.99 var(--serif);letter-spacing:-.036em;max-width:10em;margin:0 auto}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:2.15em;background:var(--ink);color:#fff9eb;font-weight:540;border-radius:99px;padding:1em 1.62em;margin-top:2em}
+.cta span{white-space:nowrap}
+figure{position:relative}
+figure img{width:100%;aspect-ratio:1.35;object-fit:cover;border-radius:52% 52% 5% 5%/57% 57% 8% 8%;object-position:center;outline:1px solid #be4a55;outline-offset:9px}
+figcaption{font:620 italic clamp(28px,3vw,58px)/1 var(--serif);width:3em;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--paper);border:1px dashed;outline:6px solid var(--paper);rotate:12deg;position:absolute;right:4%;bottom:-5%;letter-spacing:-.04em}
+#use{background:#ffc4d0;position:relative;display:grid;grid-template-columns:50% 42%;align-items:center;gap:8%;padding:5vw var(--edge)}
+#use:before,#use:after{content:"";height:27px;position:absolute;inset:-25px 0 auto;background:radial-gradient(ellipse 26px 26px at 50% 100%,#ffc4d0 96%,transparent 100%) 0 0/48px 100% repeat-x}
+#use:after{inset:auto 0 -25px;rotate:180deg}
+.cake{position:relative}
+.cake img{mask-image:radial-gradient(ellipse 69% 69%,#000 70%,transparent 100%);width:100%}
+.cake canvas{position:absolute;inset:0;width:100%;height:auto}
+h2{font-size:clamp(56px,6.45vw,128px);font-style:normal;font-weight:560;letter-spacing:-.045em;margin:0 0 .38em -.025em}
+.write{color:#75111e}
+.field label,#review,#save{display:flex;justify-content:space-between;align-items:center;gap:.65em;width:100%}
+.field label,legend{font-weight:600}
+#count{font-size:.88em;font-variant-numeric:tabular-nums}
+#note{display:block;background:var(--paper);width:100%;border:0;border-radius:14px;font-size:clamp(20px,1.65vw,34px);padding:.64em .92em;margin:.42em 0}
+.field p{font-size:clamp(13px,.93vw,18px);line-height:1.35}
+fieldset{margin-top:1.45em}
+.flavours{display:flex;gap:.47em;margin:.62em 0}
+.flavours button{flex:1;border:1px solid #ae414c;border-radius:50px;padding:.8em .3em;font-weight:550;font-size:clamp(14px,1.13vw,22px)}
+.flavours [aria-pressed=true]{background:#fff6e7;border-color:#fff6e7}
+#info{font-size:.95em}
+#review{margin-top:1.56em}
+#review b{font-weight:540}
+#taste{padding:clamp(75px,9vw,173px) var(--edge) 6vw;text-align:center}
+#taste .cherries{width:clamp(60px,5vw,110px);margin:0 auto 1.8em}
+.menu{text-align:left;margin:4vw auto 0;max-width:1180px}
+.menu a{display:grid;grid-template-columns:30% 1fr 16%;gap:4%;align-items:center;border-bottom:1px dashed;padding:1.45em 0}
+.menu a:first-child{border-top:1px dashed}
+.menu a span{font:italic 565 clamp(38px,4.4vw,75px)/1 var(--serif);letter-spacing:-.046em}
+.menu b{text-align:right;font-weight:540;font-size:1.17em}
+dialog{border-radius:28px;width:min(90vw,440px)}
+.card{padding:32px 28px 15px;text-align:center}
+.close{position:absolute;top:5px;right:8px;width:42px;font-size:28px}
+.card h2{font-size:40px;line-height:1}
+#art{width:min(38svh,320px);margin:0 auto 1.25em;border-radius:14px}
+.card p{font-size:16px;overflow-wrap:anywhere}
+#summary{font-weight:600}
+#save{margin-top:1.3em}
+#return{width:100%;margin-top:.36em}
+@media(hover:hover){.cta:hover{background:#650717}.flavours button:hover{background:#fff4e6}.menu a:hover{color:#cb1c37}.menu a:hover span{transform:translateX(.15em)}.menu a span{transition:transform .22s}}
+@media(max-width:950px){.showcase{min-height:0;padding-block:9vw 12vw}#use{grid-template-columns:47% 49%;gap:4%}.write h2{font-size:7.8vw}.cta{margin-top:1.4em}}
+@media(max-width:740px){
+ .mast{min-height:68px}.mark{font-size:31px}
+ .mast nav{gap:17px}.mast nav a{font-size:14px}
+ .showcase{display:flex;flex-direction:column;gap:38px;padding:43px 7vw 82px}
+ .copy p{font-size:clamp(27px,7vw,44px)}
+ h1{font-size:min(31vw,174px)}
+ figure{max-width:495px}
+ figure img{outline-offset:6px}
+ figcaption{font-size:27px}
+ #use{grid-template-columns:1fr;gap:20px;padding-block:18px 50px}
+ .cake{max-width:430px;justify-self:center}
+ .write{width:100%;max-width:480px;margin:auto}
+ .write h2{font-size:clamp(46px,11vw,64px);line-height:1}
+ .write h2 br{display:none}
+ #taste{padding-bottom:54px}
+ .menu a{grid-template-columns:1fr auto;gap:6px}
+ .menu a span{font-size:36px}
+ .menu p{grid-area:2/1/3/3}
+ .menu b{font-size:16px}
+}
+@media(max-width:420px){
+ .mast nav{gap:12px}.mast nav a{font-size:12px}.mark{font-size:29px}.mast{gap:6px}
+ .showcase{padding-top:30px}.accent{font-size:32px}.copy p{font-size:27px}
+ .cta{font-size:15px}
+ .card{padding:42px 18px 12px}.card h2{font-size:34px}
+}
+@media(max-width:355px){.mark svg{display:none}.mark{font-size:28px}.flavours button{font-size:13px}.cta{padding-inline:1.1em}.write h2{font-size:41px}}

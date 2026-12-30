@@ -116,9 +116,9 @@
 .intro .lead .intro-actions{display:flex;flex-flow:row wrap;align-items:center;gap:10px;pointer-events:auto;margin-top:clamp(18px,2.95svh,52px)}
 .intro .lead .intro-actions a{display:inline-flex;align-items:center;justify-content:center;gap:.53em;font-size:clamp(15px,1.12vw,24px);height:auto;min-height:50px;line-height:1.12;font-weight:510;letter-spacing:-.035em;border-radius:100px;padding:.9em 1.2em;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .intro-actions svg{width:1em;height:1em;flex:none}
-.intro .lead .lead-demo{color:inherit;border:1px solid currentColor}
-.intro .lead .lead-demo svg{width:.75em}
-.intro .lead .lead-demo:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.intro .lead .lead-reel{color:inherit;border:1px solid currentColor}
+.intro .lead .lead-reel svg{width:.75em}
+.intro .lead .lead-reel:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 #work .teaser:not([hidden]){display:flex;flex:none;border-color:#c3da9a86;color:var(--leaf);background:none;min-height:44px;padding:.76em 1.12em}
 #work .teaser small{color:inherit}
 #work .teaser:hover,#work .teaser:focus-visible{background:var(--leaf);color:var(--ink)}
@@ -140,7 +140,7 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
  .intro .lead .lead-facts{font-size:clamp(16px,min(4.28vw,2.15svh),23px);line-height:1.35;margin-top:.87em;max-width:23em}
  .intro .lead .intro-actions{flex-flow:row nowrap;gap:clamp(11px,3.1vw,18px);margin-top:clamp(18px,2.7svh,32px)}
  .intro .lead .intro-actions a{font-size:clamp(14px,3.78vw,19px);padding:.86em 1.07em;min-height:48px;gap:.5em}
- .intro .lead .lead-demo:hover,.intro .lead .estimate:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+ .intro .lead .lead-reel:hover,.intro .lead .estimate:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 }
 @media(max-width:600px){
  .intro .lead .intro-actions a{padding:.85em .4em;gap:.38em;flex:1;min-width:0}
@@ -171,11 +171,11 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
  .intro .lead:before{display:none}
  .intro .lead .intro-actions{gap:clamp(12px,1.32vw,28px)}
  .intro .lead .intro-actions a{padding:.82em 1.12em;gap:.5em;min-height:46px}
- .intro .lead .intro-actions .lead-demo{
+ .intro .lead .intro-actions .lead-reel{
    padding-inline:0;border:0;border-radius:0;background:none;color:var(--ink);gap:.54em;
  }
- .intro .lead .lead-demo:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.25em}
- .intro .lead .lead-demo svg{width:.68em}
+ .intro .lead .lead-reel:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.25em}
+ .intro .lead .lead-reel svg{width:.68em}
  .intro .lead .lead-facts{max-width:17em}
 }
 @media(orientation:landscape) and (max-aspect-ratio:1.44/1){
@@ -186,7 +186,7 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
 @media(orientation:landscape) and (max-width:1150px), (orientation:landscape) and (max-aspect-ratio:1.44/1){
  .intro .lead .intro-actions{flex-flow:column;align-items:flex-start;gap:9px}
  .intro .lead .intro-actions a{min-height:44px;font-size:clamp(14px,1.34vw,20px)}
- .intro .lead .intro-actions .lead-demo{padding-inline:.68em}
+ .intro .lead .intro-actions .lead-reel{padding-inline:.68em}
  .intro .lead .lead-facts{font-size:clamp(14px,min(1.6vw,2.4svh),22px)}
 }
 @media(orientation:landscape) and (max-height:545px){
@@ -204,7 +204,7 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
  .intro .lead{bottom:3.5svh}
  .intro .word{font-size:min(25vw,49svh)}
 }
-#solutions,#demo{scroll-margin-top:var(--head)}
+#solutions{scroll-margin-top:var(--head)}
 .dm-list .dm-text{margin-bottom:1em}
 .dm-list a:focus-visible,.nv-package:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 

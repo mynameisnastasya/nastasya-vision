@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#823a25">
+<meta name="description" content="Тихий двор с бассейном в Медине. Подберите даты проживания и рассчитайте стоимость на двоих.">
+<title>SIRRA · Риад в Марракеше</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23823a25"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23fbe8c8">S</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/cormorant-garamond.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-sirra.css">
+<script src="special.js" defer></script>
+<script src="special-sirra.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a class="mark" href="#top" aria-label="SIRRA"><svg viewBox="0 0 60 54" aria-hidden="true"><path d="M9 49V28Q9 13 30 4 51 13 51 28V49M5 49H55M0 53H60M19 49a11 11 0 1 1 22 0M30 18V33M17 28 22 35M43 28 38 35M12 39l5 3M48 39l-5 3"/></svg> SIRRA</a>
+  <nav><a href="#riad">О доме</a><a href="#use">Выбрать даты</a></nav>
+</header>
+<main>
+  <section class="courtyard">
+    <img src="../../lab/art/sirra.webp" width="1536" height="1024" alt="Бассейн во внутреннем дворике риада, арка и оливковое дерево" fetchpriority="high">
+    <div class="heading"><p>Марокко &nbsp; · &nbsp; Марракеш</p><h1>SIRRA</h1></div>
+    <div class="intro"><p>Тихий риад<br>в сердце <em>Медины.</em></p><a href="#use">Планировать поездку <span>↓</span></a></div>
+  </section>
+  <section id="riad">
+    <span class="label">Двор риада</span>
+    <h2>Здесь время видно<br>по <em>тени пальмы.</em></h2>
+    <p>За аркой остаётся город. Во дворе шелестит олива, по стенам бегут блики от воды. Утром здесь хорошо читать, а в полдень — остыть в бассейне.</p>
+    <a href="#use" class="link">140 € за ночь на двоих &nbsp; ↓</a>
+  </section>
+  <section id="use" aria-label="План поездки">
+    <div class="dates">
+      <span class="label">Марракеш &nbsp; • &nbsp; SIRRA</span>
+      <h2>Ваша <em>поездка</em></h2>
+      <p id="guide" role="status">Укажите дату заезда, затем дату отъезда.</p>
+      <div class="calendar">
+        <div class="month"><button id="prev" aria-label="Предыдущий месяц">←</button><h3 aria-live="polite"></h3><button id="next" aria-label="Следующий месяц">→</button></div>
+        <div class="weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+        <div id="days"></div><a id="summary" class="link" href="#plan" hidden></a>
+      </div>
+    </div>
+    <div class="itinerary" id="plan">
+      <div class="invoice">
+        <h3>Двое гостей</h3>
+        <dl><div><dt>Заезд</dt><dd id="arrive">—</dd></div><div><dt>Отъезд</dt><dd id="leave">—</dd></div>
+        <div class="sum"><dt id="length">Ночь</dt><dd id="cost">140 €</dd></div></dl>
+        <button id="save" disabled>Добавить в календарь &nbsp; ↓</button>
+        <button id="reset" disabled>Сбросить даты</button>
+        <p>Скачайте файл .ics с датами поездки. Для бронирования нужно отдельно уточнить наличие мест.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="imprint"><span>SIRRA · Марракеш</span><a class="credit" href="../../lab/sirra.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

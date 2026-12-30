@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#161616">
+<meta name="description" content="Посмотрите, как меняется высота на пути к вершине, и рассчитайте время прохождения 8,4 км с учётом набора высоты.">
+<title>HØYDE / Высота на маршруте</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23161616"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23ff5133">H</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/sofia-sans-extra-condensed.css">
+<link rel="stylesheet" href="../fonts/martian-mono.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-hoyde.css">
+<script src="special.js" defer></script>
+<script src="special-hoyde.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a class="mark" href="#top" aria-label="HØYDE"><svg viewBox="0 0 78 42" aria-hidden="true"><path fill="currentColor" d="M0 42 28 0 43 22 36 32 28 20 13 42ZM34 42 56 9 78 42H65L56 29 47 42Z"/></svg></a>
+  <span class="kicker">Профиль высоты / 01</span>
+  <nav><a href="#use">Рельеф</a><a href="#time">Время в пути</a></nav>
+</header>
+<main>
+  <section class="mountain">
+    <img src="../../lab/art/hoyde.webp" width="1536" height="1024" alt="Скалистая вершина в облаках, на склоне стоит человек в красной куртке" fetchpriority="high">
+    <div class="title">
+      <h1>HØYDE</h1>
+      <div><span class="kicker">Северный гребень</span><b>2 147 м</b></div>
+    </div>
+    <div id="use">
+      <div class="readings" role="group" aria-label="Выбранная точка">
+        <div><span>Высота</span><output id="elevation" for="km"></output></div>
+        <div><span>Путь</span><output id="current" for="km"></output></div>
+        <div><span>Осталось</span><output id="remaining" for="km"></output></div>
+        <button id="tour">Обзор маршрута</button>
+      </div>
+      <div class="profile">
+        <svg viewBox="-6 -8 432 140" preserveAspectRatio="none" role="img" aria-label="Высотный график. Старт на 1103 метрах, вершина 2147 метров на шестом километре.">
+          <path class="area"/><polyline class="line"/><polyline class="travel"/><line class="markline" y2="128"/>
+        </svg>
+        <span class="cursor"></span>
+        <input type="range" min="0" max="420" value="168" id="km" aria-label="Положение на маршруте">
+      </div>
+      <div class="points"><button data-at="0">Старт</button><button data-at="120">Перевал</button><button data-at="300">Вершина</button><button data-at="420">Финиш</button></div>
+    </div>
+  </section>
+  <section id="time">
+    <div class="description">
+      <span class="kicker">8,4 км &nbsp; / &nbsp; <span id="climb"></span> набора</span>
+      <h2>Сколько<br>идти?</h2>
+      <p>Выберите скорость на ровном участке. К времени в пути прибавим по часу на каждые 600 м подъёма. Остановки и сложность спуска в расчёт не входят.</p>
+    </div>
+    <div class="result">
+      <label>Скорость <output for="pace" id="speed"></output><input id="pace" type="range" min="2" step=".5" max="6" value="4"></label>
+      <dl>
+        <div><dt>До выбранной точки</dt><dd id="until"></dd></div>
+        <div><dt>Отсюда до финиша</dt><dd id="rest"></dd></div>
+        <div class="total"><dt>Весь маршрут</dt><dd id="duration"></dd></div>
+      </dl>
+      <a href="#use" class="link">Сменить точку ↑</a>
+      <button id="save">Сохранить расчёт ↓</button>
+    </div>
+    <p class="safety">Профиль условный. Для выхода в горы используйте карту реального маршрута и учитывайте погоду, состояние тропы и свою подготовку.</p>
+  </section>
+</main>
+<footer class="imprint"><span>HØYDE · Рельеф</span><a class="credit" href="../../lab/hoyde.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

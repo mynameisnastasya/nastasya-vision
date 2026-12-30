@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#091a3b">
+  <meta name="description" content="Выберите объект, посчитайте увеличение телескопа и оставьте заметку о том, что удалось разглядеть.">
+  <title>Зенит · Зенит · Наблюдение за небом</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%23091a3b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%206a10%2010%200%201%200%20.1%200ZM5%2016Q-5%2026%2010%2021L23%2015Q36%208%2026%2010%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="atelier.css?v=1">
+  <script defer src="atelier.js?v=1"></script>
+  <script defer src="atelier-pocket.js?v=1"></script>
+</head>
+<body id="top" data-project="kosmos" class="pocket kosmos scope" style="--ink:#091a3b;--paper:#e2ecff;--accent:#96ceff;--fx:70%;--round:24px;--face:Manrope;--weight:700">
+<header>
+  <a class="wordmark" href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6a10 10 0 1 0 .1 0ZM5 16Q-5 26 10 21L23 15Q36 8 26 10"/></svg><span>Зенит</span></a>
+  <nav aria-label="Разделы"><a href="#notes">Как наблюдать</a><a href="#use" class="action">Настроить телескоп <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></nav>
+</header>
+<main>
+  <section class="hero" aria-label="Зенит · Наблюдение за небом"><figure class="scene"><img fetchpriority="high" src="../../lab/art/kosmos.webp" alt=""></figure><div class="copy"><p class="eyebrow">Зенит · Наблюдение за небом</p><h1>Первая <i>ясная ночь</i></h1><p class="lead">Выберите объект, посчитайте увеличение телескопа и оставьте заметку о том, что удалось разглядеть.</p><a href="#use" class="go">Настроить телескоп <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></div><div class="caption">Атлас № 01 · Солнечная система</div></section>
+  <section id="use" tabindex="-1" aria-label="В поле зрения">
+    <h2>В поле зрения</h2>
+    <noscript>Для интерактивного подбора включите JavaScript.</noscript>
+    <div class="bench">
+      <div class="inputs">
+<fieldset data-control="radio" id="f0"><legend>Объект</legend><div class="options"><label><input type="radio" name="f0" value="0" checked><span>Луна</span></label><label><input type="radio" name="f0" value="1"><span>Юпитер</span></label><label><input type="radio" name="f0" value="2"><span>Сатурн</span></label></div></fieldset>
+<fieldset data-control="range" id="f1"><legend>Фокусное расстояние телескопа</legend><output for="x1" data-unit=" мм">750 мм</output><input type="range" aria-label="Фокусное расстояние телескопа" min="300" max="2000" step="50" value="750" id="x1"></fieldset>
+<fieldset data-control="radio" id="f2"><legend>Окуляр</legend><div class="options"><label><input type="radio" name="f2" value="0" checked><span>25 мм</span></label><label><input type="radio" name="f2" value="1"><span>15 мм</span></label><label><input type="radio" name="f2" value="2"><span>10 мм</span></label></div></fieldset>
+<fieldset data-control="text" id="f3"><legend>Заметка наблюдателя</legend><input type="text" aria-label="Заметка наблюдателя" placeholder="Что было видно?" value="" maxlength="90" autocomplete="off" spellcheck="false"></fieldset>
+        <div id="extra"></div>
+        <a class="jump" href="#result">К результату ↓</a>
+      </div>
+      <div class="result" id="result" tabindex="-1">
+
+        <div id="picture" aria-hidden="true"></div>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <h3 id="answer"></h3><p id="explain"></p><dl id="stats"></dl>
+        </div>
+        <div class="tools">
+          <button type="button" id="save">Скачать наблюдение <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v16m-7-7 7 7 7-7M5 21v6h22v-6"/></svg></button>
+          <a class="back" href="#use">Изменить ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notes" tabindex="-1" aria-label="Как наблюдать">
+    <h2>Как наблюдать</h2>
+    <div class="notes-layout"><figure><img class="detail" src="../../lab/art/kosmos.webp" loading="lazy" alt=""></figure><div class="stories"><article><span>01</span><div><h3><a href="#use" data-pick="0,0">Луна <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Ищите линию между светом и тенью. Рядом с ней даже небольшие кратеры отбрасывают длинные тени.</p></div></article>
+<article><span>02</span><div><h3><a href="#use" data-pick="0,1">Юпитер <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Рядом с диском можно заметить до четырёх ярких спутников. Сделайте набросок и сравните их положение следующей ночью.</p></div></article>
+<article><span>03</span><div><h3><a href="#use" data-pick="0,2">Сатурн <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>При спокойной атмосфере заметен наклон колец к диску. Выбирайте объект, когда он поднялся выше над горизонтом. Никогда не направляйте телескоп на Солнце.</p></div></article></div></div>
+    <a href="#use" class="return">Настроить телескоп <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a>
+  </section>
+</main>
+<footer><a href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6a10 10 0 1 0 .1 0ZM5 16Q-5 26 10 21L23 15Q36 8 26 10"/></svg> Наверх ↑</a><a href="../../lab/kosmos.html">Дизайн · Настасья</a></footer>
+</body>
+</html>

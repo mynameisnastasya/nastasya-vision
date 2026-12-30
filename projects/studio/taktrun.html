@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#1a1110">
+  <meta name="description" content="От первого круга у озера до быстрого бега вдоль реки. Найдите свою группу и посчитайте время финиша.">
+  <title>Такт.Run · Открытый беговой клуб · Москва</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%231a1110%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2025%2012%207h4L6%2025ZM11%2025%2021%207h4L15%2025ZM20%2025%2030%207%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="atelier.css?v=1">
+  <script defer src="atelier.js?v=1"></script>
+  <script defer src="atelier-race.js?v=1"></script>
+</head>
+<body id="top" data-project="taktrun" class="race taktrun sprint" style="--ink:#1a1110;--paper:#faf4e9;--accent:#ff512d;--fx:75%;--round:24px;--face:Oswald;--weight:700">
+<header>
+  <a class="wordmark" href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 25 12 7h4L6 25ZM11 25 21 7h4L15 25ZM20 25 30 7"/></svg><span>Такт.Run</span></a>
+  <nav aria-label="Разделы"><a href="#notes">Три маршрута</a><a href="#use" class="action">Выбрать темп <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></nav>
+</header>
+<main>
+  <section class="hero" aria-label="Открытый беговой клуб · Москва"><figure class="scene"><img fetchpriority="high" src="../../lab/art/taktrun.webp" alt=""></figure><div class="copy"><p class="eyebrow">Открытый беговой клуб · Москва</p><h1>Бежим <i>вместе</i></h1><p class="lead">От первого круга у озера до быстрого бега вдоль реки. Найдите свою группу и посчитайте время финиша.</p><a href="#use" class="go">Выбрать темп <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></div><div class="lane-mark"><span>Вторник · 19:00</span><i></i></div></section>
+  <section id="use" tabindex="-1" aria-label="Во сколько финиш?">
+    <h2>Во сколько финиш?</h2>
+    <noscript>Для интерактивного подбора включите JavaScript.</noscript>
+    <div class="bench">
+      <div class="inputs">
+<fieldset data-control="radio" id="f0"><legend>Дистанция</legend><div class="options"><label><input type="radio" name="f0" value="0"><span>3 км</span></label><label><input type="radio" name="f0" value="1" checked><span>5 км</span></label><label><input type="radio" name="f0" value="2"><span>8 км</span></label></div></fieldset>
+<fieldset data-control="time" id="f1"><legend>Время старта</legend><input type="time" aria-label="Время старта" value="19:00" required></fieldset>
+<fieldset data-control="range" id="f2"><legend>Паузы по пути</legend><output for="x2" data-unit=" мин">0 мин</output><input type="range" aria-label="Паузы по пути" min="0" max="20" step="1" value="0" id="x2"></fieldset>
+<fieldset data-control="radio" id="f3"><legend>Группа</legend><div class="options"><label><input type="radio" name="f3" value="0" checked><span>Бодрее</span></label><label><input type="radio" name="f3" value="1"><span>Спокойнее</span></label></div></fieldset>
+        <div id="extra"></div>
+        <a class="jump" href="#result">К результату ↓</a>
+      </div>
+      <div class="result" id="result" tabindex="-1">
+
+        <div id="picture" aria-hidden="true"></div>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <h3 id="answer"></h3><p id="explain"></p><dl id="stats"></dl>
+        </div>
+        <div class="tools">
+          <button type="button" id="save">Сохранить тренировку <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v16m-7-7 7 7 7-7M5 21v6h22v-6"/></svg></button>
+          <a class="back" href="#use">Изменить ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notes" tabindex="-1" aria-label="Три маршрута">
+    <h2>Три маршрута</h2>
+    <div class="notes-layout"><figure><span class="crop" style="--ratio:146/144;--scale:219.1781%;--left:-13.0137%;--top:-378.4722%"><img src="../../lab/art/taktrun-case.webp" width="1440" height="6141" loading="lazy" alt=""></span></figure><div class="stories"><article><span>01</span><div><h3><a href="#use" data-pick="0,0">3 км · Озеро <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Встречаемся у деревянного спуска к воде. Чередуем ходьбу и лёгкий бег. Первая группа держит 8:30 на километр, вторая — 10:00.</p></div></article>
+<article><span>02</span><div><h3><a href="#use" data-pick="0,1">5 км · Фонтан <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Бежим по парковому кольцу в разговорном темпе. Старт у большого фонтана. Две группы на выбор — 6:30 или 8:00 на километр.</p></div></article>
+<article><span>03</span><div><h3><a href="#use" data-pick="0,2">8 км · Река <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>От пешеходного моста вдоль набережной и обратно. Темповая группа держит 5:00 на километр, вторая — 7:30. Приходите за десять минут до старта.</p></div></article></div></div>
+    <a href="#use" class="return">Выбрать темп <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a>
+  </section>
+</main>
+<footer><a href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 25 12 7h4L6 25ZM11 25 21 7h4L15 25ZM20 25 30 7"/></svg> Наверх ↑</a><a href="../../lab/taktrun.html">Дизайн · Настасья</a></footer>
+</body>
+</html>

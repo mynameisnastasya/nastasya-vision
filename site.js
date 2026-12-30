@@ -21,7 +21,6 @@
   const focusSpot = $('.pupil-target');
   const featureCaption = $('.work-heading');
   const archive = $('.archive-head'), toggleLayout = $('.layout-toggle');
-  const flow = $('#flow');
   const offerTitle = $('.suggestion-title span');
   const filmMode = $('.switch-film');
   let galleryOpen = false;
@@ -112,7 +111,6 @@
   };
   function suggest(goal) {
     const {rate,example} = goal.dataset;
-    $('.suggestion [data-example-crm]').hidden = rate !== 'crm';
     const offer = document.getElementById('price-' + rate);
     goals.forEach(b => b.setAttribute('aria-pressed', String(b === goal)));
     $('.suggestion h3').textContent = offer.querySelector('.rates-ask').dataset.pick;
@@ -149,28 +147,6 @@
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) guide.close();
     };
   }
-  // Visitors can try one branch of the bot, using example data only.
-  const answers = $$('.answers button');
-  const output = $('.example-result');
-  $$('[data-example-crm]').forEach(opener => opener.onclick = () => {
-    $('.example-wait').hidden = false;
-    output.hidden = true;
-    answers.forEach(b => b.setAttribute('aria-pressed','false'));
-    flow.showModal();
-  });
-  answers.forEach(btn => btn.onclick = () => {
-    answers.forEach(b => b.setAttribute('aria-pressed',String(btn === b)));
-    $('.example-wait').hidden = true;
-    output.hidden = false;
-    output.querySelector('b').textContent = btn.textContent;
-    if (!reduce.matches) output.animate?.([{opacity:0, transform:'translateY(8px)'},{opacity:1,transform:'none'}], {duration:240, easing:'ease-out'});
-  });
-  $('.example-end button').onclick = () => flow.close();
-  flow.addEventListener('click', e => {
-    if(e.target !== flow) return;
-    const r = flow.getBoundingClientRect();
-    if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) flow.close();
-  });
   const questions = $('#questions');
   // Keep the native swipe gesture and offer large tap targets for each case.
   const dmList = $('.dm-list'), dmStep = $('.dm-step');
@@ -363,11 +339,20 @@
       art.style.removeProperty('--py');
     });
   }
-  let updatePreviews;
+  function placeInvitation(host){
+    const shown=cards.filter(c=>!c.hidden&&!c.classList.contains('later'));
+    const row=shown[0]?.classList.contains('feature')||matchMedia('(max-width:740px)').matches?0:1;
+    const anchor=shown[row]||shown[0];
+    if(anchor && anchor.nextElementSibling!==host)anchor.after(host);
+  }
+  document.addEventListener('nv:invite',e=>placeInvitation(e.target));
+  matchMedia('(max-width:740px)').addEventListener('change',()=>{
+    const host=gallery.querySelector('nv-choice');
+    if(host)placeInvitation(host);
+  });
   const firstBatch=()=>category==="all"?3:matchMedia("(max-width:740px)").matches?7:9;
   let batch=firstBatch();
   function layoutProjects(){
-    updatePreviews?.();
     const active=cards.filter(c=>!c.hidden);
     const count=Math.min(active.length,batch);
     const remaining=active.length-count;
@@ -379,9 +364,11 @@
     });
     const clientsOnly=category==='all'&&count===3;
     work.toggleAttribute('data-folded',clientsOnly);
+    const invitation=gallery.querySelector('nv-choice');
+    if(invitation)placeInvitation(invitation);
     archive.hidden=!remaining;
-    archive.querySelector('.shown').textContent=(english ? "Showing " : 'На экране ')+count+(english ? " of " : ' из ')+active.length;
-    toggleLayout.querySelector('span').textContent=clientsOnly ? (english?'Explore concepts':'Показать концепты') : (english ? "Show more " : 'Показать ещё ')+Math.min(12,remaining);
+    archive.querySelector('.shown').textContent=clientsOnly ? (english ? 'Project details' : 'Кейсы и цены') : (english ? "Showing " : 'На экране ')+count+(english ? " of " : ' из ')+active.length;
+    toggleLayout.querySelector('span').textContent=clientsOnly ? (english?'Show 12 more with details':'Ещё 12 с описанием') : (english ? "Show more " : 'Показать ещё ')+Math.min(12,remaining);
     measure();
   }
   toggleLayout.onclick=()=>{
@@ -458,22 +445,37 @@
   findInput.addEventListener('input',()=>showKind(currentKind));
   function showKind(kind) {
     currentKind=kind;
-    const query=findInput.value.trim().toLocaleLowerCase('ru').replaceAll('ё','е');
+    const clean=str=>str.toLocaleLowerCase('ru').replaceAll('ё','е').replaceAll('ø','o')
+      .replace(/[a-z\u00c0-\u024f]+/gi,word=>word.normalize('NFD').replace(/[\u0300-\u036f]/g,''))
+      .replace(/[^a-zа-я0-9]+/gi,' ').trim();
+    const query=clean(findInput.value).split(' ');
     let matches=0;
     $$('.kinds button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.show === kind)));
     $$('#works-list .directory a').forEach(a => {
-      const needle=a.textContent;
-      a.hidden = (!!kind && !a.dataset.kind.split(' ').includes(kind)) || !needle.toLocaleLowerCase('ru').replaceAll('ё','е').includes(query);
+      const needle=clean(a.dataset.key||a.textContent);
+      a.hidden = (!!kind && !a.dataset.kind.split(' ').includes(kind)) || !query.every(word=>needle.includes(word));
       if(!a.hidden)matches++;
     });
-    $('#find-status').textContent=matches?(english ? "Projects found — " : 'Найдено работ — ')+matches:(english ? "No matches. Try a different topic or category." : 'Совпадений нет. Попробуйте другую тему или категорию.');
+    $('#find-status').textContent=matches?(english?'Found '+matches:'Найдено '+matches):(english?'No results. Try another search or category.':'Ничего не найдено. Измените запрос или категорию.');
+    catalogue.scrollTop=0;
   }
-  $('.open-list').onclick = () => {
-    $('#works-list input').value='';
-    showKind(category==='all'?'':category);
-    catalogue.showModal();
-    catalogue.scrollTop = 0;
-  };
+  function openGallery(kind='',locate=null){
+    findInput.value='';
+    showKind(kind);
+    if(!catalogue.open)catalogue.showModal();
+    catalogue.scrollTop=0;
+    const row=$('#works-list .kinds'), active=row.querySelector('[aria-pressed=true]');
+    if(active)row.scrollLeft=Math.max(0,active.offsetLeft-row.offsetLeft-10);
+    if(locate){
+      const item=$$('#works-list .directory a').find(a=>a.href===locate && !a.hidden);
+      if(item){item.focus({preventScroll:true});item.scrollIntoView({block:'center',behavior:'instant'})}
+    }
+  }
+  $('.open-list').onclick=()=>openGallery(category==='all'?'':category);
+  catalogue.addEventListener('close',()=>{
+    if(location.hash==='#gallery')changeHash(category==='all'?'#work':'#'+category);
+    galleryOpen=false;
+  });
   $$('.kinds button').forEach(btn => btn.onclick = () => showKind(btn.dataset.show));
   catalogue.addEventListener('click', e => {
     const link = e.target.closest('.directory a');
@@ -503,10 +505,10 @@
     $('#film-index').textContent = (visible.indexOf(card)+1) + ' / ' + visible.length;
     const title = card.querySelector('h3');
     $('#film-name').replaceChildren(...Array.from(title.childNodes, n => n.cloneNode(true)));
-    const demo = card.querySelector('.demo');
+    const projectSite = card.querySelector('.project-site');
     $('.player-case').href = card.querySelector('.project-link').href;
-    $('.player-demo').href = demo.href;
-    $('.player-demo span').textContent = demo.textContent;
+    $('.player-site').href = projectSite.href;
+    $('.player-site span').textContent = projectSite.textContent;
     video.setAttribute('aria-label', (english ? "Project video “" : 'Видео проекта «') + title.textContent + (english ? '”' : '»'));
     const poster=card.querySelector(reel?'.home-shot img':'.screen img');
     video.poster = poster.currentSrc || poster.src;
@@ -553,6 +555,7 @@
   function remember(e, card) {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     mark(card);
+    galleryOpen=catalogue.open?currentKind||'all':false;
     changeHash('#case-' + card.dataset.id);
     // Restore the chosen card by its key after font loading or a grid resize.
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -567,16 +570,19 @@
       play(card,button.classList.contains('presentation'));
     });
     card.querySelector('.project-link').onclick = e => remember(e,card);
-    if(card.classList.contains('concept'))card.querySelector('.demo').onclick=e=>remember(e,card);
   });
   $('.player-case').onclick = e => remember(e, showing);
-  $$('.nv-demo-quote, .project-actions [data-example]').forEach(a => a.addEventListener('click', e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
+  function requestExample(id) {
     const brief = $('#brief');
-    brief.dispatchEvent(new CustomEvent('pickexample', {detail:a.dataset.example}));
+    brief.dispatchEvent(new CustomEvent('pickexample', {detail:id}));
     measure();
     move(scrollY + brief.getBoundingClientRect().top - head, 0, brief);
+  }
+  const requestCard = card => requestExample(card.dataset.id);
+  $$('.project-actions [data-example]').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    requestExample(a.dataset.example);
   }));
   $$('.dm-list a:not(.dm-brief), .bio .text-link, .rates-examples a:not(.rates-ask)').forEach(a => {
     const card = cards.find(c => c.querySelector('.project-link').href === a.href);
@@ -619,6 +625,7 @@
     animation = requestAnimationFrame(tick);
   }
   function go(hash, initial = false, fly = false) {
+    if (hash === '#demo') { hash = '#case-astroday'; changeHash(hash); }
     const price = rates.find(item => '#' + item.id === hash);
     const service = rates.find(item => '#brief-' + item.id.slice(6) === hash);
     const customService = ({'#brief-dashboard':'dashboard','#brief-duo':'duo','#brief-catalog':'catalog','#brief-suite':'suite'})[hash];
@@ -636,6 +643,14 @@
       // Offset within the grid is independent of the clip and scale of the intro.
       const where = run + card.offsetTop - head - 18;
       move(Math.max(run, where), 0, card);
+      const restoring=performance.getEntriesByType?.('navigation')[0]?.type==='back_forward';
+      if(initial&&restoring&&history.state?.galleryOpen){
+        const group=history.state.galleryOpen;
+        openGallery(typeof group==='string' && group!=='all'?group:'',card.querySelector('.project-link').href);
+      }
+    } else if (hash==='#gallery'){
+      move(run,0,work);
+      openGallery();
     } else if (['#ideas','#sites','#telegram','#clients','#shop','#apps','#biz'].includes(hash)) {
       filter(hash.slice(1));
       move(run, 0, work);
@@ -651,9 +666,9 @@
         const part = cap((scrollY-closeStart)/Math.max(1,closeEnd-closeStart));
         move(closeEnd, Math.max(280, 1980*(1-part)), end);
       }
-    } else if (hash === '#solutions' || hash === '#demo') {
+    } else if (hash === '#solutions') {
       const target=$(hash);
-      move(scrollY + target.getBoundingClientRect().top - head - (hash === '#solutions' ? 22 : 0), 0, target);
+      move(scrollY + target.getBoundingClientRect().top - head - 22, 0, target);
     } else if (hash === '#questions') {
       move(scrollY + questions.getBoundingClientRect().top - head, 0, questions);
     } else if (hash === '#about') move(about.offsetTop, 0, about);
@@ -677,9 +692,9 @@
   $('.again').onclick = () => go('#finale');
   function navigate(e) {
     const a = e.currentTarget;
+    if (a.matches('.lead-reel') && !$('.teaser').hidden) return;
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target === '_blank') return;
     e.preventDefault();
-    if (flow.open) flow.close();
     if (guide.open) guide.close();
     if (a === skip) {changeHash('#work');move(run, 0, work);}
     else if (a === jump || a.matches('.talk, .bio .contact')) {changeHash('#contact');move(closeEnd, 0, end);}
@@ -689,7 +704,7 @@
   }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click',navigate));
   addEventListener('keydown', e => {
-    if (e.defaultPrevented || $('#tryout')?.open || $('#show').open || e.ctrlKey || e.metaKey || e.altKey || catalogue.open || guide.open || flow.open || e.target.closest('input,textarea,select')) return;
+    if (e.defaultPrevented || $('#show').open || e.ctrlKey || e.metaKey || e.altKey || catalogue.open || guide.open || e.target.closest('input,textarea,select')) return;
     if (cinema.open) {
       if (e.target !== video && ['ArrowLeft','ArrowRight'].includes(e.key)) {
         e.preventDefault();
@@ -725,57 +740,13 @@
     observe.observe(work);
     observe.observe(about);
     observe.observe(questions);
-    observe.observe($('#demo'));
   }
   if (typeof createShowcase==='function') {
     createShowcase({
       cards:cards.filter(c=>!c.classList.contains('concept')), reduce, remember,
       current:()=>showing,
-      request(card){
-        const brief=$('#brief');
-        brief.dispatchEvent(new CustomEvent('pickexample',{detail:card.dataset.id}));
-        measure();
-        move(scrollY+brief.getBoundingClientRect().top-head,0,brief);
-      }
+      request:requestCard
     });
-  }
-  // Preview widgets are an enhancement. Until their styles are available,
-  // gallery links go directly to the full examples, including on a failed load.
-  async function loadPreviews() {
-    const template = $('#preview-styles');
-    if (!template) return;
-    const assets = template.content;
-    const pending = Array.from(assets.querySelectorAll('link,script[src]'), node =>
-      new Promise(resolve => {
-        const script = node.tagName === 'SCRIPT';
-        const resource = script ? document.createElement('script') : node;
-        resource.onload = () => resolve(true);
-        resource.onerror = () => resolve(false);
-        if (script) {
-          resource.async = false;
-          resource.src = node.src;
-        }
-        document.head.append(resource);
-      }));
-    template.remove();
-    if ((await Promise.all(pending)).every(Boolean) && typeof createPreviews === 'function') {
-      updatePreviews = createPreviews({cards, remember, reduce});
-      measure();
-    }
-  }
-  // Keep native case links until preview code and fonts have loaded.
-  const previewWatch = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    previewWatch.disconnect();
-    loadPreviews();
-  }, {rootMargin:'200px 0px'});
-  previewWatch.observe($('.own-ideas'));
-  if (location.hash && location.hash !== '#top') loadPreviews();
-  addEventListener('scroll', loadPreviews, {passive:true, once:true});
-  work.addEventListener('focusin', loadPreviews, {once:true});
-  for (const link of document.querySelectorAll('a[href="#work"]')) {
-    link.addEventListener('pointerenter', loadPreviews, {once:true});
-    link.addEventListener('focus', loadPreviews, {once:true});
   }
   // WebKit can report a failed stylesheet after deferred scripts start.
   function staticLayout() {
@@ -786,6 +757,7 @@
   if (root.classList.contains('plain')) staticLayout();
   else $('#base-css')?.addEventListener('error', staticLayout, {once:true});
   root.classList.add('js');
+  if(typeof window.createExhibit==='function')window.createExhibit({cards,english,reduce,remember,openGallery});
   galleryOpen = !!history.state?.galleryOpen;
   work.dataset.category = category;
   layoutProjects();
@@ -808,7 +780,14 @@
   addEventListener('pageshow', e => {
     if (e.persisted) {
       resize();
-      if (location.hash.startsWith('#case-')) go(location.hash, true);
+      if (location.hash.startsWith('#case-')){
+        go(location.hash,true);
+        if(history.state?.galleryOpen&&!catalogue.open){
+          const group=history.state.galleryOpen;
+          const card=cards.find(c=>'#case-'+c.dataset.id===location.hash);
+          if(card)openGallery(typeof group==='string'&&group!=='all'?group:'',card.querySelector('.project-link').href);
+        }
+      }
     }
   });
 })();

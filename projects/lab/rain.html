@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#1d3234">
@@ -42,27 +43,85 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .btn{border:0;background:#16211f;color:var(--fg);min-height:58px;padding:.6rem 1.8rem;border-radius:4rem;font:400 1.06rem "Geologica",sans-serif}.btn:hover{background:#35524d}.btn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.set .row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
 @media(max-width:800px){.hero img{object-position:74% 50%}.bar{padding:.9rem 1.2rem}.bar nav a:first-child{display:none}.hero{min-height:600px;height:min(100svh,844px)}.hero>img{object-position:50% 50%}.hero h1{left:1.2rem;bottom:8.4rem;font-size:22vw}.hero p{left:1.2rem;bottom:2rem;right:auto;width:19rem;font-size:1.06rem}#kind{padding:3rem 1.2rem 1rem}.rains{grid-template-columns:1fr 1fr}.rains button{min-height:10.5rem;padding:1rem;border-bottom:1px solid #eaf1e630}.rains b{font-size:1.6rem}.open{grid-template-columns:1fr;gap:2rem;padding:2.4rem 1.2rem}.set{grid-template-columns:1fr;margin:1rem 0 0;padding:3rem 1.2rem}.notes li{font-size:1.45rem}}
   </style>
+  <link rel="stylesheet" href="paper.css">
+  <script src="paper.js"></script>
+  <style>
+:root{--page:#eaf1e6;--print:#162b28;--stamp:#305b51;--desk:#365e54;--title-face:Forum,Georgia,serif;--corner:.15rem}
+.hero p{max-width:calc(100% - 2.4rem)}
+.hero p a{display:block;color:inherit;font-family:Forum,Georgia,serif;font-size:1.55rem;margin-top:.8rem;min-height:44px}
+.hero:after{background:linear-gradient(#1d323400 50%,var(--bg)),linear-gradient(90deg,#10202266,#10202200 46%)}
+.rains button{position:relative;overflow:hidden;gap:.8rem}
+.rains button:before{content:"";width:22px;height:22px;flex:none;border-radius:54% 0 54% 54%;background:var(--drop);border:1px solid #ffffff44;rotate:-45deg;margin-left:3px}
+.rains button[aria-pressed=true]:hover{background:var(--fg)}
+#at{display:block;color:var(--mist);min-height:1.55em;margin-top:1rem}
+#add{margin-right:1rem}
+#set-count{min-height:44px;display:inline-flex;align-items:center}
+.vials span:before{border-radius:50% 50% 0 0/5% 5% 0 0}
+#set button:disabled{opacity:.54}
+.row #buy{padding-inline:1.4rem}
+@media(max-width:800px){
+ .hero>img{object-position:69% center}
+ .hero h1{bottom:13rem;font-size:21vw}
+ .hero p{bottom:1.75rem}
+ .bar nav a:first-child{display:inline-flex}
+ .bar nav{gap:1rem;font-size:.95rem}
+ .rains button{min-width:0;gap:.6rem}
+ .rains span{font-size:.98rem}
+ .vials{gap:.52rem}
+ .set>*{min-width:0}
+ .row #buy{flex:1}
+}
+@media(max-width:380px){.bar nav a:last-child{display:none}.rains b{font-size:1.42rem}.rains button{padding:.82rem}.vials span{font-size:.98rem}.hero p{line-height:1.4}.hero h1{font-size:20vw}}
+  @media(max-width:800px){.hero:after{background:linear-gradient(#1d323400 40%,#10212188 68%,var(--bg) 97%)}}
+  </style>
 </head>
 <body id="top">
-<header class="bar"><a class="f" style="font-size:1.6rem" href="#top">После дождя</a><nav aria-label="Разделы"><a href="#kind">Ароматы</a><a href="#set">Набор</a><a href="../../index.html#case-rain">К портфолио</a></nav></header>
+<header class="bar"><a class="f" style="font-size:1.6rem" href="#top">После дождя</a><nav aria-label="Разделы"><a href="#kind">Ароматы</a><a href="#set">Набор</a></nav></header>
 <main>
-<section class="hero"><img src="img/rain.webp" alt="Флакон духов на мокром камне" fetchpriority="high"><canvas aria-hidden="true"></canvas><h1>После<br>дождя</h1><p>Четыре аромата о&nbsp;том, как пахнет воздух, когда гроза уже прошла.</p></section>
+<section class="hero"><img src="img/rain.webp" alt="Флакон духов на мокром камне" fetchpriority="high"><canvas aria-hidden="true"></canvas><h1>После<br>дождя</h1><p>Четыре аромата о&nbsp;том, как пахнет воздух, когда гроза уже прошла.<a href="#kind">Найти свой дождь ↓</a></p></section>
 <section id="kind"><h2>Какой дождь вы&nbsp;помните?</h2><div class="rains" role="group" aria-label="Какой дождь вы помните"></div></section>
-<section class="open" aria-live="polite"><div><h3 id="name"></h3><p id="about"></p><button class="btn ghost" id="add" style="color:var(--fg)"></button></div>
-<div class="time"><label for="t">Как он раскроется на&nbsp;коже</label><input id="t" type="range" min="0" max="100" value="0" aria-valuetext="сразу"><div class="ticks"><span>сразу</span><span>через час</span><span>вечером</span></div><ul class="notes"></ul></div></section>
-<section class="set" id="set"><div><h2>Три пробника, чтобы пожить с&nbsp;ними</h2><p>Носите каждый хотя бы день. Стоимость набора вычтем из&nbsp;большого флакона.</p></div><div><div class="vials"><span><em></em></span><span><em></em></span><span><em></em></span></div><div class="row"><b class="f" style="font-size:2.4rem">1 800 ₽</b><button class="btn" id="buy">Заказать набор</button></div><p role="status" id="st"></p></div></section>
+<section class="open" aria-live="polite"><div><h3 id="name"></h3><p id="about"></p><button class="btn ghost" id="add" style="color:var(--fg)"></button><a href="#set" id="set-count"></a></div>
+<div class="time"><label for="t">Как он раскроется на&nbsp;коже</label><input id="t" type="range" min="0" max="100" value="0" aria-valuetext="сразу"><div class="ticks"><span>сразу</span><span>через час</span><span>вечером</span></div><output id="at" for="t"></output><ul class="notes"></ul></div></section>
+<section class="set" id="set"><div><h2>Три пробника, чтобы пожить с&nbsp;ними</h2><p>Носите каждый хотя бы день. Стоимость набора вычтем из&nbsp;большого флакона.</p></div><div><div class="vials"><span><em></em></span><span><em></em></span><span><em></em></span></div><div class="row"><b class="f" style="font-size:2.4rem">1 800 ₽</b><button class="btn" id="buy">Дневник ароматов</button></div><p role="status" id="st"></p></div></section>
 </main>
-<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/rain.html">Как это сделано</a></footer>
+<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/rain.html">Как это сделано</a><a href="../../index.html#work">К портфолио</a></footer>
 <script>
 const S=[['Июльский ливень','По горячему асфальту, без зонта.','Короткий летний дождь. Сначала пыль и тёплый камень, потом мокрая трава во дворе.','#7fa36a',1.6,.05,[['Мокрый асфальт','Гальбанум'],['Скошенная трава','Фиалковый лист'],['Тёплая кожа','Мускус']]],['Туман в сосняке','Утро, роса, никого вокруг.','Прохладный и хвойный. Запах раннего утра, когда вода ещё висит между деревьями.','#3f6f66',.45,0,[['Роса','Эвкалипт'],['Сосновая смола','Пихта'],['Мох','Дубовый мох']]],['Гроза над сиренью','Окно настежь, вот-вот начнётся.','Электричество в воздухе и охапка сирени на подоконнике. Самый яркий из четырёх.','#8a78b8',2.4,.32,[['Озон','Розовый перец'],['Сирень','Гелиотроп'],['Мокрое дерево','Кедр']]],['Осенняя морось','Чай с дымом и шерстяной плед.','Мелкий дождь на весь день. Дымный чай, старые книги и яблоко на кухонном столе.','#b07a4a',.8,-.12,[['Яблочная кожура','Бергамот'],['Дымный чай','Гваяк'],['Шерсть и бумага','Сандал']]]];
 const $=s=>document.querySelector(s),R=$('.rains');let cur=0,set=[0];
-S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${s[0]}</b><span>${s[1]}</span>`;b.onclick=()=>{cur=i;$('#t').value=0;draw()};R.append(b)});
-function time(){const t=+$('#t').value/100;$('#t').setAttribute('aria-valuetext',t<.25?'сразу':t<.75?'через час':'вечером');document.querySelectorAll('.notes li').forEach((li,i)=>{const v=Math.max(.06,1-Math.abs(t-i/2)*1.9);li.style.setProperty('--w',v*100+'%');li.style.opacity=.8+v*.2})}
-function draw(){const s=S[cur];[...R.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));$('#name').textContent=s[0];$('#about').textContent=s[2];$('.notes').innerHTML=s[6].map(n=>`<li>${n[0]}<small>${n[1]}</small></li>`).join('');$('.hero>img').style.filter=['none','saturate(.8) brightness(1.06)','hue-rotate(70deg) saturate(.9)','hue-rotate(-95deg) saturate(.8)'][cur];const has=set.includes(cur);$('#add').textContent=has?'Убрать из набора':set.length<3?'Добавить пробник в набор':'Набор уже собран';$('#add').disabled=!has&&set.length>2;document.querySelectorAll('.vials span').forEach((v,i)=>{const k=set[i],o=k!==undefined;v.style.setProperty('--h',o?'62%':0);if(o)v.style.setProperty('--c',S[k][3]);v.firstChild.textContent=o?S[k][0]:'пусто'});$('#buy').disabled=set.length<3;$('#st').textContent=set.length<3?'Осталось выбрать: '+(3-set.length):'';time()}
-$('#add').onclick=()=>{set=set.includes(cur)?set.filter(x=>x!==cur):[...set,cur];draw()};$('#t').oninput=time;$('#buy').onclick=()=>$('#st').textContent='Набор собран: '+set.map(i=>S[i][0]).join(', ')+'. Это демо, заказ не отправляется.';draw();
+S.forEach((s,i)=>{const b=document.createElement('button');b.style.setProperty('--drop',s[3]);b.innerHTML=`<b>${s[0]}</b><span>${s[1]}</span>`;b.onclick=()=>{cur=i;$('#t').value=0;draw()};R.append(b)});
+function time(){const t=+$('#t').value/100;
+ const stage=t<.25?0:t<.75?1:2;
+ $('#at').textContent=['Сразу','Через час','Вечером'][stage]+' · '+S[cur][6][stage].join(' / ');
+ $('#t').setAttribute('aria-valuetext',t<.25?'сразу':t<.75?'через час':'вечером');document.querySelectorAll('.notes li').forEach((li,i)=>{const v=Math.max(.06,1-Math.abs(t-i/2)*1.9);li.style.setProperty('--w',v*100+'%');li.style.opacity=.8+v*.2})}
+function draw(){const s=S[cur];[...R.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));$('#name').textContent=s[0];$('#about').textContent=s[2];$('.notes').innerHTML=s[6].map(n=>`<li>${n[0]}<small>${n[1]}</small></li>`).join('');$('.hero>img').style.filter=['none','saturate(.8) brightness(1.06)','hue-rotate(70deg) saturate(.9)','hue-rotate(-95deg) saturate(.8)'][cur];const has=set.includes(cur);$('#add').textContent=has?'Убрать из набора':set.length<3?'Добавить пробник в набор':'Набор уже собран';$('#add').disabled=!has&&set.length>2;document.querySelectorAll('.vials span').forEach((v,i)=>{const k=set[i],o=k!==undefined;v.style.setProperty('--h',o?'62%':0);if(o)v.style.setProperty('--c',S[k][3]);v.firstChild.textContent=o?S[k][0]:'пусто'});$('#buy').disabled=set.length<3;
+ $('#set-count').textContent='В наборе '+set.length+' из 3 ↓';$('#st').textContent=set.length<3?'Осталось выбрать: '+(3-set.length):'';time()}
+$('#add').onclick=()=>{set=set.includes(cur)?set.filter(x=>x!==cur):[...set,cur];draw()};$('#t').oninput=time;$('#buy').onclick=()=>{
+ const rows=set.map((i,j)=>['День '+(j+1)+' · '+S[i][0],S[i][6].map(n=>n[0].toLowerCase()).join(' → ')]);
+ const text=['После дождя · Дневник ароматов','Три пробника · 1 800 ₽','',
+ ...set.map((i,j)=>['День '+(j+1)+' · '+S[i][0],...S[i][6].map((n,k)=>['Сразу','Через час','Вечером'][k]+' — '+n.join(', ')+'\nМои впечатления ____________________'),'Хочу повторить ____________________\n'].join('\n'))].join('\n');
+ Paper.open({brand:'После дождя',title:'Три дня с ароматами',rows,file:'posle-dozhdya',text,
+ tip:'В дневнике есть место для заметок о каждом аромате. Наносите по одному аромату в день и отмечайте, как он меняется на коже.',
+ footer:'От первого вдоха до вечера · 3 пробника, 1 800 ₽',
+ actions:[['Дневник TXT',()=>Paper.download('dnevnik-aromatov.txt',text)]],
+ height:386,art:async(ctx,w,h)=>{
+   const img=$('.hero img');await img.decode();
+   Paper.fillPhoto(ctx,img,0,0,w,h,.68,.46);
+   set.forEach((i,j)=>{
+     ctx.fillStyle=S[i][3];ctx.beginPath();ctx.arc(82+j*88,306,34,0,Math.PI*2);ctx.fill();
+     ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+     ctx.fillStyle='#fff';ctx.font='400 46px Forum,Georgia,serif';ctx.textAlign='center';ctx.fillText(j+1,82+j*88,321);
+   });
+ }
+ });
+};
+draw();
 const cv=$('canvas'),g=cv.getContext('2d');let W,H,D=[];const size=()=>{const q=Math.min(devicePixelRatio,1.5);W=cv.width=cv.clientWidth*q;H=cv.height=cv.clientHeight*q;D=Array.from({length:260},()=>({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7}))};size();addEventListener('resize',size);
-let vis=true;new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&!still)requestAnimationFrame(fall)}).observe(cv);const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function fall(){if(!vis)return;const s=S[cur];g.clearRect(0,0,W,H);g.strokeStyle='#eaf6f0';D.forEach((d,i)=>{if(i>110*s[4])return;d.y+=.013*d.z*(.6+s[4]*.5);d.x+=s[5]*.006*d.z;if(d.y>1){d.y=-.06;d.x=Math.random()}if(d.x>1.05)d.x=-.05;if(d.x<-.05)d.x=1.05;g.globalAlpha=.1+.25*d.z;g.lineWidth=d.z*1.5;g.beginPath();g.moveTo(d.x*W,d.y*H);g.lineTo(d.x*W-s[5]*H*.05*d.z,d.y*H-H*.05*d.z);g.stroke()});still||requestAnimationFrame(fall)}fall();
+let vis=true,frame=0;
+new IntersectionObserver(([e])=>{
+ vis=e.isIntersecting;cancelAnimationFrame(frame);
+ if(vis)fall();
+}).observe(cv);const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fall(){if(!vis)return;const s=S[cur];g.clearRect(0,0,W,H);g.strokeStyle='#eaf6f0';D.forEach((d,i)=>{if(i>110*s[4])return;d.y+=.013*d.z*(.6+s[4]*.5);d.x+=s[5]*.006*d.z;if(d.y>1){d.y=-.06;d.x=Math.random()}if(d.x>1.05)d.x=-.05;if(d.x<-.05)d.x=1.05;g.globalAlpha=.1+.25*d.z;g.lineWidth=d.z*1.5;g.beginPath();g.moveTo(d.x*W,d.y*H);g.lineTo(d.x*W-s[5]*H*.05*d.z,d.y*H-H*.05*d.z);g.stroke()});if(!still)frame=requestAnimationFrame(fall)}
 </script>
 </body>
 </html>

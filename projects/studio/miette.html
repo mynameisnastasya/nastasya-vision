@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#fff4e4">
+<meta name="description" content="Подберите начинку, напишите пару слов на креме и сохраните открытку в виде торта-сердца.">
+<title>Miette · Мини-торты с посланием</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23fff4e4"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23ac132c">M</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/cormorant-garamond.css">
+<link rel="stylesheet" href="../fonts/yulia.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-miette.css">
+<script src="special.js" defer></script>
+<script src="special-miette.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a class="mark" href="#top"><svg class="cherries" viewBox="0 0 98 78" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M24 52C39 45 53 25 54 5 54 29 66 34 76 46"/><path d="M54 9C32 21 20 15 21 8s15-5 33 1C70-3 82 1 82 7S64 16 54 9Z"/></g><g fill="currentColor"><path d="M21 43C-5 36-2 76 21 75S49 38 21 43ZM76 40C50 31 52 72 76 71S102 32 76 40Z"/></g><path d="M16 49q-7 1-6 8m60-11q-6 1-6 7" stroke="#ffeada" stroke-linecap="round" stroke-width="3.5" fill="none"/></svg> Miette</a><nav><a href="#taste">Начинки</a><a href="#use">Написать на торте</a></nav>
+</header>
+<main>
+  <section class="showcase">
+    <div class="copy">
+      <span class="accent">С любовью,</span>
+      <h1>Miette</h1>
+      <p>Маленький торт для самых важных слов.</p>
+      <a href="#use" class="cta">Подписать торт <span>↓</span></a>
+    </div>
+    <figure>
+      <img src="../../lab/art/miette-hero.webp" width="1536" height="1024" alt="Сердце из ванильного крема с двумя вишнями и красными бантиками" fetchpriority="high">
+      <figcaption>450 г</figcaption>
+    </figure>
+  </section>
+  <section id="use">
+    <div class="cake">
+      <img id="base" src="../../lab/art/miette.webp" alt="Мини-торт с кремовыми воланами, вид сверху" width="1254" height="1254">
+      <canvas id="icing" width="1254" height="1254" role="img" aria-label="Надпись на креме"></canvas>
+    </div>
+    <div class="write">
+      <h2>Пара слов<br> <em>на креме</em></h2>
+      <div class="field">
+        <label for="note">Надпись <output id="count" for="note">9 / 16</output></label>
+        <input id="note" value="Моей музе" placeholder="Текст по желанию" autocomplete="off" aria-describedby="limit">
+        <p id="limit">До 16 знаков. Для торта без надписи оставьте поле пустым.</p>
+      </div>
+      <fieldset><legend>Начинка</legend>
+        <div class="flavours">
+          <button aria-pressed="true">Вишня</button><button aria-pressed="false">Фисташка</button><button aria-pressed="false">Шоколад</button>
+        </div>
+      </fieldset>
+      <output id="info">Сливочный сыр и вишнёвое конфи</output>
+      <button id="review" class="cta">Проверить торт <b>1 690 ₽</b></button>
+    </div>
+  </section>
+  <section id="taste">
+    <svg class="cherries" viewBox="0 0 98 78" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M24 52C39 45 53 25 54 5 54 29 66 34 76 46"/><path d="M54 9C32 21 20 15 21 8s15-5 33 1C70-3 82 1 82 7S64 16 54 9Z"/></g><g fill="currentColor"><path d="M21 43C-5 36-2 76 21 75S49 38 21 43ZM76 40C50 31 52 72 76 71S102 32 76 40Z"/></g><path d="M16 49q-7 1-6 8m60-11q-6 1-6 7" stroke="#ffeada" stroke-linecap="round" stroke-width="3.5" fill="none"/></svg>
+    <h2>Что <em>внутри?</em></h2>
+    <div class="menu">
+      <a href="#use"><span>Вишня</span><p>Сливочный сыр и вишнёвое конфи</p><b>1 690 ₽</b></a>
+      <a href="#use"><span>Фисташка</span><p>Фисташковый крем и малина</p><b>1 890 ₽</b></a>
+      <a href="#use"><span>Шоколад</span><p>Тёмный ганаш и карамель</p><b>1 790 ₽</b></a>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="card-title"><div class="card">
+  <button class="close" data-close aria-label="Закрыть">×</button>
+  <h2 id="card-title">Ваша <em>открытка</em></h2>
+  <canvas id="art" width="1254" height="1254" aria-label="Открытка с тортом"></canvas>
+  <p id="summary"></p><p id="message"></p>
+  <button class="cta" id="save">Скачать открытку <span>PNG ↓</span></button>
+  <button data-close id="return">Изменить</button>
+</div></dialog>
+<footer class="imprint"><span>Miette · Мини-торты</span><a class="credit" href="../../lab/miette.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

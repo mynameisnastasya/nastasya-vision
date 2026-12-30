@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#182944">
+  <meta name="description" content="Подарите кому-то встречу с рассветом. Соберите открытку с именем и добрыми словами, а дату выберите вместе.">
+  <title>Над землёй · Полёт на воздушном шаре</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%23182944%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2013a11%2011%200%201%201%2022%200Q26%2020%2020%2023h-8Q6%2020%205%2013ZM16%202q-9%2010%200%2021Q25%2012%2016%202M13%2026h6v3h-6Z%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="atelier.css?v=1">
+  <script defer src="atelier.js?v=1"></script>
+  <script defer src="atelier-away.js?v=1"></script>
+</head>
+<body id="top" data-project="float" class="away float dawn" style="--ink:#182944;--paper:#fbece6;--accent:#ffb9a5;--fx:72%;--round:24px;--face:Playfair;--weight:520">
+<header>
+  <a class="wordmark" href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a11 11 0 1 1 22 0Q26 20 20 23h-8Q6 20 5 13ZM16 2q-9 10 0 21Q25 12 16 2M13 26h6v3h-6Z"/></svg><span>Над землёй</span></a>
+  <nav aria-label="Разделы"><a href="#notes">Перед рассветом</a><a href="#use" class="action">Создать открытку <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></nav>
+</header>
+<main>
+  <section class="hero" aria-label="Полёт на воздушном шаре"><div class="copy"><p class="eyebrow">Полёт на воздушном шаре</p><h1>Выше <i>облаков</i></h1><p class="lead">Подарите кому-то встречу с рассветом. Соберите открытку с именем и добрыми словами, а дату выберите вместе.</p><a href="#use" class="go">Создать открытку <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></div><figure class="scene"><img fetchpriority="high" src="../../lab/art/float.webp" alt=""></figure><div class="horizon-line">01 / Рассвет над хребтом<i></i><svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h26M7 20a9 9 0 0 1 18 0M16 2v5M3 8l4 4M29 8l-4 4M8 24h16M11 28h10"/></svg></div></section>
+  <section id="use" tabindex="-1" aria-label="Открытка о полёте">
+    <h2>Открытка о полёте</h2>
+    <noscript>Для интерактивного подбора включите JavaScript.</noscript>
+    <div class="bench">
+      <div class="inputs">
+<fieldset data-control="radio" id="f0"><legend>Кто полетит</legend><div class="options"><label><input type="radio" name="f0" value="0" checked><span>Один гость</span></label><label><input type="radio" name="f0" value="1"><span>Двое</span></label><label><input type="radio" name="f0" value="2"><span>Семья</span></label></div></fieldset>
+<fieldset data-control="text" id="f1"><legend>Кому</legend><input type="text" aria-label="Кому" placeholder="Например, Саше" value="" maxlength="22" autocomplete="off" spellcheck="false"></fieldset>
+<fieldset data-control="text" id="f2"><legend>Пожелание</legend><input type="text" aria-label="Пожелание" placeholder="" value="До встречи в облаках!" maxlength="36" autocomplete="off" spellcheck="false"></fieldset>
+<fieldset data-control="color" id="f3"><legend>Небо</legend><div class="options"><label><input type="radio" name="f3" value="0" checked><span><i style="--swatch:#e98971"></i>Закат</span></label><label><input type="radio" name="f3" value="1"><span><i style="--swatch:#888abd"></i>Рассвет</span></label><label><input type="radio" name="f3" value="2"><span><i style="--swatch:#23395e"></i>Ночь</span></label></div></fieldset>
+        <div id="extra"></div>
+        <a class="jump" href="#result">К результату ↓</a>
+      </div>
+      <div class="result" id="result" tabindex="-1">
+
+        <div id="picture" aria-hidden="true"></div>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <h3 id="answer"></h3><p id="explain"></p><dl id="stats"></dl>
+        </div>
+        <div class="tools">
+          <button type="button" id="save">Скачать открытку <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v16m-7-7 7 7 7-7M5 21v6h22v-6"/></svg></button>
+          <a class="back" href="#use">Изменить ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notes" tabindex="-1" aria-label="Перед рассветом">
+    <h2>Перед рассветом</h2>
+    <div class="notes-layout"><figure><img class="detail" src="../../lab/art/float.webp" loading="lazy" alt=""></figure><div class="stories"><article><span>01</span><div><h3>Подарок</h3><p>Открытку можно сохранить на телефон или распечатать. Это личное приглашение от вас, для посадки потребуется отдельный билет.</p></div></article>
+<article><span>02</span><div><h3>Дата старта</h3><p>Дату и число пассажиров заранее обсуждают с организатором. При сильном ветре или низкой облачности полёт переносят.</p></div></article>
+<article><span>03</span><div><h3>Что надеть</h3><p>Закрытая обувь и лёгкая куртка пригодятся на старте. На площадке рано утром трава часто ещё мокрая от росы.</p></div></article></div></div>
+    <a href="#use" class="return">Создать открытку <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a>
+  </section>
+</main>
+<footer><a href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a11 11 0 1 1 22 0Q26 20 20 23h-8Q6 20 5 13ZM16 2q-9 10 0 21Q25 12 16 2M13 26h6v3h-6Z"/></svg> Наверх ↑</a><a href="../../lab/float.html">Дизайн · Настасья</a></footer>
+</body>
+</html>

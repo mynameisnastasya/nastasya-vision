@@ -180,32 +180,35 @@
   </url>
   <url>
     <loc>https://nastasya.space/guides/crm.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/guides/crm.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/guides/price.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/projects/liza.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/guides/site-or-bot.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://nastasya.space/guides/trainer.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/projects/yulia.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/cases/01-language.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/01-language.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/01-language.webp</image:loc>
     </image:image>
@@ -221,7 +224,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/02-grooming.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/02-grooming.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/02-grooming.webp</image:loc>
     </image:image>
@@ -237,7 +243,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/03-bicycle.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/03-bicycle.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/03-bicycle.webp</image:loc>
     </image:image>
@@ -253,7 +262,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/04-ceramics.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/04-ceramics.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/04-ceramics.webp</image:loc>
     </image:image>
@@ -269,7 +281,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/05-photo.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/05-photo.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/05-photo.webp</image:loc>
     </image:image>
@@ -307,7 +322,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/beat.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/beat.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/beat.webp</image:loc>
     </image:image>
@@ -326,7 +344,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/crack.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/crack.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/crack.webp</image:loc>
     </image:image>
@@ -345,7 +366,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/interior.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/interior.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/interior.webp</image:loc>
     </image:image>
@@ -361,7 +385,7 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/kadr.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/projects/kadr.webp</image:loc>
     </image:image>
@@ -377,7 +401,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/layer.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/layer.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/layer.webp</image:loc>
     </image:image>
@@ -396,7 +423,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/lepestok.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/lepestok.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/lepestok.webp</image:loc>
     </image:image>
@@ -412,7 +442,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/level.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/level.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/level.webp</image:loc>
     </image:image>
@@ -453,7 +486,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/lunka.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/lunka.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/lunka.webp</image:loc>
     </image:image>
@@ -472,7 +508,7 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/lyub.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/projects/lyub.webp</image:loc>
     </image:image>
@@ -488,7 +524,7 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/points.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/projects/points.webp</image:loc>
     </image:image>
@@ -507,7 +543,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/quiet.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/quiet.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/quiet.webp</image:loc>
     </image:image>
@@ -526,7 +565,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/rain.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/rain.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/rain.webp</image:loc>
     </image:image>
@@ -545,7 +587,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/valeria.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/valeria.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/valeria.webp</image:loc>
     </image:image>
@@ -561,7 +606,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/vinyl.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/vinyl.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/vinyl.webp</image:loc>
     </image:image>
@@ -580,7 +628,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/cases/window.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/window.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/window.webp</image:loc>
     </image:image>
@@ -615,7 +666,7 @@
   </url>
   <url>
     <loc>https://nastasya.space/check.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://nastasya.space/clubs/</loc>
@@ -626,7 +677,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/02-grooming.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/02-grooming.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/02-grooming.webp</image:loc>
     </image:image>
@@ -639,7 +693,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/03-bicycle.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/03-bicycle.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/03-bicycle.webp</image:loc>
     </image:image>
@@ -652,7 +709,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/04-ceramics.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/04-ceramics.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/04-ceramics.webp</image:loc>
     </image:image>
@@ -665,7 +725,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/05-photo.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/05-photo.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/05-photo.webp</image:loc>
     </image:image>
@@ -678,12 +741,18 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/arcolume.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/arcolume-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/arcolume.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/arcolume-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/arcolume.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/arcolume.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/arcolume.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -710,17 +779,26 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/axis.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/axis-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/axis.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/axis-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/axis.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/axis.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/axis.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/beat.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/beat.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/beat.webp</image:loc>
     </image:image>
@@ -733,36 +811,54 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/bort.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/bort-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/bort.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/bort-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/bort.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/bort.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/bort.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/check.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://nastasya.space/en/chrona.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/chrona-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/chrona.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/chrona-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/chrona.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/chrona.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/chrona.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/clay.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/clay-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/clay.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/clay-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/clay.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/clay.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/clay.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -778,7 +874,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/crack.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/crack.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/crack.webp</image:loc>
     </image:image>
@@ -798,107 +897,170 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/float.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/float-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/float.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/float-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/float.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/float.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/float.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/flux.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/flux-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/flux.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/flux-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/flux.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/flux.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/flux.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/forest.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/forest-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/forest.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/forest-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/forest.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/forest.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/forest.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/frazzi.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/frazzi-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/frazzi.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/frazzi-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/frazzi.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/frazzi.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/frazzi.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/freddo.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/freddo-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/freddo.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/freddo-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/freddo.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/freddo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/freddo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/fronda.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/fronda-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/fronda.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/fronda-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/fronda.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/fronda.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/fronda.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/glisse.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/glisse-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/glisse.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/glisse-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/glisse.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/glisse.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/glisse.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/grip.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/grip-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/grip.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/grip-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/grip.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/grip.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/grip.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/horizon.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/horizon-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/horizon.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/horizon-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/horizon.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/horizon.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/horizon.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/hoyde.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/hoyde-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/hoyde.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/hoyde-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/hoyde.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/hoyde.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/hoyde.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/interior.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/interior.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/interior.webp</image:loc>
     </image:image>
@@ -911,7 +1073,7 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/kadr.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/projects/kadr.webp</image:loc>
     </image:image>
@@ -924,27 +1086,42 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/kosmos.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/kosmos-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/kosmos.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/kosmos-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/kosmos.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/kosmos.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/kosmos.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/kroma.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/kroma-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/kroma.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/kroma-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/kroma.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/kroma.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/kroma.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/layer.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/layer.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/layer.webp</image:loc>
     </image:image>
@@ -957,7 +1134,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/lepestok.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/lepestok.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/lepestok.webp</image:loc>
     </image:image>
@@ -970,7 +1150,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/level.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/level.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/level.webp</image:loc>
     </image:image>
@@ -983,12 +1166,18 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/lidera.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/lidera-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/lidera.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/lidera-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/lidera.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/lidera.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/lidera.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -1009,7 +1198,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/lunka.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/lunka.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/lunka.webp</image:loc>
     </image:image>
@@ -1022,7 +1214,7 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/lyub.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/projects/lyub.webp</image:loc>
     </image:image>
@@ -1035,82 +1227,130 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/mare.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/mare-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/mare.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/mare-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/mare.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/mare.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/mare.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/marina.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/marina-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/marina.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/marina-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/marina.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/marina.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/marina.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/miette.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/miette-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/miette-hero.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/miette-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/miette.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/miette.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/miette.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/modul.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/modul-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/modul.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/modul-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/modul.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/modul.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/modul.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/murmi.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/murmi-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/murmi.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/murmi-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/murmi.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/murmi.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/murmi.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/negativ.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/negativ-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/negativ.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/negativ-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/negativ.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/negativ.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/negativ.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/noctil.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/noctil-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/noctil.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/noctil-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/noctil.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/noctil.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/noctil.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/nordwind.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/nordwind-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/nordwind.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/nordwind-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/nordwind.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/nordwind.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/nordwind.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -1119,67 +1359,103 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/ombre.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/ombre-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/ombre.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/ombre-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/ombre.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/ombre.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/ombre.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/orfe.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/orfe-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/orfe.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/orfe-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/orfe.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/orfe.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/orfe.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/pas.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pas-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/pas.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pas-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pas.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pas.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pas.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/pelago.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pelago-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/pelago.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pelago-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pelago.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pelago.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pelago.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/pereplet.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pereplet-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/pereplet.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pereplet-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pereplet.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pereplet.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pereplet.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/perron.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/perron-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/perron.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/perron-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/perron.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/perron.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/perron.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/points.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/projects/points.webp</image:loc>
     </image:image>
@@ -1192,82 +1468,130 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/ponzu.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/ponzu-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/ponzu.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/ponzu-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/ponzu.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/ponzu.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/ponzu.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/pool.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pool-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/pool.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pool-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pool.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pool.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pool.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/pozdno.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pozdno-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/pozdno.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pozdno-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pozdno.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pozdno.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pozdno.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/prism.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/prism-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/prism.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/prism-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/prism.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/prism.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/prism.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/puff.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/puff-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/puff.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/puff-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/puff.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/puff.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/puff.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/pulp.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pulp-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/pulp.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pulp-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pulp.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pulp.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pulp.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/rytm.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/rytm-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/rytm.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/rytm-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/rytm.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/rytm.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/rytm.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/ryzh.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/ryzh-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/ryzh.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/ryzh-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/ryzh.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/ryzh.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/ryzh.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -1279,131 +1603,203 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/sirra.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/sirra-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/sirra.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/sirra-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/sirra.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/sirra.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/sirra.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/site-or-bot.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://nastasya.space/en/soku.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/soku-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/soku.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/soku-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/soku.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/soku.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/soku.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/sunny.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/sunny-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/sunny.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/sunny-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/sunny.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/sunny.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/sunny.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/swellist.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/swellist-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/swellist.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/swellist-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/swellist.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/swellist.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/swellist.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/taktrun.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/taktrun-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/taktrun.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/taktrun-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/taktrun.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/taktrun.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/taktrun.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/thorn.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/thorn-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/thorn.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/thorn-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/thorn.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/thorn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/thorn.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/tierra.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/tierra-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/tierra.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/tierra-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/tierra.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/tierra.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/tierra.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/tiholes.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/tiholes-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/tiholes.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/tiholes-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/tiholes.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/tiholes.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/tiholes.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/timbre.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/timbre-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/timbre.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/timbre-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/timbre.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/timbre.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/timbre.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/tint.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/tint-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/tint.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/tint-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/tint.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/tint.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/tint.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/typeplay.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/typeplay-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/typeplay.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/typeplay-case.webp</image:loc>
+      <image:loc>https://nastasya.space/assets/og/typeplay.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/typeplay.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/usuha.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/usuha-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/usuha.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/usuha-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/usuha.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/usuha.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/usuha.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/valeria.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/valeria-en.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/valeria.webp</image:loc>
     </image:image>
@@ -1416,7 +1812,10 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/vinyl.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/vinyl.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/vinyl.webp</image:loc>
     </image:image>
@@ -1429,17 +1828,26 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/volt.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/volt-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/volt.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/volt-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/volt.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/volt.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/volt.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/en/window.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://nastasya.space/cases/editions/window.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://nastasya.space/projects/window.webp</image:loc>
     </image:image>
@@ -1468,12 +1876,18 @@
   </url>
   <url>
     <loc>https://nastasya.space/en/zest.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/zest-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/zest.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/zest-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/zest.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/zest.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/zest.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -1485,547 +1899,868 @@
   </url>
   <url>
     <loc>https://nastasya.space/lab/arcolume.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/arcolume.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/arcolume-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/arcolume.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/arcolume.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/arcolume.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/axis.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/axis.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/axis-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/axis.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/axis.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/axis.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/bort.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/bort.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/bort-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/bort.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/bort.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/bort.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/chrona.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/chrona.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/chrona-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/chrona.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/chrona.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/chrona.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/clay.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/clay.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/clay-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/clay.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/clay.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/clay.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/float.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/float.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/float-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/float.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/float.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/float.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/flux.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/flux-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/flux.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/flux-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/flux.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/flux.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/flux.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/forest.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/forest.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/forest-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/forest.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/forest.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/forest.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/frazzi.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/frazzi.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/frazzi-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/frazzi.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/frazzi.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/frazzi.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/freddo.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/freddo.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/freddo-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/freddo.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/freddo.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/freddo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/fronda.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/fronda.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/fronda-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/fronda.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/fronda.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/fronda.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/glisse.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/glisse.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/glisse-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/glisse.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/glisse.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/glisse.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/grip.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/grip.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/grip-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/grip.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/grip.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/grip.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/horizon.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/horizon.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/horizon-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/horizon.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/horizon.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/horizon.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/hoyde.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/hoyde-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/hoyde.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/hoyde-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/hoyde.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/hoyde.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/hoyde.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/kosmos.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/kosmos.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/kosmos-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/kosmos.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/kosmos.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/kosmos.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/kroma.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/kroma-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/kroma.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/kroma-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/kroma.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/kroma.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/kroma.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/lidera.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/lidera.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/lidera-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/lidera.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/lidera.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/lidera.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/mare.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/mare.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/mare-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/mare.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/mare.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/mare.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/marina.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/marina.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/marina-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/marina.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/marina.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/marina.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/miette.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/miette-hero.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/miette-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/miette.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/miette.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/miette.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/modul.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/modul.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/modul-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/modul.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/modul.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/modul.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/murmi.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/murmi.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/murmi-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/murmi.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/murmi.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/murmi.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/negativ.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/negativ.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/negativ-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/negativ.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/negativ.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/negativ.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/noctil.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/noctil-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/noctil.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/noctil-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/noctil.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/noctil.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/noctil.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/nordwind.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/nordwind.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/nordwind-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/nordwind.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/nordwind.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/nordwind.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/ombre.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/ombre.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/ombre-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/ombre.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/ombre.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/ombre.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/orfe.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/orfe-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/orfe.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/orfe-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/orfe.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/orfe.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/orfe.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/pas.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/pas.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pas-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pas.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pas.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pas.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/pelago.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/pelago.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pelago-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pelago.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pelago.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pelago.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/pereplet.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/pereplet.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pereplet-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pereplet.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pereplet.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pereplet.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/perron.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/perron.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/perron-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/perron.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/perron.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/perron.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/ponzu.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/ponzu-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/ponzu.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/ponzu-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/ponzu.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/ponzu.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/ponzu.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/pool.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/pool.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pool-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pool.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pool.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pool.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/pozdno.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/pozdno.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pozdno-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pozdno.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pozdno.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pozdno.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/prism.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/prism.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/prism-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/prism.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/prism.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/prism.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/puff.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/puff-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/puff.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/puff-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/puff.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/puff.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/puff.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/pulp.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/pulp.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/pulp-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/pulp.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/pulp.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/pulp.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/rytm.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/rytm-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/rytm.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/rytm-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/rytm.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/rytm.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/rytm.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/ryzh.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/ryzh.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/ryzh-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/ryzh.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/ryzh.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/ryzh.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/sirra.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/sirra-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/art/sirra.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/sirra-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/sirra.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/sirra.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/sirra.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/soku.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/soku.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/soku-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/soku.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/soku.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/soku.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/sunny.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/sunny.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/sunny-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/sunny.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/sunny.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/sunny.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/swellist.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/swellist.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/swellist-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/swellist.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/swellist.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/swellist.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/taktrun.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/taktrun.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/taktrun-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/taktrun.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/taktrun.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/taktrun.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/thorn.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/thorn.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/thorn-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/thorn.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/thorn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/thorn.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/tierra.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/tierra.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/tierra-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/tierra.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/tierra.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/tierra.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/tiholes.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/tiholes.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/tiholes-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/tiholes.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/tiholes.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/tiholes.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/timbre.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/timbre.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/timbre-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/timbre.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/timbre.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/timbre.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/tint.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/tint.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/tint-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/tint.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/tint.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/tint.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/typeplay.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/typeplay-cover.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/typeplay.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/typeplay-case.webp</image:loc>
+      <image:loc>https://nastasya.space/assets/og/typeplay.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/typeplay.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/usuha.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/usuha.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/usuha-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/usuha.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/usuha.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/usuha.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/volt.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/volt.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/volt-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/volt.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/volt.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/volt.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/lab/zest.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/lab/art/zest.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://nastasya.space/lab/art/zest-case.webp</image:loc>
+      <image:loc>https://nastasya.space/lab/displays/zest.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/assets/og/zest.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://nastasya.space/lab/actions/zest.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://nastasya.space/learn.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/projects/medium/05-photo.webp</image:loc>
     </image:image>
@@ -2036,15 +2771,15 @@
   </url>
   <url>
     <loc>https://nastasya.space/privacy.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://nastasya.space/projects/bots/kadr/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://nastasya.space/projects/bots/lepestok/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/projects/bots/lepestok/coral.webp</image:loc>
     </image:image>
@@ -2061,7 +2796,7 @@
   </url>
   <url>
     <loc>https://nastasya.space/projects/valeria/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://nastasya.space/projects/valeria/hero.webp</image:loc>
     </image:image>

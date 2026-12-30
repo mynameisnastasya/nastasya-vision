@@ -3,12 +3,19 @@
   const root = document.querySelector('.budget');
   const [web, chat] = root.querySelectorAll('select');
   const output = root.querySelector('output');
-  const quote = root.querySelector('[data-quote]');
+  const links = document.querySelectorAll('[data-quote], .bar .btn[href$="#brief"], .last .btn[href$="#brief"]');
+  const destination = root.querySelector('[data-quote]').href;
   const en = document.documentElement.lang === 'en';
   const tr = (ru, english) => en ? english : ru;
   const number = new Intl.NumberFormat(en ? 'en-US' : 'ru-RU');
   const money = n => en ? '$' + number.format(n) : number.format(n) + ' ₽';
 
+  // Returning from the editable draft only restores catalogue keys.
+  const pair = new URL(location.href).searchParams.get('plan')?.split('.');
+  if (pair?.length === 2 && [web,chat].every((s,i) =>
+        pair[i] && [...s.options].some(o => o.value === pair[i]))) {
+    [web.value,chat.value] = pair;
+  }
   function calculate() {
     const options = [web,chat].map(s => s.selectedOptions[0]).filter(o => o.value);
     const quoted = options.some(o => !o.dataset.min);
@@ -35,14 +42,16 @@
       output.value = en ? money(low) + '–' + money(sum('max')) + plus : 'от ' + money(low);
     }
     root.querySelector('[data-note]').textContent = note;
-    const target = new URL(quote.href);
+    const target = new URL(destination);
     target.hash = 'brief' + (type ? '-' + type : '');
-    // Pass only public service ids if the enquiry form has no exact bundle.
-    if (options.length === 2 && !type) target.searchParams.set('plan', web.value + '.' + chat.value);
-    else target.searchParams.delete('plan');
-    quote.href = target.href;
+    // Even the two named bundles need both items for the same price in the draft.
+    if (options.length === 2) target.searchParams.set('plan', web.value + '.' + chat.value);
+    links.forEach(a => {a.href = target.href});
   }
-  root.addEventListener('change', calculate);
+  root.addEventListener('change', () => {
+    calculate();
+    window.nvEvent?.('calculate');
+  });
   root.querySelector('.reset').addEventListener('click', () => {
     web.value = 'landing';
     chat.value = 'bot';

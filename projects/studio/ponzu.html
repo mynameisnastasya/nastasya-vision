@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#ffefcb">
+<meta name="description" content="Выберите бульон, добавки и остроту, проверьте итог для всей компании и скачайте список.">
+<title>PONZU — Собери свой рамен</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23ffefcb"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23b52216">P</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/dela-gothic-one.css">
+<link rel="stylesheet" href="../fonts/martian-mono.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-ponzu.css">
+<script src="special.js" defer></script>
+<script src="special-ponzu.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a class="mark" href="#top">PONZU</a>
+  <nav><a href="#menu">Меню</a><a href="#use">Собрать рамен</a></nav>
+</header>
+<main>
+  <section class="shop">
+    <div class="poster">
+      <div class="label"><span>ラーメン</span><i>✳</i><span>拉麺</span></div>
+      <h1>PONZU</h1>
+      <div class="cat"><img src="../../lab/art/ponzu.webp" width="1254" height="1254" alt="Кот в красной повязке ест рамен"><span class="stamp">一杯<br>入魂</span></div>
+      <p>Миска на твой вкус</p>
+      <a href="#use">Собрать рамен <span>↓</span></a>
+    </div>
+    <div id="use" class="order">
+      <div class="counter"><span class="mono">Кухня № 01</span><span class="mono">RAMEN CLUB</span></div>
+      <h2>Что в миске?</h2>
+      <fieldset class="base"><legend>01　Бульон</legend>
+        <button aria-pressed="true">Мисо <small>520 ₽</small></button><button aria-pressed="false">Сёю <small>490 ₽</small></button><button aria-pressed="false">Грибной <small>460 ₽</small></button>
+      </fieldset>
+      <p class="flavour">Мисо-паста, куриный бульон, пшеничная лапша и зелёный лук.</p>
+      <fieldset class="heat"><legend>02　Острота</legend>
+        <button aria-pressed="true">Без чили</button><button aria-pressed="false">Остро</button><button aria-pressed="false">Огонь</button>
+      </fieldset>
+      <fieldset class="extra"><legend>03　Добавки</legend>
+        <button aria-pressed="false">Яйцо <span>+70 ₽</span></button><button aria-pressed="false">Нори <span>+50 ₽</span></button>
+        <button aria-pressed="false">Кукуруза <span>+40 ₽</span></button><button aria-pressed="false">Тофу <span>+80 ₽</span></button>
+      </fieldset>
+      <div class="quantity"><button id="minus" aria-label="Убрать порцию">−</button><output id="count" aria-live="polite">1 порция</output><button id="plus" aria-label="Добавить порцию">+</button></div>
+      <button id="check">Проверить состав <output id="total" aria-live="polite">520 ₽</output></button>
+    </div>
+  </section>
+  <section id="menu" class="menu">
+    <span class="mono">С чего начать</span><h2>Три бульона</h2>
+    <div><h3>Мисо</h3><p>Насыщенный куриный бульон с ферментированной соевой пастой. Хорош с яйцом и хрустящими нори.</p><a href="#use">Собрать мисо ↑</a></div>
+    <div><h3>Сёю</h3><p>Прозрачный куриный бульон с соевым соусом и имбирём. Попробуйте с чили и сладкой кукурузой.</p><a href="#use">Собрать сёю ↑</a></div>
+    <div><h3>Грибной</h3><p>Густой вкус шиитаке и комбу без мясного бульона. Пара к нему — мягкий тофу и нори.</p><a href="#use">Собрать грибной ↑</a></div>
+  </section>
+</main>
+<dialog aria-labelledby="slip-title">
+  <div class="receipt"><button data-close aria-label="Закрыть">×</button>
+    <h2 id="slip-title">PONZU</h2>
+    <p class="mono">Ваш список · Токио на кухне</p>
+    <div id="bill"></div>
+    <p>Сохраните состав для себя. Его можно открыть с телефона.</p>
+    <button id="save">Скачать список ↓</button><button data-close>Изменить состав</button>
+  </div>
+</dialog>
+<footer class="imprint"><span>PONZU · ラーメン</span><a class="credit" href="../../lab/ponzu.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

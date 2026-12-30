@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#ecebff">
+<meta name="description" content="Как прошли последние семь дней? Выберите одного из трёх героев, добавьте заметку и соберите неделю в картинках.">
+<title>MURMI · Дневник настроения</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23ecebff"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%2318171c">M</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/unbounded.css">
+<link rel="stylesheet" href="../fonts/nunito-sans.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-murmi.css">
+<script src="special.js" defer></script>
+<script src="special-murmi.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+ <a class="mark" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6" stroke="currentColor" stroke-width="5"/></svg>MURMI</a>
+ <nav><a href="#use">Дневник</a><a href="#week">Моя неделя</a></nav>
+</header>
+<main>
+  <section class="hello">
+    <div class="stickers">
+      <div><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#9aced0" d="M34,91 Q56,64 84,67 C76,22 98,4 121,26 Q131,36 136,54 C147,22 176,4 191,29 Q199,41 193,66 C249,61 278,123 260,147 C291,211 221,251 181,244 C140,269 102,242 98,245 C38,256 0,210 20,157 C5,127 15,103 34,91Z"/>
+  <path d="M89 141q13 -18 26 0m51 0q13 -18 26 0m-62 18q10 12 21 0" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#fa897c"><ellipse cx="85" cy="164" rx="11" ry="6"/><ellipse cx="196" cy="164" rx="11" ry="6"/></g>
+</svg></div><div><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#ff625f" d="M 16,159 C 14,128 30,98 53,82 C49,47 55,12 74,11 C91,10 105,37 116,56 Q141,51 166,56 C178,34 199,12 214,17 C229,22 230,54 224,85 C246,101 269,133 265,171 C262,228 211,251 136,249 C55,247 16,224 16,159 Z"/>
+  <g class="m-eyes"><ellipse fill="#141116" cx="104" cy="146" rx="14" ry="17"/><circle cx="100" cy="141" r="4" fill="white"/><ellipse fill="#141116" cx="176" cy="146" rx="14" ry="17"/><circle cx="172" cy="141" r="4" fill="white"/></g>
+  <path d="M126 167Q140 183 154 167" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <path d="M56 153L80 160M55 175L80 173M225 153L201 160M226 175L201 173" stroke="#141116" stroke-width="4.2" stroke-linecap="round"/>
+</svg></div><div><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#aaa7ef" d="M18,176 C14,145 29,116 52,113 C32,58 98,25 135,72 C155,46 206,44 221,101 Q276,107 263,164 C291,204 245,245 195,239 Q155,251 119,242 C75,257 5,238 18,176Z"/>
+  <g stroke="#151318" stroke-linecap="round" stroke-width="6"><path d="M91 157q12 14 24 0m50 0q12 14 24 0"/><path d="M130 182h20"/></g>
+  <path d="M182 48h21l-21 23h21M215 20h31l-30 34h31" stroke="#171719" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg></div>
+      <svg class="glint" viewBox="0 0 62 72" aria-hidden="true"><path d="M31 2q4 28 29 35Q33 42 31 70q-4-29-29-33Q28 31 31 2Z"/></svg>
+      <svg class="loop" viewBox="0 0 145 68" aria-hidden="true"><path d="M2 60Q48-12 44 36T80 28Q116-18 106 24T143 7"/></svg>
+    </div>
+    <h1>MURMI</h1>
+    <div class="invitation"><p>Дневник настроения<br>в трёх картинках.</p><a href="#use">Как ты сегодня? <span>↓</span></a></div>
+  </section>
+  <section id="use">
+    <div class="entry">
+      <div class="question"><span id="which"></span><h2 id="prompt">Как ты сегодня?</h2></div>
+      <a class="link" href="#week">Другой день ↓</a>
+    </div>
+    <div class="moods" role="group" aria-label="Настроение"><button aria-pressed="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#ff625f" d="M 16,159 C 14,128 30,98 53,82 C49,47 55,12 74,11 C91,10 105,37 116,56 Q141,51 166,56 C178,34 199,12 214,17 C229,22 230,54 224,85 C246,101 269,133 265,171 C262,228 211,251 136,249 C55,247 16,224 16,159 Z"/>
+  <g class="m-eyes"><ellipse fill="#141116" cx="104" cy="146" rx="14" ry="17"/><circle cx="100" cy="141" r="4" fill="white"/><ellipse fill="#141116" cx="176" cy="146" rx="14" ry="17"/><circle cx="172" cy="141" r="4" fill="white"/></g>
+  <path d="M126 167Q140 183 154 167" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <path d="M56 153L80 160M55 175L80 173M225 153L201 160M226 175L201 173" stroke="#141116" stroke-width="4.2" stroke-linecap="round"/>
+</svg><span>Радость</span></button><button aria-pressed="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#9aced0" d="M34,91 Q56,64 84,67 C76,22 98,4 121,26 Q131,36 136,54 C147,22 176,4 191,29 Q199,41 193,66 C249,61 278,123 260,147 C291,211 221,251 181,244 C140,269 102,242 98,245 C38,256 0,210 20,157 C5,127 15,103 34,91Z"/>
+  <path d="M89 141q13 -18 26 0m51 0q13 -18 26 0m-62 18q10 12 21 0" stroke="#141116" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#fa897c"><ellipse cx="85" cy="164" rx="11" ry="6"/><ellipse cx="196" cy="164" rx="11" ry="6"/></g>
+</svg><span>Покой</span></button><button aria-pressed="false"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none" class="friend">
+  <path fill="#aaa7ef" d="M18,176 C14,145 29,116 52,113 C32,58 98,25 135,72 C155,46 206,44 221,101 Q276,107 263,164 C291,204 245,245 195,239 Q155,251 119,242 C75,257 5,238 18,176Z"/>
+  <g stroke="#151318" stroke-linecap="round" stroke-width="6"><path d="M91 157q12 14 24 0m50 0q12 14 24 0"/><path d="M130 182h20"/></g>
+  <path d="M182 48h21l-21 23h21M215 20h31l-30 34h31" stroke="#171719" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg><span>Усталость</span></button></div>
+    <div class="write">
+      <div>
+        <label id="hint" for="note">Что тебя порадовало?</label>
+        <textarea id="note" rows="3" maxlength="350" placeholder="Можно оставить пару слов или просто выбрать настроение"></textarea>
+        <div class="caption"><span>По желанию</span><output id="length" for="note">0 / 350</output></div>
+      </div>
+      <div class="actions">
+        <p>Записи остаются в этой вкладке до обновления страницы. Скачай их перед уходом.</p>
+        <button id="save">Записать день</button>
+        <button id="delete" hidden>Удалить запись</button>
+      </div>
+    </div>
+  </section>
+  <section id="week">
+    <h2>Моя неделя</h2><p>Последние семь дней. Нажми на дату, чтобы открыть её в дневнике.</p>
+    <div id="dates" role="group" aria-label="Последние семь дней"></div>
+    <div class="summary"><p id="count" role="status">Ни одной записи</p>
+      <button id="export" hidden>Скачать неделю ↓</button>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="confirm"><div class="warning">
+  <h2 id="confirm">Удалить запись?</h2>
+  <p id="warning"></p>
+  <div><button data-close>Оставить</button><button id="remove">Удалить</button></div>
+</div></dialog>
+<footer class="imprint"><span>MURMI · Дневник настроения</span><a class="credit" href="../../lab/murmi.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

@@ -11,7 +11,7 @@
 - [Запись на консультации](https://nastasya.space/experts/)
 - [Оплата и доступ к урокам](https://nastasya.space/schools/)
 - [Клубы и подписки](https://nastasya.space/clubs/)
-- [Интерактивный пример ASTRODAY без списаний](https://nastasya.space/cases/astroday.html#demo)
+- [Как работает подписка ASTRODAY](https://nastasya.space/cases/astroday.html#architecture)
 
 ## Услуги
 
@@ -31,18 +31,18 @@
 
 ## Работы для клиентов
 
-- [Юля онлайн](https://nastasya.space/cases/yulia.html) — три тренировки на сайте, подбор формата в Telegram и [демо доступа после оплаты](https://nastasya.space/cases/yulia.html#access)
+- [Юля онлайн](https://nastasya.space/cases/yulia.html) — три тренировки на сайте, подбор формата в Telegram и схема доступа после оплаты
 - [Лиза, что делать?](https://nastasya.space/cases/liza.html): сайт Лизы Ягуновой с консультациями, курсами, оплатой через ЮKassa и четырьмя роликами для сторис
 - [ASTRODAY](https://nastasya.space/cases/astroday.html): Telegram-бот и мини-приложение Лизы с личными прогнозами, календарём, натальной картой и подпиской
 
-[Все работы](https://nastasya.space/#work) · [Кейсы на английском](https://nastasya.space/en.html#work)
+[Галерея всех работ](https://nastasya.space/#gallery) · [Авторские проекты](https://nastasya.space/#ideas) · [Кейсы на английском](https://nastasya.space/en.html#gallery)
 
 ## Services in English
 
 - [Consultation bookings](https://nastasya.space/en/experts/)
 - [From checkout to lesson one](https://nastasya.space/en/schools/)
 - [Memberships and renewals](https://nastasya.space/en/clubs/)
-- [Explore the subscription demo](https://nastasya.space/en/astroday.html#demo)
+- [Watch the subscription walkthrough](https://nastasya.space/en/astroday.html#architecture)
 - [Estimate a project in USD](https://nastasya.space/en/cost.html)
 - [Ecommerce websites](https://nastasya.space/en/services/online-store.html)
 - [iOS and Android development](https://nastasya.space/en/services/mobile-app.html)

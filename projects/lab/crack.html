@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#ee4a1f">
@@ -48,35 +49,110 @@ h1,h2,h3,.big{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;li
 .buy{width:100%;border:0;min-height:64px;border-radius:3rem;background:var(--o);color:#2a120a;font-weight:700;font-size:1.16rem;margin-top:1.4rem}.buy:hover{background:#ff6a3c}.done{min-height:1.6em;margin:.9rem 0 0}
 @media(max-width:800px){.top{padding:.7rem 1.1rem}.top nav a:first-child{display:none}.hero{height:min(100svh,844px);min-height:600px}.hero h1{font-size:21.5vw;top:10%;line-height:.9}.hero h1 br{display:inline}.hero img{width:230%;top:auto;bottom:0}.hero .go{right:1.1rem;bottom:3.6rem;width:7.2rem;font-size:.95rem}#taste,.order{grid-template-columns:1fr;padding:3.4rem 1.1rem;gap:2.2rem;border-radius:2rem 2rem 0 0}.order{border-radius:0}.axes{gap:.8rem}.pack .ph{height:330px}.dot{width:54px;height:54px}}
   </style>
+  <link rel="stylesheet" href="paper.css">
+  <script src="paper.js"></script>
+  <style>
+:root{--page:#f9ead2;--print:#2a120a;--stamp:#a82b0c;--desk:#e74e1c;--title-face:"Dela Gothic One",Arial,sans-serif;--corner:1.8rem}
+.pad span{color:#fff;font-size:.94rem;text-shadow:0 1px 5px #2a120a}
+.pad button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:none;color:var(--ink);translate:-50% -50%;padding:0;border:0;position:absolute;cursor:pointer}
+.pad button:before{content:'';width:13px;height:13px;border-radius:50%;background:white;box-shadow:0 0 0 1px #2a120a40}
+.pad button:hover:before,.pad button:focus-visible:before{width:24px;height:24px}
+.pad button:focus-visible{outline:3px solid white;outline-offset:0}
+#pick-roast{display:flex;flex-wrap:wrap;gap:.42rem;margin-top:1.4rem}
+#pick-roast button{min-height:44px;border-radius:3rem;background:none;color:inherit;border:1px solid;padding:.5rem .95rem}
+#pick-roast [aria-pressed=true]{background:var(--ink);color:var(--cream)}
+#portion{margin-top:2rem;max-width:31rem;border-top:1px solid #f9ead255;padding:1.5rem 0}
+#portion label{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#dose{min-width:0;width:100%;accent-color:var(--o);height:36px}
+#per-pack{display:block;line-height:1.12;margin-top:.85rem;font-size:clamp(1.45rem,2.3vw,2.6rem);font-family:"Dela Gothic One",sans-serif;letter-spacing:-.03em}
+#portion p{margin:.8rem 0 0}
+.pack a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.order>*{min-width:0}
+.order fieldset{min-width:0}
+@media(max-width:800px){
+ .top nav a:first-child{display:inline-flex}
+ .top nav{gap:1rem}
+ .sum{flex-wrap:wrap}
+ #portion{margin-top:1.5rem;padding-bottom:0}
+ .pack .ph{height:280px}
+ #pick-roast button{font-size:.92rem;padding:.5rem .8rem}
+}
+@media(max-width:360px){.top{font-size:.92rem}.top nav{gap:.7rem}#taste h2{font-size:2rem}}
+  .hero .go{box-shadow:0 0 0 5px #ee4a1f,0 0 0 6px #f9ead2;padding:.8rem;z-index:2}
+.hero .go:before{content:'';width:1.4rem;height:.92rem;border:1.5px solid currentColor;border-radius:55%;background:linear-gradient(6deg,transparent 42%,currentColor 43% 52%,transparent 53%);rotate:-24deg;align-self:end}
+.hero .go b{align-self:start;margin-top:.3rem}
+.hero .go:hover{box-shadow:0 0 0 8px #ee4a1f,0 0 0 9px #f9ead2}
+@media(max-width:800px){.hero .go{bottom:4.5rem}.hero .go:before{width:1.15rem;height:.78rem}}
+  </style>
 </head>
 <body id="top">
-<header class="top"><a href="#top">Обжарочная</a><nav aria-label="Разделы"><a href="#taste">Подбор</a><a href="#order">Заказ</a><a href="../../index.html#case-crack">К портфолио</a></nav></header>
+<header class="top"><a href="#top">Обжарочная</a><nav aria-label="Разделы"><a href="#taste">Подбор</a><a href="#order">Расчёт</a></nav></header>
 <main>
-<section class="hero"><h1>второй <br>крек</h1><img src="img/crack.webp" alt="Три пачки кофе на оранжевом фоне среди зёрен" fetchpriority="high"><a class="go" href="#taste">Найти<br>свой вкус</a></section>
+<section class="hero"><h1>второй <br>крек</h1><img src="img/crack.webp" alt="Три пачки кофе на оранжевом фоне среди зёрен" fetchpriority="high"><a class="go" href="#taste"><b>Найти<br>свой вкус</b></a></section>
 <section id="taste">
-<div><h2>Какой кофе вы&nbsp;любите?</h2><p class="intro">Сорта и&nbsp;страны знать не&nbsp;нужно. Потяните точку туда, где вам вкусно.</p>
+<div><h2>Какой кофе вы&nbsp;любите?</h2><p class="intro">Сорта и&nbsp;страны знать не&nbsp;нужно. Потяните точку к любимому вкусу или выберите страну.</p>
 <div class="pad"><span>кислее</span><span>слаще</span><span>плотнее</span><span>легче</span><b class="dot"></b></div>
-<div class="axes"><label>От кислого к сладкому<input type="range" id="ax" min="0" max="100" value="80"></label><label>От лёгкого к плотному<input type="range" id="ay" min="0" max="100" value="70"></label></div></div>
-<div class="pack" aria-live="polite"><div class="ph"><img id="bag" src="img/bag0.webp" width="468" height="846" alt=""></div><h3 id="nm"></h3><p id="tx"></p></div>
+<div class="axes"><label>От кислого к сладкому<input type="range" id="ax" min="0" max="100" value="80"></label><label>От лёгкого к плотному<input type="range" id="ay" min="0" max="100" value="70"></label></div><div id="pick-roast" role="group" aria-label="Сравнить страны"></div></div>
+<div class="pack" aria-live="polite"><div class="ph"><img id="bag" src="img/bag0.webp" width="468" height="846" alt=""></div><h3 id="nm"></h3><p id="tx"></p><a href="#order" id="base"></a></div>
 </section>
-<section class="order" id="order"><div><h2>Сколько<br>и как часто?</h2><p class="say">Жарим по&nbsp;вторникам. Отправляем, пока зёрна ещё потрескивают.</p></div><div>
+<section class="order" id="order"><div><h2>Сколько<br>и как часто?</h2><p class="say">Жарим по&nbsp;вторникам. Отправляем, пока зёрна ещё потрескивают.</p>
+<div id="portion"><label for="dose">На одну чашку <output id="g"></output></label><input type="range" id="dose" min="7" max="30" value="15" step="1"><output id="per-pack"></output><p id="rate"></p></div></div><div>
 <fieldset data-k="g"><legend>Помол</legend><div class="chips"><button aria-pressed="true">В зёрнах</button><button>Для турки</button><button>Для кофеварки</button><button>Для фильтра</button></div></fieldset>
 <fieldset data-k="w"><legend>Пачка</legend><div class="chips"><button aria-pressed="true" data-v="1">250 г</button><button data-v="3.6">1 кг</button></div></fieldset>
 <fieldset data-k="f"><legend>Доставка</legend><div class="chips"><button aria-pressed="true" data-v="1">Один раз</button><button data-v=".9">Раз в две недели, −10%</button></div></fieldset>
-<div class="sum"><span id="line"></span><b id="total"></b></div><button class="buy">Добавить в корзину</button><p class="done" role="status"></p></div></section>
+<div class="sum"><span id="line"></span><b id="total"></b></div><button class="buy">Сохранить мой кофе</button><p class="done" role="status"></p></div></section>
 </main>
-<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/crack.html">Как это сделано</a></footer>
+<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/crack.html">Как это сделано</a><a href="../../index.html#case-crack">К портфолио</a></footer>
 <script>
 const C=[['Шоколад и фундук','Бразилия. Густой и спокойный, без кислинки. Хорош с молоком и утром, когда ещё не хочется говорить.','#f6e7cf',84,74,720],['Ягоды и какао','Эфиопия. Сначала чёрная смородина, потом тёмный шоколад. Для тех, кто пьёт кофе медленно.','#4a2415',42,70,860],['Цитрус и жасмин','Кения. Яркий и лёгкий, похож на чай с мандарином. Лучше всего в фильтре.','#ffb347',10,12,890],['Яблоко и карамель','Колумбия. Печёное яблоко, немного карамели и чистый финал.','#2f6b57',40,36,780],['Вишня и миндаль','Руанда. Терпкая вишня с косточкой. Самый насыщенный в нашей коллекции.','#d77fa1',12,86,840],['Мёд и молочный шоколад','Гватемала. Мягкий, сладкий, с короткой кислинкой в конце.','#7fb0dc',82,20,760]];
 const $=s=>document.querySelector(s),pad=$('.pad'),dot=$('.dot'),ax=$('#ax'),ay=$('#ay');let cur=-1;
-C.forEach(c=>{const i=document.createElement('i');i.style.left=8+c[3]*.84+'%';i.style.top=92-c[4]*.84+'%';pad.insertBefore(i,dot)});
+C.forEach((c,index)=>{
+ const country=c[1].split('.')[0];
+ const choose=()=>{ax.value=c[3];ay.value=c[4];draw()};
+ const pin=document.createElement('button');
+ pin.style.left=8+c[3]*.84+'%';pin.style.top=92-c[4]*.84+'%';
+ pin.setAttribute('aria-label',country+' · '+c[0]);pin.title=country;pin.onclick=choose;pad.insertBefore(pin,dot);
+ const label=document.createElement('button');
+ label.textContent=country;label.onclick=choose;
+ $('#pick-roast').append(label);
+});
+const amount=()=>pick('w').dataset.v==='1'?250:1000;
+const cost=()=>Math.round(C[cur][5]*pick('w').dataset.v*pick('f').dataset.v/10)*10;
+function servings(){
+ const dose=Number($('#dose').value);
+ const count=Math.floor(amount()/dose);
+ const fewer=count%10, pl=count%100;
+ const cup=pl>=11&&pl<=14?'чашек':fewer===1?'чашка':fewer>1&&fewer<5?'чашки':'чашек';
+ $('#g').textContent=dose+' г';
+ $('#per-pack').textContent=count+' '+cup+' из пачки';
+ $('#rate').textContent='Около '+(cost()*dose/amount()).toLocaleString('ru-RU',{maximumFractionDigits:1})+' ₽ за чашку. '+(amount()%dose?'Остаток — '+amount()%dose+' г.':'Хватит ровно на все порции.');
+}
+$('#dose').oninput=servings;
 const fmt=n=>(Math.round(n/10)*10).toLocaleString('ru-RU')+' ₽',pick=k=>$(`[data-k=${k}] [aria-pressed=true]`);
-function sum(){const c=C[cur];$('#line').textContent=c[0]+', '+pick('w').textContent+', '+pick('g').textContent.toLowerCase();$('#total').textContent=fmt(c[5]*pick('w').dataset.v*pick('f').dataset.v)}
+function sum(){const c=C[cur];servings();
+ $('#base').textContent='250 г · '+fmt(c[5])+'  ↓';
+ document.querySelectorAll('#pick-roast button').forEach((b,i)=>b.setAttribute('aria-pressed',cur===i));
+ $('#line').textContent=c[0]+', '+pick('w').textContent+', '+pick('g').textContent.toLowerCase();$('#total').textContent=fmt(c[5]*pick('w').dataset.v*pick('f').dataset.v)}
 function draw(){const x=+ax.value,y=+ay.value;dot.style.left=8+x*.84+'%';dot.style.top=92-y*.84+'%';let b=0,d=1e9;C.forEach((c,i)=>{const q=(c[3]-x)**2+(c[4]-y)**2;if(q<d){d=q;b=i}});if(b!==cur){cur=b;const c=C[b];document.documentElement.style.setProperty('--bag',c[2]);const g=$('#bag');g.src=`img/bag${b}.webp`;g.alt='Пачка кофе «'+c[0]+'»';matchMedia('(prefers-reduced-motion:reduce)').matches||g.animate([{transform:'translateY(14%) rotate(-5deg)',opacity:.2},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.9,.2,1.1)'});$('#nm').textContent=c[0];$('#tx').textContent=c[1]}sum()}
 const move=e=>{const r=pad.getBoundingClientRect();ax.value=((e.clientX-r.left)/r.width*100-8)/.84;ay.value=(92-(e.clientY-r.top)/r.height*100)/.84;draw()};
-pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);move(e);pad.onpointermove=move};pad.onpointerup=pad.onpointercancel=()=>pad.onpointermove=null;ax.oninput=ay.oninput=draw;
+pad.onpointerdown=e=>{if(e.target.tagName==="BUTTON")return;pad.setPointerCapture(e.pointerId);move(e);pad.onpointermove=move};pad.onpointerup=pad.onpointercancel=()=>pad.onpointermove=null;ax.oninput=ay.oninput=draw;
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));$('.done').textContent='';sum()});
-$('.buy').onclick=()=>$('.done').textContent='В корзине: '+$('#line').textContent+'. Это демо, заказ никуда не отправится.';draw();
+$('.buy').onclick=()=>{
+ const c=C[cur];
+ const bag=$('#bag');
+ Paper.open({brand:'Второй крек · '+c[1].split('.')[0],title:c[0],file:'coffee-'+(cur+1),
+  rows:[['Помол',pick('g').textContent],['Вес',pick('w').textContent],['Доставка',pick('f').textContent],['За пачку',$('#total').textContent],['Порции',$('#per-pack').textContent+' по '+$('#g').textContent],['На чашку',$('#rate').textContent.split('.')[0].replace(' за чашку','')]],
+  tip:c[1]+' Сохраните расчёт и сравните с другим кофе.',
+  footer:'Карта кофе · Расчёт на одну пачку',height:480,
+  art:async(ctx,w,h)=>{
+   await bag.decode();ctx.fillStyle=c[2];ctx.fillRect(0,0,w,h);
+   ctx.fillStyle='#fff8eb99';ctx.beginPath();ctx.arc(w/2,h/2,188,0,Math.PI*2);ctx.fill();
+   const bw=(h-44)*bag.naturalWidth/bag.naturalHeight;
+   ctx.drawImage(bag,(w-bw)/2,22,bw,h-44);
+  }
+ });
+};
+draw();
 </script>
 </body>
 </html>

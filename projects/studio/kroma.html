@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f4f2ed">
+<meta name="description" content="Сравните два оттенка букле на одном кресле. Переместите границу между цветами и сохраните пару.">
+<title>KROMA / Кресло 01</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23f4f2ed"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23b92211">K</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/geologica.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-kroma.css">
+<script src="special.js" defer></script>
+<script src="special-kroma.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a href="#top" class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0H14V14L28 0H40L21 20 40 40H23L14 29V40H0Z"/></svg>KROMA</a>
+  <nav><a href="#use">Сравнение</a><a href="#texture">О букле</a></nav>
+</header>
+<main>
+  <section id="use" aria-label="Сравнить обивку">
+    <div class="title"><div class="model">K — 01 &nbsp; / &nbsp; Букле</div><h1>Кресло <span>01</span></h1>
+      <p>Передвиньте линию, чтобы сравнить два цвета на одной форме.</p>
+    </div>
+    <div class="comparison">
+      <img src="../../lab/art/kroma.webp" width="1254" height="1254" alt="Кресло с округлой спинкой, крупными подлокотниками и хромированными ножками" fetchpriority="high">
+      <canvas id="left" width="1254" height="1254" aria-hidden="true"></canvas>
+      <canvas id="right" width="1254" height="1254" aria-hidden="true"></canvas>
+      <div class="divider" aria-hidden="true"><span><svg viewBox="0 0 36 19"><path d="m12 1-9 8 9 9m12-17 9 8-9 9"/></svg></span></div>
+      <input type="range" id="split" min="0" max="100" value="49" aria-label="Граница между обивками">
+      <div class="percent" aria-hidden="true"><span></span><span></span></div>
+    </div>
+    <div class="options">
+      <div class="swatches">
+        <fieldset><legend>Слева</legend><div id="a"><button aria-label="Красный" title="Красный" style="--sample:#cb2617" aria-pressed="false"></button><button aria-label="Ультрамарин" title="Ультрамарин" style="--sample:#1824bf" aria-pressed="false"></button><button aria-label="Хвоя" title="Хвоя" style="--sample:#0d6454" aria-pressed="false"></button><button aria-label="Графит" title="Графит" style="--sample:#434341" aria-pressed="false"></button></div><output>Красный</output></fieldset>
+        <button id="swap" aria-label="Поменять стороны"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h28l-6-6m8 16H3l6 6"/></svg></button>
+        <fieldset><legend>Справа</legend><div id="b"><button aria-label="Красный" title="Красный" style="--sample:#cb2617" aria-pressed="false"></button><button aria-label="Ультрамарин" title="Ультрамарин" style="--sample:#1824bf" aria-pressed="false"></button><button aria-label="Хвоя" title="Хвоя" style="--sample:#0d6454" aria-pressed="false"></button><button aria-label="Графит" title="Графит" style="--sample:#434341" aria-pressed="false"></button></div><output>Ультрамарин</output></fieldset>
+      </div>
+      <button id="save">Сохранить пару <span>PNG ↓</span></button>
+      <p>Цвет на экране может отличаться от образца ткани.</p>
+    </div>
+  </section>
+  <section id="texture">
+    <div class="detail"><div></div></div>
+    <div><p class="model">Фактура &nbsp; / &nbsp; 01</p><h2>Свет на <br>петельках</h2><p>Букле узнают по мелким узелкам пряжи. На закруглённых подлокотниках они ловят свет, а в углублениях ткань кажется темнее. При выборе цвета присмотритесь к обоим участкам.</p><a href="#use" class="link">Сравнить оттенки ↑</a></div>
+  </section>
+</main>
+<footer class="imprint"><span>KROMA · Предметы для дома</span><a class="credit" href="../../lab/kroma.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

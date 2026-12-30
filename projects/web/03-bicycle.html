@@ -3,6 +3,7 @@
   <head>
     <link rel="icon" href="../icon.svg" />
     <meta charset="utf-8" />
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <title>СПИЦА — веломастерская</title>
@@ -26,7 +27,35 @@
     <link rel="stylesheet" href="spoke.css" />
     <script defer src="../motion.js"></script>
     <script defer src="sites.js"></script>
-  </head>
+    <link rel="stylesheet" href="../lab/paper.css">
+  <script src="../lab/paper.js"></script>
+  <style>
+.spoke{--page:#121310;--print:#f4f5ed;--stamp:#ccff22;--desk:#ccff22;--title-face:oswald,Impact,sans-serif;--title-weight:700;--corner:0rem}
+#map{scroll-margin-top:1.6rem}
+.blueprint .pin{cursor:pointer;outline:0}
+.pin .number{fill:#0d0f0d;stroke:#fafafa;stroke-width:2}
+.pin text{font:750 18px/1 Manrope,sans-serif;stroke:none;fill:#fff;pointer-events:none}
+.pin[aria-pressed=true] .number,.pin:hover .number{fill:var(--acid);stroke:#101110}
+.pin[aria-pressed=true] text,.pin:hover text{fill:#141514}
+.pin:focus-visible .number{stroke:#fff;stroke-width:4}
+.blueprint .part{cursor:pointer}
+.symptoms{counter-reset:inspection}
+.symptoms label:after{counter-increment:inspection;content:'0' counter(inspection);margin-left:auto;font:750 .89rem/1 Manrope,sans-serif;opacity:.82;letter-spacing:.015em}
+#bike-note{display:block;width:100%;min-height:6.5rem;background:transparent;border:1px solid;color:#111;padding:.9rem;resize:vertical;font:500 1rem/1.5 Manrope,sans-serif;border-radius:0}
+#bike-note::placeholder{color:#374509}
+.brief-title label{margin-top:1rem;display:block;color:var(--black);border:0;font-size:1.03rem;font-weight:700}
+#brief .buttons{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
+#bike-map{border:1px solid currentColor;padding:.65rem 1rem;font-weight:700}
+#bike-map:hover{background:white}
+#brief-note{font-size:1rem;line-height:1.5}
+#brief-note:empty{display:none}
+.hero .tag{position:absolute;right:var(--g);bottom:2.3rem;padding:.7rem .92rem;border:1px solid #fff8;background:#0d120995;display:flex;gap:.75rem;align-items:center;text-decoration:none;color:white;font:700 .88rem/1.22 Manrope,Arial,sans-serif;backdrop-filter:blur(6px)}
+.hero .tag svg{flex:none;color:var(--acid)}
+.hero .tag:hover{border-color:var(--acid)}
+@media(max-width:720px){.hero .tag{bottom:auto;top:1rem;right:1rem;font-size:.79rem}.hero .tag svg{width:28px}.checkup svg{width:98%}#brief .buttons{gap:.7rem}.list{padding:1.5rem 1.1rem}}
+@media(max-width:500px){.pin .number{r:22px}.pin text{font-size:21px}.pin .target{r:33px}}
+  </style>
+</head>
   <body class="spoke" id="home">
     <header>
       <a class="brand" href="#home">
@@ -34,9 +63,9 @@
         Спица
       </a>
       <nav aria-label="Разделы">
-        <a href="#booking">Диагностика</a>
+
         <a href="#service">Сервис</a>
-        <a class="back" href="../../index.html#case-03-bicycle">К портфолио</a>
+        <a class="back" href="#booking">Диагностика ↓</a>
       </nav>
     </header>
     <main>
@@ -50,6 +79,7 @@
           </h1>
           <a class="cta" href="#booking">Собрать план осмотра</a>
         </div>
+        <a class="tag" href="#map"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="18" cy="18" r="12"/><circle cx="18" cy="18" r="5"/><path d="M18 0v10m0 16v10M0 18h10m16 0h10"/></svg>5 узлов<br>на схеме</a>
         <figure>
           <img
             src="cycle.webp"
@@ -67,9 +97,9 @@
         <span>Горы</span>
       </div>
       <section id="booking">
-        <div class="head">
+        <div class="head" id="map">
           <h2>Что мешает ехать?</h2>
-          <p>Отметьте всё, что заметили. На схеме подсветятся детали для проверки.</p>
+          <p>Выберите признаки в списке или нажмите на номер детали на схеме.</p>
         </div>
         <div class="checkup">
           <div class="symptoms" role="group" aria-label="Признаки неисправности">
@@ -102,7 +132,7 @@
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-label="Схема велосипеда"
-              role="img"
+              role="group"
             >
               <defs>
                 <g id="tire">
@@ -175,12 +205,15 @@
         <div id="brief" class="list">
           <div class="brief-title">
             <h3>Для механика</h3>
-            <p>Покажите список в мастерской. Состав работ определим после проверки.</p>
+            <p>Покажите список в мастерской. Состав работ уточните после проверки.</p>
+            <label for="bike-note">Что ещё заметили?</label>
+            <textarea id="bike-note" maxlength="150" placeholder="Например, цепь проскакивает только на подъёме"></textarea>
           </div>
           <div class="brief-body">
             <ul aria-live="polite"></ul>
             <div class="buttons">
-              <button class="cta" type="button" id="save">Сохранить список</button>
+              <button class="cta" type="button" id="save">Список TXT</button>
+              <button id="bike-map" type="button">Схема и план</button>
               <button class="edit" type="button">Изменить</button>
             </div>
             <p id="saved" role="status"></p>
@@ -250,7 +283,22 @@
       const list = brief.querySelector("ul"),
         saved = document.getElementById("saved");
       const chosen = () => boxes.flatMap((b, i) => (b.checked ? [i] : []));
+      const svg=document.querySelector('.blueprint svg');
+      const ns='http://www.w3.org/2000/svg';
+      const pins=[[438,205],[160,192],[66,118],[277,258],[400,44]].map(([x,y],i)=>{
+        const pin=document.createElementNS(ns,'g');
+        pin.setAttribute('class','pin');pin.setAttribute('transform','translate('+x+' '+y+')');
+        pin.setAttribute('role','button');pin.setAttribute('tabindex','0');
+        pin.setAttribute('aria-label',checks[i][0]+' · '+boxes[i].parentElement.textContent.trim());
+        pin.innerHTML='<circle class="target" r="28" fill="transparent" stroke="none"/><circle class="number" r="19"/><text y="6" text-anchor="middle">0'+(i+1)+'</text>';
+        pin.onclick=parts[i].onclick=()=>boxes[i].click();
+        pin.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();boxes[i].click()}};
+        svg.append(pin);
+        return pin;
+      });
+      const note=()=>document.getElementById('bike-note').value.trim();
       function refresh() {
+        pins.forEach((el,i)=>el.setAttribute('aria-pressed',boxes[i].checked));
         const ids = chosen();
         parts.forEach((el, i) => el.classList.toggle("on", boxes[i].checked));
         const caption = ids.map((i) => checks[i][0]).join(" / ");
@@ -281,6 +329,7 @@
       };
       document.querySelector(".reset").onclick = () => {
         boxes.forEach((input) => (input.checked = false));
+        document.querySelector("#bike-note").value="";
         refresh();
         boxes[0].focus({ preventScroll: true });
       };
@@ -291,6 +340,7 @@
       document.getElementById("save").onclick = () => {
         const content = [
           "СПИЦА · План осмотра",
+          ...(note()?["Комментарий — "+note()]:[]),
           ...chosen().map((i) => boxes[i].parentElement.textContent.trim() + "\n" + checks[i][1]),
         ].join("\n\n");
         const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
@@ -300,6 +350,27 @@
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 30000);
         saved.textContent = "План подготовлен в формате TXT.";
+      };
+      document.getElementById('bike-map').onclick=()=>{
+        const rows=chosen().map(i=>['0'+(i+1)+' · '+checks[i][0],boxes[i].parentElement.textContent.trim()]);
+        if(note())rows.push(['Комментарий',note()]);
+        const text=['Спица · План осмотра',...chosen().map(i=>boxes[i].parentElement.textContent.trim()+' — '+checks[i][1]),note()].join('\\n');
+        Paper.open({brand:'Спица · Веломастерская',title:'План осмотра',rows,text,file:'spitsa',
+          tip:'Покажите схему механику. В тексте для копирования есть подробный список проверок.',
+          footer:'Согласуйте состав работ после осмотра',height:518,
+          art:async(ctx,w,h)=>{
+            const out=svg.cloneNode(true);
+            out.setAttribute('color','#7e837e');
+            const all=svg.querySelectorAll('*');
+            out.querySelectorAll('*').forEach((node,i)=>{
+              for(const prop of ['fill','stroke','stroke-width','font-size','font-family','font-weight','color']){
+                node.style.setProperty(prop,getComputedStyle(all[i]).getPropertyValue(prop));
+              }
+            });
+            ctx.fillStyle='#050605';ctx.fillRect(0,0,w,h);
+            ctx.drawImage(await Paper.vector(out,1108,640),32,0,896,518);
+          }
+        });
       };
       refresh();
     </script>

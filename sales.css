@@ -48,7 +48,7 @@ a[x-apple-data-detectors],.cost-label a,.rates-fee a,.rates-price a,.ticket-fee 
 #work .project .project-actions>a{flex:0 0 auto;display:inline-flex;min-height:46px;align-items:center;justify-content:center;font-weight:510;letter-spacing:-.02em;font-size:clamp(15px,1.1vw,21px);line-height:1.25;white-space:nowrap}
 #work .project .project-actions .read,#work .project .read span:not(.outbound){font:inherit;letter-spacing:inherit}
 #work .project .project-actions .read{margin:0;gap:.44em;color:var(--paper);min-height:44px}
-#work .project .project-actions .demo{color:#ced0c9}
+#work .project .project-actions .project-site{color:#ced0c9}
 #work .project .project-actions .outbound{color:inherit;font-size:.92em}
 #work .project .project-actions>a[data-example]{
   position:relative;z-index:2;gap:.72em;padding:.82em 1.28em;
@@ -62,7 +62,7 @@ a[x-apple-data-detectors],.cost-label a,.rates-fee a,.rates-price a,.ticket-fee 
 @media(hover:hover){
   #work .project .project-actions a[data-example]:hover,#work .project .watch:hover{background:var(--paper);color:var(--ink)}
   #work .project .watch:hover span{color:inherit}
-  #work .project .project-actions .demo:hover,#work .project .project-link:hover .read{color:var(--leaf)}
+  #work .project .project-actions .project-site:hover,#work .project .project-link:hover .read{color:var(--leaf)}
   #work .project p.fit .verify:hover{color:white}
   #work .verify:hover:after{translate:3px}
   #work .project-actions [data-example]:hover svg{transform:translateX(3px)}
@@ -80,7 +80,7 @@ a[x-apple-data-detectors],.cost-label a,.rates-fee a,.rates-price a,.ticket-fee 
 }
 @container (width < 320px){
   #work .project .project-actions>a[data-example]{gap:.4em;width:100%;font-size:15px}
-  #work .project .project-actions>a.demo{margin-left:auto}
+  #work .project .project-actions>a.project-site{margin-left:auto}
   #work .project .read .action-verb{display:inline}
   #work .project .read .case-noun{display:inline;text-transform:none}
   #work .cost-label{font-size:.91rem}
@@ -138,14 +138,14 @@ a[x-apple-data-detectors],.cost-label a,.rates-fee a,.rates-price a,.ticket-fee 
 #work .filters .category-toggle{display:none}
 #work-categories{display:contents}
 #work .filters button:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
-#work .filters .open-list,#work .filters .live-start{min-height:44px}
+#work .filters .open-list{min-height:44px}
 #work .project .read span:not(.outbound){transform:none}
 @media(max-width:1120px){
  .js #work .work-heading .filters{
-    display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;
     align-items:center;margin:clamp(16px,3.1vw,26px) 0 0;
  }
- #work .filters .category-toggle,#work .filters .live-start,#work .filters .open-list{
+ #work .filters .category-toggle,#work .filters .open-list{
     display:flex;align-items:center;justify-content:center;min-height:46px;
     gap:6px;margin:0;border-radius:12px;border:1px solid #ffffff35;
     font-size:clamp(14px,3.85vw,17px);letter-spacing:-.015em;padding:0 .94em;
@@ -155,10 +155,7 @@ a[x-apple-data-detectors],.cost-label a,.rates-fee a,.rates-price a,.ticket-fee 
  #work .filters .category-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
  #work .filters .category-toggle[aria-expanded=true]{color:var(--leaf);border-color:var(--leaf)}
  #work .filters sup{margin:0;line-height:1;font-size:.76em;align-self:center;opacity:.82;font-variant-numeric:tabular-nums}
- #work .filters .live-start{color:var(--leaf);grid-column:2;grid-row:1}
- #work .filters .live-start[hidden]{display:none}
- #work .filters .open-list{width:46px;padding:0;grid-column:3;grid-row:1}
- #work .filters .category-toggle:has(~.live-start[hidden]){grid-column:1/3}
+ #work .filters .open-list{width:46px;padding:0;grid-column:2;grid-row:1}
  #work .filters button::after{display:none}
  #work-categories{display:none}
  #work .category-toggle[aria-expanded=true]+#work-categories{
@@ -171,7 +168,7 @@ a[x-apple-data-detectors],.cost-label a,.rates-fee a,.rates-price a,.ticket-fee 
  }
  #work #work-categories [aria-pressed=true]{background:var(--leaf);color:var(--ink)}
  #work #work-categories [aria-pressed=false]:is(:hover,:focus-visible){background:#ffffff0d}
- #work .filters .open-list:focus-visible,#work .filters .live-start:focus-visible{border-color:var(--leaf)}
+ #work .filters .open-list:focus-visible{border-color:var(--leaf)}
 }
 @media(min-width:730px) and (max-width:1120px){
  #work .category-toggle[aria-expanded=true]+#work-categories{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -179,7 +176,7 @@ a[x-apple-data-detectors],.cost-label a,.rates-fee a,.rates-price a,.ticket-fee 
 }
 @media(max-width:359px){
  .js #work .work-heading .filters{gap:7px}
- #work .filters .category-toggle,#work .filters .live-start{padding-inline:.64em;gap:4px}
+ #work .filters .category-toggle{padding-inline:.64em;gap:4px}
  #work #work-categories [data-filter]{padding-inline:.55em}
 }
 @media(prefers-reduced-motion:reduce){

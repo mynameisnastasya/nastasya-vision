@@ -1,0 +1,108 @@
+:root{--paper:#f6f6ed;--ink:#171619;--lilac:#e5e5ff;--display:unbounded,'Nunito Sans',sans-serif;--edge:max(6vw,(100vw - 1500px)/2)}
+body{font-family:'Nunito Sans',Onest,sans-serif;font-weight:600}
+.mast{min-height:clamp(70px,6vw,107px)}
+.mark{font:870 clamp(20px,1.8vw,42px)/1 var(--display);letter-spacing:-.09em;gap:.38em!important}
+.mark svg{width:1.2em;color:#f35752}
+.mast nav a{font-weight:800}
+.hello{position:relative;isolation:isolate;margin:0 max(2.2vw,(100vw - 1720px)/2);background:var(--lilac);padding:clamp(28px,4vw,80px) calc(var(--edge) - 2.2vw);border-radius:3.8vw;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(94svh - 6vw)}
+.stickers{position:relative;display:flex;width:63%;max-width:920px;align-items:end;justify-content:center;z-index:1;margin-bottom:-2.75vw}
+.stickers div{position:relative;flex:0 0 33%;transform-origin:50% 85%;transition:rotate .35s,translate .4s}
+.stickers div:nth-child(1){rotate:-16deg;margin-right:-1vw;translate:0 1.3vw}
+.stickers div:nth-child(2){z-index:1}
+.stickers div:nth-child(3){rotate:12deg;margin-left:-.8vw;translate:0 1vw}
+.stickers>.glint,.stickers>.loop{position:absolute;width:9%;left:-17%;top:30%;fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.stickers>.loop{width:17%;left:auto;right:-20%;top:15%;rotate:-9deg}
+h1{font:950 min(17.45vw,286px)/.9 var(--display);letter-spacing:-.103em;margin:0 .11em 0 -.02em;position:relative;color:#151418}
+.invitation{display:flex;align-items:center;justify-content:space-between;width:min(84vw,1370px);text-align:left;margin-top:4vw}
+.invitation p{font-size:clamp(20px,2vw,46px);line-height:1.05;font-weight:900;letter-spacing:-.043em}
+.invitation a,#save,#export,.warning button{font-weight:800;border-radius:60px;padding:.95em 1.6em;background:var(--ink);color:white;display:inline-flex;align-items:center;justify-content:center;gap:2.5em}
+.invitation a{font-size:clamp(17px,1.45vw,32px)}
+#use,#week{padding:clamp(66px,7vw,115px) var(--edge)}
+#use{--tone:#ff625f}
+.entry,.write,.moods,.caption,.summary{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.entry{align-items:flex-end}
+#which{font-weight:800;font-size:clamp(17px,1.46vw,29px)}
+h2{font:690 clamp(36px,4vw,85px)/1.04 var(--display);letter-spacing:-.073em;margin-top:.3em}
+.entry a{text-decoration:underline;white-space:nowrap}
+.moods{margin:3.2vw 0 3vw;gap:1.3vw}
+.moods button{background:white;flex:1;flex-direction:column;border-radius:2.2vw;padding:1.5vw 0 2.2vw;font-size:clamp(18px,1.5vw,38px);font-weight:840;border:2px solid transparent}
+.moods .friend{width:53%;transition:rotate .35s,translate .35s}
+.moods [aria-pressed=true]{border-color:var(--ink);background:color-mix(in srgb,var(--tone) 17%,white);box-shadow:0 5px 0 var(--ink)}
+.write{align-items:flex-start;gap:7vw}
+.write>div:first-child{flex:1}
+#hint{font-size:clamp(21px,2vw,44px);font-weight:820;letter-spacing:-.045em;line-height:1.1}
+#note{display:block;resize:vertical;min-height:115px;background:white;border:1px solid #868387;padding:1em;width:100%;border-radius:18px;margin:.85em 0 .6em;font-size:max(17px,1.17vw)}
+#note::placeholder{color:#68676f}
+.caption{font-size:max(14px,.92em);color:#545156}
+.actions{flex-basis:32%;align-self:center}
+.actions p{max-width:24em}
+#save{width:100%;margin-top:1.2em}
+#delete{display:flex;margin:.55em auto 0;text-decoration:underline;text-underline-offset:.22em;font-size:.95em}
+#week{background:#ffdeba;border-radius:4vw 4vw 0 0}
+#week h2{margin:0 0 .35em}
+#week p{font-size:clamp(16px,1.4vw,30px)}
+#dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1.1vw;margin:3vw 0}
+#dates button{background:#fff9ef;border-radius:18px;flex-direction:column;padding:1.1em .3em;gap:.7em;font-weight:760;border:2px solid transparent;position:relative}
+#dates button[aria-pressed=true]{border-color:var(--ink)}
+#dates button.draft:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#ce5817;right:9px;top:9px}
+#dates button span{text-transform:capitalize;font-size:1em}
+#dates button svg,#dates button i{width:76%;aspect-ratio:280/266;display:grid;place-items:center}
+#dates i:before{content:"+";display:grid;place-items:center;border:1px dashed #958a79;border-radius:50%;width:62%;aspect-ratio:1;font-size:clamp(20px,2.3vw,44px);font-style:normal;font-weight:430}
+#dates button b{font-size:1.15em}
+dialog{border-radius:26px}
+.warning{padding:32px}
+.warning h2{font-size:clamp(25px,2.5vw,40px);margin:0 0 .6em}
+.warning div{display:flex;gap:8px;margin-top:1.5em}
+.warning button{flex:1;padding:.88em}
+#remove{background:#a82128}
+.flash{top:max(20px,env(safe-area-inset-top));bottom:auto}
+@media(hover:hover){
+ .stickers div:hover{rotate:0deg;translate:0 -1vw}
+ .moods button:hover .friend{rotate:-8deg;translate:0 -5px}
+ .invitation a:hover,#save:hover,#export:hover{background:#403962}
+ #dates button:hover{translate:0 -5px}
+}
+@media(min-width:1800px){.hello{padding-inline:80px}}
+@media(max-width:970px){
+ .hello{min-height:auto;padding-block:7vw}
+ .stickers{width:69%}
+ .write{gap:4vw}
+ .actions{flex-basis:37%}
+}
+@media(max-width:770px){
+ .hello{margin-inline:3vw;padding:12vw 4vw 9vw;border-radius:30px}
+ .stickers{width:84%;margin-bottom:-4.5vw}
+ .stickers>.glint{left:-9%;top:9%}.stickers>.loop{right:-9%;top:-4%}
+ h1{font-size:17vw}
+ .invitation{width:100%;gap:16px;margin-top:7vw}
+ .invitation a{gap:1em}
+ #use{padding-block:56px}
+ .entry,.write{flex-direction:column;align-items:flex-start;gap:4px}
+ .write,.write>div{width:100%}
+ .actions p{max-width:none}
+ .actions{margin-top:22px}
+ .moods{gap:1.5vw;margin:20px 0 30px}
+ .moods button{border-radius:18px;padding:14px 0;font-size:clamp(13px,3.4vw,17px)}
+ .moods .friend{width:82%}
+ #week{border-radius:34px 34px 0 0}
+ #dates{gap:.8vw;margin:26px 0}
+ #dates button{padding:12px 0;border-radius:13px;font-size:14px}
+ #dates button svg,#dates button i{width:98%}
+ #dates i:before{border:0}
+ #dates button.draft:after{height:6px;width:6px;right:3px;top:4px}
+ .summary{flex-wrap:wrap}
+}
+@media(max-width:520px){
+ :root{--edge:5vw}
+ .mast{min-height:64px}.mark{font-size:18px}.mast nav a{font-size:13px}
+ .hello{padding:57px 4vw 36px}
+ .stickers{width:94%;margin-bottom:-5vw}
+ .stickers>.glint{left:4%;top:-16%}.stickers>.loop{right:0;top:-16%}
+ .invitation{flex-direction:column;text-align:center;margin-top:30px;gap:22px}
+ .invitation p{font-size:23px}
+ .invitation a{width:min(100%,275px);justify-content:space-between;font-size:16px}
+ h2{font-size:clamp(30px,7vw,43px)}
+ #dates button{font-size:12px}
+ #export{width:100%}
+}
+@media(max-width:355px){.mark{font-size:16px}.mast nav{gap:9px}.mast nav a{font-size:12px}.warning{padding:22px 15px}.moods button{font-size:12px}}

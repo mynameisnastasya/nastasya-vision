@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#3d2f21">
+  <meta name="description" content="Бумагу выбирают пальцами. Начните с того, что будет между страницами — записи, снимки или семейные письма.">
+  <title>Корешок · Мастерская ручного переплёта</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%233d2f21%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%205q9%200%2013%204%204-4%2013-4v18q-9%200-13%204-5-4-13-4ZM16%209v18M7%2011l5%202m-5%203%205%202%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="atelier.css?v=1">
+  <script defer src="atelier.js?v=1"></script>
+  <script defer src="atelier-gallery.js?v=1"></script>
+</head>
+<body id="top" data-project="pereplet" class="gallery pereplet inset" style="--ink:#3d2f21;--paper:#f2ead9;--accent:#eab774;--fx:63%;--round:4px;--face:Playfair;--weight:520">
+<header>
+  <a class="wordmark" href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q9 0 13 4 4-4 13-4v18q-9 0-13 4-5-4-13-4ZM16 9v18M7 11l5 2m-5 3 5 2"/></svg><span>Корешок</span></a>
+  <nav aria-label="Разделы"><a href="#notes">Материалы</a><a href="#use" class="action">Подобрать переплёт <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></nav>
+</header>
+<main>
+  <section class="hero" aria-label="Мастерская ручного переплёта"><div class="copy"><p class="eyebrow">Мастерская ручного переплёта</p><h1>Под одной <i>обложкой</i></h1><p class="lead">Бумагу выбирают пальцами. Начните с того, что будет между страницами — записи, снимки или семейные письма.</p><a href="#use" class="go">Подобрать переплёт <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></div><figure class="scene"><img fetchpriority="high" src="../../lab/art/pereplet.webp" alt=""></figure><div class="archive"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q9 0 13 4 4-4 13-4v18q-9 0-13 4-5-4-13-4ZM16 9v18M7 11l5 2m-5 3 5 2"/></svg><span>Блок · Корешок · Обложка</span></div></section>
+  <section id="use" tabindex="-1" aria-label="Соберите свою книгу">
+    <h2>Соберите свою книгу</h2>
+    <noscript>Для интерактивного подбора включите JavaScript.</noscript>
+    <div class="bench">
+      <div class="inputs">
+<fieldset data-control="radio" id="f0"><legend>Содержание</legend><div class="options"><label><input type="radio" name="f0" value="0" checked><span>Дневник</span></label><label><input type="radio" name="f0" value="1"><span>Альбом</span></label><label><input type="radio" name="f0" value="2"><span>Архив</span></label></div></fieldset>
+<fieldset data-control="color" id="f1"><legend>Переплётный лён</legend><div class="options"><label><input type="radio" name="f1" value="0" checked><span><i style="--swatch:#e7dac2"></i>Молочный</span></label><label><input type="radio" name="f1" value="1"><span><i style="--swatch:#94673a"></i>Табак</span></label><label><input type="radio" name="f1" value="2"><span><i style="--swatch:#3d5843"></i>Хвоя</span></label></div></fieldset>
+<fieldset data-control="text" id="f2"><legend>Тиснение на обложке</legend><input type="text" aria-label="Тиснение на обложке" placeholder="Например, Август" value="" maxlength="24" autocomplete="off" spellcheck="false"></fieldset>
+        <div id="extra"></div>
+        <a class="jump" href="#result">К результату ↓</a>
+      </div>
+      <div class="result" id="result" tabindex="-1">
+
+        <div id="picture" aria-hidden="true"></div>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <h3 id="answer"></h3><p id="explain"></p><dl id="stats"></dl>
+        </div>
+        <div class="tools">
+          <button type="button" id="save">Скачать спецификацию <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v16m-7-7 7 7 7-7M5 21v6h22v-6"/></svg></button>
+          <a class="back" href="#use">Изменить ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notes" tabindex="-1" aria-label="Материалы">
+    <h2>Материалы</h2>
+    <div class="notes-layout"><figure><img class="detail" src="../../lab/art/pereplet.webp" loading="lazy" alt=""></figure><div class="stories"><article><span>01</span><div><h3>Лён</h3><p>На обложке остаётся виден рельеф нити. Тиснение лучше читается, если оставить в названии одно-два коротких слова.</p></div></article>
+<article><span>02</span><div><h3>Бумага</h3><p>Для записей подойдёт гладкая бумага в клетку. Фотографии крепят на более плотные листы с промежутками у корешка.</p></div></article>
+<article><span>03</span><div><h3>Футляр</h3><p>Архив дополняем жёстким футляром. Он поддерживает тяжёлый блок и защищает верхний обрез от пыли.</p></div></article></div></div>
+    <a href="#use" class="return">Подобрать переплёт <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a>
+  </section>
+</main>
+<footer><a href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q9 0 13 4 4-4 13-4v18q-9 0-13 4-5-4-13-4ZM16 9v18M7 11l5 2m-5 3 5 2"/></svg> Наверх ↑</a><a href="../../lab/pereplet.html">Дизайн · Настасья</a></footer>
+</body>
+</html>

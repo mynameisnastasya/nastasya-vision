@@ -21,9 +21,9 @@ STORE = {
           """<p>For a made-to-order piece, the maker may be the only person who knows the lead time. In the <a href="../lyub.html">L’YUB catalogue concept</a>, shoppers pick pieces on the site and send their selections to the seller in one Telegram message.</p>
 <p>For stocked items, I’d check availability for the exact size and colour, calculate shipping and show the total before payment. The buyer needs an order number and the seller needs the exact items to pack.</p>""")),
         ("checkout", ("Как проверить <em>корзину</em>", "Test the <em>basket</em>"),
-         ("""<p>Попробуйте <a href="../lab/soku.html#demo">демо магазина кроссовок SOKU 08</a>. Подберите размер по длине стопы, добавьте пару и измените размер прямо в корзине. Это демонстрация без списаний.</p>
+         ("""<p>В <a href="../projects/studio/soku.html">магазине кроссовок SOKU 08</a> подберите размер по длине стопы, добавьте пару в корзину и сохраните свой список. Размер можно изменить прямо в корзине.</p>
 <p>Для своего магазина пройдите ещё три проверки.</p><ol><li>Один размер закончился. Можно ли выбрать другой, сохранив остальные товары?</li><li>Клиент сменил город. Обновились ли срок, доставка и итог?</li><li>Вкладка банка закрылась. Где покупатель увидит статус заказа, прежде чем платить повторно?</li></ol>""",
-          """<p>Try the <a href="../soku.html">SOKU 08 shoe shop concept</a>. A shopper can choose a size by foot length and change it in the basket. The demo takes no real payments.</p>
+          """<p>In the <a href="../../projects/studio/soku.html">SOKU 08 shop (in Russian)</a>, shoppers can match their foot length to a size, change the size in their basket and save their list.</p>
 <p>For your own shop I’d test three more situations.</p><ol><li>A size sells out. Can the buyer switch sizes without losing the rest of the order?</li><li>The destination changes. Do the delivery date, shipping fee and total update together?</li><li>The bank tab closes. Can the buyer check the order before attempting another payment?</li></ol>""")),
         ("estimate", ("Что влияет <em>на смету</em>", "What affects <em>the quote</em>"),
          ("""<p>Двадцать моделей в пяти цветах и четырёх размерах дают до 400 вариантов. Если у каждого свой остаток, для оценки нужен пример выгрузки со склада. Если ассортимент меняется раз в месяц, может хватить ручного обновления.</p>
@@ -40,24 +40,24 @@ MOBILE = {
     "name": ("Разработка мобильных приложений", "Mobile app development"),
     "title": ("Разработка приложений для iOS и Android на заказ", "Custom iOS and Android app development"),
     "description": ("Мобильное приложение с нуля или перенос готового сервиса. Как выбрать платформу, что можно использовать повторно и от чего зависит стоимость разработки.",
-                    "Plan a new iOS or Android app or bring an existing service to iPhone. Compare scopes, see a mobile interaction demo and estimate design and development."),
+                    "Plan a new iOS or Android app or bring an existing service to iPhone. Compare scopes, explore a mood journal and estimate design and development."),
     "heading": ("Приложение для <em>iOS или Android</em>", "An app for <em>iOS or Android</em>"),
     "lead": ("Что человек будет делать с телефона каждую неделю? С этого вопроса начнём первый выпуск. Спроектирую экраны, свяжу их с сервером и проверю сборку на согласованной платформе.",
              "What will people come back to do every week? We’ll shape the first release around that task. I’ll design the screens, connect the backend and test the build on the platform we choose."),
     "photo": ("lab/murmi", "murmi", ("Дневник MURMI с персонажами для отметок настроения", "MURMI mood journal with illustrated characters"),
-              ("MURMI · интерактивный прототип в браузере", "MURMI · interactive browser prototype")),
+              ("MURMI · дневник настроения", "MURMI · mood journal")),
     "cta": ("Обсудить приложение", "Plan my app"),
     "sections": [
         ("release", ("Первый <em>выпуск</em>", "The first <em>release</em>"),
-         ("""<p>В <a href="../lab/murmi.html#demo">демо дневника MURMI</a> можно выбрать настроение, добавить заметку и открыть неделю. Календарь сразу показывает, зачем возвращаться завтра. Этот пример работает в браузере.</p>
+         ("""<p>В <a href="../projects/studio/murmi.html">дневнике MURMI</a> можно отметить настроение, добавить заметку и посмотреть, как менялась неделя. Записи можно сохранить себе.</p>
 <p>Для выпуска такого приложения согласуем, где хранятся записи, что происходит без сети и как восстановить историю на другом телефоне. Каждый ответ меняет объём разработки. Потом определим, какие экраны нужны для первой версии.</p>""",
-          """<p>In the <a href="../murmi.html">MURMI journal prototype</a>, you can record a mood, add a note and see the week take shape. The calendar gives you a reason to open the app again tomorrow. This example runs in the browser.</p>
+          """<p>In the <a href="../../projects/studio/murmi.html">MURMI journal (in Russian)</a>, you can record a mood, add a note and see the week take shape. You can export your entries to keep a copy.</p>
 <p>For a production build we’d decide where entries live, how offline edits work and how someone restores their history on another phone. Those choices determine which screens and backend features belong in the first release.</p>""")),
         ("migration", ("Перенос <em>готового сервиса</em>", "Bring a service <em>to iPhone</em>"),
          ("""<p>Сначала изучу ваш сайт или Mini App и документацию API. Проверю, можно ли сохранить аккаунты, права доступа и историю заказов. Если сервер уже отдаёт нужные данные, отдельно оценю мобильный интерфейс и доработки сервера.</p>
-<p>В <a href="../lab/bort.html">концепте «Борт»</a> курьер принимает заказ, а диспетчер видит, кому передана доставка. Список всех заказов нужен диспетчеру. Курьеру можно оставить только его маршрут.</p><p><a href="../#brief-ios">Оценить перенос сервиса</a></p>""",
+<p>В <a href="../lab/bort.html">концепте «Борт»</a> диспетчер сравнивает свободных курьеров по времени прибытия. В телефоне курьеру достаточно видеть свой маршрут и срок доставки.</p><p><a href="../#brief-ios">Оценить перенос сервиса</a></p>""",
           """<p>I’ll review your existing service and API documentation. Can we reuse sign-in, permissions and order history? With a suitable backend, I can quote the iOS interface and device testing separately from server changes.</p>
-<p>In the <a href="../bort.html">Bort dispatch concept</a>, a courier needs the address and a way to update delivery status. The full list stays with the dispatcher. That distinction defines what has to move to mobile.</p><p><a href="../../en.html#brief-ios">Discuss an iOS companion app</a></p>""")),
+<p>In the <a href="../bort.html">Bort dispatch concept</a>, the dispatcher compares available couriers by arrival time. The courier’s mobile view only needs their route and deadline.</p><p><a href="../../en.html#brief-ios">Discuss an iOS companion app</a></p>""")),
         ("platform", ("Как выбрать <em>платформу</em>", "Choose <em>a platform</em>"),
          ("""<p>Если аудитория уже в Telegram и задача сводится к записи или просмотру личного календаря, попробуйте <a href="mini-app.html">Telegram Mini App</a>. Когда нужны работа без сети или тесная связь с функциями телефона, разберём отдельную сборку.</p>
 <p>Уточним, какими устройствами пользуются клиенты. Вторую платформу, интеграции, публикацию и <a href="support.html">поддержку</a> обсудим отдельно. Решение о допуске и сроки проверки зависят от магазина приложений.</p>""",
@@ -119,9 +119,9 @@ SUPPORT = {
 <p>We’ll select checks that matter for your product and set a monthly limit before work starts.</p>""")),
         ("access", ("Что проверить <em>после оплаты</em>", "After <em>checkout</em>"),
          ("""<p>Пользователь закрыл страницу банка и вернулся в бот. Узнал ли сервис его аккаунт? Сохранилась ли дата окончания подписки? При повторном входе должен отображаться тот же срок.</p>
-<p>В <a href="../cases/astroday.html#demo">демо ASTRODAY</a> попробуйте сменить профиль и проверить доступ. Демо работает без реальных платежей. Для своего <a href="../clubs/">клуба</a> можно составить похожий список проверок.</p>""",
+<p>В <a href="../cases/astroday.html#architecture">видео о подписке ASTRODAY</a> видно, как связаны оплата на сайте, доступ в Telegram и напоминание о продлении. Для своего <a href="../clubs/">клуба</a> можно составить похожий список проверок.</p>""",
           """<p>A member closes the bank tab and returns to the bot. Does the service recognise their account? Has the expiry date been saved? Opening the app again should show the same renewal date.</p>
-<p>Switch profiles and check the access status in the <a href="../astroday.html#demo">ASTRODAY demo</a>. It takes no payments. We can use a similar checklist for your <a href="../clubs/">membership product</a>.</p>""")),
+<p>The <a href="../astroday.html#architecture">ASTRODAY walkthrough</a> shows how website checkout connects to Telegram access and renewal reminders. We can use a similar checklist for your <a href="../clubs/">membership product</a>.</p>""")),
         ("limits", ("Границы <em>поддержки</em>", "Agree on <em>the limits</em>"),
          ("""<p>Вместе определим часы связи, время реакции на срочные и обычные запросы, а также перечень небольших правок. Например, заменить текст тарифа и добавить новый способ оплаты — задачи разного объёма.</p>
 <p>Хостинг, внешние сервисы и новые функции оплачиваются отдельно. Если нужно переделать весь путь клиента, сначала оценим его на <a href="audit.html">UX-аудите</a>.</p>""",

@@ -1,0 +1,69 @@
+:root{--paper:#fff8e8;--ink:#682e21;--accent:#a14525;--serif:cormorant-garamond,Georgia,serif}
+.mast{position:absolute;inset:0 0 auto;color:var(--paper);border-bottom:1px solid #ffeac966}
+.mark{font:500 clamp(22px,1.85vw,42px) var(--serif);letter-spacing:.12em}
+.mark svg{width:1.45em;fill:none;stroke:currentColor;stroke-width:1.8}
+.mast nav a{letter-spacing:0}
+.courtyard{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:max(650px,96svh);padding:clamp(125px,10.5vw,200px) var(--edge) 4.5vw;color:var(--paper);background:#783622}
+.courtyard img,.courtyard:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;z-index:-1}
+.courtyard:after{content:"";background:linear-gradient(180deg,#3a120ca6,transparent 50%,#33130f12 60%,#31130ec4),linear-gradient(90deg,#54200845,transparent 60%)}
+.heading p,.label{font-size:clamp(12px,.88vw,18px);letter-spacing:.22em;text-transform:uppercase}
+.heading p{margin-left:.5vw}
+h1,h2,.intro p,.invoice h3{font:420 clamp(104px,17.8vw,340px)/.87 var(--serif);letter-spacing:-.045em}
+h1{margin-left:-.04em}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:2em;margin-top:4em}
+.intro p{font-size:clamp(48px,5vw,116px);line-height:.93}
+.intro a,#save{border-radius:32px;background:var(--paper);color:var(--ink);padding:1.1em 1.65em;display:inline-flex;align-items:center;gap:2.25em;font-weight:550}
+.intro span{font-size:1.32em;line-height:1}
+#riad{text-align:center;padding:clamp(75px,10vw,180px) var(--edge)}
+h2{font-size:clamp(46px,6.5vw,140px);line-height:.93;margin:.4em 0 .35em}
+#riad p{max-width:34em;margin:auto;font-weight:390;line-height:1.6}
+#riad a{margin-top:1.4em;border-bottom:1px solid}
+#use{display:grid;grid-template-columns:56% 44%;background:#f5e6d0;border-top:1px solid #863d3026}
+.dates,.itinerary{padding:clamp(45px,6vw,130px) var(--edge)}
+.dates h2{font-size:clamp(48px,5.2vw,114px)}
+#guide{min-height:3em}
+.calendar{max-width:660px;margin-top:20px}
+.month{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px}
+.month button{font-size:22px;width:44px;border-radius:50%;border:1px solid #83382466}
+.month h3{font-size:1.3em;letter-spacing:-.03em}
+.month h3:first-letter{text-transform:uppercase}
+.weekdays,#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;row-gap:4px}
+.weekdays{font-size:.82em;opacity:.8;padding:10px 0}
+#days{min-height:calc(6 * clamp(44px,4vw,84px) + 20px);align-content:start}
+#days button,#days span{min-height:clamp(44px,4vw,84px);font-variant-numeric:tabular-nums;padding:0}
+#days span{opacity:.43;display:grid;place-items:center}
+#days [aria-current]{text-decoration:underline;text-underline-offset:4px}
+#days .inside{background-color:#e6c6ac}
+#days [aria-pressed=true]{background:var(--ink);color:var(--paper);border-radius:50px}
+#days .start{border-radius:44px 0 0 44px}
+#days .end{border-radius:0 44px 44px 0}
+.itinerary{display:grid;align-items:center;background:#823a25;color:var(--paper)}
+.invoice{border:1px solid #ffedc578;padding:clamp(60px,7vw,120px) max(2vw,20px) 24px;border-radius:55% 55% 0 0/37% 37% 0 0;text-align:center}
+.invoice h3{font-size:clamp(40px,4vw,88px);font-style:italic}
+.invoice dl{margin:2em 0 1.5em}
+.invoice dl div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #fdeacd5c;padding:.88em 0}
+.invoice .sum{font-weight:620;font-size:1.18em}
+#save{width:100%;padding-inline:.55em}
+#reset{font-size:.94em;margin-top:.32em;text-decoration:underline;text-underline-offset:.28em}
+.invoice p{font-size:max(13px,.86em);max-width:28em;opacity:.9;margin:1.4em auto 0}
+@media(hover:hover){.intro a:hover,#save:not(:disabled):hover{background:#fbd6a3}.month button:not(:disabled):hover,#days button:hover{box-shadow:inset 0 0 0 1px var(--ink)}}
+@media(max-width:960px){#use{grid-template-columns:1fr}.calendar,.invoice,.dates{width:100%;max-width:620px;margin-inline:auto}.invoice{max-width:450px}}
+@media(max-width:700px){
+ .mast{min-height:76px}.mark{font-size:19px;gap:6px}.mark svg{width:27px}
+ .courtyard{min-height:max(570px,95svh);padding-top:clamp(112px,16svh,145px);padding-bottom:34px}
+ .courtyard img{object-position:60%}.courtyard:after{background:linear-gradient(#3a120ca6,transparent 44%,#33130f00 50%,#31130ee6)}
+ h1{font-size:28vw}
+ .heading{text-align:center}
+ .intro{flex-direction:column;align-items:flex-start;gap:28px}
+ .intro p{font-size:clamp(44px,10vw,75px)}
+ .intro a{font-size:15px}
+ .invoice{padding-top:75px}
+ .invoice dl,.invoice button{font-size:15px}
+ .invoice h3{font-size:40px}
+ .dates h2{font-size:clamp(44px,12vw,62px)}
+ .dates .label{letter-spacing:.18em}
+}
+@media(max-width:355px){.mark{font-size:17px}.mark svg{display:none}.invoice{padding-inline:14px}#days button{font-size:15px}}
+
+#summary{display:none}
+@media(max-width:960px){#summary{display:flex;justify-content:center;margin:14px 0 0;background:var(--ink);color:var(--paper);border-radius:30px;min-height:50px}}

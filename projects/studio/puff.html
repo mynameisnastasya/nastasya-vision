@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#41296b">
+<meta name="description" content="Выберите фокус или перерыв, задайте небольшую цель и сохраните список завершённых сеансов.">
+<title>Puff · Таймер для одного дела</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%2341296b"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23ffcf49">P</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/nunito-sans.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-puff.css">
+<script src="special.js" defer></script>
+<script src="special-puff.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a class="mark" href="#top"><svg viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" d="M10 34Q-3 31 1 19T14 6Q18 1 31 5T38 26Q34 39 10 34Z"/><path d="M12 17v2m14-2v2m-10 4q3 4 6 0" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Puff</a>
+  <nav><a href="#use">Таймер</a><a href="#history">Мои сеансы <b id="count">0</b></a></nav>
+</header>
+<main>
+  <section id="use">
+    <div class="twins">
+      <div class="portrait">
+        <img src="../../lab/art/puff.webp" width="1254" height="1254" alt="Пушистый фиолетовый Паф в жёлтых наушниках">
+        <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="194"/><circle class="progress" cx="200" cy="200" r="194" pathLength="100"/></svg>
+        <span class="spark one" aria-hidden="true"></span><span class="spark two" aria-hidden="true"></span>
+        <span class="spark three" aria-hidden="true"></span>
+      </div>
+      <div class="bubble" role="status">С чего начнём?</div>
+    </div>
+    <div class="setting">
+      <h1>Время для <em>себя.</em></h1>
+      <p>Выберите одно дело. Я присмотрю за временем.</p>
+      <div class="presets" role="group" aria-label="Длительность">
+        <button aria-pressed="false">10 сек</button><button aria-pressed="false">15 мин</button><button aria-pressed="true">25 мин</button><button aria-pressed="false">Перерыв</button>
+      </div>
+      <div class="clock" role="timer" aria-label="Оставшееся время">25:00</div>
+      <label class="goal"><span>Моя цель</span><input id="task" aria-label="Моя цель" maxlength="64" autocomplete="off" placeholder="Например, разобрать почту"></label>
+      <div class="actions"><button id="run">Начать</button><button id="reset" aria-label="Сбросить таймер" disabled><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 10a9.4 9.4 0 1 1 .4 7M4 4v6h6"/></svg></button></div>
+    </div>
+  </section>
+  <section id="history">
+    <div><h2>Мои сеансы</h2><p>История хранится до обновления страницы. Сохраните её перед уходом.</p></div>
+    <div><p id="intro">Здесь появится первое завершённое дело. Попробуйте начать с десяти секунд.</p>
+      <ol id="done" aria-label="Завершённые сеансы"></ol>
+      <button id="download" hidden>Скачать историю ↓</button>
+      <a href="#use" class="link">К таймеру ↑</a>
+    </div>
+  </section>
+</main>
+<footer class="imprint"><span>Puff · Таймер фокуса</span><a class="credit" href="../../lab/puff.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

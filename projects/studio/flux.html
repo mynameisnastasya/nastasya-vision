@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Две ночи, шесть сетов. Переверните афишу и сохраните личное расписание фестиваля.">
+<title>FLUX / 12—13 июня · Ночной фестиваль</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23090909"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23ff6be9">F</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/sofia-sans-extra-condensed.css">
+<link rel="stylesheet" href="../fonts/martian-mono.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-flux.css">
+<script src="special.js" defer></script>
+<script src="special-flux.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a href="#top" class="mark" aria-label="FLUX"><svg viewBox="0 0 72 30" aria-hidden="true"><path fill="currentColor" d="M0 30 16 0h29l-4 8H24l-2 4h14l-4 7H18l-6 11Zm21 0 5-9h8L45 0h12L41 30Zm24 0L61 0h11L56 30Z"/></svg></a>
+  <span class="kicker">Фестиваль электронной музыки</span>
+  <nav><a href="#use">Афиша</a><a href="#mine">Мои сеты <b id="counter">0</b></a></nav>
+</header>
+<main>
+  <section id="use" aria-label="Афиша фестиваля">
+    <div class="shell">
+      <div class="front">
+        <img src="../../lab/art/flux.webp" width="1254" height="1254" alt="Хромированная скульптура в фиолетовом свете" fetchpriority="high">
+        <div class="print">
+          <p class="identifier kicker"><span>Электроника</span> / <span id="room">Ангар 04</span></p>
+          <h1>FLUX</h1>
+          <div class="stamp"><span id="number">12</span><span>06</span><span>27</span></div>
+          <div class="mini kicker"><span>Вход с <b id="doors">20:00</b></span><span class="stripe"></span><span id="side">01 / 02</span></div>
+        </div>
+      </div>
+      <div class="reverse" inert>
+        <div class="list-head"><h2 id="night">Первая ночь</h2><p id="info" class="mono"></p></div>
+        <div id="lineup"></div>
+        <p class="note">Нажмите на имя, чтобы добавить сет в своё расписание.</p>
+      </div>
+    </div>
+    <div class="strip">
+      <div class="nights" role="group" aria-label="Ночь фестиваля"><button aria-pressed="true">12 июня</button><button aria-pressed="false">13 июня</button></div>
+      <button id="turn" aria-expanded="false" aria-controls="lineup"><span>Смотреть программу</span><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 21C1 21 0 8 14 8h10m-7-6 7 6-7 6"/></svg></button>
+    </div>
+  </section>
+  <section id="mine">
+    <div><p class="kicker">12—13 июня 2027</p><h2>Мои сеты</h2><a class="link" href="#use" id="edit">К программе ↑</a></div>
+    <div>
+      <p id="empty">Переверните афишу и отметьте выступления, на которые хотите попасть. Здесь будет ваша программа на обе ночи.</p>
+      <div id="selected" aria-live="polite"></div>
+      <button id="export" hidden>Скачать расписание &nbsp; ↓ PNG</button>
+    </div>
+  </section>
+</main>
+<footer class="imprint"><span>FLUX / 2027</span><a class="credit" href="../../lab/flux.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

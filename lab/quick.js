@@ -1,12 +1,12 @@
 'use strict';
 
 // Quick previews share the real markup and interactions of each case.
-function createPreviews({cards, remember, reduce}) {
+function createPreviews({cards, remember, reduce, request}) {
   const english = document.documentElement.lang === 'en';
   const panel = document.getElementById('tryout');
   if (!panel?.showModal || !window.fetch) return;
   const get = sel => panel.querySelector(sel);
-  const slot = get('.live-stage'), full = get('.live-open');
+  const slot = get('.live-stage'), full = get('.live-open'), quote = get('.live-quote');
   const eligible = cards.filter(c => c.classList.contains('concept'));
   const strip = document.querySelector('.live-start');
   const amount = strip.querySelector('sup');
@@ -75,6 +75,8 @@ function createPreviews({cards, remember, reduce}) {
     const pos = pool.indexOf(card);
     get('.live-num').textContent = [pos+1,pool.length].map(n=>String(n).padStart(2,'0')).join(' / ');
     full.href = url;
+    quote.href = card.querySelector('.project-actions [data-example]').href;
+    quote.setAttribute('aria-label', english ? 'Get a quote for a project like ' + name : 'Обсудить проект по примеру «' + name + '»');
     get('.live-name').textContent = name;
     get('.live-why').textContent = '';
     get('.live-type').textContent = card.querySelector('.kind').lastChild.textContent.trim();
@@ -141,6 +143,14 @@ function createPreviews({cards, remember, reduce}) {
     if (e.ctrlKey||e.metaKey||e.altKey||e.shiftKey) return;
     panel.close();
     remember(e,current);
+  };
+  quote.onclick = e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    e.preventDefault();
+    // Keep focus on the draft, and only use the project as a reference.
+    last = null;
+    panel.close();
+    request(current);
   };
   panel.addEventListener('close', () => {
     run++;

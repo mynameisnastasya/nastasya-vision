@@ -75,7 +75,7 @@ html[lang=en] .directory [aria-current] small:after {content:' · current projec
   .project:not(.compact) .kind .number::after {width:1.3em}
   .project:not(.compact) .description {padding-top:18px}
   .project:not(.compact) .project-actions {border-top:1px solid #ffffff26;padding-top:5px;margin-top:6px}
-  .project:not(.compact) .project-actions :is(.read,.demo) {font-size:clamp(14px,3.9vw,17px)}
+  .project:not(.compact) .project-actions :is(.read,.project-site) {font-size:clamp(14px,3.9vw,17px)}
   .project:not(.compact) h3 {font-size:clamp(32px,9.1vw,52px)}
   #work .archive-head {flex-wrap:wrap;gap:12px}
   .brief-form textarea,.find-label input {font-size:16px}

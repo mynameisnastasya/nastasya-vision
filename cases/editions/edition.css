@@ -1,0 +1,564 @@
+/* Project covers. The colour and type come from each project's own identity. */
+.edition {
+  --display-scale:28cqi;
+  --cover-h:clamp(530px,47vw,825px);
+  --inset:min(5vw,93px);
+  --art-start:0%;
+  --proof-w:31%;
+  --proof-x:8%;
+  --proof-y:8%;
+  --tilt:7deg;
+  --ui-radius:99px;
+}
+.edition:lang(en)>nav {
+  background:var(--bg);
+  color:var(--fg);
+  border-bottom:1px solid color-mix(in srgb,var(--fg) 18%,transparent);
+  z-index:5
+}
+.edition:lang(en)>nav .button,.edition:lang(en) .end .button {
+  color:var(--bg);
+  background:var(--fg)
+}
+.edition:lang(en) .detail .phones {
+  background:var(--bg);
+  align-items:center;
+  border-radius:14px
+}
+.edition:lang(en) .detail .phones img {
+  border-radius:clamp(10px,2.2vw,30px);
+  border:1px solid color-mix(in srgb,var(--fg) 20%,transparent);
+  box-shadow:0 .6em 2em #0002
+}
+.edition:lang(en) .panel {
+  --paper:var(--bg);
+  --ink:var(--fg);
+  --leaf:var(--bg);
+  background:var(--fg);
+  color:var(--bg)
+}
+.edition:lang(en) .panel p {color:inherit}
+.edition:lang(en) .panel .scope {opacity:.86}
+.edition:lang(en) .panel .button:is(:hover,:focus-visible) {outline:2px solid currentColor;outline-offset:-5px}
+.edition .ex-cover {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+  align-items:stretch;
+  min-height:var(--cover-h);
+  margin:0;
+  padding:0 max(0px, (100vw - 1960px)/2);
+  gap:0;
+  color:var(--fg);
+  background:var(--bg);
+  overflow:clip
+}
+.edition .ex-copy {
+  display:flex;
+  align-self:center;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:clamp(40px,4.4vw,92px) min(3.25vw,66px) clamp(44px,5vw,104px) var(--inset);
+  container-type:inline-size;
+  position:relative;
+  z-index:1;
+  min-width:0;
+  row-gap:clamp(24px,2.25vw,46px)
+}
+.edition .ex-eyebrow {
+  display:flex;
+  gap:.75em;
+  font:525 clamp(.86rem,1.06vw,1.25rem)/1.3 Onest,Arial,sans-serif;
+  align-items:center;
+  letter-spacing:-.015em;
+  text-wrap:pretty
+}
+.edition .ex-eyebrow span {
+  display:inline-flex;
+  flex:none;
+  border:1px solid color-mix(in srgb,currentColor 55%,transparent);
+  padding:.28em .65em;
+  border-radius:var(--ui-radius);
+  line-height:1.16
+}
+.edition .ex-cover .display {
+  font-size:var(--display-scale);
+  line-height:var(--heading-lead,.88);
+  letter-spacing:var(--track);
+  width:100%;
+  margin:0;
+  padding:0;
+  text-wrap:balance;
+  overflow-wrap:normal
+}
+.edition .ex-cover .display br {display:inline}
+.edition .ex-cover .display em {display:inline-block;line-height:inherit}
+.edition .ex-copy p,.edition .ex-story p,.edition .ring-guide p {
+  font:430 clamp(1.13rem,1.53vw,1.93rem)/1.38 Onest,Arial,sans-serif;
+  letter-spacing:-.033em;
+  max-width:28em;
+  text-wrap:pretty;
+  margin:0
+}
+.edition .ex-actions,.edition .ex-also {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6em 1.25em;
+  align-items:center;
+  font:525 clamp(1rem,1.23vw,1.44rem)/1.25 Onest,Arial,sans-serif;
+  letter-spacing:-.027em
+}
+.edition :is(.ex-actions,.ex-also) a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.43em;
+  min-height:44px;
+  text-decoration:none;
+  color:inherit
+}
+.edition .ex-actions .ex-use {
+  color:var(--bg);
+  background:var(--fg);
+  padding:.93em 1.38em;
+  border-radius:var(--ui-radius);
+  gap:.68em;
+  transition:transform .24s,box-shadow .3s
+}
+.edition .ex-watch span {font-variant-numeric:tabular-nums;opacity:.8;font-size:.92em}
+.edition .ex-watch svg {width:.9em}
+.edition .ex-actions .ex-use span {font-size:1.14em;line-height:1}
+.edition :is(.ex-cover,.ex-play,.ring-guide) :focus-visible {outline:3px solid var(--fg);outline-offset:5px}
+.edition .ex-play {
+  display:grid;
+  grid-template-columns:minmax(0,32fr) minmax(0,68fr);
+  padding:clamp(45px,5.75vw,116px) var(--edge);
+  align-items:center;
+  margin:0;
+  background:color-mix(in srgb,var(--bg) 93%,var(--fg));
+  color:var(--fg);
+  gap:5vw;
+  scroll-margin-top:10px
+}
+.edition .ex-play .ex-eyebrow,.edition .ring-guide .ex-eyebrow {
+  margin-bottom:clamp(18px,1.65vw,33px);
+  font-size:clamp(.77rem,.88vw,1.02rem);
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.08em
+}
+.edition .ex-story h2,.edition .ring-guide h2 {
+  font:460 clamp(2.2rem,3.8vw,5.1rem)/1 Onest,Arial,sans-serif;
+  letter-spacing:-.067em;
+  margin:0 0 .46em;
+  text-wrap:balance
+}
+.edition .ex-story p {font-size:clamp(1.03rem,1.29vw,1.47rem);line-height:1.48}
+.edition .ex-also {margin-top:1em;font-size:clamp(.98rem,1.12vw,1.27rem)}
+.edition .ex-also a {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em;margin:0}
+.edition .ex-also .to-chat svg {width:1.1em}
+.edition .ex-also a span {font-variant-numeric:tabular-nums;opacity:.85}
+.edition .ex-story .ex-also a:hover,.edition .ex-actions .ex-watch:hover {opacity:.7}
+.edition .ex-play .film {margin:0}
+.edition .ex-play .film-eye,.edition .ex-play .cover video {box-shadow:0 2vw 5vw -2vw #0004,0 0 0 1px #0001}
+.edition .ex-art {
+  isolation:isolate;
+  min-width:0;
+  position:relative;
+  container-type:inline-size
+}
+.edition .art-scene,.edition .subject {
+  position:absolute;
+  inset:0;
+  pointer-events:none
+}
+.edition .art-scene {overflow:hidden}
+.edition .subject {
+  background:var(--subject) no-repeat center / cover;
+  inset-inline-start:var(--art-start);
+  background-position:var(--focus,center)
+}
+.edition .proof {
+  position:absolute;
+  display:block;
+  right:var(--proof-x);
+  bottom:var(--proof-y);
+  width:var(--proof-w);
+  transform:rotate(var(--tilt));
+  transform-origin:50% 70%;
+  text-decoration:none;
+  box-shadow:0 1.5vw 2.4vw -.66vw #200d0947,0 2px 5px #351b1724;
+  transition:transform .45s cubic-bezier(.23,.8,.2,1),box-shadow .25s;
+  z-index:1
+}
+.edition .proof img {display:block;width:100%;height:auto}
+.edition .enlarge {
+  width:clamp(29px,4.9cqi,47px);
+  height:clamp(29px,4.9cqi,47px);
+  display:grid;
+  place-content:center;
+  background:var(--fg);
+  color:var(--bg);
+  font:400 clamp(21px,3.2cqi,34px)/1 Onest,Arial,sans-serif;
+  position:absolute;
+  right:-.52em;
+  bottom:-.52em;
+  border-radius:50%;
+  box-shadow:0 0 0 1.5px var(--bg),0 .2em .6em #0003
+}
+.edition .proof:focus-visible {outline:3px solid #fff;outline-offset:3px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .edition .proof:is(:hover,:focus-visible) {transform:translateY(-3%) scale(1.07);box-shadow:0 2.3vw 4vw -1.15vw #200d0973}
+  .edition .ex-actions .ex-use:hover {transform:translateY(-3px);box-shadow:0 .75em 1.5em -.65em #130f1a44}
+  .edition .type-download:hover,.edition .ring-copy:hover {opacity:.72}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .edition .subject {animation:ed-focus .88s cubic-bezier(.18,.65,.25,1) both}
+  .edition .proof {animation:ed-paper .86s cubic-bezier(.2,.82,.3,1) .08s backwards}
+  .edition .ex-copy {animation:ed-title .6s ease-out both}
+  @keyframes ed-focus {from {scale:1.045;filter:saturate(.82)}}
+  @keyframes ed-paper {from {translate:8% 22%;opacity:0;rotate:8deg}}
+  @keyframes ed-title {from {translate:0 .85rem;opacity:.3}}
+}
+/* Jewellery. A second print from the catalogue opens the size guide. */
+.edition.w-lyub {--subject:url(lyub-portrait.webp);--display-scale:33cqi;--proof-w:27%;--proof-x:67%;--proof-y:10%;--tilt:-10deg}
+.w-lyub .ex-cover .subject {inset:50% auto auto 53%;width:81%;aspect-ratio:1.14;translate:-50% -50%;background-position:center top}
+.w-lyub .ex-cover .jewel {position:absolute;top:3%;left:4%;width:17%;color:#923859;filter:drop-shadow(0 0 3px #fff7)}
+.w-lyub .ex-cover .love {
+  background:#fff8f4;
+  color:#6e1831;
+  padding:1.45%;
+  text-align:center;
+  font-size:clamp(.76rem,2.1cqi,1.4rem);
+  font-weight:500
+}
+.w-lyub .love-photo {display:block;aspect-ratio:.9;background:url(lyub-rings.webp) no-repeat center 53% / cover;margin-bottom:.5em}
+/* Florist. A red bloom and the recipient's lavender postcard. */
+.edition.w-lepestok {--subject:url(../../projects/bots/lepestok/coral.webp);--display-scale:28cqi;--proof-w:33%;--proof-x:10%;--tilt:9deg}
+.edition.w-lepestok:lang(en) {--display-scale:39cqi}
+.w-lepestok .ex-cover .subject {inset:5% 12% 4% 2%;border-radius:50% 50% 5px 5px / 49% 49% 5px 5px}
+.w-lepestok .art-scene::after {content:"";position:absolute;inset:7% 14% 6% 4%;border-radius:50% 50% 5px 5px / 49% 49% 5px 5px;border:1px solid #fff8edaa}
+/* Cake. White scallops, menu swatches and a guest-count card. */
+.edition.w-layer {--subject:url(../boards/layer.webp);--display-scale:21.3cqi;--proof-w:30%;--proof-x:8%;--focus:35% 40%;--heading-lead:.98}
+.edition.w-layer:lang(en) {--display-scale:22.3cqi}
+.w-layer .art-scene::after {
+  content:"";position:absolute;inset:0 auto 0 0;width:4.5%;
+  background:radial-gradient(ellipse at left,var(--bg) 68%,transparent 70%) left top / 100% 9.091% repeat-y
+}
+.edition .chips {display:flex;position:absolute;left:9%;bottom:8%;gap:1.1cqi}
+.edition .chips i {display:block;width:5.2cqi;aspect-ratio:1;border:1.5px solid #fff9;border-radius:50%;background:#482015;box-shadow:0 .4cqi .8cqi #13090438}
+.edition .chips i:nth-child(2) {background:#b2bd84}
+.edition .chips i:nth-child(3) {background:#ce2548}
+.edition .chips i:nth-child(4) {background:#e4ad70}
+.edition .chips i:nth-child(5) {background:#fee6e4}
+/* Restaurant. Twin arches frame a sunset. */
+.edition.w-window {--subject:url(../boards/window.webp);--display-scale:30cqi;--proof-w:33%;--proof-x:9%;--proof-y:8%;--focus:22% 50%;--tilt:-6deg}
+.edition.w-window:lang(en) {--display-scale:26cqi}
+.w-window .ex-cover .subject {inset:6% 9% 4% 1%;border-radius:50% 50% 0 0 / 36% 36% 0 0}
+.w-window .art-scene::before {content:"";position:absolute;inset:4% 7% 4% -1%;border:1px solid #c9ad79;border-bottom:0;border-radius:50% 50% 0 0 / 36% 36% 0 0}
+/* Nail studio. A capsule of colour and a fan of tips. */
+.edition.w-lunka {--subject:url(../boards/lunka.webp);--display-scale:36cqi;--proof-w:29%;--proof-x:10%;--proof-y:7%;--tilt:-8deg}
+.w-lunka .ex-cover .subject {inset:5% 7% 5% 0;background-position:38% 60%;border-radius:50%}
+.w-lunka .chips {left:9%;gap:0;bottom:13%;transform:rotate(8deg)}
+.w-lunka .chips i {width:7.5cqi;height:13cqi;border-radius:50% 50% 16% 16%;margin-right:-2cqi;background:#d2183d;transform:rotate(-19deg)}
+.w-lunka .chips i:nth-child(2) {background:#195143;transform:rotate(-9deg)}
+.w-lunka .chips i:nth-child(3) {background:#5050d8;transform:rotate(0deg)}
+.w-lunka .chips i:nth-child(4) {background:#fbc7c9;transform:rotate(9deg)}
+.w-lunka .chips i:nth-child(5) {background:#63213b;transform:rotate(19deg)}
+/* Electronic night. A pulse, a chrome wordmark and the real poster. */
+.edition.w-beat {--subject:url(../boards/beat.webp);--display-scale:76cqi;--heading-lead:.75;--proof-w:23%;--proof-x:10%;--proof-y:6%;--tilt:11deg;--ui-radius:2px}
+.w-beat .ex-cover .subject {inset:0;background-position:47% 39%;mask-image:linear-gradient(to right,transparent,#000 15%)}
+.w-beat .ex-cover .proof {box-shadow:0 0 0 1px #fffb,0 0 6cqi #3d119baa,0 1vw 4vw #0008}
+.w-beat .bpm,.w-03-bicycle .bike-scroll {position:absolute;top:7%;left:8%;font:600 clamp(.78rem,2cqi,1.6rem)/1 monospace;letter-spacing:.12em;color:var(--title)}
+.w-beat .bpm::before {content:"";display:inline-block;width:.6em;height:.6em;background:currentColor;border-radius:50%;margin-right:.7em}
+.w-beat .ex-actions .ex-use,.w-03-bicycle .ex-actions .ex-use {background:var(--title)}
+@media(prefers-reduced-motion:no-preference){
+ .w-beat .bpm::before {animation:ed-pulse .46875s ease-in-out alternate 8}
+ @keyframes ed-pulse {to{opacity:.1;transform:scale(.78)}}
+}
+
+/* Rehearsal. A film strip and the actual exported subtitle file. */
+.edition.w-kadr {--subject:url(../../projects/web/film0.webp);--display-scale:23.5cqi;--heading-lead:1;--proof-w:40%;--proof-x:8%;--proof-y:21%;--tilt:0deg;--ui-radius:6px}
+.edition.w-kadr:lang(en) {--display-scale:24cqi}
+.w-kadr .ex-cover .subject {inset:0 0 15%;background-position:50% 29%}
+.w-kadr .cells,.w-05-photo .negatives {position:absolute;display:flex}
+.w-kadr .cells {inset:auto 0 0;height:16%;gap:6px;background:#101013;padding:1.5% 0}
+.w-kadr .cells::before,.w-kadr .cells::after {content:"";position:absolute;inset:2% 0 auto;height:5%;background:repeating-linear-gradient(to right,#ddd 0 1.5%,transparent 1.5% 2.25%)}
+.w-kadr .cells::after {top:auto;bottom:2%}
+.w-kadr .cells i,.w-05-photo .negatives i {flex:1;background:center center / cover no-repeat}
+.w-kadr .cells i {filter:grayscale(1)}
+.w-kadr .cells i:first-child {background-image:url(../../projects/web/clay.webp)}
+.w-kadr .cells i:nth-child(2) {background-image:url(../../projects/web/interior.webp)}
+.w-kadr .cells i:last-child {background-image:url(../../projects/web/film3.webp)}
+.w-kadr .timecode {position:absolute;top:6%;right:6%;font:500 2.25cqi monospace;color:white;text-shadow:0 .1em .3em #000}
+.w-kadr .timecode::before {content:"";display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#ff5b65;margin-right:.65em}
+.w-kadr .rushes {background:#161722ee;color:#f2f5ff;padding:3% 4%;border-left:solid .65cqi #9ca4ff}
+.w-kadr .rushes span {display:block;color:#bfc5ff;font:500 clamp(.62rem,1.85cqi,1.46rem) monospace;letter-spacing:-.02em}
+.w-kadr .rushes strong {display:block;margin:1.5cqi 0 3cqi;font:600 4.7cqi/1.04 Oswald,sans-serif;letter-spacing:-.025em}
+/* Record shelf. The print is deliberately offset from the sleeve. */
+.edition.w-vinyl {--subject:url(../boards/vinyl.webp);--display-scale:18.7cqi;--proof-w:28%;--tilt:-6deg;--heading-lead:1.03}
+.edition.w-vinyl:lang(en) {--display-scale:29cqi}
+.w-vinyl .ex-cover .subject {inset:10% 5% 12% 0;background-position:44% 55%;border-radius:5px}
+.w-vinyl .equalizer {position:absolute;bottom:5%;left:4%;height:9%;width:42%;display:flex;gap:.5cqi;align-items:end}
+.w-vinyl .equalizer i {height:calc(var(--wave) * 8%);background:#e79420;flex:1}
+@media (prefers-reduced-motion:no-preference) {
+ .w-vinyl .equalizer i {animation:ed-bars .65s cubic-bezier(.4,0,.6,1) calc(-.13s * var(--wave)) alternate 6}
+ @keyframes ed-bars{to{height:calc(93% - var(--wave) * 6%)}}
+}
+/* Ceramics. Clay, stamped paper and a monogrammed sketch. */
+.edition.w-04-ceramics {--subject:url(../../projects/web/clay.webp);--display-scale:27.8cqi;--proof-w:29%;--proof-x:66%;--proof-y:12%;--tilt:-9deg}
+.w-04-ceramics .ex-cover .subject {inset:6% 6% 6% 8%;border-radius:50% 50% 5% 5% / 45% 45% 4% 4%}
+.w-04-ceramics .art-scene::after {content:"";position:absolute;top:6%;right:7%;width:20%;aspect-ratio:1;border-radius:50%;background:#fff6e8 url(../../projects/web/earthen-mark.svg) center/87% no-repeat;transform:rotate(12deg)}
+/* Coach. Warm light, an upright portrait and a private worksheet. */
+.edition.w-valeria {--subject:url(../../projects/valeria/hero.webp);--display-scale:26cqi;--proof-w:35%;--proof-x:59%;--proof-y:12%;--tilt:-6deg}
+.w-valeria .ex-cover {background:radial-gradient(ellipse at 70% 50%,#b5556d80,transparent 57%),var(--bg)}
+.w-valeria .ex-cover .subject {inset:4% 10% 4% 15%;background-position:50% 25%}
+.w-valeria .art-scene::after {content:"";position:absolute;inset:2% 8% 7% 17%;border:1px solid #ffe8d172}
+/* Joinery. A ruler and a drawing printed on a grid. */
+.edition.w-level {--subject:url(../boards/level.webp);--display-scale:25.5cqi;--proof-w:31%;--tilt:-5deg;--ui-radius:3px;--heading-lead:.97}
+.edition.w-level:lang(en) {--display-scale:34cqi}
+.w-level .ex-cover .subject {inset:14% 4% 3% 0;background-position:47%}
+.w-level .ticks {position:absolute;display:flex;justify-content:space-between;align-items:start;inset:5% 4% auto 0;height:9%;font:500 clamp(.65rem,1.7cqi,1.3rem)/1 monospace;color:#1f46d8;border-bottom:1px solid}
+.w-level .ticks::after {content:"";position:absolute;inset:auto 0 0;height:40%;background:repeating-linear-gradient(to right,currentColor 0 1px,transparent 1px 3.33%)}
+.w-level .ex-actions .ex-use {background:#1f46d8}
+/* Interior. Full-height room photography and its plan in the corner. */
+.edition.w-interior {--subject:url(../../projects/web/interior.webp);--display-scale:29cqi;--proof-w:32%;--proof-x:61%;--proof-y:8%;--tilt:-7deg;--heading-lead:1}
+.w-interior .ex-cover .subject {background-position:58% center}
+.w-interior .ex-cover .plan {position:absolute;top:7%;right:7%;width:28%;color:#eee6da;filter:drop-shadow(0 .3cqi .35cqi #000)}
+/* Coffee. A glossy menu card on a saturated shelf. */
+.edition.w-crack {--subject:url(../boards/crack.webp);--display-scale:20.5cqi;--proof-w:27%;--proof-y:5%;--proof-x:9%;--heading-lead:.98;--ui-radius:6px}
+.edition.w-crack:lang(en) {--display-scale:20cqi}
+.w-crack .ex-cover .subject {inset:8% 0;background-position:49% center;background-size:cover;mask-image:linear-gradient(to right,transparent 0,#000 9%)}
+.w-crack .ex-actions .ex-use {color:#ffeacd}
+/* The contract opens as a paper checklist. */
+.edition.w-points {--subject:url(../boards/points.webp);--display-scale:23cqi;--proof-w:44%;--proof-y:9%;--proof-x:48%;--tilt:-7deg;--ui-radius:6px;--heading-lead:.96}
+.edition.w-points:lang(en) {--display-scale:24cqi}
+.w-points .ex-cover .subject {inset:6% 5% 6% 0;background-position:58% center}
+.w-points .contract {display:flex;flex-direction:column;padding:4%;background:white;color:#1b2026;font:510 clamp(.72rem,2.28cqi,1.58rem)/1.16 "Golos Text",Onest,Arial,sans-serif}
+.w-points .contract strong {font-size:1.85em;letter-spacing:-.06em;line-height:1.01;margin:.6em 0}
+.w-points .contract span {display:flex;align-items:center;gap:.75em;border-top:1px solid #1b20262a;padding:.72em 0}
+.w-points .contract span:first-child {color:#a52b1a;border:0;padding:0}
+.w-points .contract span:last-child {padding-bottom:0}
+.w-points .contract span b {color:#d9331a}
+.w-points .contract span i {margin-left:auto;font-style:normal;border:1px solid;border-radius:2px;width:1.25em;height:1.25em;display:grid;place-content:center;color:#c22d14}
+/* Contact sheet. Vertical negatives are pinned alongside the portrait. */
+.edition.w-05-photo {--subject:url(../../projects/web/portrait.webp);--display-scale:30.4cqi;--proof-w:31%;--proof-y:9%;--proof-x:62%;--tilt:-7deg;--ui-radius:2px}
+.edition.w-05-photo:lang(en) {--display-scale:20cqi}
+.w-05-photo .ex-cover .subject {inset:5% 21% 5% 8%;background-position:57% center}
+.w-05-photo .ex-cover .negatives {inset:5% 5% 5% 81%;gap:1.2cqi;flex-direction:column}
+.w-05-photo .negatives i:first-child {background-image:url(../../projects/web/film0.webp)}
+.w-05-photo .negatives i:nth-child(2) {background-image:url(../../projects/web/film1.webp)}
+.w-05-photo .negatives i:last-child {background-image:url(../../projects/web/film3.webp)}
+/* Workshop. Diagonal cut, chain detail and the second numbered marker. */
+.edition.w-03-bicycle {--subject:url(../../projects/web/cycle.webp);--display-scale:34cqi;--proof-w:32%;--proof-y:8%;--proof-x:8%;--tilt:7deg;--ui-radius:0;--heading-lead:1}
+.w-03-bicycle .ex-cover .subject {clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+.w-03-bicycle .bike-scroll {left:auto;right:5%;font-weight:700;color:#101010;background:#ccff22;padding:1em 1.3em;letter-spacing:.025em;text-transform:uppercase;transform:rotate(-4deg)}
+.w-03-bicycle .bike-pin {position:absolute;left:33%;top:40%;display:grid;place-content:center;width:12%;aspect-ratio:1;border:2px solid #ccff22;border-radius:50%;color:#ccff22;font:650 3.5cqi/1 Oswald,Arial,sans-serif}
+.w-03-bicycle .bike-pin span {background:black;border-radius:50%;padding:.41em}
+.w-03-bicycle .bike-pin::after {content:"";position:absolute;width:90%;height:1px;top:85%;left:15%;transform:rotate(135deg);transform-origin:top left;background:#ccff22}
+/* Grooming. Round portrait with the studio's own paw mark. */
+.edition.w-02-grooming {--subject:url(../../projects/web/dog.webp);--display-scale:23.2cqi;--proof-w:31%;--proof-y:7%;--proof-x:62%;--tilt:-9deg;--heading-lead:1}
+.edition.w-02-grooming:lang(en) {--display-scale:29cqi}
+.w-02-grooming .ex-cover .subject {inset:4% 7% 4% 2%;border-radius:50%;border:3px solid #fffced;background-position:center 42%}
+.w-02-grooming .dog-paw {position:absolute;top:10%;right:12%;background:var(--title);transform:rotate(24deg);width:9cqi;height:8cqi;border-radius:50% 50% 35% 35%}
+.w-02-grooming .dog-paw i {position:absolute;bottom:103%;background:inherit;width:33%;height:49%;border-radius:50%}
+.w-02-grooming .dog-paw i:first-child {left:-25%;bottom:68%;transform:rotate(-26deg)}
+.w-02-grooming .dog-paw i:nth-child(2) {left:9%}
+.w-02-grooming .dog-paw i:nth-child(3) {left:52%}
+.w-02-grooming .dog-paw i:last-child {left:90%;bottom:68%;transform:rotate(26deg)}
+/* French. Two real postcards and a Paris stamp. */
+.edition.w-01-language {--subject:url(../../projects/web/paris.webp);--display-scale:21cqi;--proof-w:35%;--proof-y:11%;--proof-x:58%;--tilt:-9deg;--heading-lead:1.08}
+.w-01-language .ex-cover .subject {inset:8% 14% 8% 23%;border:clamp(7px,1.2cqi,15px) solid white;box-shadow:0 2cqi 6cqi #15335c36;rotate:7deg;background-position:61% center}
+.w-01-language .art-scene::after {content:"";position:absolute;right:6%;bottom:5%;width:27%;aspect-ratio:1;rotate:11deg;background:url(../../projects/web/bonjour-stamp.svg) center/contain no-repeat}
+/* Perfume. Moving glass streaks stop after the opening. */
+.edition.w-rain {--subject:url(../boards/rain.webp);--display-scale:28cqi;--proof-w:35%;--proof-y:7%;--proof-x:59%;--tilt:-6deg;--focus:72% 52%}
+.w-rain .ex-cover .subject {mask-image:linear-gradient(to right,transparent,#000 22%)}
+.w-rain .art-scene::after {content:"";position:absolute;inset:0;opacity:.3;background-image:linear-gradient(97deg,transparent 42%,#fff7 43% 43.3%,transparent 44%),linear-gradient(97deg,transparent 42%,#fff5 43% 43.25%,transparent 44%);background-size:15% 4%,23% 7%;mask-image:linear-gradient(70deg,transparent,black 63%,transparent)}
+@media(prefers-reduced-motion:no-preference) { .w-rain .art-scene::after {animation:ed-rain 1.55s ease-out 2 alternate} @keyframes ed-rain {from {background-position:25% -9%,17% -14%;opacity:0}to{background-position:17% 90%,10% 65%;opacity:.4}}}
+/* Forest. Orange dusk over the cabin and a midnight itinerary. */
+.edition.w-quiet {--subject:url(../boards/quiet.webp);--display-scale:24cqi;--proof-w:29%;--proof-y:8%;--proof-x:8%;--tilt:6deg;--heading-lead:.94}
+.w-quiet .ex-cover .subject {inset:6% 6% 6% 0;border-radius:50% 50% 0 0 / 28% 28% 0 0;background-position:58% 50%}
+.w-quiet .art-scene::after {content:"";position:absolute;top:12%;left:42%;width:9.6%;border:1px solid #ffb978;border-radius:50%;aspect-ratio:1;box-shadow:0 0 6cqi #fea76745}
+
+/* Enlarged result, ring sizing and lettering exports */
+.edition .ex-zoom {
+  max-width:none;
+  max-height:none;
+  width:100%;
+  height:100%;
+  padding:clamp(12px,3vw,38px);
+  margin:0;
+  border:0;
+  background:#09080bc4;
+  color:white;
+  overscroll-behavior:contain;
+  font:500 1rem/1.4 Onest,Arial,sans-serif
+}
+.edition .ex-zoom::backdrop {background:#110f10c4}
+.edition .ex-zoom[open] {display:flex;flex-direction:column;gap:14px;align-items:center}
+.edition .ex-zoom .ex-caption {display:flex;justify-content:space-between;align-items:center;gap:.7rem;width:min(100%,1050px)}
+.edition .ex-zoom button {flex:none;width:44px;height:44px;background:transparent;color:white;border-radius:50%;border:1px solid #fffc;font:400 1.75rem/1 Arial,sans-serif;cursor:pointer}
+.edition .ex-zoom img {display:block;max-width:100%;height:auto;min-height:0;max-height:100%;object-fit:contain}
+.edition .ex-zoom a {flex:none;background:#fff;color:#151515;text-decoration:none;display:inline-flex;gap:1em;align-items:center;justify-content:center;min-height:44px;padding:.75em 1.25em;border-radius:40px}
+html:has(.edition .ex-zoom[open]) {overflow:hidden}
+.edition .type-download {
+  display:inline-block;
+  margin-top:1.55em;
+  border:1px solid;
+  border-radius:var(--ui-radius);
+  min-height:44px;
+  padding:.75em 1.2em;
+  font-size:clamp(.94rem,1.14vw,1.43rem)
+}
+.edition .trial .fonts {margin-top:1.2em}
+.edition .ring-guide {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6vw;
+  align-items:center;
+  color:var(--fg);
+  background:var(--bg);
+  padding:clamp(48px,6vw,122px) var(--edge)
+}
+.edition .ring-guide p+p {margin-top:1.05em;font-size:clamp(1rem,1.11vw,1.42rem)}
+.edition .ring-paper {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:clamp(20px,3vw,65px);
+  background:#fff9f7;
+  text-align:center;
+  color:inherit;
+  font:450 clamp(1rem,1.25vw,1.52rem)/1.4 Onest,Arial,sans-serif
+}
+.edition .ring-paper :is(input,button) {
+  background:none;
+  color:inherit;
+  border:1px solid;
+  border-radius:40px;
+  padding:0;
+  width:46px;
+  height:46px;
+  cursor:pointer;
+  text-align:center;
+  font:500 1.35rem/1 Onest,Arial,sans-serif
+}
+.edition .ring-paper input {width:6rem;border-radius:0;border-width:0 0 1px;appearance:textfield;cursor:text}
+.edition .ring-paper input::-webkit-inner-spin-button {appearance:none}
+.edition .ring-face {width:clamp(100px,9vw,215px);aspect-ratio:1;display:grid;place-items:center;margin-bottom:1rem}
+.edition .ring-line {
+  width:100%;aspect-ratio:1;border-radius:50%;
+  border:clamp(5px,.45vw,10px) solid transparent;
+  background:linear-gradient(#fff9f7,#fff9f7) padding-box,linear-gradient(72deg,#963f23,#ffeac0,#914e26,#ffda84,#7a391d) border-box;
+  box-shadow:inset 0 0 0 1px #8f4b2738,0 0 0 1px #8f4b2738;
+  scale:var(--ring-scale,.8)
+}
+.edition .ring-controls {display:flex;gap:12px;margin:.7em 0}
+.edition .ring-paper output {display:block;min-height:2em;margin-top:.5em;font-size:1.25em}
+.edition .ring-paper .ring-copy {width:auto;min-height:46px;height:auto;font-size:1rem;line-height:1.2;padding:.8em 1.2em;color:var(--bg);background:var(--fg);border:none;margin-top:.8rem}
+.edition .ring-paper .ring-copy:disabled {opacity:.58;cursor:default}
+.edition .ring-paper [role="status"] {font-size:.87em;line-height:1.45;max-width:34em}
+.edition .ring-paper [role="status"]:not(:empty) {margin-top:.75em}
+@media(max-width:1060px) {
+ .edition {--cover-h:clamp(465px,52vw,565px);--inset:4.2vw}
+ .edition .ex-copy {padding-right:2.6vw}
+ .edition .ex-copy p {font-size:clamp(1.04rem,1.82vw,1.2rem)}
+ .edition .ex-play {gap:4vw;grid-template-columns:minmax(0,37fr) minmax(0,63fr)}
+ .edition .ex-actions {font-size:.96rem;gap:.5em 1em}
+ .edition .ex-actions .ex-use {padding:.89em 1.15em}
+}
+@media(min-width:801px) and (max-width:910px) {
+ .edition .ex-actions {font-size:.93rem;gap:.45em .9em}
+ .edition .ex-actions .ex-use {padding:.8em 1em;gap:.36em}
+ .edition .ex-actions .ex-watch svg {display:none}
+}
+@media(max-width:800px) {
+ .edition .ex-cover {grid-template-columns:1fr;min-height:0}
+ .edition .ex-copy {
+  padding:clamp(22px,5.7vw,42px) max(5vw,18px) clamp(12px,3vw,27px);
+  width:100%;
+  row-gap:clamp(17px,4.5vw,28px);
+ }
+ .edition .ex-cover .display {font-size:min(calc(var(--display-scale) * .84),135px)}
+ .edition .ex-copy p {max-width:34em;font-size:clamp(1.04rem,4.27vw,1.29rem);line-height:1.37}
+ .edition .ex-eyebrow {font-size:clamp(.78rem,2.9vw,.97rem)}
+ .edition .ex-actions {font-size:clamp(.97rem,3vw,1.16rem);gap:.55em 1em}
+ .edition .ex-actions .ex-use {padding:.86em 1.12em}
+ .edition .ex-art {height:clamp(280px,87vw,510px);margin-top:3vw}
+ .edition .ex-play,.edition .ring-guide {grid-template-columns:1fr;gap:1.6rem;padding:clamp(34px,7.4vw,60px) max(5vw,18px)}
+ .edition .ex-play {scroll-margin-top:0}
+ .edition .ex-play .ex-eyebrow {margin-bottom:14px}
+ .edition .ex-story h2,.edition .ring-guide h2 {font-size:clamp(2rem,8vw,3rem)}
+ .edition .ex-story p,.edition .ring-guide p {max-width:36em;font-size:clamp(1rem,3vw,1.21rem)}
+ .edition .ex-also {margin-top:.55rem;font-size:1rem}
+ .edition .ex-play :is(.film,.cover) {grid-row:1}
+ .edition.w-lyub .ex-cover .proof {right:66%}
+ .edition.w-layer .ex-cover .subject {inset:0;background-position:34% 48%}
+ .edition.w-layer .art-scene::after {inset:0 0 auto 0;height:5%;width:auto;background:radial-gradient(ellipse at top,var(--bg) 68%,transparent 70%) top left/9.091% 100% repeat-x}
+ .edition.w-window .ex-cover .subject {inset:5% 5% 0}
+ .edition.w-window .art-scene::before {inset:3% 3% 0}
+ .edition.w-lunka .ex-cover .subject {inset:4% 5% 5%}
+ .edition.w-lepestok .ex-cover .subject {inset:0 12% 5% 5%}
+ .edition.w-lepestok .art-scene::after {inset:2% 14% 7% 7%}
+ .edition.w-beat .ex-cover .display {font-size:clamp(130px,46cqi,220px)}
+ .edition.w-beat .ex-cover .subject,.edition.w-rain .ex-cover .subject {mask-image:linear-gradient(to bottom,transparent,#000 16%)}
+ .edition.w-beat .bpm {top:9%}
+ .edition.w-kadr .timecode {font-size:clamp(.76rem,2.1cqi,1.45rem)}
+ .edition.w-vinyl .ex-cover .subject {inset:0 4% 12%}
+ .edition.w-04-ceramics .ex-cover .subject {inset:0 6% 5% 8%}
+ .edition.w-04-ceramics .art-scene::after {top:0}
+ .edition.w-valeria .ex-cover .subject {inset:0 10% 4% 15%}
+ .edition.w-valeria .art-scene::after {inset:2% 12% 6% 17%}
+ .edition.w-level .ex-cover .subject {inset:11% 4% 0}
+ .edition.w-level .ticks {inset:1% 4% auto}
+ .edition.w-crack .ex-cover .subject {inset:0;mask-image:none}
+ .edition.w-points .ex-cover .subject {inset:0 4% 6%}
+ .edition.w-05-photo .ex-cover .subject {inset:0 21% 5% 5%}
+ .edition.w-05-photo .ex-cover .negatives {inset:0 5% 5% 81%}
+ .edition.w-03-bicycle .ex-cover .subject {clip-path:polygon(0 9%,100% 0,100% 100%,0 100%)}
+ .edition.w-quiet .ex-cover .subject {inset:3% 5% 0}
+ .edition.w-02-grooming .ex-cover .subject {inset:0 5% 5%}
+ .edition.w-02-grooming .dog-paw {top:9%}
+ .edition .type-download {width:100%}
+}
+@media(min-width:580px) and (max-width:800px) {
+ .edition .ex-art {width:min(100%,660px);justify-self:center}
+ .edition.w-02-grooming .ex-art,.edition.w-lunka .ex-art {width:min(100%,580px)}
+}
+@media(max-width:385px) {
+ .edition .ex-actions {font-size:.91rem;gap:.4em .82em}
+ .edition .ex-actions .ex-use {padding:.75em .89em;gap:.45em}
+ .edition .ex-watch svg {display:none}
+ .edition .ex-copy p {font-size:1rem}
+ .edition .ex-copy {padding-inline:16px}
+ .edition .ex-zoom .ex-caption {font-size:.93rem}
+ .edition.case .pill.top {font-size:.82rem;min-height:42px;padding-inline:.73em;gap:.45em}
+}
+@media(max-width:340px) {
+ .edition .ex-actions {font-size:.85rem}
+ .edition .ex-actions .ex-use {padding:.7em .82em}
+}
+@media(prefers-reduced-motion:reduce) {
+ .edition :is(.ex-cover,.ex-play,.ring-guide) * {transition:none!important;animation:none!important}
+}
+
+.edition:lang(en):is(.w-window,.w-kadr,.w-03-bicycle,.w-beat,.w-interior,.w-vinyl,.w-valeria) .mark img {filter:brightness(0) invert(1)}
+.edition .ex-arrow {display:block;width:.92em;height:.92em;flex:none}
+.edition .ex-actions .ex-arrow {width:.82em;height:.82em}
+.edition .type-download:disabled {opacity:.65;cursor:default}
+.edition .ex-zoom .ex-use span {display:flex}
+.edition.w-vinyl .ex-cover .subject {background-position:31% 55%}
+@media(max-width:800px) {
+ .edition.w-vinyl .ex-cover .subject {background-position:20% 55%}
+ .edition.w-crack .ex-cover .subject {background-size:120% auto;background-position:center 35%;mask-image:linear-gradient(to bottom,transparent 1%,black 11%,black 89%,transparent)}
+ .edition.w-beat .ex-cover .subject {background-position:center;background-size:124% auto}
+}
+
+/* Match the portfolio thumbnail to the cover. The next-project link takes over on departure. */
+@media(prefers-reduced-motion:no-preference) {
+ @view-transition{navigation:auto}
+ .edition .ex-art {view-transition-name:film}
+ .edition .film-eye,.edition:has(.door-eye div[style*="view-transition-name: film"]) .ex-art {view-transition-name:none}
+ html:has(>.edition)::view-transition-group(film) {animation-duration:.58s;animation-timing-function:cubic-bezier(.2,.72,.16,1)}
+}

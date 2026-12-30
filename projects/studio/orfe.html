@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#380a0a">
+<meta name="description" content="Примерьте инициалы на обе стороны медальона и сохраните макет с двумя вариантами гравировки.">
+<title>ORFÉ · Медальон с инициалами</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23380a0a"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23fce6c2">O</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/cormorant-garamond.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-orfe.css">
+<script src="special.js" defer></script>
+<script src="special-orfe.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast"><a class="mark" href="#top">ORFÉ</a><nav><a href="#use">Гравировка</a><a href="#letters">Шрифты</a></nav></header>
+<main>
+  <section id="use">
+    <div class="velvet">
+      <div class="object">
+        <img id="pendant" src="../../lab/art/orfe.webp" width="1254" height="1254" alt="Круглый золотистый медальон на бордовом бархате" fetchpriority="high">
+        <canvas id="engraving" width="1254" height="1254" role="img" aria-label="Медальон с инициалами ND"></canvas>
+      </div>
+      <button id="flip"><svg viewBox="0 0 38 26" aria-hidden="true"><path d="M17 5C6 5 2 9 2 13s8 8 17 8 17-3 17-8-4-7-11-8m5-4-6 4 4 5"/></svg><span>На оборот</span></button>
+    </div>
+    <div class="atelier">
+      <p class="small">Мастерская &nbsp; · &nbsp; № 01</p>
+      <h1>Две стороны<br><em>одной истории</em></h1>
+      <p>Свои инициалы оставьте снаружи, а инициалы близкого человека — у сердца.</p>
+      <div class="tabs" role="group" aria-label="Сторона медальона"><button aria-pressed="true">Лицевая</button><button aria-pressed="false">Оборот</button></div>
+      <label class="field" for="initials">Инициалы <input id="initials" maxlength="3" value="ND" spellcheck="false" autocomplete="off" aria-describedby="limits"><span id="limits">до 3 букв</span></label>
+      <fieldset>
+        <legend>Начертание</legend>
+        <div class="styles">
+          <button aria-pressed="true"><b>Аа</b>Антиква</button>
+          <button aria-pressed="false"><b>Аа</b>Курсив</button>
+          <button aria-pressed="false"><b>Аа</b>Гротеск</button>
+        </div>
+      </fieldset>
+      <p id="preview" aria-live="polite"></p>
+      <button id="download">Сохранить обе стороны <span>PNG ↓</span></button>
+    </div>
+  </section>
+  <section id="letters">
+    <h2>Характер <em>букв</em></h2>
+    <div class="samples">
+      <a href="#use"><b>МН</b><span>Антиква</span><p>Тонкие засечки и строгий ритм. Попробуйте для пары инициалов.</p></a>
+      <a href="#use"><b>МН</b><span>Курсив</span><p>Плавный наклон напоминает о записке, написанной от руки.</p></a>
+      <a href="#use"><b>МН</b><span>Гротеск</span><p>Лаконичные линии. Одна буква читается как отдельный знак.</p></a>
+    </div>
+  </section>
+</main>
+<footer class="imprint"><span>ORFÉ · Мастерская гравировки</span><a class="credit" href="../../lab/orfe.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#050607">
+<meta name="description" content="Один экспонат в ночном музее. Изучите крыло синего морфо под лупой и сохраните наблюдение.">
+<title>NOCTIL — Синий морфо</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%23050607"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="lightblue">N</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/cormorant-garamond.css">
+<link rel="stylesheet" href="../fonts/martian-mono.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-noctil.css">
+<script src="special.js" defer></script>
+<script src="special-noctil.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a class="mark" href="#top"><svg width="42" height="32" viewBox="0 0 42 32" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 16C6-11 -7 3 10 16C2 25 9 37 21 16ZM21 16C36-11 49 3 32 16C40 25 33 37 21 16Z"/><path d="M21 6v20M21 16 5 6M21 16 37 6"/></svg>NOCTIL</a>
+  <span class="kicker">Ночной музей бабочек</span>
+  <nav><a href="#use">Экспонат</a><a href="#atlas">Атлас</a></nav>
+</header>
+<main>
+  <section id="use" class="exhibit" aria-labelledby="title">
+    <div class="label"><span class="kicker"><i></i> Зал № 01 · Чешуекрылые</span><h1 id="title">Синий<br><em>морфо</em></h1><p>Потяните лупу за край или коснитесь крыла. Попробуйте найти голубые точки на тёмной кайме.</p></div>
+    <div class="table">
+      <div class="board" tabindex="0" role="group" aria-label="Лупа, перемещайте стрелками клавиатуры или указателем">
+        <img class="insect" src="../../lab/art/noctil.webp" width="1536" height="1024" alt="Бабочка с раскрытыми переливчатыми синими крыльями">
+        <div class="lens" aria-hidden="true"></div>
+      </div>
+      <div class="scale"><span class="kicker" id="xy">X 9 · Y 36</span><label for="zoom">Увеличение</label><input type="range" min="1.5" max="5" value="2.8" step=".1" id="zoom"><output class="mono" for="zoom">× 2,8</output></div>
+    </div>
+    <div class="selector">
+      <div class="targets" role="group" aria-label="Детали крыла"><button aria-pressed="true">Кайма</button><button aria-pressed="false">Жилки</button><button aria-pressed="false">Чешуйки</button></div>
+      <p id="detail" aria-live="polite">Светлые точки идут вдоль тёмного края.</p>
+      <button class="take">Сохранить фрагмент <span>↓</span></button>
+    </div>
+  </section>
+  <section id="atlas" aria-labelledby="atlas-title">
+    <div class="kicker">Полевые записи / 01—03</div>
+    <h2 id="atlas-title">Атлас <em>одного крыла</em></h2>
+    <div class="plates">
+      <article><div class="sample"></div><h3>Кайма</h3><p>Проведите взглядом от вершины крыла к нижнему краю. Ряд светлых точек постепенно теряется в тёмной полосе.</p><a href="#use">01 · Найти на крыле ↑</a></article>
+      <article><div class="sample"></div><h3>Жилки</h3><p>Тонкие тёмные линии расходятся от тела к краям. Жилки образуют лёгкий каркас, который помогает крылу держать форму.</p><a href="#use">02 · Найти на крыле ↑</a></article>
+      <article><div class="sample"></div><h3>Чешуйки</h3><p>У морфо синий перелив возникает благодаря строению мельчайших чешуек. На иллюстрации видна зернистая поверхность крыла.</p><a href="#use">03 · Найти на крыле ↑</a></article>
+    </div>
+  </section>
+</main>
+<footer class="imprint"><span>NOCTIL · Коллекция иллюстраций</span><a class="credit" href="../../lab/noctil.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

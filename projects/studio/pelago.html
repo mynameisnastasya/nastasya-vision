@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#03162d">
+<meta name="description" content="Три голосовые истории о движении медуз. За полминуты рассмотрите купол, щупальца и блики на прозрачном теле.">
+<title>PELAGO · Медузы, зал 04</title>
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="%2303162d"/><text x="24" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="34" fill="%23ffb78b">P</text></svg>'>
+<link rel="stylesheet" href="../fonts/onest.css">
+<link rel="stylesheet" href="../fonts/spectral.css">
+<link rel="stylesheet" href="../fonts/martian-mono.css">
+<link rel="stylesheet" href="special.css">
+<link rel="stylesheet" href="special-pelago.css">
+<script src="special.js" defer></script>
+<script src="special-pelago.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#use">Перейти к управлению</a>
+<header class="mast">
+  <a class="mark" href="#top" aria-label="PELAGO">
+    <svg viewBox="0 0 60 46" aria-hidden="true"><path d="M3 36Q30-23 57 36M10 36Q30-10 50 36M17 36Q30 5 43 36M24 36Q30 18 36 36M1 42H59"/></svg>
+    <span class="kicker">Аудиогид</span>
+  </a>
+  <nav><a href="#use">Слушать</a><a href="#list">Все записи</a></nav>
+</header>
+<main>
+  <div class="ocean">
+    <img src="../../lab/art/pelago.webp" width="1536" height="1024" alt="В полумраке воды светится оранжевый купол медузы с длинными полупрозрачными щупальцами" fetchpriority="high">
+    <div class="title"><p class="kicker">Зал 04 &nbsp;–&nbsp; Медузы</p>
+      <h1>Pelago</h1>
+      <p>Три короткие истории.<br>Слушайте и смотрите в воду.</p>
+    </div>
+    <section id="use">
+      <div class="caption"><span id="chapter" class="kicker">Запись 01 / 03</span><h2 id="name">Пульс купола</h2></div>
+      <div class="player">
+        <div class="timeline">
+          <div id="wave" aria-hidden="true"></div>
+          <input id="seek" type="range" min="0" max="25" value="0" step=".1" aria-label="Перемотка">
+        </div>
+        <div class="times mono"><span>0:00</span><span>0:25</span></div>
+        <div class="controls">
+          <button id="speed" aria-label="Скорость воспроизведения 1">1×</button>
+          <div class="controls-main">
+            <button id="prev" aria-label="Предыдущая запись"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 3h3v18H2zM25 3 8 12l17 9Z"/></svg></button>
+            <button id="play" aria-label="Слушать"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 6q0-3 3-1.4L26 14q2 1.5 0 3L11 26Q8 27.4 8 24Z"/><path d="M8 5h5v20H8ZM18 5h5v20h-5Z"/></svg></button>
+            <button id="next" aria-label="Следующая запись"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M26 3h-3v18h3zM3 3l17 9-17 9Z"/></svg></button>
+          </div>
+          <button id="text" aria-expanded="false" aria-controls="transcript">Текст</button>
+        </div>
+        <p id="notice" role="status"></p>
+        <audio preload="metadata"></audio>
+      </div>
+      <div id="transcript" hidden><h3>Текст записи</h3><p></p></div>
+    </section>
+  </div>
+  <section id="list"><div><h2>Зал медуз</h2><p>Найдите одну медузу и следуйте за ней взглядом. В паузах попробуйте заметить, как она движется.</p></div>
+    <div class="chapters"><button aria-pressed="true"><span class="mono">01</span>Пульс купола<span class="mono">0:25</span></button><button aria-pressed="false"><span class="mono">02</span>Нити в воде<span class="mono">0:22</span></button><button aria-pressed="false"><span class="mono">03</span>Свет и тень<span class="mono">0:23</span></button></div>
+  </section>
+</main>
+<script type="application/json" id="stories">[{"name":"Пульс купола","text":"Выберите одну медузу и проследите за краем её купола. Видите, как он собирается в складки, а потом плавно расправляется? Попробуйте поймать ритм. Сосчитайте три таких движения. А теперь переведите взгляд на соседнюю медузу. У неё тот же темп?","duration":24.97,"amps":[43,44,44,80,87,90,88,83,83,86,79,71,50,34,39,84,90,92,88,82,78,81,93,88,81,86,75,43,41,89,86,93,84,77,81,90,98,84,83,64,37,40,42,42,43,43,42,87,89,87,85,93,86,84,82,77,79,81,77,35,40,39,33,31,26,22]},{"name":"Нити в воде","text":"Посмотрите чуть ниже купола. Вниз тянутся тонкие, почти невидимые нити. Выберите одну и ведите за ней взглядом до самого кончика. Медуза уже сменила направление, а нить ещё хранит след поворота. На что похож этот рисунок в воде?","duration":22.472,"amps":[45,44,43,97,93,88,93,88,76,97,97,96,94,86,88,91,88,80,58,39,38,90,89,93,97,92,91,92,89,89,87,82,67,40,39,40,43,88,85,87,84,92,80,93,88,89,88,85,75,43,45,45,94,96,98,90,96,91,42,43,40,38,35,30,26,20]},{"name":"Свет и тень","text":"Задержитесь у стекла ещё на несколько секунд. Дождитесь, пока медуза проплывёт под лучом света. Сначала вспыхивает тонкий ободок. Потом свет разливается по всему куполу. Вы заметили, в какой момент медуза снова стала прозрачной?","duration":22.513,"amps":[40,42,41,82,90,71,98,86,85,86,70,48,37,38,90,84,88,92,87,89,83,81,80,54,40,40,39,69,88,85,88,88,87,87,74,82,90,86,84,82,84,88,71,39,40,42,44,79,82,71,93,87,78,84,77,80,85,68,41,39,36,35,32,28,26,20]}]</script>
+<footer class="imprint"><span>PELAGO · Зал 04</span><a class="credit" href="../../lab/pelago.html">Дизайн · Настасья</a><a class="up" href="#top" aria-label="Наверх">↑</a></footer>
+<div class="flash" role="status"></div>
+</body>
+</html>

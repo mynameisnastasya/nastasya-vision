@@ -70,7 +70,15 @@
     let state=start();
     const scene=$('#scene');
     const fields=['recipient','mood','palette','budget','note'];
+    const swatches=[...document.querySelectorAll('[data-look]')];
+    let preview='';
+    swatches.forEach(btn=>btn.onclick=()=>{
+      const id=btn.dataset.look;
+      if(state.stage==='palette')choose('tone-'+id);
+      else{preview=id;showPhoto(id,btn.getAttribute('aria-label'))}
+    });
     function showPhoto(id,name){
+      swatches.forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===id));
       document.body.dataset.tone=id;
       $('#palette-name').textContent=name;
       document.querySelectorAll('[data-photo]').forEach(img=>{
@@ -95,11 +103,14 @@
       const done=v.stage==='done', note=v.stage==='note';
       scene.dataset.stage=v.stage;
       scene.className=done?'result':'';
-      showPhoto(v.image,v.tone);
+      if(fields.indexOf(v.stage)>=3||state.answers.palette)preview='';
+      $('.palette-switch').hidden=!['recipient','mood','palette'].includes(v.stage);
+      const swatch=swatches.find(b=>b.dataset.look===preview);
+      showPhoto(preview||v.image,swatch?swatch.getAttribute('aria-label'):v.tone);
       scene.replaceChildren();
       const index=fields.indexOf(v.stage);
       const progress=index===-1?v.context.length:index+1;
-      $('.track .label').textContent=done?'Ваш букет готов':index===-1?'Ваш букет':'Шаг '+progress+' из 5';
+      $('.track .label').textContent=done?'Ваша подборка':index===-1?'Ваш букет':'Шаг '+progress+' из 5';
       $('.meter').setAttribute('aria-valuenow',progress);
       document.querySelectorAll('.meter span').forEach((line,i)=>line.classList.toggle('current',i<progress));
       const title=node('h1');
@@ -118,6 +129,20 @@
         row.append(button('brief','Скачать бриф',v.note?'secondary':'primary',()=>{
           const blob=new Blob(['\uFEFF',v.brief],{type:'text/plain;charset=utf-8'});
           download('lepestok-'+v.image+'.txt',URL.createObjectURL(blob));
+        }));
+        row.append(button('palette-card','Показать флористу','secondary',()=>{
+          Paper.open({brand:'Лепесток · '+v.tone,title:v.name,file:'lepestok-'+v.image+'-palette',
+            rows:[['Кому и бюджет',v.summary],['Палитра',v.range],['Цветы',v.flowers],['Оформление',v.style]],
+            tip:'Отправьте флористу карточку или скопируйте пожелания. Открытка для получателя сохраняется отдельно.',
+            text:v.brief,copyLabel:'Скопировать пожелания',
+            footer:'Состав и стоимость уточните с учётом сезона',height:408,
+            art:async(ctx,w,h)=>{
+              const image=$('[data-photo="'+v.image+'"]');await image.decode();
+              Paper.fillPhoto(ctx,image,0,0,w,h-62,.5,.48);
+              const palette={coral:['#ffc49d','#f87b61','#c4413d'],milk:['#f5e9da','#ecc3bb','#bc777b'],lilac:['#e2d4e5','#ad91bf','#725380']};
+              palette[v.image].forEach((tone,i)=>{ctx.fillStyle=tone;ctx.fillRect(i*w/3,h-53,w/3-3,53)});
+            }
+          });
         }));
         scene.append(row);
       }else scene.append(node('p','desc',v.body));
@@ -138,6 +163,8 @@
               const dot=node('span');dot.style.background=color;dots.append(dot);
             }
             btn.append(dots);
+            btn.onfocus=()=>showPhoto(id.slice(5),text);
+            btn.onblur=()=>{if(btn.isConnected)showPhoto(v.image,v.tone)};
             btn.onpointerenter=e=>{if(e.pointerType==='mouse')showPhoto(id.slice(5),text)};
             btn.onpointerleave=()=>{if(btn.isConnected)showPhoto(v.image,v.tone)};
           }
@@ -155,7 +182,12 @@
         input.value=v.error?draft:state.answers[v.stage]??'';
         if(!note)input.inputMode='numeric';
         form.append(input);
-        if(note)form.append(extras);
+        if(note){
+          const count=node('output','note-length');
+          const feedback=()=>{const length=[...input.value].length;count.textContent=length+' / '+v.noteLimit;count.classList.toggle('over',length>v.noteLimit)};
+          input.oninput=feedback;feedback();
+          form.append(count,extras);
+        }
         const send=node('button','primary',note?'Подобрать букет':'Дальше');
         send.type='submit';send.dataset.id='text';
         form.append(send);

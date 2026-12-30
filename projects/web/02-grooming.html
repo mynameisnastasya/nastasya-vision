@@ -3,6 +3,7 @@
   <head>
     <link rel="icon" href="../icon.svg" />
     <meta charset="utf-8" />
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Лапки — студия груминга</title>
@@ -26,7 +27,32 @@
     <link rel="stylesheet" href="pets.css" />
     <script defer src="../motion.js"></script>
     <script defer src="sites.js"></script>
-  </head>
+    <link rel="stylesheet" href="../lab/paper.css">
+  <script src="../lab/paper.js"></script>
+  <style>
+.pets{--page:#fffcf4;--print:#382176;--stamp:#a9351e;--desk:#ffdc7c;--title-face:Unbounded,sans-serif;--title-weight:700;--corner:1.5rem}
+#pup-note{position:absolute;bottom:2%;right:3%;rotate:-7deg;padding:.7em 1.2em;background:var(--cream);color:var(--purple);font:650 clamp(.85rem,1.42vw,1.5rem)/1.18 Unbounded,Arial,sans-serif;letter-spacing:-.05em;box-shadow:1px 4px 0 var(--purple);border:2px solid;border-radius:2rem;transition:rotate .3s}
+#pup-note:hover{rotate:2deg}
+#pup-note:before{content:'+';margin-right:.5em;color:#bc3416}
+#pup-photo{display:block;font-size:.96rem;color:var(--purple);max-width:100%;margin-top:.75rem}
+#pup-photo::file-selector-button{border:1px solid;border-radius:2rem;background:none;color:var(--purple);font:inherit;cursor:pointer;min-height:44px;padding:.5rem 1rem}
+#pet-options{margin-top:.75rem}
+#pet-options summary{padding:.7rem 0;cursor:pointer;font-weight:600}
+#pet-options p{font-size:.9rem;margin-top:.6rem}
+#photo-remove{color:var(--purple);text-decoration:underline}
+#pet-file{display:flex;align-items:center;gap:.7rem;padding:.6rem 1rem;border:1px solid var(--purple);border-radius:2rem;color:var(--purple);margin-top:.65rem;justify-content:center;font-weight:650;width:100%;min-height:48px}
+#pet-file:hover{background:var(--lilac)}
+#visit .guest img{object-fit:cover}
+#plan #pup-photo{padding:0;border:0;height:auto;background:none;border-radius:0;width:100%;font:inherit;font-size:.92rem}
+#image-status{font-size:.94rem;display:block;margin-top:.5rem}
+@media(max-width:720px){
+ #pup-note{font-size:clamp(.8rem,3.6vw,1.06rem)}
+ .hero{gap:1.2rem;padding-top:1.5rem}
+ .puppy{width:min(92%,360px)}
+ #visit{padding:1.45rem}
+}
+  </style>
+</head>
   <body class="pets" id="home">
     <header>
       <a class="logo" href="#home">
@@ -41,9 +67,9 @@
       </a>
       <nav aria-label="Разделы">
         <a href="#booking">Уход</a>
-        <a href="#time">План визита</a>
+
         <a href="#faq">Вопросы</a>
-        <a class="back" href="../../index.html#case-02-grooming">К портфолио</a>
+        <a class="back" href="#time">Мой визит ↓</a>
       </nav>
     </header>
     <main>
@@ -90,6 +116,7 @@
           <b aria-hidden="true"></b>
           <b aria-hidden="true"></b>
           <b aria-hidden="true"></b>
+        <button id="pup-note">В первый раз?</button>
         </div>
         <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
           <path fill="#fffcf4" d="M0 38Q90 0 200 32T400 32T600 32T800 32T1000 32T1200 32V60H0Z" />
@@ -165,6 +192,12 @@
                 <button type="button" aria-pressed="false">17:00</button>
               </div>
             </fieldset>
+            <details id="pet-options"><summary>Добавить фото собаки в памятку</summary>
+              <p>Фото останется в этой вкладке. Выберите файл JPG, WebP или PNG.</p>
+              <input type="file" id="pup-photo" accept="image/jpeg,image/png,image/webp" aria-label="Фото собаки">
+              <button type="button" id="photo-remove" hidden>Убрать фото</button>
+              <span id="image-status" role="status"></span>
+            </details>
             <button class="submit" type="submit">Собрать план визита</button>
           </form>
         </div>
@@ -190,6 +223,7 @@
             <p class="packing"></p>
             <p>Согласуйте время со студией до визита.</p>
             <button class="cta" type="button" id="calendar">Добавить в календарь</button>
+            <button id="pet-file" type="button">Сохранить памятку</button>
             <button class="edit" type="button">Изменить план</button>
           </div>
         </div>
@@ -351,7 +385,7 @@
         const option = options[state.care];
         preview.hidden = true;
         visit.hidden = false;
-        $(".guest img").src = "pets" + state.care + ".webp";
+        $(".guest img").src = photo || "pets" + state.care + ".webp";
         $(".guest h3").textContent = guest() || "Ваша собака";
         $(".appointment").textContent = stamp(start) + " · " + clock(start) + "–" + clock(end);
         $(".procedure").textContent =
@@ -368,6 +402,66 @@
         reset();
         $("#name").focus({ preventScroll: true });
         planner.scrollIntoView({ block: "nearest" });
+      };
+      let photo='';
+      const clearPhoto=()=>{
+        if(photo)URL.revokeObjectURL(photo);
+        photo='';$('#pup-photo').value='';
+        $('#photo-remove').hidden=true;
+        $('#image-status').textContent='';
+        reset();
+      };
+      $('#photo-remove').onclick=clearPhoto;
+      $('#pup-photo').onchange=async e=>{
+        const input=e.target,file=input.files[0];
+        if(!file){clearPhoto();return}
+        reset();
+        if(photo)URL.revokeObjectURL(photo);
+        photo='';$('#photo-remove').hidden=true;
+        const url=URL.createObjectURL(file);
+        try {
+          if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error();
+          const image=new Image();image.src=url;
+          await image.decode();
+          if(input.files[0]!==file){URL.revokeObjectURL(url);return}
+          photo=url;
+          if(!visit.hidden)$('.guest img').src=photo;
+          $('#image-status').textContent='Фото добавлено в план.';
+          $('#photo-remove').hidden=false;
+        }catch{
+          URL.revokeObjectURL(url);
+          if(input.files[0]!==file)return;
+          input.value='';
+          $('#image-status').textContent='Попробуйте другую фотографию в JPG, WebP или PNG.';
+        }
+      };
+      $('#pup-note').onclick=()=>{
+        $('.choices button').click();
+        $('#booking').scrollIntoView();
+        $('.choices button').focus({preventScroll:true});
+      };
+      $('#pet-file').onclick=()=>{
+        const [start,end]=when(),option=options[state.care];
+        const title=guest()||'Мой питомец';
+        const request='Здравствуйте! Можно записать собаку на '+stamp(start)+' в '+slot()+'? '+(guest()?'Кличка — '+guest()+'. ':'')+'Размер — '+labels[state.size].toLowerCase()+'. Услуга — '+option.title.toLowerCase()+'. Подскажите, пожалуйста, подходит ли это время и какова стоимость.';
+        Paper.open({brand:'Лапки · План визита',title,file:'lapki',
+          rows:[['Дата',Paper.dateLabel(start)],['Время',clock(start)+' – '+clock(end)],['Уход',option.title],['Собака',labels[state.size]],['Как подготовиться',option.tip]],
+          text:request,copyLabel:'Скопировать запрос',tip:'Скопируйте сообщение для мастера. День и время согласуйте со студией.',
+          height:470,footer:'План визита · Согласуйте время со студией',
+          art:async(ctx,w,h)=>{
+            const image=$('.guest img');await image.decode();
+            ctx.fillStyle='#ffdc7c';ctx.fillRect(0,0,w,h);
+            ctx.save();ctx.beginPath();ctx.arc(w/2,h/2,h*.45,0,Math.PI*2);ctx.clip();
+            Paper.fillPhoto(ctx,image,w/2-h*.45,h*.05,h*.9,h*.9);ctx.restore();
+            ctx.strokeStyle='#fff';ctx.lineWidth=8;ctx.stroke();
+            for(const x of [110,w-110]){
+              ctx.save();ctx.translate(x,h/2);ctx.rotate(x<480?-.45:.45);
+              ctx.beginPath();ctx.ellipse(0,22,44,33,0,0,Math.PI*2);ctx.fillStyle='#46208d';ctx.fill();
+              for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse((i-1.5)*32,Math.abs(i-1.5)*16-42,13,20,0,0,Math.PI*2);ctx.fill()}
+              ctx.fillStyle='#46208d';ctx.fill();ctx.restore();
+            }
+          }
+        });
       };
       $("#calendar").onclick = () => {
         const [start, end] = when();

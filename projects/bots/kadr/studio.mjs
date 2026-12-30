@@ -31,6 +31,8 @@ function changePhoto(i){
   const hero=$('#hero');
   if(hero.dataset.index===String(i))return;
   hero.dataset.index=i;
+  $('#frame-number').textContent=pad(i+1)+'A';
+  $('#frame-title').textContent=labels[i];
   hero.src='../../web/'+strip[i]+'.webp';
   [...reel.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)hero.animate([{opacity:.2},{opacity:1}],{duration:400,easing:'ease-out'});
@@ -78,7 +80,7 @@ function result(){
   const tags=summary(state).map(b=>'<button data-id="'+b.id+'">'+esc(b.text)+icon('edit')+'</button>').join('');
   return '<div class="sheet"><div class="summary"><h2>Съёмочный лист</h2><button data-id="new" class="plain">'+icon('reset')+' Новый</button></div><div class="tags">'+tags+'</div>'+
     '<div class="scene-list">'+shots.map((p,i)=>'<article id="shot'+i+'"><button class="jump" data-jump="'+i+'">'+icon('play')+' '+p.range+'</button><h3>'+p.name+'</h3><p>'+esc(p.direction)+'</p><button class="caption" data-id="line'+i+'" aria-label="Изменить титр сцены '+(i+1)+'">'+icon('edit')+esc(p.caption)+'</button></article>').join('')+'</div>'+
-    '<div class="download"><button id="save">'+icon('save')+' Скачать .txt</button><button id="copy">'+icon('copy')+' Копировать</button></div></div>';
+    '<div class="download"><button id="save">'+icon('save')+' План TXT</button><button id="subs">'+icon('save')+' Титры SRT</button><button id="copy">'+icon('copy')+' Копировать</button></div></div>';
 }
 function render(){
   const v=view(state);
@@ -116,6 +118,13 @@ thread.onclick=e=>{
     link.download='Кадр за кадром — '+state.answers.time+' сек.txt';
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  }else if(b.id==='subs'){
+    const timecode=sec=>new Date(sec*1000).toISOString().slice(11,23).replace('.',',');
+    const captions=shots.map((shot,i)=>[
+      i+1,timecode(shot.start)+' --> '+timecode(shot.end),
+      shot.caption.replace(/\s+/g,' ').trim().replaceAll('-->','→')
+    ].join('\r\n')).join('\r\n\r\n');
+    Paper.download('kadr-'+state.answers.time+'.srt',captions+'\r\n','application/x-subrip;charset=utf-8');
   }else if(b.id==='copy')copy();
 };
 async function copy(){
@@ -138,7 +147,7 @@ function update(){
   if(active!==i){
     active=i;
     $('#take').textContent=i<0?'Репетиция окончена':'Сцена '+pad(i+1)+' / '+pad(shots.length)+' · '+shots[i].name;
-    $('#cue').textContent=i<0?'Снято!':shots[i].caption;
+    $('#cue').textContent=i<0?'Можно снимать!':shots[i].caption;
     document.querySelectorAll('article').forEach((a,k)=>a.classList.toggle('active',k===i));
     if(i>=0&&matchMedia('(min-width: 861px)').matches)$('#shot'+i).scrollIntoView({block:'nearest'});
   }
@@ -166,5 +175,10 @@ $('#play').onclick=()=>{
 };
 $('#prev').onclick=()=>seek(shots[active<0?shots.length-1:Math.max(0,active-1)].start);
 $('#next').onclick=()=>seek(shots[Math.min(active+1,shots.length-1)].start);
+$('#mirror').onclick=()=>{
+ const active=$('#cue').classList.toggle('mirror');
+ $('#mirror').setAttribute('aria-pressed',active);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
 track.oninput=e=>seek(+e.target.value);
 render();

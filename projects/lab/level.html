@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#f3f1ea">
@@ -34,31 +35,107 @@ header{display:flex;justify-content:space-between;align-items:center;padding:1re
 .facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid}.facts div{padding:2.4vw 2.6vw 3vw;border-right:1px solid}.facts div:last-child{border:0}.facts b{display:block;font-size:1.65rem;letter-spacing:-.04em;line-height:1.1;margin-bottom:.5rem}.facts p{margin:0;max-width:24em}
 @media(max-width:800px){header{padding:.5rem 1rem}header nav a:first-child{display:none}.hero{grid-template-columns:1fr;min-height:0}.hero .t{padding:1.6rem 1rem 1.6rem;gap:1.1rem}.hero h1{font-size:18vw}.hero p{font-size:1.1rem;margin-bottom:1rem}.hero img{height:46svh;min-height:320px;order:-1;object-position:45% 50%}#make{grid-template-columns:1fr}.sheet{min-height:0;padding:3.2rem 1rem 1.4rem}.sheet svg{height:350px}.sheet .tip{left:1rem;top:1rem}.panel{border-left:0;border-top:1px solid;padding:1.6rem 1rem}.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid;padding:1.5rem 1rem}}
   </style>
+  <link rel="stylesheet" href="paper.css">
+  <script src="paper.js"></script>
+  <style>
+:root{--page:#f8f7f2;--print:#14171f;--stamp:#183cc1;--desk:#1f46d8;--title-face:"Wix Madefor Display",Arial,sans-serif;--title-weight:600;--corner:0rem}
+.hero{position:relative}
+.hero h1 em{font-style:normal;color:var(--b);position:relative;display:inline-block}
+.hero h1 em:after{content:"";display:block;margin:.12em 0 0;width:100%;height:.1em;border-top:1px solid;box-shadow:1px -3px currentColor,-1px -3px currentColor;transform:skew(-30deg);clip-path:polygon(0 -50%,100% -50%,100% 100%,99.5% 100%,99.5% 1px,.5% 1px,.5% 100%,0 100%)}
+#drawing{position:absolute;right:1.8vw;bottom:1.5vw;display:flex;align-items:center;gap:.8rem;background:var(--paper);padding:.7rem .9rem .7rem .3rem;text-decoration:none;border:1px solid;box-shadow:4px 4px 0 #14171f22}
+#drawing svg{width:56px;height:50px;pointer-events:none}
+#drawing b{display:block;color:var(--b);margin-bottom:.4rem}
+#drawing:hover{outline:2px solid var(--b)}
+.panel{min-width:0}
+#layouts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+#layouts button{background:none;border:1px solid;color:inherit;font:inherit;font-size:.94rem;min-height:44px;padding:.5rem .8rem}
+#layouts button:hover{background:var(--b);color:white}
+#finish{gap:1rem;flex-wrap:wrap}
+#send{min-height:55px}
+#send + p:empty{display:none}
+#sheet-color{font-size:.92rem}
+@media(max-width:800px){
+ header nav{gap:.85rem}
+ #drawing{right:1rem;top:max(calc(46svh - 4.8rem),15.2rem);bottom:auto;padding:.35rem .8rem .35rem .2rem}
+ #drawing svg{width:48px;height:46px}
+ #drawing span{font-size:.76rem}
+ .hero h1{font-size:min(15.6vw,5.6rem)}
+ .hero .t{gap:.8rem}
+ .hero .cta{min-height:48px}
+ .sheet{padding-top:4rem}
+ .panel{gap:1rem}
+ .panel input[type=range]{height:44px}
+}
+  </style>
 </head>
 <body id="top">
-<header><a class="lg" href="#top"><i></i>по уровню</a><nav aria-label="Разделы"><a href="#make">Собрать</a><a href="../../index.html#case-level">К портфолио</a></nav></header>
+<header><a class="lg" href="#top"><i></i>по уровню</a><nav aria-label="Разделы"><a href="#make">Собрать</a><a href="#finish">К расчёту ↓</a></nav></header>
 <main>
-<section class="hero"><div class="t"><h1>Стеллаж под&nbsp;вашу стену</h1><div><p>Задайте ширину и&nbsp;высоту. Чертёж и&nbsp;цена изменятся сразу, без замерщика и&nbsp;письма менеджеру.</p><a class="cta" href="#make">Открыть чертёж</a></div></div><img src="img/level.webp" alt="Стеллаж из фанеры с синими дверцами у светлой стены" fetchpriority="high"></section>
+<section class="hero"><div class="t"><h1>Стеллаж под&nbsp;вашу <em>стену</em></h1><div><p>Задайте ширину и&nbsp;высоту. Чертёж и&nbsp;цена изменятся сразу, без замерщика и&nbsp;письма менеджеру.</p><a class="cta" href="#make">Открыть чертёж</a></div></div><img src="img/level.webp" alt="Стеллаж из фанеры с синими дверцами у светлой стены" fetchpriority="high"><a href="#make" id="drawing"><span class="m"><b>Ваша схема ↘</b><output id="spec"></output></span></a></section>
 <section id="make"><div class="sheet"><p class="tip m">Нажмите на секцию, чтобы закрыть её дверцей</p><svg role="group" aria-label="Чертёж стеллажа"></svg></div>
 <div class="panel"><h2>Ваш размер</h2>
 <label><span class="r">Ширина <b class="m" id="lw"></b></span><input id="w" type="range" min="60" max="300" step="5" value="180"></label>
 <label><span class="r">Высота <b class="m" id="lh"></b></span><input id="h" type="range" min="80" max="260" step="5" value="205"></label>
 <label><span class="r">Глубина <b class="m" id="ld"></b></span><input id="d" type="range" min="25" max="45" step="5" value="35"></label>
-<div><div style="margin-bottom:.6rem">Цвет дверец</div><div class="sw" role="group" aria-label="Цвет дверец"><button style="--c:#1f46d8" aria-label="Синий" aria-pressed="true"></button><button style="--c:#d8432b" aria-label="Красный"></button><button style="--c:#f0b429" aria-label="Жёлтый"></button><button style="--c:#6f8f74" aria-label="Зелёный"></button><button style="--c:#e2c293" aria-label="Фанера"></button></div></div>
-<div class="pr"><span class="m" id="info"></span><b id="price"></b></div><button class="cta" id="send" style="justify-content:center">Сохранить чертёж</button><p role="status" class="m" style="margin:0"></p></div></section>
+<div><div style="margin-bottom:.6rem">Цвет дверец · <span id="sheet-color"></span></div><div class="sw" role="group" aria-label="Цвет дверец"><button style="--c:#1f46d8" aria-label="Синий" aria-pressed="true"></button><button style="--c:#d8432b" aria-label="Красный"></button><button style="--c:#f0b429" aria-label="Жёлтый"></button><button style="--c:#6f8f74" aria-label="Зелёный"></button><button style="--c:#e2c293" aria-label="Фанера"></button></div></div>
+<div id="layouts" role="group" aria-label="Расположение дверец">
+<button id="bottom-row">Закрыть нижний ряд</button><button id="clear">Открыть все</button></div>
+<div class="pr" id="finish" aria-live="polite"><span class="m" id="info"></span><b id="price"></b></div><button class="cta" id="send" style="justify-content:center">Чертёж и размеры</button><p role="status" class="m" style="margin:0"></p></div></section>
 <section class="facts"><div><b>Берёзовая фанера</b><p>Полка 18&nbsp;мм держит ряд книг и&nbsp;не&nbsp;прогибается посередине.</p></div><div><b>Собирается за&nbsp;вечер</b><p>Детали пронумерованы. Из&nbsp;инструментов нужен один шестигранник.</p></div><div><b>Переедет с&nbsp;вами</b><p>Разбирается без следов, а&nbsp;секции можно докупить позже.</p></div></section>
 </main>
-<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/level.html">Как это сделано</a></footer>
+<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/level.html">Как это сделано</a><a href="../../index.html#case-level">К портфолио</a></footer>
 <script>
-const $=s=>document.querySelector(s),svg=$('svg'),NS='http://www.w3.org/2000/svg';let col='#1f46d8',closed=new Set(['1-0','2-2']),price=0,view=null;
+const $=s=>document.querySelector(s),svg=$('.sheet svg'),NS='http://www.w3.org/2000/svg';let col='#1f46d8',closed=new Set(['1-0','2-2']),price=0,view=null;
 const el=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
 function dim(x1,y1,x2,y2,t,vert){const s={stroke:'#1f46d8','stroke-width':1.2};el('line',{x1,y1,x2,y2,...s});const q=4;[[x1,y1],[x2,y2]].forEach(p=>el('line',{x1:p[0]-q,y1:p[1]+q,x2:p[0]+q,y2:p[1]-q,...s,'stroke-width':1.8}));const e=el('text',{x:(x1+x2)/2,y:(y1+y2)/2,'text-anchor':'middle','font-family':'Martian Mono','font-size':9.5,fill:'#1f46d8',...(vert?{transform:`rotate(-90 ${(x1+x2)/2} ${(y1+y2)/2})`,dy:-6}:{dy:13})});e.textContent=t}
 function draw(focus){const w=+$('#w').value,h=+$('#h').value,d=+$('#d').value,nx=Math.max(1,Math.round(w/55)),ny=Math.max(2,Math.round(h/42)),t=3;$('#lw').textContent=w+' см';$('#lh').textContent=h+' см';$('#ld').textContent=d+' см';svg.innerHTML='';const box=[-34,-34,Math.max(w,170)+62,h+58];svg.setAttribute('viewBox',box.join(' '));const ox=(Math.max(w,170)-w)/2,o=d*.28;
 el('path',{d:`M${ox+w} 0l${o} ${-o*.7}v${h}l${-o} ${o*.7}z`,fill:'#d0a873',stroke:'#14171f','stroke-width':1});el('path',{d:`M${ox} 0l${o} ${-o*.7}h${w}l${-o} ${o*.7}z`,fill:'#ecd3a6',stroke:'#14171f','stroke-width':1});el('rect',{x:ox,y:0,width:w,height:h,fill:'#e2c293',stroke:'#14171f','stroke-width':1});
 const cw=(w-t)/nx,ch=(h-t)/ny;let n=0;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=i+'-'+j,on=closed.has(k);n+=on;const g=el('g',{class:'cell',tabindex:0,role:'button','aria-pressed':on,'aria-label':`Секция ${i+1}, ряд ${j+1}, ${on?'с дверцей':'открытая'}`,'data-k':k});const x=ox+t+i*cw,y=t+j*ch,W=cw-t,H=ch-t;el('rect',{x,y,width:W,height:H,fill:on?col:'#faf3e2',stroke:'#14171f','stroke-width':1},g);if(on)el('circle',{cx:x+W-5,cy:y+6,r:1.6,fill:'#14171f'},g);else{let bx=x+2+((i*7+j*5)%9);const P=['#d8432b','#14171f','#f0b429','#6f8f74','#b7c3d6','#1f46d8'];if((i+j*2)%3)for(let b=0;b<4+(i*j)%4;b++){const bw=2.4+((b*5+i)%3),bh=H*(.52+((b*7+j*3)%5)*.07);if(bx+bw>x+W-3)break;el('rect',{x:bx,y:y+H-bh,width:bw,height:bh,fill:P[(b+i*2+j)%6],'pointer-events':'none'},g);bx+=bw+.5}}const f=()=>{closed.has(k)?closed.delete(k):closed.add(k);draw(k)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}};if(k===focus)requestAnimationFrame(()=>g.focus({preventScroll:true}))}
-dim(ox,h+11,ox+w,h+11,w+' см');dim(ox-10,h,ox-10,0,h+' см',true);const area=((nx+1)*h*d+(ny+1)*w*d+w*h*.35)/1e4;price=Math.round((4200+area*3300+n*1450)/100)*100;$('#price').textContent=price.toLocaleString('ru-RU')+' ₽';$('#info').innerHTML=`секций: ${nx*ny}<br>дверец: ${n}`;$('[role=status]').textContent=''}
+dim(ox,h+11,ox+w,h+11,w+' см');dim(ox-10,h,ox-10,0,h+' см',true);const area=((nx+1)*h*d+(ny+1)*w*d+w*h*.35)/1e4;price=Math.round((4200+area*3300+n*1450)/100)*100;$('#price').textContent=price.toLocaleString('ru-RU')+' ₽';$('#info').innerHTML=`секций: ${nx*ny}<br>дверец: ${n}`;$('[role=status]').textContent='';
+ view={w,h,d,nx,ny,n};
+ $('#sheet-color').textContent=$('.sw [aria-pressed=true]').getAttribute('aria-label');
+ $('#spec').textContent=w+' × '+h+' × '+d+' см';
+ const thumb=cleanDrawing();
+ $('#drawing svg')?.remove();thumb.setAttribute('aria-hidden','true');$('#drawing').prepend(thumb);
+}
 ['w','h','d'].forEach(i=>$('#'+i).oninput=()=>draw());document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sw button').forEach(q=>q.setAttribute('aria-pressed',q===b));col=b.style.getPropertyValue('--c');draw()});
-$('#send').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));a.download='stellazh.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);$('[role=status]').textContent='Чертёж сохранён в SVG'};draw();
+function cleanDrawing(){
+ const result=svg.cloneNode(true);
+ result.removeAttribute('role');
+ result.querySelectorAll('.cell').forEach(cell=>{for(const key of ['role','tabindex','aria-pressed','aria-label','data-k','class'])cell.removeAttribute(key)});
+ result.querySelectorAll('text').forEach(n=>n.setAttribute('font-family','monospace'));
+ return result;
+}
+$('#bottom-row').onclick=()=>{for(let i=0;i<view.nx;i++)closed.add(i+'-'+(view.ny-1));draw()};
+$('#clear').onclick=()=>{closed.clear();draw()};
+$('#send').onclick=()=>{
+ const {w,h,d,nx,ny,n}=view;
+ const rows=[['Ш × В × Г',$('#spec').textContent],['Колонки × ряды',nx+' × '+ny],['Дверец',n?n+' · '+$('#sheet-color').textContent.toLowerCase():'Нет'],['Материал','Берёзовая фанера · 18 мм'],['Расчёт',$('#price').textContent]];
+ const schema=cleanDrawing();
+ const save=()=>{
+   const sheet=document.createElementNS(NS,'svg');
+   sheet.setAttribute('viewBox','0 0 850 1100');
+   sheet.setAttribute('width','850');sheet.setAttribute('height','1100');
+   el('rect',{x:0,y:0,width:850,height:1100,fill:'#fff'},sheet);
+   const label=(str,x,y,size,color='#14171f')=>{el('text',{x,y,'font-size':size,'font-family':'Arial,sans-serif',fill:color},sheet).textContent=str};
+   label('По уровню  /  Стеллаж',38,64,36,'#1f46d8');
+   const shape=schema.cloneNode(true);
+   shape.setAttribute('x',35);shape.setAttribute('y',90);shape.setAttribute('width',780);shape.setAttribute('height',634);sheet.append(shape);
+   rows.forEach(([key,value],i)=>{const y=760+i*55;label(key,38,y,24);label(value,384,y,24)});
+   label('Перед изготовлением проверьте размеры по месту.',38,1060,19,'#1f46d8');
+   Paper.download('stellazh.svg',new XMLSerializer().serializeToString(sheet),'image/svg+xml;charset=utf-8');
+ };
+ Paper.open({brand:'По уровню',title:'Ваш стеллаж',rows,file:'stellazh',height:650,
+  tip:'Сверьте габариты с нишей. Оставьте место для плинтуса и открывания дверец.',
+  footer:'Эскиз · Размеры нужно сверить по месту',actions:[['Чертёж SVG',save]],
+  art:async(ctx,width,height)=>{
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);ctx.strokeStyle='#e3e8ff';
+    for(let i=0;i<width;i+=32){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,height);ctx.moveTo(0,i);ctx.lineTo(width,i);ctx.stroke()}
+    ctx.drawImage(await Paper.vector(schema,width,height),0,0);
+  }
+ });
+};
+draw();
 </script>
 </body>
 </html>

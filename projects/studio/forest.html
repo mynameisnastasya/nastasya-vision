@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#20221f">
+  <meta name="description" content="Выберите, что хочется почувствовать на языке. Подберём культивированные грибы, технику и пропорции на ваш стол.">
+  <title>Пластинки · Грибная лаборатория</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%2320221f%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2018C2%207%2015%201%2028%207Q20%2014%2019%2025Q12%2028%203%2018ZM3%2018Q12%2010%2028%207M3%2018q14-2%2025-11M7%2021Q21%2016%2028%207%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="atelier.css?v=1">
+  <script defer src="atelier.js?v=1"></script>
+  <script defer src="atelier-treat.js?v=1"></script>
+</head>
+<body id="top" data-project="forest" class="treat forest quiet" style="--ink:#20221f;--paper:#f0e9dc;--accent:#dfc785;--fx:70%;--round:24px;--face:Cormorant;--weight:540">
+<header>
+  <a class="wordmark" href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18C2 7 15 1 28 7Q20 14 19 25Q12 28 3 18ZM3 18Q12 10 28 7M3 18q14-2 25-11M7 21Q21 16 28 7"/></svg><span>Пластинки</span></a>
+  <nav aria-label="Разделы"><a href="#notes">Три техники</a><a href="#use" class="action">Выбрать текстуру <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></nav>
+</header>
+<main>
+  <section class="hero" aria-label="Грибная лаборатория"><div class="copy"><p class="eyebrow">Грибная лаборатория</p><h1>Тонкие <i>пластинки</i></h1><p class="lead">Выберите, что хочется почувствовать на языке. Подберём культивированные грибы, технику и пропорции на ваш стол.</p><a href="#use" class="go">Выбрать текстуру <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></div><figure class="scene"><img fetchpriority="high" src="../../lab/art/forest.webp" alt=""></figure><div class="stamp"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18C2 7 15 1 28 7Q20 14 19 25Q12 28 3 18ZM3 18Q12 10 28 7M3 18q14-2 25-11M7 21Q21 16 28 7"/></svg><span>Тетрадь № 3 · Фактура</span></div></section>
+  <section id="use" tabindex="-1" aria-label="От текстуры к рецепту">
+    <h2>От текстуры к рецепту</h2>
+    <noscript>Для интерактивного подбора включите JavaScript.</noscript>
+    <div class="bench">
+      <div class="inputs">
+<fieldset data-control="radio" id="f0"><legend>Текстура</legend><div class="options"><label><input type="radio" name="f0" value="0" checked><span>Хруст</span></label><label><input type="radio" name="f0" value="1"><span>Крем</span></label><label><input type="radio" name="f0" value="2"><span>Волокна</span></label></div></fieldset>
+<fieldset data-control="range" id="f1"><legend>Порций</legend><output for="x1" data-unit="">2</output><input type="range" aria-label="Порций" min="1" max="6" step="1" value="2" id="x1"></fieldset>
+<fieldset data-control="radio" id="f2"><legend>Зелень</legend><div class="options"><label><input type="radio" name="f2" value="0" checked><span>Петрушка</span></label><label><input type="radio" name="f2" value="1"><span>Тимьян</span></label><label><input type="radio" name="f2" value="2"><span>Укроп</span></label></div></fieldset>
+        <div id="extra"></div>
+        <a class="jump" href="#result">К результату ↓</a>
+      </div>
+      <div class="result" id="result" tabindex="-1">
+
+        <div id="picture" aria-hidden="true"></div>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <h3 id="answer"></h3><p id="explain"></p><dl id="stats"></dl>
+        </div>
+        <div class="tools">
+          <button type="button" id="save">Скачать рецепт <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v16m-7-7 7 7 7-7M5 21v6h22v-6"/></svg></button>
+          <a class="back" href="#use">Изменить ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notes" tabindex="-1" aria-label="Три техники">
+    <h2>Три техники</h2>
+    <div class="notes-layout"><figure><img class="detail" src="../../lab/art/forest.webp" loading="lazy" alt=""></figure><div class="stories"><article><span>01</span><div><h3><a href="#use" data-pick="0,0">Корочка <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Для хруста важен сухой срез. Обсушите пластинки эринги и положите на горячую сковороду в один слой.</p></div></article>
+<article><span>02</span><div><h3><a href="#use" data-pick="0,1">Гладкость <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Печёный лук даёт супу сладость и плотность. Для шелковистой текстуры протрите готовый крем через сито.</p></div></article>
+<article><span>03</span><div><h3><a href="#use" data-pick="0,2">Волокна <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 27 5M9 5h18v18"/></svg></a></h3><p>Разберите вешенку руками вдоль ножки. У тонких полосок быстрее подрумяниваются края, а внутри сохраняется сок.</p></div></article></div></div>
+    <a href="#use" class="return">Выбрать текстуру <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a>
+  </section>
+</main>
+<footer><a href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18C2 7 15 1 28 7Q20 14 19 25Q12 28 3 18ZM3 18Q12 10 28 7M3 18q14-2 25-11M7 21Q21 16 28 7"/></svg> Наверх ↑</a><a href="../../lab/forest.html">Дизайн · Настасья</a></footer>
+</body>
+</html>

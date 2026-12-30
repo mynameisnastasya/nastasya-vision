@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#442035">
+  <meta name="description" content="Сладкие томаты собираем у самой плодоножки. Добавьте зелень, огурцы и выберите, как часто пополнять кухню.">
+  <title>Мякоть · Овощи с фермы</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22%23442035%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2010C6%204%202%2012%203%2019q2%2010%2013%209%2011%201%2013-9%201-14-13-9ZM16%209l-4-6m4%206q0-6%207-6-1%206-7%206ZM10%2013l6-4%205%204%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="atelier.css?v=1">
+  <script defer src="atelier.js?v=1"></script>
+  <script defer src="atelier-treat.js?v=1"></script>
+</head>
+<body id="top" data-project="pulp" class="treat pulp market" style="--ink:#442035;--paper:#ffdde4;--accent:#d0ef72;--fx:75%;--round:24px;--face:Playfair;--weight:520">
+<header>
+  <a class="wordmark" href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10C6 4 2 12 3 19q2 10 13 9 11 1 13-9 1-14-13-9ZM16 9l-4-6m4 6q0-6 7-6-1 6-7 6ZM10 13l6-4 5 4"/></svg><span>Мякоть</span></a>
+  <nav aria-label="Разделы"><a href="#notes">Идеи на кухне</a><a href="#use" class="action">Собрать ящик <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></nav>
+</header>
+<main>
+  <section class="hero" aria-label="Овощи с фермы"><div class="copy"><p class="eyebrow">Овощи с фермы</p><h1>Лето <i>в ящике</i></h1><p class="lead">Сладкие томаты собираем у самой плодоножки. Добавьте зелень, огурцы и выберите, как часто пополнять кухню.</p><a href="#use" class="go">Собрать ящик <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a></div><figure class="scene"><img fetchpriority="high" src="../../lab/art/pulp.webp" alt=""></figure><div class="stamp"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10C6 4 2 12 3 19q2 10 13 9 11 1 13-9 1-14-13-9ZM16 9l-4-6m4 6q0-6 7-6-1 6-7 6ZM10 13l6-4 5 4"/></svg><span>Урожай · Томатное лето</span></div></section>
+  <section id="use" tabindex="-1" aria-label="Урожай на четыре недели">
+    <h2>Урожай на четыре недели</h2>
+    <noscript>Для интерактивного подбора включите JavaScript.</noscript>
+    <div class="bench">
+      <div class="inputs">
+<fieldset data-control="radio" id="f0"><legend>Размер ящика</legend><div class="options"><label><input type="radio" name="f0" value="0"><span>Пробный</span></label><label><input type="radio" name="f0" value="1" checked><span>На двоих</span></label><label><input type="radio" name="f0" value="2"><span>Семейный</span></label></div></fieldset>
+<fieldset data-control="radio" id="f1"><legend>Как часто</legend><div class="options"><label><input type="radio" name="f1" value="0" checked><span>Раз в неделю</span></label><label><input type="radio" name="f1" value="1"><span>Раз в две недели</span></label><label><input type="radio" name="f1" value="2"><span>Один раз</span></label></div></fieldset>
+<fieldset data-control="radio" id="f2"><legend>Пучок зелени</legend><div class="options"><label><input type="radio" name="f2" value="0" checked><span>Базилик</span></label><label><input type="radio" name="f2" value="1"><span>Кинза</span></label><label><input type="radio" name="f2" value="2"><span>Петрушка</span></label></div></fieldset>
+        <div id="extra"></div>
+        <a class="jump" href="#result">К результату ↓</a>
+      </div>
+      <div class="result" id="result" tabindex="-1">
+
+        <div id="picture" aria-hidden="true"></div>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <h3 id="answer"></h3><p id="explain"></p><dl id="stats"></dl>
+        </div>
+        <div class="tools">
+          <button type="button" id="save">Сохранить состав <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4v16m-7-7 7 7 7-7M5 21v6h22v-6"/></svg></button>
+          <a class="back" href="#use">Изменить ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="notes" tabindex="-1" aria-label="Идеи на кухне">
+    <h2>Идеи на кухне</h2>
+    <div class="notes-layout"><figure><img class="detail" src="../../lab/art/pulp.webp" loading="lazy" alt=""></figure><div class="stories"><article><span>01</span><div><h3>На хлеб</h3><p>Подрумяньте ломтик хлеба, натрите его чесноком. Сверху раздавите спелый томат и добавьте ложку оливкового масла.</p></div></article>
+<article><span>02</span><div><h3>В салат</h3><p>Нарежьте помидоры крупно, посолите и оставьте на пять минут. Из сока, лимона и горчицы получится заправка.</p></div></article>
+<article><span>03</span><div><h3>На зиму</h3><p>Разрежьте лишние томаты пополам и запеките с чесноком. Пробейте блендером и заморозьте соус маленькими порциями.</p></div></article></div></div>
+    <a href="#use" class="return">Собрать ящик <svg class="" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h21m-9-9 9 9-9 9"/></svg></a>
+  </section>
+</main>
+<footer><a href="#top"><svg class="glyph" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10C6 4 2 12 3 19q2 10 13 9 11 1 13-9 1-14-13-9ZM16 9l-4-6m4 6q0-6 7-6-1 6-7 6ZM10 13l6-4 5 4"/></svg> Наверх ↑</a><a href="../../lab/pulp.html">Дизайн · Настасья</a></footer>
+</body>
+</html>

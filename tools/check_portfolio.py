@@ -13,6 +13,9 @@ def main():
     sitemap = read('sitemap.xml')
     home = read('index.html'), read('en.html')
     assert projects
+    # Both translations of a case need the same attribution script as the home page.
+    source = re.search(r'<script defer src="(source\.js\?v=[^"]+)"></script>', home[0])
+    assert source, 'Missing source.js on the home page'
     # The short English URL must work without scripting, too.
     assert 'url=/en.html' in read('en/index.html')
     # The logo also supplies the vector outline for the laptop animation.
@@ -25,6 +28,7 @@ def main():
         assert page.count(mark) == 1, 'Inconsistent portfolio logo'
     for document in home:
         head = document.split('</head>', 1)[0]
+        assert document.count('source.js') == 1 and source[0] in head
         # The first screen needs no outside services or synchronous scripts.
         assets = re.findall(r'<(?:script [^>]*src|link rel="(?:stylesheet|preload)" [^>]*href)="([^"]+)"', head)
         assert assets
@@ -55,6 +59,11 @@ def main():
             path = re.search(r'class="project-link" href="((?:lab|cases|en)/'+re.escape(slug)+r'\.html)"',document)[1]
             assert path.startswith('en/') == bool(lang)
             detail = read(path)
+            if slug not in ('yulia','liza','astroday'):
+                assert detail.count('source.js') == 1 and f'<script defer src="../{source[1]}"></script>' in detail, path
+            else:
+                # Client stories keep their original script versions.
+                assert detail.count('source.js') == int(not lang), path
             route = 'from='+slug+'#brief-'+kind
             assert route in document and detail.count(route) >= 2, path
             assert 'hreflang="ru"' in detail and 'hreflang="en"' in detail, path

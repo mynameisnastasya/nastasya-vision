@@ -2,22 +2,23 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#460d1a">
-<title>Демо сайта карьерного коуча — Валерия</title>
+<title>Валерия — карьерный консультант и коуч в Париже</title>
   <link rel="canonical" href="https://nastasya.space/projects/valeria/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="stays space">
-  <meta property="og:title" content="Демо сайта карьерного коуча — Валерия">
-  <meta property="og:description" content="Пример сайта карьерного коуча. Посмотрите, как выбор вопроса приводит к формату консультации и черновику сообщения Валерии.">
+  <meta property="og:title" content="Валерия — карьерный консультант и коуч в Париже">
+  <meta property="og:description" content="Выберите цель, выполните упражнение и подготовьте вопросы к первой встрече с карьерным консультантом. В Париже и онлайн.">
   <meta property="og:url" content="https://nastasya.space/projects/valeria/">
   <meta property="og:image" content="https://nastasya.space/assets/og/valeria.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Обложка проекта Валерия">
   <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Пример сайта карьерного коуча. Посмотрите, как выбор вопроса приводит к формату консультации и черновику сообщения Валерии.">
+<meta name="description" content="Выберите цель, выполните упражнение и подготовьте вопросы к первой встрече с карьерным консультантом. В Париже и онлайн.">
 <link rel="icon" href="valeria.svg">
 <link rel="stylesheet" href="../fonts/cormorant-garamond.css">
 <link rel="stylesheet" href="style.css">
@@ -26,6 +27,7 @@
 <script defer src="silk.js"></script>
 
 <meta name="robots" content="max-image-preview:large">
+<script src="../lab/paper.js"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -50,7 +52,7 @@
   </a>
   <nav id="nav"><a href="#start" data-en="Your goals">С чего начать</a><a href="#formats" data-en="Formats">Форматы</a><a href="#about" data-en="About me">Обо мне</a><a href="#letter" data-en="Write a message">Составить письмо</a></nav>
   <div class="lang"><button lang="ru" aria-pressed="true" id="ru">RU</button><span>/</span><button lang="en" aria-pressed="false" id="en">EN</button></div>
-  <a class="back" href="../../index.html#case-valeria"><span data-en="Portfolio">К портфолио</span> <svg viewBox="0 0 32 24"><use href="#arrow"/></svg></a>
+  <a class="back" href="#letter"><span data-en="Write a note">Написать письмо</span> <svg viewBox="0 0 32 24"><use href="#arrow"/></svg></a>
   <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i></i><i></i></button>
  </div>
 </header>
@@ -84,6 +86,15 @@
     <div class="mini" data-en="A question to start with">Первый вопрос к себе</div>
     <h3 id="question"></h3>
     <p id="exercise"></p>
+    <div class="workbook">
+     <label for="reflection" data-en="My answer">Мой ответ</label>
+     <textarea rows="2" id="reflection" maxlength="380"></textarea>
+     <label for="next-action" data-en="My first step">Мой первый шаг</label>
+     <input type="text" id="next-action" maxlength="130">
+     <p class="privacy" data-en="Your notes stay in this tab. They are separate from your letter.">Записи останутся в этой вкладке. В письмо они не попадут.</p>
+     <button id="save-journal" class="line" data-en="Save the exercise ↓">Сохранить упражнение ↓</button>
+     <span id="journal-status" aria-live="polite"></span>
+    </div>
     <a href="#letter" class="line" id="recommend"><span></span><svg viewBox="0 0 32 24"><use href="#arrow"/></svg></a>
    </article>
   </div>
@@ -148,7 +159,7 @@
      <label for="format" data-en="Format">Формат</label><select id="format"></select>
      <label for="notes" data-en="More about my situation (optional)">О моей ситуации (по желанию)</label>
      <textarea rows="3" id="notes" maxlength="600" placeholder="Например, мне предложили возглавить команду"></textarea>
-     <p class="hint" data-en="This is your draft. Nothing is sent automatically. You decide when and how to share it.">Это ваш черновик. Ничего не отправляется автоматически. Вы сами решаете, когда и с кем поделиться письмом.</p>
+     <p class="hint" data-en="Review your letter, then save it or copy it into your messaging app.">Перечитайте письмо и сохраните его или скопируйте в удобный мессенджер.</p>
     </div>
     <div class="draft">
      <div id="message"></div>

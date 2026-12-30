@@ -214,3 +214,19 @@ h1{letter-spacing:-.055em}
  .cover{grid-template-rows:1.16fr 1fr}
 }
 @media(max-width:700px){.role{margin-top:19px}}
+
+.workbook{display:block;width:100%;border-top:1px solid var(--rule);padding-top:1rem;margin-top:1.25rem}
+.workbook label{display:block;font-size:.86rem;font-weight:650}
+.workbook textarea,.workbook input{display:block;color:var(--wine);width:100%;background:#fffaf280;padding:.65rem .85rem;min-height:44px;border:0;border-bottom:1px solid var(--rule);margin:.4rem 0 .8rem;font-size:1rem;line-height:1.5}
+.workbook textarea{resize:vertical}
+.workbook .privacy{font-size:.87rem;line-height:1.45;color:#744551}
+#save-journal{margin-top:.65rem;display:inline-flex;min-height:44px;font-weight:650}
+#journal-status{display:block;font-size:.84rem}
+#journal-status:empty{display:none}
+#start .paper{overflow-wrap:anywhere;padding:clamp(28px,3vw,55px)}
+#start .paper a{margin-top:1.3rem}
+#start .topics{align-self:start}
+@media(min-width:926px){#start .topics{position:sticky;top:calc(var(--bar) + 1rem)}}
+@media(max-width:1260px){header .back{display:none}}
+@media(max-width:500px){#start .paper{padding:1.35rem}.workbook textarea,.workbook input{font-size:1rem}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}

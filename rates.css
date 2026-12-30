@@ -55,7 +55,7 @@
 .rates-go small{flex:1;min-width:9em;font-size:max(.88em,13px);line-height:1.3;color:#33401d;text-wrap:balance}
 @media(hover:hover){.rates-go .contact:hover{background:#3a5415}}
 
-/* The proof: a real screen, or the CRM demo. */
+/* Project screens and process steps. */
 .rates-examples{display:flex;flex-direction:column;min-width:0}
 .rates-shot{display:flex;flex-direction:column;text-align:left;min-width:0}
 .rates-crm{flex:1}

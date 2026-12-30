@@ -123,3 +123,37 @@
 }
 /* The example answer has to be readable in full on a phone. */
 @media(max-width:560px){.ask textarea{min-height:128px}}
+
+/* A visitor coming from a service, case or estimate already has a draft.
+   On smaller screens put that draft first, keeping all questions one tap away. */
+.adjust-brief{display:none;align-items:center;justify-content:space-between;gap:.8em;padding:.35em 0;font-weight:480;min-height:46px;text-align:left;letter-spacing:-.025em}
+.adjust-brief::after{content:"+";font-size:1.45rem;line-height:1}
+.adjust-brief[aria-expanded=true]::after{content:"−"}
+.revise-plan{min-height:42px;display:inline-flex;align-items:center;color:var(--leaf);text-decoration:underline;text-underline-offset:4px}
+.calculated .ticket-top svg{display:none}
+.calculated .ticket-basis{font-size:max(14px,.93em)}
+@media(max-width:980px){
+ .brief-maker:has(.brief-form.prepared.ready){padding-top:clamp(20px,4.7vw,40px)}
+ .brief-maker:has(.brief-form.prepared.ready) .brief-head{margin-bottom:10px}
+ .brief-maker:has(.brief-form.prepared.ready) .brief-head p{display:none}
+ .brief-form.ready.prepared{row-gap:12px}
+ .brief-form.ready.prepared .adjust-brief{display:flex;border-bottom:1px solid #17181542}
+ .brief-form.ready.prepared .adjust-brief[aria-expanded=false]+.asks{display:none}
+ .brief-form.ready.prepared .asks{padding-block:14px}
+ .prepared .ticket{--hole:9px;padding-block:16px}
+ .prepared .ticket-top{height:2.5em;padding-bottom:.55em}
+ .prepared .ticket-kind{margin-top:.8em}
+ .prepared .ticket-terms:not(:empty){font-size:max(14px,.92em);margin-top:.55em;line-height:1.34}
+ .prepared .ticket-label{margin-top:.9em}
+ .prepared .ticket-privacy{margin-top:.7em}
+ .prepared .draft-channels{margin-top:.7em}
+ .prepared .ticket-text{min-height:5em}
+}
+.ticket .remove-source{display:block;text-decoration:underline;text-underline-offset:.22em;font-size:max(14px,.88em);color:#dcebc4;min-height:44px;text-align:left}
+.ticket .remove-source[hidden]{display:none}
+.ticket .remove-source:not([hidden])~.ticket-privacy{margin-top:0}
+.ticket .ticket-text{max-height:max(13em,28svh)}
+@media(min-width:981px){
+ .brief-maker:has(.brief-form.prepared.ready){padding-top:clamp(32px,3.2vw,68px)}
+ .brief-maker:has(.brief-form.prepared.ready) .brief-head{margin-bottom:clamp(26px,2.6vw,50px)}
+}

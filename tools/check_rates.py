@@ -34,9 +34,7 @@ def main():
     assert cases["liza"][0] == "website"
     for en, file in enumerate(("index.html", "en.html")):
         body = read(file)
-        crm = next(line.strip() for line in body.splitlines()
-                   if 'class="rates-examples"' in line and "data-example-crm" in line)
-        assert render(en, crm) in body, f"{file} needs tools/pricing.py"
+        assert render(en) in body, f"{file} needs tools/pricing.py"
         graph = json.loads(re.search(r'ld\+json">(.*?)</script>', body)[1])["@graph"]
         person = next(item for item in graph if item["@type"] == "Person")
         assert person["hasOfferCatalog"] == catalog(en), file

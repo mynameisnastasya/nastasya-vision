@@ -30,7 +30,7 @@ def page(en, paths, title, description, label, heading, picture, alt, body, acti
     entity['@id'] = url + ('#service' if schema['@type']=='Service' else '#page')
     graph = {'@context':'https://schema.org','@graph':[entity,breadcrumb]}
     social_w, social_h = (950, 743) if picture == 'lab/art/murmi-cover.webp' else (1200, 630)
-    calc = '<script defer src="../guides/cost.js?v=3"></script><noscript><style>.budget[inert]{display:none}</style></noscript>' if paths == COST else ''
+    calc = '<script defer src="../guides/cost.js?v=requests1"></script><noscript><style>.budget[inert]{display:none}</style></noscript>' if paths == COST else ''
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -62,7 +62,7 @@ def page(en, paths, title, description, label, heading, picture, alt, body, acti
   <link rel="stylesheet" href="{base}guides/guide.css?v=stays1">
   <link rel="stylesheet" href="{base}services/service.css?v=scope2">
   <script type="application/ld+json">{json.dumps(graph,ensure_ascii=False,separators=(',',':'))}</script>
-  <script defer src="{base}source.js?v=price27"></script>{calc}
+  <script defer src="{base}source.js?v=requests1"></script>{calc}
 </head>
 <body id="top">
 <header class="bar">
@@ -182,7 +182,7 @@ def calculator(en):
           <output>{duo}</output>
           <p data-note>{tr('Сумма двух позиций. Уточню, как связать сайт с Telegram и какие функции нужны только один раз.', 'This adds two items. I’ll check integration costs and overlapping features separately.')}</p>
         </div>
-        <a class="btn" data-quote href="{home}#brief-duo">{tr("Обсудить проект","Discuss the project")}</a>
+        <a class="btn" data-quote href="{home}#brief-duo">{tr("Обсудить расчёт","Discuss this estimate")}</a>
       </div>
     </div>
     <div class="jump"><a href="#prices">{tr("Все услуги и цены","All services and prices")} ↓</a></div>
@@ -192,7 +192,7 @@ def calculator(en):
         <h3>{tr("Лендинг и бот для записи","Landing page and booking bot")} · {duo}</h3>
         <p>{tr(f"На лендинге START ({price('landing')}) клиент видит форматы занятий. В боте ({price('bot')}) отвечает на вопросы и передаёт контакт тренеру. Посмотрите <a href='../cases/yulia.html'>пример подбора у Юли</a>. Приём оплаты и выдачу доступа оценю отдельно.", f"A landing page ({price('landing')}) explains the training options. A simple bot ({price('bot')}) collects the visitor’s answers and contact details. See <a href='yulia.html'>Yulia’s training selector</a>. Payment and access automation are separate.")}</p>
         <h3>{tr("Сайт и клуб по подписке","Website and membership product")} · {club}</h3>
-        <p>{tr(f"Сайт с каталогом услуг ({price('website')}) помогает выбрать тариф. В продукте PLATFORM ({price('product')}) участник видит календарь и срок доступа. Попробуйте <a href='../cases/astroday.html#demo'>демо ASTRODAY</a>. Подключение оплаты и отдельные сценарии бота потребуют оценки.", f"A multi-page site ({price('website')}) helps people compare plans. The subscription product ({price('product')}) shows a member calendar and expiry date. Try the <a href='astroday.html#demo'>ASTRODAY demo</a>. Bot flows and checkout integration need their own estimate.")}</p>
+        <p>{tr(f"Сайт с каталогом услуг ({price('website')}) помогает выбрать тариф. В продукте PLATFORM ({price('product')}) участник видит календарь и срок доступа. Посмотрите, <a href='../cases/astroday.html#architecture'>как устроена подписка ASTRODAY</a>. Подключение оплаты и отдельные сценарии бота потребуют оценки.", f"A multi-page site ({price('website')}) helps people compare plans. The subscription product ({price('product')}) shows a member calendar and expiry date. Watch the <a href='astroday.html#architecture'>ASTRODAY subscription walkthrough</a>. Bot flows and checkout integration need their own estimate.")}</p>
         <p>{tr("Это примеры расчёта по текущему прайсу. Стоимость клиентских договоров не раскрываю.", "These examples use current rates. Actual client contracts remain private.")}</p>
       </div>
     </section>

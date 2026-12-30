@@ -2,16 +2,17 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#f3b6c0">
   <title>Слой за слоем — торты на заказ</title>
-  <meta name="description" content="Соберите торт по слоям и отправьте описание кондитеру.">
+  <meta name="description" content="Соберите торт по слоям. Получите картинку, состав и расчёт на ваше число гостей.">
   <link rel="canonical" href="https://nastasya.space/projects/lab/layer.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Слой за слоем — торты на заказ">
-  <meta property="og:description" content="Соберите торт по слоям и отправьте описание кондитеру.">
+  <meta property="og:description" content="Соберите торт по слоям. Получите картинку, состав и расчёт на ваше число гостей.">
   <meta property="og:url" content="https://nastasya.space/projects/lab/layer.html">
   <meta property="og:image" content="https://nastasya.space/assets/og/layer.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,22 +37,118 @@ h1,h2,.y{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:.94;
 @media(min-width:861px) and (max-width:1420px){.opt button{padding-inline:.5rem;gap:.35rem;font-size:.92rem}}
 @media(max-width:860px){.app{grid-template-columns:1fr}.stage{min-height:0;height:min(58svh,500px);padding:.4rem 1.1rem 0}.stage h1{font-size:13.4vw}.cake{min-height:0}.cake div{width:min(80%,330px);bottom:2%}.side{border-radius:2rem 2rem 0 0;padding:1.5rem 1.1rem 1rem;position:relative;z-index:2}}
   </style>
+  <link rel="stylesheet" href="paper.css">
+  <script src="paper.js"></script>
+  <style>
+:root{--page:#fff9f2;--print:#43121f;--stamp:#a51034;--title-face:"Yeseva One",serif;--desk:#e8b4b7;--corner:1.5rem}
+.app{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.stage{position:sticky;top:0;height:100svh}
+.stage header{position:relative;z-index:1;gap:.4rem}
+.stage header a:last-child{font-weight:700;white-space:nowrap}
+.stage .cake{min-height:0;pointer-events:none}
+.stage .cake div{width:min(90%,67svh,740px)}
+.kg input{min-width:0}
+.sum p{min-height:0;margin:0}
+.pairings{display:flex;flex-wrap:wrap;gap:.4rem;position:relative;z-index:1}
+.pairings button{padding:.6rem .9rem;min-height:44px;background:none;border:1px solid;border-radius:3rem;color:inherit}
+.pairings button:is(:hover,[aria-pressed=true]){background:var(--k);color:var(--c);border-color:var(--k)}
+.floors button,.opt button{scroll-margin-bottom:12rem}
+@media(min-width:861px) and (max-height:680px){.stage h1{font-size:min(7vw,12svh)}.stage .cake div{width:min(83%,55svh)}}
+@media(max-width:860px){
+ .app{grid-template-columns:100%}
+ .stage{position:relative;height:clamp(435px,64svh,585px);padding-bottom:1rem}
+ .stage h1{font-size:min(13.4vw,4.1rem)}
+ .stage .cake div{width:min(83%,41svh,360px);bottom:0}
+ .pairings{justify-content:center}
+ .pairings button{font-size:.9rem;padding:.5rem .6rem}
+ .sum{padding:.75rem 0;background:var(--c);z-index:2}
+ .sum b{font-size:2rem}
+ .stage header a:last-child{font-size:.95rem}
+ .opt{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+}
+@media(max-width:360px){
+ .stage header .y{font-size:1.08rem!important}
+ .pairings button{font-size:.82rem;padding:.4rem .5rem}
+ .sum span{font-size:.88rem}
+ .floors button{font-size:.9rem}
+}
+  </style>
+  <style>
+.mini-cake{display:none}
+.opt button[aria-pressed=true]:hover{color:var(--c);background:var(--k)}
+@media(max-width:860px){
+ .sum{position:static}
+ .mini-cake{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:.7rem;background:var(--c);padding-block:.4rem;box-shadow:0 8px 0 var(--c);margin-top:-1.25rem}
+ .mini-cake .cake{display:block;flex:none;width:22%;height:3.8rem}
+ .mini-cake .cake div{width:100%;bottom:-8%}
+ .mini-cake strong{font:400 1.4rem "Yeseva One"}
+ .mini-cake span{display:block;font-size:.8rem}
+ .mini-cake a:not(.cake){display:flex;align-items:center;justify-content:center;min-height:44px;color:#fff;background:var(--b);border-radius:2rem;font-weight:700;padding:.45rem .9rem;text-decoration:none}
+ .floors button,.opt button,.kg input{scroll-margin-block:6.8rem 1.5rem}
+}
+@media(max-width:360px){.mini-cake strong{font-size:1.2rem}.mini-cake a:not(.cake){font-size:.85rem}}
+  .stage{background:radial-gradient(ellipse 76% 52% at 50% 64%,#ffdacd85,transparent)}
+.stage .cake div{filter:drop-shadow(0 .6rem .7rem #58192714)}
+@media(min-width:861px){.side{box-shadow:-16px 0 80px #4c24160a}.stage h1{font-size:clamp(3.4rem,7.6vw,8.6rem)}}
+@media(max-width:860px){
+ .stage{height:clamp(430px,57svh,555px)}
+ .stage .cake div{width:min(93%,44svh,362px);bottom:-3%}
+ .mini-cake .cake div{width:min(100%,76px)}
+}
+@media(max-width:620px){.mini-cake .cake div{bottom:-13%}}
+  </style>
 </head>
 <body id="top">
-<main class="app"><section class="stage"><header><a class="y" style="font-size:1.35rem" href="#top">Слой за слоем</a><a href="../../index.html#case-layer">К портфолио</a></header><h1>Соберите<br>свой торт</h1><div class="cake" role="img" aria-label="Ваш торт"><div></div></div></section>
-<section class="side"><div><h2>Коржи</h2><div class="floors" role="group" aria-label="Какой корж меняем"><button>Нижний</button><button>Средний</button><button>Верхний</button></div><div class="opt" data-k="sp"></div></div><div><h2>Между коржами</h2><div class="opt" data-k="cr"></div></div><div><h2>Глазурь</h2><div class="opt" data-k="gl"></div></div><div><h2>Сверху</h2><div class="opt" data-k="tp"></div></div><div><h2>На сколько гостей?</h2><label class="kg"><input type="range" min="6" max="40" step="2" value="12" aria-label="Гости"><output></output></label></div>
-<div class="sum"><div><span id="line"></span><b id="price"></b></div><button>Отправить кондитеру</button><p role="status"></p></div></section></main>
-<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/layer.html">Как это сделано</a></footer>
+<main class="app"><section class="stage"><header><a class="y" style="font-size:1.35rem" href="#top">Слой за слоем</a><a href="#mix">К начинкам ↓</a></header><h1>Соберите<br>свой торт</h1><div class="cake" role="img" aria-label="Ваш торт"><div></div></div><div class="pairings" role="group" aria-label="Готовые сочетания вкусов"><button>Ягодный</button><button>Лимонный</button><button>Трюфель</button></div></section>
+<section class="side" id="mix"><div class="mini-cake"><a class="cake" href="#top" aria-label="Рассмотреть торт целиком" title="Рассмотреть торт целиком"><div></div></a><div><strong></strong><span></span></div><a href="#bill">К составу ↓</a></div><div><h2>Коржи</h2><div class="floors" role="group" aria-label="Какой корж меняем"><button>Нижний</button><button>Средний</button><button>Верхний</button></div><div class="opt" data-k="sp"></div></div><div><h2>Между коржами</h2><div class="opt" data-k="cr"></div></div><div><h2>Глазурь</h2><div class="opt" data-k="gl"></div></div><div><h2>Сверху</h2><div class="opt" data-k="tp"></div></div><div><h2>На сколько гостей?</h2><label class="kg"><input type="range" min="6" max="40" step="2" value="12" aria-label="Гости"><output></output></label></div>
+<div class="sum" id="bill"><div><span id="line"></span><b id="price"></b></div><button>Карточка для кондитера</button><p role="status"></p></div></section></main>
+<footer class="made"><span>Дизайн и разработка · Настасья Баклыкова</span><a href="../../cases/layer.html">Как это сделано</a><a href="../../index.html#case-layer">К портфолио</a></footer>
 <script>
 const $=s=>document.querySelector(s),O={sp:[['choc','Шоколад','#4a2213'],['van','Ваниль','#efc472'],['pist','Фисташка','#9fae55'],['velvet','Красный бархат','#9c1f2c'],['lemon','Лимон','#f6dc7a']],cr:[['cream','Сливки','#fff5ea'],['berry','Малина','#b5173f'],['caramel','Карамель','#c9762b']],gl:[['glz-pink','Клубника','#e8476f'],['glz-choc','Чёрный шоколад','#3a170c'],['glz-white','Белая','#fffaf2'],['glz-mint','Мята','#8fd1b8']],tp:[['berries','Ягоды','#d8304f'],['meringue','Меренга','#fff5ea'],['gold','Золотые шары','#e8b64c']]};
 const s={sp:['choc','van','pist'],cr:'cream',gl:'glz-pink',tp:'berries'};let fl=2,last='';const box=$('.cake div');
+const recipes=[
+ {sp:['choc','van','pist'],cr:'cream',gl:'glz-pink',tp:'berries'},
+ {sp:['lemon','van','lemon'],cr:'berry',gl:'glz-white',tp:'meringue'},
+ {sp:['choc','choc','choc'],cr:'caramel',gl:'glz-choc',tp:'gold'}
+];
+document.querySelectorAll('.pairings button').forEach((button,index)=>{
+ button.onclick=()=>{Object.assign(s,recipes[index],{sp:recipes[index].sp.slice()});draw()};
+});
 function layers(){const L=[['plate',0]];let y=.05;const add=(n,h)=>{L.push([n,y]);y+=h};s.sp.forEach((x,i)=>{add(x,.34);if(i<2)add(s.cr,.12)});add(s.gl,.2);add('top-'+s.tp,.1);return L}
 // The orthographic camera keeps one vertical unit at 0.947 of the frame scale.
 const U=880/4.4*.947/900*100;
-function draw(){const L=layers(),key=L.map(l=>l[0]);const old=last?last.split(','):[];key.forEach((n,i)=>{let im=box.children[i];if(!im){im=new Image();im.alt='';im.width=880;im.height=520;box.append(im)}if(old[i]!==n){im.src='img/cake/'+n+'.webp';if(last){im.classList.remove('drop');void im.offsetWidth;im.classList.add('drop')}}im.style.setProperty('--y',L[i][1]*U+'%')});last=key.join();
+function draw(){
+ document.querySelectorAll('.pairings button').forEach((button,index)=>button.setAttribute('aria-pressed',JSON.stringify(s)===JSON.stringify(recipes[index])));
+ const L=layers(),key=L.map(l=>l[0]);const old=last?last.split(','):[];key.forEach((n,i)=>{let im=box.children[i];if(!im){im=new Image();im.alt='';im.width=880;im.height=520;box.append(im)}if(old[i]!==n){im.src='img/cake/'+n+'.webp';if(last){im.classList.remove('drop');void im.offsetWidth;im.classList.add('drop')}}im.style.setProperty('--y',L[i][1]*U+'%')});last=key.join();
 [...$('.floors').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===fl));document.querySelectorAll('[data-k]').forEach(d=>{const k=d.dataset.k;[...d.children].forEach((b,i)=>b.setAttribute('aria-pressed',O[k][i][0]===(k==='sp'?s.sp[fl]:s[k])))});
-const g=+$('input').value,kg=g*.15,nm=(k,v)=>O[k].find(o=>o[0]===v)[1].toLowerCase();$('output').textContent=g+' гостей, '+kg.toLocaleString('ru-RU',{maximumFractionDigits:1})+' кг';const p=Math.round((1900*kg+(s.tp==='gold'?700:s.tp==='berries'?500:300))/50)*50;$('#price').textContent=p.toLocaleString('ru-RU')+' ₽';const t=[...new Set(s.sp.map(x=>nm('sp',x)))].join(', ')+', '+nm('cr',s.cr);$('#line').textContent=t;$('.cake').setAttribute('aria-label','Торт: '+t+', глазурь '+nm('gl',s.gl)+', сверху '+nm('tp',s.tp));$('[role=status]').textContent=''}
-document.querySelectorAll('[data-k]').forEach(d=>O[d.dataset.k].forEach(o=>{const b=document.createElement('button');b.innerHTML=`<i style="--q:${o[2]}"></i>${o[1]}`;b.onclick=()=>{d.dataset.k==='sp'?s.sp[fl]=o[0]:s[d.dataset.k]=o[0];draw()};d.append(b)}));[...$('.floors').children].forEach((b,i)=>b.onclick=()=>{fl=i;draw()});$('input').oninput=draw;$('.sum button').onclick=()=>$('[role=status]').textContent='Описание собрано. Это демо, заказ не отправляется.';draw();
+const g=+$('input').value,kg=g*.15,nm=(k,v)=>O[k].find(o=>o[0]===v)[1].toLowerCase();$('output').textContent=g+([22,24,32,34].includes(g)?' гостя, ':' гостей, ')+kg.toLocaleString('ru-RU',{maximumFractionDigits:1})+' кг';const p=Math.round((1900*kg+(s.tp==='gold'?700:s.tp==='berries'?500:300))/50)*50;$('#price').textContent=p.toLocaleString('ru-RU')+' ₽';const t=[...new Set(s.sp.map(x=>nm('sp',x)))].join(', ')+', '+nm('cr',s.cr);$('#line').textContent=t;
+ const mini=$('.mini-cake .cake div');
+ if(mini)mini.replaceChildren(...[...box.children].map(img=>{const c=img.cloneNode();c.className='';return c}));
+ $('.mini-cake strong').textContent=$('#price').textContent;
+ $('.mini-cake span').textContent=$('output').textContent;$('.cake').setAttribute('aria-label','Торт: '+t+', глазурь '+nm('gl',s.gl)+', сверху '+nm('tp',s.tp));$('[role=status]').textContent=''}
+document.querySelectorAll('[data-k]').forEach(d=>O[d.dataset.k].forEach(o=>{const b=document.createElement('button');b.innerHTML=`<i style="--q:${o[2]}"></i>${o[1]}`;b.onclick=()=>{d.dataset.k==='sp'?s.sp[fl]=o[0]:s[d.dataset.k]=o[0];draw()};d.append(b)}));[...$('.floors').children].forEach((b,i)=>b.onclick=()=>{fl=i;draw()});$('input').oninput=draw;$('.sum button').onclick=()=>{
+ const name=(key,id)=>O[key].find(v=>v[0]===id)[1];
+ const layers=s.sp.map(id=>name('sp',id));
+ const description=[
+   ['Порции и вес',$('output').textContent],
+   ['Коржи снизу вверх',layers.join(' · ')],
+   ['Прослойка',name('cr',s.cr)],['Глазурь',name('gl',s.gl)],
+   ['Украшение',name('tp',s.tp)],['Стоимость',$('#price').textContent]
+ ];
+ const text='Здравствуйте! Хочу уточнить, можно ли заказать такой торт.\\n'+description.map(v=>v.join(' — ')).join('\\n')+'\\nПодскажите, пожалуйста, ближайшую дату и итоговую цену.';
+ Paper.open({brand:'Слой за слоем',title:'Мой торт',file:'sloy-cake',rows:description,text,
+   tip:'Пришлите кондитеру картинку или скопируйте состав. Добавьте дату праздника и укажите аллергии, если они есть.',
+   footer:'150 г на гостя · Дату и цену подтвердит кондитер',height:600,
+   art:async(ctx,w,h)=>{
+     ctx.fillStyle='#e7b6b0';ctx.fillRect(0,0,w,h);
+     const pieces=[...box.children];
+     await Promise.all(pieces.map(i=>i.decode()));
+     ctx.translate((w-h)/2,0);ctx.scale(h/900,h/900);
+     for(const piece of pieces)ctx.drawImage(piece,10,380-parseFloat(piece.style.getPropertyValue('--y'))*9,880,520);
+   }
+ });
+};
+draw();
 </script>
 </body>
 </html>
