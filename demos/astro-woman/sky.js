@@ -93,7 +93,7 @@ const sky = (() => {
   function mount(){
     detach();
     onScreen.disconnect();visibility.disconnect();reflect();
-    document.querySelectorAll('.stories,.formats,.observatory,.bio,.journey-art').forEach((el,i)=>{
+    document.querySelectorAll('.edition,.formats,.observatory,.bio,.journey-art').forEach((el,i)=>{
       if(el.getBoundingClientRect().top < window.innerHeight*.88) return;
       el.style.setProperty('--delay',(i%3)*65+'ms');
       el.classList.add('approach');onScreen.observe(el);

@@ -10,6 +10,7 @@ const lib=window.AW_LIBRARY, consult=window.AW_CONSULT, school=window.AW_SCHOOL;
 const base='https://astrowoman.me/', acct=base+'my-account/';
 const openItems=lib.filter(a=>a.access==='open');
 const paths={
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
  right:'M3 12H21m-7-7 7 7-7 7',left:'M21 12H3m7 7-7-7 7-7',
  out:'M5 19 19 5M6 5H19V18',search:'M21 21l-5.5-5.5M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z',
  user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a8 6 0 0 1 16 0v1',
@@ -28,8 +29,8 @@ const pic=(file,alt='',lazy=true)=>'<img '+(lazy?'loading="lazy"':'fetchpriority
 const faq=items=>'<div class="faq">'+items.map(([q,a])=>'<details><summary>'+q+icon('plus')+'</summary><div>'+a+'</div></details>').join('')+'</div>';
 const shortDate=s=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}).replace(' г.','');
 const images={school:['neptune.webp','venus.webp','lilith.webp'],consult:['career.webp','family.webp','identity.webp','match.webp','turning.webp','time.webp']};
-const pages={mine:'Моя страница',guide:'Итоги года',month:'Месяц в клубе',compare:'Сравнить форматы',calendar:'Лунный календарь',library:'Библиотека',club:'Astro Woman Club',school:'Школа',consult:'Консультации',about:'Марина Вергелес',bookmarks:'Закладки',help:'Вопросы и ответы',week:'Моя неделя',home:'Астрология с Мариной Вергелес'};
-const tabs={mine:'Закладки и сохранённые практики',guide:'После выпуска, открытый прогноз и практика',month:'Пример декабря, прогнозы и эфиры',compare:'Клуб, школа или консультация. Цены и отличия',calendar:'Фазы Луны, даты статей, напоминания',help:'Поддержка, оплата и доступ',bookmarks:'Сохранённые публикации',library:'Прогнозы и статьи',club:'Регулярная подписка',school:'Лекции и вебинары',consult:'Личные встречи',about:'Об авторе',week:'Личная карточка'};
+const pages={path:'Мой маршрут',mine:'Моя страница',guide:'Итоги года',month:'Месяц в клубе',compare:'Сравнить форматы',calendar:'Лунный календарь',library:'Библиотека',club:'Astro Woman Club',school:'Школа',consult:'Консультации',about:'Марина Вергелес',bookmarks:'Закладки',help:'Вопросы и ответы',week:'Моя неделя',home:'Астрология с Мариной Вергелес'};
+const tabs={path:'Карьера, отношения, планы на год, астрология',mine:'Закладки и сохранённые практики',guide:'После выпуска, открытый прогноз и практика',month:'Пример декабря, прогнозы и эфиры',compare:'Клуб, школа или консультация. Цены и отличия',calendar:'Фазы Луны, даты статей, напоминания',help:'Поддержка, оплата и доступ',bookmarks:'Сохранённые публикации',library:'Прогнозы и статьи',club:'Регулярная подписка',school:'Лекции и вебинары',consult:'Личные встречи',about:'Об авторе',week:'Личная карточка'};
 const breadcrumbs=(page,extra='')=>'<div class="crumb"><a href="#home">Главная</a><span>/</span>'+(extra?'<a href="#'+page+'">'+pages[page]+'</a><span>/</span>'+h(extra):pages[page])+'</div>';
 const lead=(page,title,desc,extra='')=>'<div class="pagehead wrap">'+breadcrumbs(page)+'<h1>'+title+'</h1><p>'+desc+'</p>'+extra+'</div>';
 const questions={
@@ -87,31 +88,44 @@ function bookmark(b){
  }
 }
 const editions = {
- '2026-12-28':['28 декабря — 7 января','door','2027-01-07'],
+ '2026-12-28':['28 декабря 2026 — 7 января 2027','door','2027-01-07'],
  '2026-12-21':['21–27 декабря 2026','compass','2026-12-27'],
  '2026-12-14':['14–20 декабря 2026','moon','2026-12-20'],
  '2026-12-07':['7–13 декабря 2026','road','2026-12-13']
 };
-function forecast(a){
+const themeByDate={'2026-12-28':'career','2026-12-21':'year','2026-12-14':'love','2026-12-07':'learn'};
+function forecast(a,front=false){
  const [period,cover]=editions[a.date];
- return '<article class="story"><div class="storypic"><a href="'+a.url+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'+pic(cover+'.webp')+'</a>'+markButton(a)+'</div><div class="meta">'+period+'</div>'+link(a.url,h(a.title.split(': ').at(-1)),'storylink')+'</article>';
+ const title=h(a.title.split(': ').at(-1));
+ return `<article class="issue ${front?'feature':'prior'}">
+ <a class="issue-art" href="${h(a.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic(cover+'.webp')}</a>
+ <div class="issue-text"><span class="meta">${period}</span><h3>${link(a.url,title,'issue-name')}</h3>
+ ${front?'<p>Как оценить свои достижения и что взять с собой в новый год? Марина разбирает период от зимнего солнцестояния до январского новолуния.</p>':''}
+ ${link('#path/'+themeByDate[a.date],front?'Перейти к практике':'Практика','textlink issue-activity')}</div>${markButton(a)}</article>`;
 }
 function shelf(){
- return '<section class="wrap pad forecast" id="forecasts"><div class="sectionbar"><div>'+kicker('Можно читать без подписки')+'<h2>Открытые <em>прогнозы</em></h2></div>'+link('#library','Вся библиотека')+'</div><div class="stories">'+openItems.filter(a=>editions[a.date]).map(forecast).join('')+'</div><div class="reading-note"><span>Подводите итоги года?</span>'+link('#guide','Открыть прогноз и практику')+'</div></section>';
+ const issues=openItems.filter(a=>editions[a.date]);
+ return `<section class="wrap pad forecast" id="forecasts">
+ <div class="sectionbar"><div>${kicker('Без подписки')}<h2>Открытые <em>прогнозы</em></h2></div>${link('#library','Вся библиотека · '+lib.length)}</div>
+ <div class="edition">${forecast(issues[0],true)}<div class="back-issues">${issues.slice(1).map(i=>forecast(i)).join('')}</div></div>
+ <div class="reading-note"><span>Хотите подвести итоги года?</span>${link('#guide','Прогноз и практика на две минуты')}</div></section>`;
 }
 function home(){
  const a=openItems.find(item=>editions[item.date]), until=editions[a.date][2];
  const active=Date.now()>=Date.parse(a.date+'T00:00:00+05:00')&&Date.now()<=Date.parse(until+'T23:59:59+05:00');
+ const chosen=navigatorAW.active();
+ const today=almanac.today();
  return `<section class="hero">${backdrop.scene()}
  <div class="wrap copy">
  ${kicker('Астрология с Мариной Вергелес')}
  <h1><span>Навигация</span> <em>во времени</em></h1>
- <p>Когда начинать новое, а когда взять паузу? <span>Прогноз с ${almanac.display(new Date(a.date+'T12:00:00'))} по ${almanac.display(new Date(until+'T12:00:00'))} доступен без подписки.</span></p>
- <div class="actions">${link(a.url,active?'Читать прогноз':'Прогноз из архива','btn gold')}<button class="faint" data-start>${icon('compass')}С чего начать</button></div>
+ <p>${chosen?'Вы выбрали тему «'+chosen.title+'». Вернитесь к своим шагам или сохраните карточку недели.':'Работа, отношения или планы на год? Выберите тему и получите открытый прогноз и карточку на неделю.'}</p>
+ <div class="actions">${navigatorAW.pathButton()}${chosen?link('#path','Сменить тему','faint'):link(a.url,active?'Читать прогноз':'К прогнозу','faint')}</div>
  </div>
  <div class="wrap deck">
- <a class="decklink" href="#forecasts"><span class="circle">${icon('down')}</span>К прогнозам</a>
- <div class="quick">${link('#calendar','Календарь')}${link('#mine','Моя страница')}</div>
+ <a class="decklink" href="#forecasts" aria-label="К открытым прогнозам"><span class="circle">${icon('down')}</span>К прогнозам</a>
+ <div class="quick"><a class="sky-date" href="#calendar">${today===almanac.clamp(today)?almanac.moon(today):''}<span><strong>Лунный календарь</strong> <span>· ${almanac.display(new Date())}</span></span></a>
+ <button class="faint" data-start>${icon('compass')}С чего начать</button></div>
  <button class="icon" id="motion" aria-label="Остановить анимацию"></button>
  </div></section>
  ${shelf()}
@@ -155,7 +169,8 @@ function clubPage(){
  <div class="price">${promo?offer:standard} € ${promo?'<s>'+standard+' €</s>':''}</div>
  <p>${year?'Доступ на 12 месяцев, включая архив за весь период.':'Доступ к материалам и встречам на один месяц.'}</p>
  ${promo?'<div class="code">Промокод <strong>CLUB'+offer+'</strong></div>':''}
- <p>Продление — ${standard} € ${year?'в год':'в месяц'}</p>
+ <p class="pay-period">${year?'Оплата за весь год сразу. В пересчёте на месяц — '+((promo?offer:standard)/12).toFixed(2).replace('.',',')+' €.':'Оплата за один месяц. Можно начать с него и познакомиться с форматом.'}</p>
+ <p>При продлении — ${standard} € ${year?'в год':'в месяц'}.</p>
  ${link(base+'club/#price','Условия на сайте клуба','btn')}</div>`;
  const events=[['25 декабря','2026-12-24','club3.webp'],['18 декабря','2026-12-16','club4.webp'],['25 ноября','2026-11-25','club5.webp'],['18 ноября','2026-11-17','club6.webp']];
  return `<section class="club-sky"><div class="wrap">${breadcrumbs('club')}
@@ -173,9 +188,10 @@ function clubPage(){
  <section id="plans" class="dark"><div class="wrap pad"><h2>Подписка на клуб</h2>
  <p>Оба варианта включают прогнозы, эфиры, вопросы Марине и участие в сообществе.</p>
  <div class="rates">${price(false,35,29)}${price(true,350,290)}</div>
+ <p><strong>При обычных тарифах годовая подписка экономит 70 €.</strong> Год стоит 350 €, а 12 отдельных месяцев по 35 € обойдутся в 420 €.</p>
  ${promo?'<p>С 1 по 31 декабря 2026 года введите промокод при оформлении на сайте. Скидка действует только в первый период.</p>':''}
  <p>Суммы в евро указаны для ориентира. Списание в тенге по курсу на дату платежа. По информации клуба, при оплате российской картой дополнительно начисляется НДС 22%. Итог проверьте до оплаты.</p>
- <p>Проверьте автопродление в <a href="${acct}subscriptions/">разделе «Подписки»</a>. После отмены продления доступ сохраняется до конца оплаченного срока. <a href="${base}dogovor-oferta/">Оферта клуба</a></p>
+ <p>В оферте автопродление указано для Robokassa.kz. Проверьте настройки в <a href="${acct}subscriptions/">разделе «Подписки»</a>. После отмены продления доступ сохраняется до конца оплаченного срока. <a href="${base}dogovor-oferta/">Оферта клуба</a></p>
  <p>Клуб открывается, а подписка не отображается? Уточните срок доступа и следующее списание в <a href="mailto:info@astrowoman.me">службе поддержки</a> до повторной покупки.</p></div></section>
  ${bottomFAQ('club')}${reviews('club')}`;
 }
@@ -224,7 +240,7 @@ function weekPage(){
  <div id="dayView" aria-live="polite"><small id="practiceDate"></small><h2 class="title3" id="question"></h2><p id="practice"></p></div>
  <button class="btn" id="save"></button></div>
  <div class="weektext">${kicker('Практика на каждый день')}<h2 class="title3">Ваши ориентиры</h2><p class="note">Здесь собраны вопросы для самостоятельной работы. Выбранные практики и закладки остаются в этом браузере. Натальная карта не рассчитывается.</p>
- ${link('#calendar','Открыть лунный календарь')}${link('#mine','Моя страница')}${link('bot.html','Попробовать макет бота')}${link('#consult/6','Личный прогноз на год')}</div></section>`;
+ ${link('#path','Маршрут и карточка недели')}${link('#calendar','Открыть лунный календарь')}${link('#mine','Моя страница')}${link('bot.html','Попробовать макет бота')}${link('#consult/6','Личный прогноз на год')}</div></section>`;
 }
 const practices=[
  ['Пн','Что важнее всего на этой неделе?','Оставьте в списке одно дело, которое хочется завершить к пятнице. Выделите для него полчаса сегодня.'],
@@ -350,6 +366,7 @@ function showSearch(){
  const term=input.value.trim();
  const routes=Object.entries(tabs).map(([k,t])=>({href:'#'+k,title:pages[k],hint:t}));
  const list=routes.concat(...[school,consult].map((group,j)=>group.map((a,i)=>({href:'#'+(j?'consult':'school')+'/'+(i+1),title:a.title,hint:a.subtitle,extra:a.summary}))));
+ if(term)list.push(...[['career','Карьера','Работа, рост, профессия'],['love','Отношения','Любовь, пара, семья'],['year','Планы на год','Цели и приоритеты'],['learn','Астрология','Учиться читать карту']].map(([k,t,desc])=>({href:'#path/'+k,title:'Маршрут · '+t,hint:desc})));
  const hits=(term?list:routes).filter(a=>matches(a.title+' '+a.hint+' '+(a.extra||''),term));
  const posts=term?lib.filter(a=>matches(a.title+' '+a.topics.join(' '),term)):[];
  byId('found').innerHTML=hits.map(a=>link(a.href,h(a.title)+'<small>'+h(a.hint)+'</small>','hit')).join('')+
@@ -369,7 +386,7 @@ const startOptions=[
 function start(i){
  const v=startOptions[i];
  modal(v?'<button class="inline" data-start>← Другой вариант</button><h2 id="boxtitle">'+v[2]+'</h2><p>'+v[3]+'</p>'+link(v[4],v[5],'btn'):
- '<h2 id="boxtitle">С чего начать?</h2><p>Что вам хочется сделать сейчас?</p>'+startOptions.map(([title,desc],n)=>'<button class="hit" data-path="'+n+'">'+title+'<small>'+desc+'</small>'+icon('right')+'</button>').join('')+link('#compare','Сравнить форматы и цены'));
+ '<h2 id="boxtitle">С чего начать?</h2><p>Что вам хочется сделать сейчас?</p>'+link('#path','Собрать свой маршрут<small>Открытый прогноз, практика и карточка недели</small>','hit')+startOptions.map(([title,desc],n)=>'<button class="hit" data-path="'+n+'">'+title+'<small>'+desc+'</small>'+icon('right')+'</button>').join('')+link('#compare','Сравнить форматы и цены'));
  const el=$('#content button, #content a');if(el)el.focus({preventScroll:true});
 }
 function menu(show){
@@ -388,7 +405,8 @@ function render(){
  all('#nav a').forEach(el=>{if(el.hash==='#'+current)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  const main=byId('main');
  document.body.dataset.page=current;
- main.innerHTML=({home,mine:minePage,guide:readingGuide,calendar:almanac.page,club:clubPage,about:aboutPage,week:weekPage,school:()=>detail('school',id),consult:()=>detail('consult',id),help:helpPage,library:()=>libraryPage(false),bookmarks:()=>libraryPage(true)})[current]();
+ main.innerHTML=({home,path:navigatorAW.page,mine:minePage,guide:readingGuide,calendar:almanac.page,club:clubPage,about:aboutPage,week:weekPage,school:()=>detail('school',id),consult:()=>detail('consult',id),help:helpPage,library:()=>libraryPage(false),bookmarks:()=>libraryPage(true)})[current]();
+ if(current==='path')navigatorAW.mount();
  if(current==='calendar')almanac.setup();
  if(current==='club')mountMonth();
  if(current==='week')weekSetup();

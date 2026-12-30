@@ -90,7 +90,7 @@ function readingGuide(){
  <div>${kicker('Пример практики на две минуты')}<h2>Ваша цель <em>на год</em></h2></div>
  <div><p>Вспомните одну цель, которую вы ставили в январе. Что уже получилось? Какое действие вы сможете повторить на этой неделе?</p>
  <p>Запишите ответ у себя. Делиться им на сайте не нужно.</p>
- <div class="actions">${link('#week','Вопрос на сегодня','btn')}${link('#month/21','Как проходит месяц в клубе')}</div></div></div></section>
+ <div class="actions">${link('#path/year','Собрать маршрут на год','btn')}${link('#month/21','Как проходит месяц в клубе')}</div></div></div></section>
  <div class="wrap pad guide-more"><h2>Куда дальше?</h2>${link('#compare','Сравнить форматы')}${link('#forecasts','Другие прогнозы')}${link('bot.html#yt','Пример диалога в боте')}</div>`;
 }
 
@@ -144,6 +144,7 @@ function minePage(){
  ${phase?`<a class="mine-phase" href="#calendar?date=${date}">${almanac.moon(date)}<div>
  <small>Ближайшая фаза</small><h3>${phase.name}</h3><p>${almanac.display(phase.date)} · ${almanac.time(phase.date)} по вашему времени</p>
  <span class="textlink">К календарю ${icon('right')}</span></div></a>`:link('#calendar','К лунному календарю')}</section>
+ ${navigatorAW.mine()}
  <section class="mine-shelf"><div class="sectionbar"><h2>Мои <em>закладки</em></h2>${link('#bookmarks','Все закладки')}</div>
  <div id="latest" aria-live="polite"></div></section>
  <section class="mine-shelf"><div class="sectionbar"><h2>Сохранённые <em>практики</em></h2>${link('#week','Вся неделя')}</div>

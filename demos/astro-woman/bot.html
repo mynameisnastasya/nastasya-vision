@@ -23,9 +23,17 @@ section{border-color:#a89c8c}
 @keyframes orbitIn{from{transform:rotate(-60deg) scale(.75);opacity:.4}}
 @keyframes reply{from{transform:translateY(9px);opacity:.2}}
 @media(max-width:375px){nav button{font-size:12px;padding:8px}header b{font-size:15px}header span,header button,footer button{font-size:12px}}
+nav button{min-height:42px}
+.answer,footer button{min-height:44px}
+.bubble a{display:inline-block;text-underline-offset:3px;line-height:1.5}
+@media(max-width:820px){
+ nav{display:grid;grid-template-columns:1fr 1fr}
+ .answer{padding-block:11px}
+ footer{padding-block:5px}
+}
 </style>
 <main><aside><div class="orb"><img alt="" src="assets/orbit.svg" width="300" height="300"></div><div class="label">Настасья Баклыкова &nbsp; / &nbsp; <a href="index.html" style="color:inherit;text-decoration:underline">К концепции сайта</a></div><h1>Astro Woman<br> <em>в Telegram</em></h1><p>Выберите, откуда вы пришли, и попробуйте кнопки в диалоге. Маршрут можно сменить в любой момент.</p>
-<nav aria-label="Точки входа"><button data-go="yt">Из YouTube</button><button data-go="home">Из канала</button><button data-go="member">Я в клубе</button></nav>
+<nav aria-label="Точки входа"><button data-go="yt">Из YouTube</button><button data-go="home">Из канала</button><button data-go="paths">С сайта</button><button data-go="member">Я в клубе</button></nav>
 <small>Интерактивный макет. Уведомления и переход времени показаны для примера. Данные не отправляются, запись и оплата отключены.</small></aside>
 <section aria-label="Диалог с ботом"><header><div class="avatar"><img src="assets/home0.webp" alt=""></div><div><b>Astro Woman</b><span>бот · демонстрация</span></div><button id="reset">Сначала</button></header>
 <div class="page" aria-live="polite"><div id="tag"></div><div class="bubble"><h2 tabindex="-1" id="title"></h2><p id="msg"></p></div><div id="actions"></div><div id="extra" class="note"></div></div>
@@ -36,11 +44,11 @@ const $=id=>document.getElementById(id);
 try{if(localStorage.getItem('aw-still')==='yes')document.documentElement.classList.add('still')}catch{}
 const pages={
 calendar:['Календарь','Луна и материалы недели','Выберите день в календаре, чтобы увидеть фазу Луны и публикации Марины. Для основной фазы можно скачать напоминание.\n\n<a href="index.html#calendar">Лунный календарь →</a>\n<a href="index.html#week">Практика на сегодня →</a>',['Посмотреть открытый прогноз|fresh','Вернуться в меню|home']],
-fresh:['Открытое чтение','Энергетический переход','Прогноз на 28 декабря 2026 — 7 января 2027 доступен без подписки.\n\n<a href="https://astrowoman.me/2026/12/28/astroprognoz-na-28-dekabrya-7-yanvarya-energeticheskij-perehod/" target="_blank" rel="noopener noreferrer">Читать на сайте Марины →</a>\n<a href="index.html#library?access=open">Другие открытые прогнозы →</a>',['Попробовать практику|exercise','Как устроен клуб?|club','Сравнить форматы|compare']],
+fresh:['Открытое чтение','Энергетический переход','Прогноз на 28 дек. 2026 — 7 янв. 2027 доступен без подписки.\n\n<a href="https://astrowoman.me/2026/12/28/astroprognoz-na-28-dekabrya-7-yanvarya-energeticheskij-perehod/" target="_blank" rel="noopener noreferrer">Читать на сайте Марины →</a>\n<a href="index.html#library?access=open">Другие открытые прогнозы →</a>',['Попробовать практику|exercise','Как устроен клуб?|club','Сравнить форматы|compare']],
 yt:['После видео · пример','Как подвести итоги года?','Продолжим тему выпуска Марины о планах на год. Начнём с одного вопроса к себе или хотите прочитать прогноз целиком?',['Начать с вопроса|exercise','Прочитать открытый прогноз|article','Посмотреть все направления|home','Я уже в клубе|member'],'Пример на основе открытого прогноза за 21–27 декабря 2026 года.'],
 exercise:['Практика · 2 минуты','Какие планы выдержали проверку?','Вспомните одну цель, которую вы ставили в начале года. Что уже получилось? Чего для следующего шага пока не хватает?\n\nЗапишите одно действие, для которого у вас уже есть время и силы. Ответ оставьте у себя.',['Читать прогноз по теме|article','Получить ещё два материала|consent','Сравнить форматы|compare'],'Пример упражнения для согласования с Мариной.'],
-article:['Архив · открытая статья','Большие итоги и план на 2027 год','В прогнозе на 21–27 декабря Марина разбирает, как связаны зимнее солнцестояние, долгосрочные цели и оценка ресурсов. Начните с вводной части.\n\n<a href="https://astrowoman.me/2026/12/21/astroprognoz-na-nedelyu-21-27-dekabrya-bolshie-itogi-i-plan-na-2027-god/" target="_blank" rel="noopener noreferrer">Открыть статью на astrowoman.me →</a><a href="index.html#guide">Практика без Telegram →</a>',['Как продолжить эту тему?|compare','Получить ещё два материала|consent','Сайт не открывается|help']],
-home:['Главное меню','С чего начнём?','Я помогу выбрать материал Марины Вергелес или найти нужный раздел Astro Woman. Что вас привело?',['Почитать бесплатно|fresh','Календарь и моя неделя|calendar','Хочу изучить одну тему|school','Мне нужен личный разбор|consult','Как устроен клуб?|club','Я уже в клубе|member']],
+article:['Архив · открытая статья','Большие итоги и план на 2027 год','В прогнозе на 21–27 декабря Марина разбирает, как связаны зимнее солнцестояние, долгосрочные цели и оценка ресурсов. Начните с вводной части.\n\n<a href="https://astrowoman.me/2026/12/21/astroprognoz-na-nedelyu-21-27-dekabrya-bolshie-itogi-i-plan-na-2027-god/" target="_blank" rel="noopener noreferrer">Открыть статью на astrowoman.me →</a>\n<a href="index.html#guide">Практика без Telegram →</a>',['Как продолжить эту тему?|compare','Получить ещё два материала|consent','Сайт не открывается|help']],
+home:['Главное меню','С чего начнём?','Я помогу выбрать материал Марины Вергелес или найти нужный раздел Astro Woman. Что вас привело?',['Выбрать маршрут по теме|paths','Почитать бесплатно|fresh','Календарь и моя неделя|calendar','Хочу изучить одну тему|school','Мне нужен личный разбор|consult','Как устроен клуб?|club','Я уже в клубе|member']],
 compare:['Выбор формата','Что вам сейчас нужнее?','Чтобы разобраться в одном вопросе, можно выбрать лекцию или интенсив. Для регулярной аналитики есть клуб. Если важна именно ваша ситуация, подойдёт личная встреча с Мариной. <a href="index.html#compare">Сравнить цены и условия →</a>',['Посмотреть пример из школы|school','Пример месяца в клубе|month','Выбрать консультацию|consult']],
 school:['Astro Woman School','Одна тема в своём темпе','Например, «Ретропетля Венеры 2026. Баланс силы» — видео с комплектом материалов. Если вам интересна работа с натальной картой, посмотрите программу «Великий Мистификатор Нептун». <a href="index.html#school">Программы и цены →</a>',['Как выбрать формат обучения?|learn','Чем отличается клуб?|club','Нужен личный разбор|consult']],
 learn:['Обучение','Лекция или интенсив?','Если хочется спокойно разобраться в теме и возвращаться к записи, начните с лекции. Если хочется выделить несколько занятий на практику, проверьте программу ближайшего интенсива.',['Сравнить с другими форматами|compare','Начать с бесплатного материала|article']],
@@ -64,14 +72,91 @@ day5:['День 5 · 2 из 2','Как вернуться к своим выво
 prefs:['Настройки','Два сообщения для знакомства','Серия включена. Можно остановить её в любой момент.',['Остановить серию|off','В меню|home']],
 off:['Настройки','Сообщения выключены','Новых сообщений по расписанию не будет. Все материалы по-прежнему можно найти через меню.',['В меню|home','Посмотреть условия серии|consent']]
 };
+// Direct links into the chat use separate step names from the consultation menu.
+const routes={
+ career:{
+  label:'Карьера',site:'index.html#path/career',
+  question:'Как рассказать о своей работе?',
+  intro:'Вспомните один результат за год. Марина пишет о смене работы и профессиональных достижениях.',
+  article:'Энергетический переход',date:'28 дек. 2026 — 7 янв. 2027',
+  url:'https://astrowoman.me/2026/12/28/astroprognoz-na-28-dekabrya-7-yanvarya-energeticheskij-perehod/',
+  prompt:'Что изменилось благодаря вам?',
+  task:'Запишите один результат. Кому он помог? Допишите, какое новое дело вы готовы взять на себя. Решите, с кем и когда об этом поговорить.',
+  followUp:'Как проверить идею о смене работы?',
+  practice:'Выберите одну роль, которая вам интересна. Придумайте небольшой пробный проект или договоритесь о беседе с человеком, который уже так работает.',
+  service:'Карьера и финансы',details:'consult/1',more:'Обсудить карьеру с Мариной|career'
+ },
+ love:{
+  label:'Отношения',site:'index.html#path/love',
+  question:'Как сказать о том, что важно?',
+  intro:'Подумайте о договорённости, которую хочется пересмотреть. В прогнозе Марина разбирает тему ценностей и отношений через цикл Венеры.',
+  article:'Широкие горизонты и новые перспективы',date:'14–20 декабря 2026',
+  url:'https://astrowoman.me/2026/12/14/astroprognoz-na-nedelyu-14-20-dekabrya-shirokie-gorizonty-i-novye-perspektivy/',
+  prompt:'Какую просьбу услышит близкий человек?',
+  task:'Вспомните одно невысказанное ожидание и превратите его в конкретную просьбу. Например, «Давай выберем вечер, чтобы побыть вдвоём без телефонов».',
+  followUp:'О чём хочется спросить в ответ?',
+  practice:'Вернитесь к своей просьбе. Добавьте вопрос, который оставляет место для другого мнения. Например, «А как ты хочешь провести это время?»',
+  service:'Любовь и семья',details:'consult/2',more:'Подробнее о личной встрече|family'
+ },
+ year:{
+  label:'Планы на год',site:'index.html#path/year',
+  question:'Какой план вы хотите продолжить?',
+  intro:'Вспомните одно дело, в котором вы уже видите результат. В прогнозе Марина предлагает подвести итоги и оценить свои ресурсы.',
+  article:'Большие итоги и план на 2027 год',date:'21–27 декабря 2026',
+  url:'https://astrowoman.me/2026/12/21/astroprognoz-na-nedelyu-21-27-dekabrya-bolshie-itogi-i-plan-na-2027-god/',
+  prompt:'Что вы можете сделать за полчаса?',
+  task:'Запишите один приоритет и первый шаг к нему на ближайшую неделю. Выберите дату, когда проверите, что получилось, и внесите её в свой календарь.',
+  followUp:'Как узнать, что вы продвинулись?',
+  practice:'Вернитесь к первому шагу. Сформулируйте признак, по которому поймёте, что дело сдвинулось. Например, для учёбы это может быть первое выполненное задание.',
+  service:'Прогноз на год',details:'consult/6',more:'Как проходит личный разбор?|year'
+ },
+ learn:{
+  label:'Изучить астрологию',site:'index.html#path/learn',
+  question:'Как читать первый прогноз?',
+  intro:'Выберите в тексте одну планету. В этом выпуске удобно начать с Венеры. Найдите абзац о её квадратуре с Плутоном.',
+  article:'Большой разворот',date:'7–13 декабря 2026',
+  url:'https://astrowoman.me/2026/12/07/astroprognoz-na-7-13-dekabrya/',
+  prompt:'Как Марина трактует событие?',
+  task:'В первую строку выпишите дату и название аспекта, во вторую — трактовку Марины своими словами. Отметьте один термин, о котором хотите узнать больше.',
+  followUp:'Где ещё в тексте упоминается Венера?',
+  practice:'Найдите абзац о Венере и Марсе. Сравните названия двух аспектов и запишите вопрос о том, как меняется трактовка Марины.',
+  service:'Ретроградная Венера 2026',details:'school/2',more:'Как выбрать формат обучения?|learn'
+ }
+};
+pages.paths=['Маршруты','Что вы хотите разобрать сейчас?',
+ 'Выберите тему. Начнём с открытого прогноза и короткой практики. Ответы можно оставить у себя.\n\n<a href="index.html#path">Посмотреть маршруты на сайте →</a>',
+ Object.entries(routes).map(([id,r])=>r.label+'|route-'+id)];
+for(const [id,r] of Object.entries(routes)){
+ const article='<a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+r.article+' →</a>';
+ const route='<a href="'+r.site+'">Мой маршрут на сайте →</a>';
+ const service='<a href="index.html#'+r.details+'">'+r.service+' · условия и цена →</a>';
+ pages['route-'+id]=[r.label+' · открытый прогноз',r.question,
+  r.intro+'\n\n'+r.date+'\n'+article+'\n\n'+route,
+  ['Попробовать практику|task-'+id,'Как продолжить?|next-'+id,'Сменить тему|paths']];
+ pages['task-'+id]=[r.label+' · 3 минуты',r.prompt,r.task+'\n\n'+article,
+  ['Готово, что дальше?|next-'+id,'Ещё два сообщения по теме|consent-'+id,'Сменить тему|paths'],
+  'Ответ остаётся у вас. Бот не собирает личные записи.'];
+ pages['next-'+id]=[r.label,'Как хотите продолжить?',
+  (id==='learn'?'Лекцию можно смотреть без натальной карты. Для практической части понадобятся карта и базовые навыки её чтения.':'Свой вопрос можно обсудить на личной встрече с Мариной в Zoom.')+'\n\n'+service+'\n'+route,
+  [r.more,'Как устроен клуб?|club','Ещё два сообщения по теме|consent-'+id,'Сменить тему|paths']];
+ pages['consent-'+id]=[r.label+' · по желанию','Прислать ещё два сообщения?',
+  'На второй день предложу ещё одно упражнение, на пятый покажу, как продолжить тему в платном клубе. Вы можете остановить серию в любой момент.',
+  ['Да, показать второй день|day2-'+id,'Нет, спасибо|off'],
+  'В макете время перематывается по кнопке.'];
+ pages['day2-'+id]=[r.label+' · день 2 из 5',r.followUp,r.practice+'\n\n'+route,
+  ['Перейти к пятому дню|day5-'+id,'Остановить серию|off']];
+ pages['day5-'+id]=[r.label+' · день 5 из 5','К чему хочется вернуться в конце месяца?',
+  'В клубе вы сможете свериться с прогнозом на месяц и задать свой вопрос на закрытой встрече. Доступ по подписке.\n\n'+route,
+  ['Посмотреть пример месяца|month',r.more,'Сравнить форматы|compare'],'Это последнее сообщение серии.'];
+}
 let here,trail=[],start='yt',on=false,topic='';
 const topics={career:'Карьера и финансы',family:'Любовь и семья',year:'Персональный прогноз',other:'Решение проблемы'};
 function show(id,save=true){
  if(id==='prefs'&&!on)id='off';
  if(save&&here&&here!==id)trail.push(here);
  if(topics[id])topic=id;
- if(id==='member'||id==='off'||id==='day5')on=false;
- if(id==='day2'&&save)on=true;
+ if(id==='member'||id==='off'||id==='day5'||id.startsWith('day5-'))on=false;
+ if((id==='day2'||id.startsWith('day2-'))&&save)on=true;
  here=id;
  const [tag,title,msg,buttons,note]=pages[id];
  $('tag').textContent=tag;$('title').textContent=title;$('msg').innerHTML=msg.replace('{topic}',topics[topic]).replace('{index}',{career:1,family:2,other:5,year:6}[topic]);
@@ -82,11 +167,18 @@ function show(id,save=true){
  if(!document.documentElement.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches) bubble.animate([{opacity:.45,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
  if(document.activeElement!==document.body||save) $('title').focus({preventScroll:true});
  if(bubble.getBoundingClientRect().top<0)document.querySelector('section').scrollIntoView();
- document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===start));
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===(start.startsWith('route-')?'paths':start)));
 }
 function begin(id){start=id;trail=[];on=false;show(id,false)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>begin(b.dataset.go));
 $('reset').onclick=()=>begin(start);$('menu').onclick=()=>show('home');$('prefs').onclick=()=>show(on?'off':'prefs');
-$('back').onclick=()=>{while(trail.length){const prev=trail.pop();if(!on&&['prefs','day2'].includes(prev))continue;show(prev,false);return}begin(start)};
-begin(['yt','home','member'].includes(location.hash.slice(1))?location.hash.slice(1):'yt');
+$('back').onclick=()=>{while(trail.length){const prev=trail.pop();if(!on&&(['prefs','day2'].includes(prev)||prev.startsWith('day2-')))continue;show(prev,false);return}begin(start)};
+function openEntry(){
+ const id=location.hash.slice(1);
+ if(Object.prototype.hasOwnProperty.call(routes,id))begin('route-'+id);
+ else if(id==='path')begin('paths');
+ else begin(['yt','home','member','paths'].includes(id)?id:'yt');
+}
+window.addEventListener('hashchange',openEntry);
+openEntry();
 </script></html>
