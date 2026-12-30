@@ -105,14 +105,14 @@ html:has(#show[open],#inspect[open]){overflow:hidden}
 @media(orientation:portrait){
  .viewer{--sides:5vw;grid-template-columns:minmax(0,1fr);grid-template-areas:'rail' 'top' 'title' 'screen' 'caption' 'bottom';grid-template-rows:24px auto auto minmax(0,1fr) auto auto;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
  .viewer::before{background:radial-gradient(ellipse 62% 58% at 50% 47%,var(--dye),transparent);opacity:.45}
- .show-copy{position:absolute;inset:0 auto auto 0;margin-top:-42px;height:42px;display:flex;align-items:center;max-width:calc(100% - 175px);margin-left:72px;grid-area:title}
+ .show-copy{text-align:center;margin-top:4px}
  #show-title{font-size:clamp(1.21rem,5.55vw,2.3rem);line-height:1;letter-spacing:-.055em;margin:0;max-width:100%;text-wrap:balance}
  .show-label{font-size:.87rem}
  .show-label svg,.show-kind{display:none}
  .show-top{gap:7px}
  .show-top button,.show-stage>button:not(.show-phone){width:44px;height:44px}
  .show-top button svg,.show-stage>button:not(.show-phone) svg{width:20px}
- .show-stage{gap:0;margin:19px 0}
+ .show-stage{gap:0;margin:12px 0}
  .show-stage>button:not(.show-phone){position:absolute}
  .show-back{left:-1.5vw}
  .show-forward{right:-1.5vw}
@@ -126,7 +126,6 @@ html:has(#show[open],#inspect[open]){overflow:hidden}
  .show-actions .show-quote{min-height:48px}
 }
 @media(orientation:portrait) and (max-width:360px){
- .show-copy{margin-left:49px;max-width:calc(100% - 146px)}
  #show-title{font-size:1.07rem}
  .show-label{font-size:.71rem}
  .show-actions{gap:4.6vw;font-size:.88rem}

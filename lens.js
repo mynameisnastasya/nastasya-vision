@@ -34,18 +34,20 @@ function createLens(canvas, portrait, redraw) {
     if(eye.src || still.matches || !portrait.naturalWidth)return;
     eye.src="assets/eye.webp";iris.src="assets/iris.webp";
   }
-  // Begin the macro layers on navigation intent. Deep links and a static
-  // first screen need neither large texture. The portrait stays as fallback.
+  // Warm the lens for a scroll or an eye activation, not every tap or Tab.
+  // Keyboard scrolling and restored positions are covered by render().
   function warm() {
     if (still.matches || scrollY > innerHeight) return;
     if (portrait.naturalWidth) closeups();
     else portrait.addEventListener('load', closeups, {once:true});
   }
-  for (const type of ['pointerdown','wheel','touchstart','keydown']) {
+  for (const type of ['wheel','touchmove']) {
     addEventListener(type, warm, {passive:true, once:true});
   }
-  document.querySelector('.pupil-target')?.addEventListener('pointerenter',warm,{once:true});
-  still.addEventListener('change',warm);
+  for (const target of document.querySelectorAll('.pupil-target, .seal')) {
+    target.addEventListener('pointerenter', warm, {once:true});
+    target.addEventListener('focus', warm, {once:true});
+  }
   const pupil=[704.2,373.5], nativeDiameter=37.8;
   function resize(){
     const box=canvas.getBoundingClientRect(), face=portrait.getBoundingClientRect();

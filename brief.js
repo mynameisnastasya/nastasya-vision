@@ -7,8 +7,6 @@
   const kind=$('.ticket-kind'), fee=$('.ticket-fee'), text=$('.ticket-text');
   const copy=$('.ticket-copy'), hint=$('.ticket-hint'), reset=$('.ticket-reset');
   const peekKind=$('.peek-kind'), peekFee=$('.peek-fee'), about=$('#about-you');
-  // Make optional settings accessible without a second step on a large screen.
-  if(matchMedia('(min-width:981px)').matches)$('.extra').open=true;
   const one=name=>$('input[name="'+name+'"]:checked');
   const low=s=>s[0].toLowerCase()+s.slice(1);
   // Use the same ranges as the visible catalogue. No rates are added together.

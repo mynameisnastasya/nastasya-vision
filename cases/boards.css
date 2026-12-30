@@ -58,7 +58,8 @@
  .b-vs>div{padding-block:56px}
  .b-vs h2{margin-bottom:.8em}
  .b-vs li{min-height:0}
- .b-type{grid-template-columns:1fr;gap:34px}
+ .b-type{grid-template-columns:minmax(0,1fr);gap:34px}
+ .b-type h2{font-size:clamp(1.65rem,8.5vw,2.1rem);overflow-wrap:anywhere}
  .b-type .glyph{font-size:62vw}
  .b-pal{height:auto;flex-direction:column}
  .b-pal span,.b-pal span:first-child{flex:none;height:72px}

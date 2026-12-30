@@ -179,7 +179,7 @@ STEPS = {
 }
 SITE_PACKAGES = {
     "landing": ("START", "Собрать заявки", "Лендинг из готовых текстов и фото, адаптивная вёрстка и форма заявки."),
-    "sitebiz": ("BUSINESS", "Связать с продажами", "Структура, индивидуальный дизайн, адаптив, одна интеграция и базовая аналитика."),
+    "sitebiz": ("BUSINESS", "Связать с продажами", "Индивидуальный дизайн, адаптация для телефона, базовая аналитика и одна интеграция, например передача заявок в CRM."),
     "website": ("SIGNATURE", "Показать все услуги", "Многостраничный сайт, каталог услуг, расширенная анимация и согласованные интеграции."),
 }
 
@@ -254,9 +254,8 @@ def render(en, crm):
         arrow='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M5 5L19 19M5 19H19V5"/></svg>'
         if not en:
             name,goal,desc = SITE_PACKAGES[key]
-            recommended = '<small>Рекомендую</small>' if key=='sitebiz' else ''
             return f"""          <a class="nv-package" href="#price-{key}">
-            <span class="package-no">0{i} <i></i> {name}{recommended}</span>
+            <span class="package-no">0{i} <i></i> {name}</span>
             <strong>{goal}</strong>
             <span>{desc}</span>
             <b>{rate.price()}{arrow}</b>

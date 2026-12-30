@@ -123,7 +123,7 @@
 .sizes [aria-pressed=true]{background:var(--fg);color:var(--bg)}
 @media(hover:hover){.sizes button:hover{background:var(--fg);color:var(--bg)}}
 .rig{display:flex;justify-content:center}
-.device{position:relative;flex:none;width:100%;aspect-ratio:16/10;border-radius:clamp(10px,1vw,18px);background:var(--tone);outline:1px solid color-mix(in srgb,var(--fg) 28%,transparent);box-shadow:0 2.4vw 6vw #0003}
+.device{position:relative;flex:none;width:100%;max-width:100%;aspect-ratio:16/10;border-radius:clamp(10px,1vw,18px);background:var(--tone);outline:1px solid color-mix(in srgb,var(--fg) 28%,transparent);box-shadow:0 2.4vw 6vw #0003}
 .pane{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:center top/cover no-repeat}
 .pane iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff;opacity:0;transition:opacity .5s}
 .pane iframe.ready{opacity:1}

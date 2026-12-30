@@ -642,7 +642,7 @@
     } else if (hash === '#work') {
       if (initial && ['ideas','sites','telegram','clients','shop','apps','biz'].includes(history.state?.category)) filter(history.state.category);
       else if (category !== 'all') filter('all');
-      const duration = stillCover || !fly || initial || scrollY >= run ? 0 : Math.max(280, 1780*(1-progress));
+      const duration = stillCover || !fly || initial || scrollY >= run ? 0 : Math.max(220, 600*(1-progress));
       move(run, duration, work);
     } else if (hash === '#contact' || finale) {
       if (stillContact || reduce.matches || (!finale && (initial || scrollY > closeEnd))) move(closeEnd,0,end);
@@ -671,7 +671,7 @@
       }
       move(scrollY + block.getBoundingClientRect().top - head, 0, block);
     }
-    else if (hash === '#top') move(0, initial || scrollY > run+120 ? 0 : 1300, initial ? null : $('.brand'));
+    else if (hash === '#top') move(0, 0, initial ? null : $('.brand'));
     if (!initial && hash !== '#ticket') changeHash(hash);
   }
   $('.again').onclick = () => go('#finale');
@@ -683,7 +683,9 @@
     if (guide.open) guide.close();
     if (a === skip) {changeHash('#work');move(run, 0, work);}
     else if (a === jump || a.matches('.talk, .bio .contact')) {changeHash('#contact');move(closeEnd, 0, end);}
-    else go(a.getAttribute('href'), false, !!a.closest('.extras'));
+    // Only the two eyes start a timed flight. Other links go straight to
+    // their destination, and manual scrolling still controls the lens.
+    else go(a.getAttribute('href'), false, a.matches('.pupil-target, .seal'));
   }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click',navigate));
   addEventListener('keydown', e => {
@@ -706,7 +708,11 @@
   addEventListener('scroll',queue,{passive:true});
   addEventListener('resize',resize,{passive:true});
   addEventListener('hashchange',() => go(location.hash,true));
-  reduce.addEventListener('change', resize);
+  reduce.addEventListener('change', () => {
+    resize();
+    // The shorter static cover changes the destination during a flight.
+    if (reduce.matches && animation && focusOnArrival === work) move(run, 0, work);
+  });
   if ('ResizeObserver' in window) {
     // Do not change the measured price layout in a ResizeObserver delivery.
     let measureFrame;

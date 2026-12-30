@@ -97,11 +97,19 @@ function createShowcase(options){
     show.classList.toggle('missing',!image.naturalWidth);
     title.replaceChildren(...Array.from(item.querySelector('h3').childNodes,n=>n.cloneNode(true)));
     label.textContent=english ? item.querySelector('.kind').lastChild.textContent.trim() : detail[0];
-    find('.show-counter').textContent=pad(project+1)+' / '+pad(list.length);
+    const projectType=item.dataset.group.split(' ').includes('clients')
+      ? (english ? 'Client work' : 'Для клиента') : (english ? 'Concept' : 'Концепт');
+    find('.show-counter').textContent=pad(project+1)+' / '+pad(list.length)+' · '+projectType;
     caption.textContent=image.naturalWidth?alt:(english ? "Image unavailable. Try the case study." : 'Экран не загрузился. Попробуйте открыть кейс.');
     read.href=item.querySelector('.project-link').href;
-    quote.firstElementChild.textContent=id==='lyub'?(english ? "Request a catalogue" : 'Хочу каталог'):
-      ({app:(english ? "Request a Mini App" : 'Хочу Mini App'),bot:(english ? "Request a bot" : 'Хочу такого бота'),duo:(english ? "Request a website and bot" : 'Хочу сайт и бота')})[item.dataset.service]||(english ? "Request a website" : 'Хочу такой сайт');
+    const miniApp=english ? "Get a Mini App" : 'Хочу Mini App';
+    const actions={
+      catalog:english ? "Get a catalogue" : 'Хочу каталог',
+      app:miniApp, business:miniApp, product:miniApp,
+      bot:english ? "Request a bot" : 'Хочу такого бота',
+      duo:english ? "Website + bot" : 'Хочу сайт и бота'
+    };
+    quote.firstElementChild.textContent=actions[item.dataset.service] || (english ? "Get a website" : 'Хочу такой сайт');
     quote.href='?from='+id+'#brief-'+item.dataset.service;
     const old=phone.querySelector('img');
     old.replaceWith(image);

@@ -63,33 +63,14 @@
       el.classList.remove('wait-rise');
       play(el, [{opacity:0, translate:'0 44px'}, {opacity:1, translate:'0 0'}], 900);
     },
-    // Question first, then the screen that answers it.
+    // Keep the questions readable while the preview screens settle.
     chat(list) {
-      list.classList.remove('wait-chat');
-      // On mobile the other examples must be ready as soon as a tab is tapped.
-      const single = matchMedia('(max-width:740px)').matches;
-      list.querySelectorAll('li').forEach((item, i) => {
-        const bubble = item.querySelector('q'), screen = item.querySelector('.dm-screen');
-        if (single) {
-          if (i === 0) {
-            play(bubble, [{opacity:0, translate:'0 9px'}, {opacity:1, translate:'0 0'}], 270);
-            play(screen, [{opacity:0, translate:'0 18px'}, {opacity:1, translate:'0 0'}], 420, 70);
-          }
-          return;
-        }
-        const start = i*190, typed = start + 570;
-        bubble.style.transformOrigin = '0 100%';
-        bubble.classList.add('typing');
-        play(bubble, [{opacity:0, scale:.55}, {opacity:1, scale:1}], 420, start, 'cubic-bezier(.3,1.35,.5,1)');
-        play(screen, [{translate:'0 100%', clipPath:'inset(0 0 100% 0)'}, {translate:'0 0', clipPath:'inset(0 0 0 0)'}], 730, typed + 80);
-        setTimeout(() => {
-          bubble.classList.remove('typing');
-          play(bubble, [{color:'transparent'}, {}], 260, 0, 'ease-out');
-        }, typed);
+      list.querySelectorAll('.dm-screen').forEach((screen, i) => {
+        play(screen, [{opacity:.78, translate:'0 10px'}, {opacity:1, translate:'0 0'}], 300, i*45);
       });
     }
   };
-  const waiting = {title:'wait-title', lid:'wait-lid', line:'wait-line', step:'wait-line', focus:'wait-focus', rise:'wait-rise', chat:'wait-chat'};
+  const waiting = {title:'wait-title', lid:'wait-lid', line:'wait-line', step:'wait-line', focus:'wait-focus', rise:'wait-rise', chat:null};
 
   const watch = new IntersectionObserver(entries => {
     const order = {};
@@ -116,17 +97,16 @@
   function observeScene(el, kind) {
     watch.unobserve(el);
     scenes.set(el, kind);
-    el.classList.add(waiting[kind]);
+    if (waiting[kind]) el.classList.add(waiting[kind]);
     watch.observe(el);
   }
   const portal = document.querySelector('.project:not([hidden]) .project-art');
   all('.project .project-art').forEach(el => el !== portal && prepare(el, 'lid'));
-  all('.own-ideas h3,.dm-head h2,.self-check h3,.bio h2,.rates h2,.brief-maker h2,.way h2,.faq h2,.field-notes h2').forEach(el => prepare(el, 'title'));
+  all('.own-ideas h3,.self-check h3,.bio h2,.way h2,.field-notes h2').forEach(el => prepare(el, 'title'));
   all('.dm-list').forEach(el => prepare(el, 'chat'));
   all('.bio .detail').forEach(el => prepare(el, 'focus'));
-  all('.rates summary,.faq details,.field-notes div>a').forEach(el => prepare(el, 'line'));
+  all('.field-notes div>a').forEach(el => prepare(el, 'line'));
   all('.way li').forEach(el => prepare(el, 'step'));
-  all('.ticket').forEach(el => prepare(el, 'rise'));
 
   // A filter closes every eye for a moment and opens the new selection.
   addEventListener('selection', e => {
@@ -136,10 +116,10 @@
   // The price card opens like an eye on every new choice.
   function card(item) {
     const scope = item.querySelector('.rates-card');
-    play(scope, [{clipPath:'inset(48% 0 48% 0)'}, {clipPath:'inset(0 0 0 0)'}], 620, 0, 'cubic-bezier(.6,.05,.15,1)');
-    play(scope.querySelector('.rates-price'), [{translate:'0 .5em', opacity:0}, {translate:'0 0', opacity:1}], 560, 160);
+    play(scope, [{clipPath:'inset(48% 0 48% 0)'}, {clipPath:'inset(0 0 0 0)'}], 260, 0, 'cubic-bezier(.6,.05,.15,1)');
+    play(scope.querySelector('.rates-price'), [{translate:'0 .5em', opacity:0}, {translate:'0 0', opacity:1}], 200, 40);
     const shot = scope.querySelector('.rates-shot img,.crm-mini');
-    if (shot) play(shot, [{translate:'0 26%'}, {translate:'0 0'}], 900, 120);
+    if (shot) play(shot, [{translate:'0 26%'}, {translate:'0 0'}], 300, 55);
   }
   const priceList = document.querySelector('.rates-list');
   priceList.addEventListener('service', e => {
@@ -163,7 +143,7 @@
   calm.addEventListener('change', () => {
     if (!calm.matches) return;
     watch.disconnect();
-    scenes.forEach((kind, el) => el.classList.remove(waiting[kind]));
+    scenes.forEach((kind, el) => waiting[kind] && el.classList.remove(waiting[kind]));
     scenes.clear();
   });
 })();

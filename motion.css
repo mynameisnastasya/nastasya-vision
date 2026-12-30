@@ -1,6 +1,6 @@
 /* Movement between the two big scenes. Everything here follows one idea:
    the page is looked at. Covers open like an eyelid, the portrait comes into
-   focus, rules are drawn, questions are typed. motion.js starts each scene. */
+   focus, rules are drawn, preview screens settle. motion.js starts each scene. */
 
 /* Cover: the name rises letter by letter behind the portrait, then the
    signature is written. The portrait stays still, the lens is aligned to it. */
@@ -39,18 +39,13 @@
 .wait-focus{--soft:20px}
 .wait-focus img{filter:blur(var(--soft));transform:scale(1.14)}
 @media(max-width:740px){.wait-focus{--soft:9px}}
-.wait-chat :is(q,.dm-screen){opacity:0}
 .title-word{display:inline-block}
 @media print{
-  .wait-title,.wait-lid,.wait-rise,.wait-line,.wait-chat :is(q,.dm-screen){opacity:1!important}
+  .wait-title,.wait-lid,.wait-rise,.wait-line{opacity:1!important}
   .wait-focus img{filter:none!important}
 }
 
-/* Someone is typing. The bubble already has its final size. */
-.dm-list q::before{content:'';position:absolute;left:1.05em;top:50%;width:.34em;height:.34em;margin-top:-.17em;border-radius:50%;background:currentColor;box-shadow:.62em 0,1.24em 0;opacity:0;pointer-events:none;color:var(--leaf)}
-.dm-list q.typing{color:transparent}
-.dm-list q.typing::before{animation:typing .62s ease-in-out infinite alternate}
-@keyframes typing{from{opacity:1}to{opacity:.3}}
+.seal:focus-visible .round-type{animation-play-state:paused}
 
 /* Answers unfold instead of jumping. Browsers without it open at once. */
 @supports(interpolate-size:allow-keywords){
