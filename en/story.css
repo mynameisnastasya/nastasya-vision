@@ -14,10 +14,10 @@ nav .mark{margin-right:auto;white-space:nowrap;font-size:1.32em;font-weight:560;
 .mark img{width:36px;height:36px}
 .button{border-radius:48px;padding:.78em 1.35em;line-height:1.2;font-weight:520;color:var(--paper);background:var(--ink);text-align:center}
 .button:hover{background:#294833;color:white}
-.hero{display:grid;grid-template-columns:40fr 60fr;gap:4vw;align-items:center;padding:clamp(36px,5vw,106px) var(--edge);background:var(--ink);color:var(--paper)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618034fr);gap:4vw;align-items:center;padding:clamp(36px,5vw,106px) var(--edge);background:var(--ink);color:var(--paper)}
 .intro{min-width:0}
 .intro .label,.panel small{color:var(--leaf)}
-h1{font-size:clamp(58px,6.2vw,132px);margin:.28em 0;overflow-wrap:anywhere}
+h1{font-size:clamp(52px,6.2vw,132px);margin:.28em 0;overflow-wrap:anywhere}
 .intro p{font-size:clamp(19px,1.65vw,34px);line-height:1.34;max-width:31em;text-wrap:pretty}
 .intro a{display:inline-flex;min-height:44px;align-items:center;font-size:.9em;color:var(--leaf);margin-top:1.3em}
 .cover img,.cover video,.detail img{width:100%;height:auto;display:block;border-radius:8px}

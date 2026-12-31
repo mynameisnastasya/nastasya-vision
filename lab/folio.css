@@ -106,7 +106,7 @@ h1{font-family:var(--display),Onest,sans-serif;font-weight:var(--w);font-style:v
 .type-art b:nth-child(3){transform:skew(14deg)}
 [data-layout=type] .intro{width:39%}
 /* A short case study and a keyboard / swipe image viewer. */
-#story,.quote{display:grid;align-items:center;gap:min(7vw,142px);grid-template-columns:minmax(0,39fr) minmax(0,61fr);padding:clamp(74px,8vw,166px) var(--edge)}
+#story,.quote{display:grid;align-items:center;gap:min(7vw,142px);grid-template-columns:minmax(0,1fr) minmax(0,1.618034fr);padding:clamp(74px,8vw,166px) var(--edge)}
 #story:focus{outline:none}
 .narrative,.order,.quote>div{min-width:0}
 h2{font-size:clamp(36px,4.1vw,84px);line-height:1.015;letter-spacing:-.061em;font-weight:515;text-wrap:balance}

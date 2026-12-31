@@ -44,7 +44,7 @@
   position:relative;
   isolation:isolate;
   display:grid;
-  grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.618034fr);
   align-items:stretch;
   min-height:var(--cover-h);
   margin:0;
@@ -132,7 +132,7 @@
 .edition :is(.ex-cover,.ex-play,.ring-guide) :focus-visible {outline:3px solid var(--fg);outline-offset:5px}
 .edition .ex-play {
   display:grid;
-  grid-template-columns:minmax(0,32fr) minmax(0,68fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.618034fr);
   padding:clamp(45px,5.75vw,116px) var(--edge);
   align-items:center;
   margin:0;
@@ -462,6 +462,7 @@ html:has(.edition .ex-zoom[open]) {overflow:hidden}
 .edition .ring-paper [role="status"]:not(:empty) {margin-top:.75em}
 @media(max-width:1060px) {
  .edition {--cover-h:clamp(465px,52vw,565px);--inset:4.2vw}
+ .edition .ex-cover {grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
  .edition .ex-copy {padding-right:2.6vw}
  .edition .ex-copy p {font-size:clamp(1.04rem,1.82vw,1.2rem)}
  .edition .ex-play {gap:4vw;grid-template-columns:minmax(0,37fr) minmax(0,63fr)}

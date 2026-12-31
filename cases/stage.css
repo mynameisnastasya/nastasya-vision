@@ -1,7 +1,7 @@
 /* ---------- The case opens like an eye ---------- */
 @view-transition{navigation:auto}
 ::view-transition-group(film){animation-duration:.7s;animation-timing-function:cubic-bezier(.3,.75,.15,1)}
-.opening{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,70fr);align-items:center;gap:clamp(36px,4.5vw,90px);padding:clamp(40px,4.25vw,78px) var(--edge);background:var(--bg);color:var(--fg);position:relative;isolation:isolate;overflow:clip}
+.opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618034fr);align-items:center;gap:clamp(36px,4.5vw,90px);padding:clamp(40px,4.25vw,78px) var(--edge);background:var(--bg);color:var(--fg);position:relative;isolation:isolate;overflow:clip}
 .w-astroday .opening{background:linear-gradient(90deg,#1c080df0,#1c080d80),url(images/moon.webp) 60% 20%/cover #1c080d}
 .case>header{min-height:clamp(76px,6vw,112px);border-color:color-mix(in srgb,var(--fg) 18%,transparent);background:var(--bg);color:var(--fg);margin:0;padding-inline:var(--edge)}
 .case .pill.top{background:var(--fg);color:var(--bg)}

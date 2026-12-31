@@ -1,3 +1,57 @@
+/* Shared composition for the two portfolio pages. Split the remaining space
+   *after* the gutter. Sibling packages and gallery entries stay equal. */
+:root {
+  --major: 61.8034%;
+  --minor: 38.1966%;
+  --wide-first: minmax(0,1.618034fr) minmax(0,1fr);
+  --narrow-first: minmax(0,1fr) minmax(0,1.618034fr);
+  --section-space: clamp(55px,6.25vw,132px);
+  --column-gap: calc(var(--section-space) * .618034);
+  --block-gap: calc(var(--section-space) * .381966);
+}
+.terms {overflow-wrap:anywhere}
+@media (min-width:741px) {
+  #work .own-ideas .wall-head, .dm-head, .bio {
+    grid-template-columns:var(--wide-first);
+    column-gap:var(--column-gap);
+  }
+  .bio .text {max-width: min(100%,47vw)}
+  .bio .detail {aspect-ratio:1227/1280; max-height:none}
+  .bio p {max-width:36ch; line-height:1.4; text-wrap:pretty}
+  .dm-head {margin-bottom:var(--column-gap)}
+  .field-notes {grid-template-columns:var(--narrow-first); column-gap:var(--column-gap)}
+}
+@media (min-width:961px) {
+  #work .work-grid {--col:var(--column-gap); --gap:var(--section-space)}
+  #work .project.feature:not(.compact) {
+    grid-template-columns:var(--wide-first);
+    column-gap:var(--column-gap);
+  }
+  #work .project[data-group~=clients]:not(.compact) .cover {aspect-ratio:1.618034}
+}
+@media (min-width:981px) {
+  .dm,.rates,.sure,.brief-maker,.way,.faq,.field-notes {padding-block:var(--section-space)}
+  .bio {padding-block:var(--block-gap) var(--section-space)}
+  .rates-title,.brief-head,.brief-form {
+    grid-template-columns:var(--wide-first);
+    column-gap:var(--column-gap);
+  }
+  .rates-title,.brief-head {margin-bottom:var(--column-gap)}
+  .brief-head p,.dm-head p {max-width:30em; text-wrap:pretty}
+  .sure,.faq {
+    grid-template-columns:var(--narrow-first);
+    column-gap:var(--column-gap);
+  }
+  .sure dl div {grid-template-columns:var(--narrow-first); column-gap:var(--block-gap)}
+  .sure dt {overflow-wrap:anywhere}
+  .faq h2 em {display:block}
+}
+@media (max-width:740px) {
+  .bio .detail {aspect-ratio:1.618034}
+  .bio .text {max-width:100%}
+  .bio h2 {white-space:normal}
+}
+
 /* Task-led service catalogue. The full list is still available without JS. */
 .nv-packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.3vw,32px);margin-bottom:clamp(48px,5vw,90px)}
 .nv-package{display:flex;align-items:stretch;flex-direction:column;gap:.9em;padding:clamp(23px,2.3vw,54px);border:1px solid #16171438;border-radius:6px;line-height:1.36;font-size:clamp(1rem,1.25vw,1.6rem);letter-spacing:-.025em;transition:color .2s,background .25s,border-color .3s}
@@ -27,8 +81,12 @@
 @media(hover:hover){.price-tabs button:hover{background:#e7eddd}}
 .price-tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .rates .side summary{min-height:calc(var(--card,0)/var(--choices));font-size:clamp(20px,1.71vw,2.9rem);grid-template-columns:minmax(0,1fr) auto;gap:.7em}
-.rates .side .rates-scope{inset-inline-start:46%}
-.rates .rates-list.side{padding-right:56%}
+/* The active card is absolutely positioned alongside the price list. */
+.rates .rates-list.side {
+  --list-width:calc((100% - var(--column-gap)) * .381966);
+  padding-right:calc(100% - var(--list-width));
+}
+.rates .side .rates-scope {inset-inline-start:calc(var(--list-width) + var(--column-gap))}
 .rates details[hidden],.rates-list[hidden],.price-tabs[hidden]{display:none}
 .rates summary{font-weight:440}
 .rates .side summary .rates-name{padding-right:.2em}
@@ -108,13 +166,19 @@
 }
 
 
-/* Opening spread */
+/* Opening spread. Anchor the pupil in studio.webp (704.2 / 1254)
+   on the major axis. The canvas and hit area read the same image bounds. */
+.intro .portrait {
+  left:var(--major);
+  transform:translateX(-56.1563%);
+}
+.intro .word .signature {top:82%}
 .intro .lead{width:min(34vw,57vh);bottom:max(8.75svh,40px);color:var(--ink)}
-.intro .lead :is(p,h1):first-child{font-size:clamp(32px,min(4.1vw,6.3svh),95px);line-height:.97;letter-spacing:-.067em;font-weight:435}
+.intro .lead :is(p,h1):first-child{font-size:clamp(32px,min(5.3vw,8.15svh),116px);line-height:.97;letter-spacing:-.067em;font-weight:435}
 .intro .lead :is(p,h1):first-child em{font-size:1.15em;line-height:.98;letter-spacing:-.059em}
-.intro .lead .lead-facts{display:block;max-width:18.6em;font-size:clamp(16px,min(1.45vw,2.4svh),30px);line-height:1.36;letter-spacing:-.03em;margin-top:clamp(12px,2.1svh,36px);text-wrap:pretty}
+.intro .lead .lead-facts{display:block;max-width:18.6em;font-size:clamp(16px,min(1.6vw,2.6svh),30px);line-height:1.36;letter-spacing:-.03em;margin-top:clamp(12px,2.1svh,36px);text-wrap:pretty}
 .intro .lead .intro-actions{display:flex;flex-flow:row wrap;align-items:center;gap:10px;pointer-events:auto;margin-top:clamp(18px,2.95svh,52px)}
-.intro .lead .intro-actions a{display:inline-flex;align-items:center;justify-content:center;gap:.53em;font-size:clamp(15px,1.12vw,24px);height:auto;min-height:50px;line-height:1.12;font-weight:510;letter-spacing:-.035em;border-radius:100px;padding:.9em 1.2em;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.intro .lead .intro-actions a{display:inline-flex;align-items:center;justify-content:center;gap:.53em;font-size:clamp(15px,1.22vw,24px);height:auto;min-height:50px;line-height:1.12;font-weight:510;letter-spacing:-.035em;border-radius:100px;padding:.9em 1.2em;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .intro-actions svg{width:1em;height:1em;flex:none}
 .intro .lead .lead-reel{color:inherit;border:1px solid currentColor}
 .intro .lead .lead-reel svg{width:.75em}
@@ -128,23 +192,27 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
 @media(max-width:990px){.nav .nav-bio{display:none}}
 @media(min-aspect-ratio:1.86/1){
  .intro .lead{bottom:5.5svh;width:37vw}
- .intro .lead :is(p,h1):first-child{font-size:clamp(26px,5.72svh,82px)}
+ .intro .lead :is(p,h1):first-child{font-size:clamp(26px,7.2svh,98px)}
  .intro .lead .lead-facts{max-width:22em;line-height:1.3}
  .intro .lead .intro-actions{margin-top:1.8svh;flex-flow:row wrap}
 }
 @media(max-aspect-ratio:1/1){
- .intro .lead{color:#fff;width:auto;left:var(--pad);right:var(--pad);bottom:max(5svh,calc(env(safe-area-inset-bottom) + 22px));max-width:640px}
+ .intro .lead{display:flex;flex-direction:column;justify-content:center;
+   color:#fff;left:var(--pad);right:var(--pad);width:auto;max-width:640px;
+   bottom:0;min-height:var(--minor);padding-block:1.6svh max(4svh,calc(env(safe-area-inset-bottom) + 16px))}
  .intro .lead:before{display:none}
- .intro .extras{background:linear-gradient(transparent 47%,#0c0d0c1f 55%,#0c0d0c99 67%,#10110fed 84%,#10120f 100%)}
- .intro .lead :is(p,h1):first-child{font-size:clamp(33px,min(9.2vw,4.6svh),62px)}
- .intro .lead .lead-facts{font-size:clamp(16px,min(4.28vw,2.15svh),23px);line-height:1.35;margin-top:.87em;max-width:23em}
+ .intro .extras{background:linear-gradient(transparent 49%,#0c0d0c22 55%,#0c0d0c80 var(--major),#10110fed 82%,#10120f 100%)}
+ .intro .lead :is(p,h1):first-child{font-size:clamp(33px,min(10.6vw,5.4svh),62px)}
+ .intro .lead .lead-facts{font-size:clamp(16px,min(4.28vw,2.15svh),23px);line-height:1.35;margin-top:.8em;max-width:23em}
  .intro .lead .intro-actions{flex-flow:row nowrap;gap:clamp(11px,3.1vw,18px);margin-top:clamp(18px,2.7svh,32px)}
  .intro .lead .intro-actions a{font-size:clamp(14px,3.78vw,19px);padding:.86em 1.07em;min-height:48px;gap:.5em}
  .intro .lead .lead-reel:hover,.intro .lead .estimate:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 }
-@media(max-width:600px){
+@media(orientation:portrait) and (max-width:600px){
  .intro .lead .intro-actions a{padding:.85em .4em;gap:.38em;flex:1;min-width:0}
  .intro .lead .intro-actions a:first-child{flex:1.12}
+}
+@media(max-width:600px){
  #work .teaser:not([hidden]){font-size:14px;gap:.42em;padding:.72em .7em}
  #work .teaser:not([hidden]) svg{width:.74em}
  #work .work-heading h2{font-size:clamp(34px,10vw,52px)}
@@ -157,19 +225,35 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
  .intro .lead .intro-actions a{font-size:clamp(12.5px,3.88vw,14px)}
 }
 @media(max-height:720px) and (orientation:portrait){
- .intro .lead{bottom:max(3svh,calc(env(safe-area-inset-bottom) + 14px))}
+ .intro .lead{padding-bottom:max(3svh,calc(env(safe-area-inset-bottom) + 14px))}
  .intro .lead :is(p,h1):first-child{font-size:clamp(27px,4.55svh,34px)}
  .intro .lead .lead-facts{font-size:clamp(14px,2.24svh,16px);margin-top:.64em}
  .intro .lead .intro-actions{margin-top:14px}
  .intro .lead .intro-actions a{min-height:44px}
 }
 @media(max-width:990px){.nav nav a.nav-bio[href="#about"]{display:none}}
-/* Leave a margin between type and the jacket, even at tablet aspect ratios. */
+@media(orientation:portrait) and (min-aspect-ratio:2/3){
+ .intro .word{top:21%}
+ .intro .portrait{height:72%}
+}
+@media(orientation:portrait) and (min-width:681px){
+ .intro .lead{max-width:min(72vw,620px)}
+ .intro .seal{right:var(--pad);bottom:19%}
+}
+/* Between the wordmark axis and the fold the pupil sits 38.2% down.
+   0.8802 = 0.618034 / (1 - 373.5 / 1254). Limit shoulders on square screens. */
 @media(orientation:landscape){
- /* Keep the separator and the second s clear of the hairline. */
- .intro .word{top:max(22.4%,calc(var(--head) + 6.8vw))}
- .intro .portrait{left:clamp(50%,calc(34% + 34svh),60%);height:clamp(62%,calc(80% - 7.3vw),70.5%);min-height:0}
- .intro .lead{left:var(--pad);width:31vw;bottom:8%}
+ .intro{
+   --word-axis:max(22.4svh,calc(var(--head) + 6.8vw));
+   --portrait-size:min(54vw,calc((var(--vh) - var(--word-axis)) * .8802));
+ }
+ .intro .word{top:var(--word-axis)}
+ .intro .portrait{height:var(--portrait-size);min-height:0}
+ .intro .scroll{left:calc(var(--major) - var(--portrait-size) * .061563)}
+ .intro .lead{
+   left:var(--pad);bottom:8%;
+   width:calc((100% - 2 * var(--pad) - var(--column-gap)) * .381966);
+ }
  .intro .lead:before{display:none}
  .intro .lead .intro-actions{gap:clamp(12px,1.32vw,28px)}
  .intro .lead .intro-actions a{padding:.82em 1.12em;gap:.5em;min-height:46px}
@@ -178,25 +262,26 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
  }
  .intro .lead .lead-reel:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.25em}
  .intro .lead .lead-reel svg{width:.68em}
- .intro .lead .lead-facts{max-width:17em}
+ .intro .lead .lead-facts{max-width:18.5em}
 }
 @media(orientation:landscape) and (max-aspect-ratio:1.44/1){
  .intro .lead{width:28vw;bottom:8%}
+ .intro .lead :is(p,h1):first-child{font-size:4.55vw}
  .intro .seal{width:min(12vw,16svh);bottom:30%;right:var(--pad)}
  .intro .lead .lead-facts{max-width:15em}
 }
 @media(orientation:landscape) and (max-width:1150px), (orientation:landscape) and (max-aspect-ratio:1.44/1){
- .intro .lead .intro-actions{flex-flow:column;align-items:flex-start;gap:9px}
+ .intro .lead .intro-actions{flex-flow:row wrap;align-items:center;gap:4px 14px}
  .intro .lead .intro-actions a{min-height:44px;font-size:clamp(14px,1.34vw,20px)}
- .intro .lead .intro-actions .lead-reel{padding-inline:.68em}
+ .intro .lead .intro-actions .lead-reel{padding-inline:0}
  .intro .lead .lead-facts{font-size:clamp(14px,min(1.6vw,2.4svh),22px)}
 }
 @media(orientation:landscape) and (max-height:545px){
- .intro .lead{width:30vw;bottom:4svh}
+ .intro .lead{width:min(34vw,calc(var(--major) - var(--portrait-size) * .52 - var(--pad) - 1vw));bottom:4svh}
  .intro .lead :is(p,h1):first-child{font-size:clamp(21px,5.9svh,32px)}
  .intro .lead .lead-facts{font-size:13px;margin-top:9px;line-height:1.3}
- .intro .lead .intro-actions{margin-top:12px;gap:8px}
- .intro .lead .intro-actions a{font-size:13px;padding:.72em .92em;min-height:40px}
+ .intro .lead .intro-actions{margin-top:12px;gap:1px 13px}
+ .intro .lead .intro-actions a{font-size:13px;padding:.72em .92em;min-height:44px;flex:none}
  .intro .lead .intro-actions .estimate svg{display:none}
 }
 @media(orientation:landscape) and (max-height:425px),
@@ -205,6 +290,7 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
  .intro .lead .intro-actions{margin-top:10px}
  .intro .lead{bottom:3.5svh}
  .intro .word{font-size:min(20vw,40svh)}
+ .intro .lead .intro-actions{flex-wrap:wrap}
 }
 #solutions{scroll-margin-top:var(--head)}
 .dm-list .dm-text{margin-bottom:1em}
@@ -236,11 +322,7 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
  .nv-combined p{grid-column:auto;grid-row:auto;max-width:53ch}
 }
 
-.intro .word .signature{top:80%}
-@media(orientation:portrait) and (min-aspect-ratio:2/3){
- .intro .word{top:21%}
- .intro .portrait{height:72%}
-}
 @media(orientation:landscape) and (min-aspect-ratio:2/1){
- .intro .word{font-size:min(20vw,42svh);top:calc(var(--head) + 11svh)}
+ .intro{--word-axis:calc(var(--head) + 11svh)}
+ .intro .word{font-size:min(20vw,42svh)}
 }

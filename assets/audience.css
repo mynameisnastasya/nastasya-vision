@@ -10,8 +10,8 @@ a:focus-visible,video:focus-visible{outline:3px solid var(--thread);outline-offs
 img,video{display:block;max-width:100%}
 h1,h2,h3,p,dd,dl{margin:0}
 h1,h2,h3{font-weight:435;line-height:1;letter-spacing:-.068em;text-wrap:balance}
-h1{font-size:clamp(60px,7.85vw,176px);margin:.27em 0 .4em}
-h2{font-size:clamp(52px,5.85vw,128px)}
+h1{font-size:clamp(60px,7.85vw,142px);margin:.27em 0 .4em}
+h2{font-size:clamp(48px,5.85vw,102px)}
 em{font:530 italic 1.12em/.87 'Cormorant Garamond',Georgia,serif;letter-spacing:-.061em}
 p{text-wrap:pretty}
 header,footer,nav,.nl-logo,.nl-actions{display:flex;align-items:center;gap:clamp(15px,2.1vw,50px)}
@@ -26,8 +26,8 @@ header nav>a:hover,footer a:hover{text-decoration:underline}
 .nl-actions{flex-wrap:wrap;gap:8px 1.5em;margin-top:1.7em}
 .nl-actions>a:not(.nl-pill){font-size:.93em}
 .nl-hero,.nl-steps,.nl-example,.nl-rates,.nl-final{padding:var(--space) var(--pad)}
-.nl-hero,.nl-steps,.nl-example,.nl-final{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5.2vw}
-.nl-hero{padding-block:clamp(48px,5vw,92px);grid-template-columns:1.04fr 1fr}
+.nl-hero,.nl-steps,.nl-example,.nl-final{display:grid;grid-template-columns:minmax(0,1.618034fr) minmax(0,1fr);align-items:center;gap:5.2vw}
+.nl-hero{padding-block:clamp(48px,5vw,92px)}
 .nl-hero em{display:block;color:var(--thread)}
 .nl-lead{max-width:30em}
 .nl-reply{margin-top:.85em;color:#484a45;font-size:.88em}
@@ -44,14 +44,14 @@ header nav>a:hover,footer a:hover{text-decoration:underline}
  .nl-visual svg{animation:weave 70s linear infinite}
  @keyframes weave{to{transform:rotate(360deg)}}
 }
-.nl-steps{border-top:1px solid var(--line);align-items:start;grid-template-columns:.95fr 1fr}
+.nl-steps{border-top:1px solid var(--line);align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.618034fr)}
 .nl-steps dl>div{padding-block:1.5em;border-top:1px solid var(--line)}
 .nl-steps dl>div:first-child{padding-top:0;border-top:0}
 .nl-steps dl>div:last-child{padding-bottom:0}
 .nl-steps dt{display:flex;align-items:baseline;gap:.75em;font-size:clamp(24px,2.05vw,42px);font-weight:500;line-height:1.2;letter-spacing:-.049em}
 .nl-steps dt span{font-size:.65em;color:#546639;font-weight:525;letter-spacing:-.01em}
 .nl-steps dd{font-size:.96em;color:#464940;margin:.62em 0 0 2.82em;text-wrap:pretty}
-.nl-example{background:var(--ink);color:var(--paper);grid-template-columns:.95fr 1.25fr;gap:4vw}
+.nl-example{background:var(--ink);color:var(--paper);grid-template-columns:minmax(0,1fr) minmax(0,1.618034fr);gap:4vw}
 .nl-example h2{font-size:clamp(46px,4.8vw,111px);margin:.3em 0 .44em}
 .nl-example p{max-width:34em}
 .nl-example .nl-kicker{color:var(--leaf)}
@@ -67,7 +67,7 @@ header nav>a:hover,footer a:hover{text-decoration:underline}
 .nl-scope span{font-size:.7em;text-decoration:underline;text-underline-offset:.25em;font-weight:440;letter-spacing:-.02em}
 .nl-brief{border:1px solid var(--line);border-radius:60px;padding:.82em 1.35em;font-size:.95em;text-decoration:none}
 .nl-brief:hover{background:#e7ecd8}
-.nl-decision{display:grid;grid-template-columns:1.45fr 1fr;gap:5vw;align-items:start;margin-top:2em}
+.nl-decision{display:grid;grid-template-columns:minmax(0,1.618034fr) minmax(0,1fr);gap:5vw;align-items:start;margin-top:2em}
 .nl-decision>div:first-child{display:flex;flex-wrap:wrap;gap:0 1.8em}
 .nl-decision>div:first-child p{width:100%}
 .nl-decision p+p{margin-top:1em}
@@ -82,7 +82,7 @@ footer{flex-wrap:wrap;gap:8px 1.6em}
 footer a:first-child{margin-right:auto}
 @media(max-width:1060px){
  .nl-hero .nl-actions,.nl-example .nl-actions,.nl-final .nl-actions{gap:.36em 1em}
- .nl-example{grid-template-columns:1fr 1fr}
+ .nl-example,.nl-final{grid-template-columns:1fr 1fr}
  h1{font-size:7vw}
 }
 @media(max-width:800px){
