@@ -211,7 +211,7 @@ def render(en):
     def tr(ru, eng):
         return eng if en else ru
     def action(key):
-        return f'<a class="contact rates-ask" href="#brief-{key}" data-pick="{RATES[key].title[en]}">{tr("Обсудить задачу","Discuss this project")}</a>'
+        return f'<a class="contact rates-ask" href="#brief-{key}" data-pick="{RATES[key].title[en]}">{tr("Обсудить задачу","Discuss scope")}</a>'
 
     def example(key):
         if key in STEPS:
@@ -232,6 +232,9 @@ def render(en):
         # Existing booking server accepts only the original service codes.
         if key not in BOOKABLE or (not en and key in ('ios','store','audit')):
             book = ''
+        # English enquiries are quoted before choosing a payment method; Russian booking unchanged.
+        if en:
+            book = '<small>Quote after brief</small>'
         low, high = rate.usd if en else (rate.rub, None)
         bounds = f'data-min="{low or ""}" data-max="{high or ""}" data-plus="{int(rate.more)}"'
         return f"""          <details id="price-{key}" data-family="{group}" {bounds}>
