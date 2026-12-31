@@ -1,12 +1,76 @@
-<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer"><title>Личный просмотр</title><style>body{font:17px system-ui;background:#faf8f4;color:#342623;display:grid;height:93vh;place-items:center}</style><main>Открываем страницу…</main><script>
-(async()=>{try{
-const token=location.hash.slice(1)
-if(!/^[A-Za-z0-9_-]{43}$/.test(token))throw Error()
-const k=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),x=>x.charCodeAt(0))
-const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt'])
-const response=await fetch('content.bin?v=9b33afeabad9632bdb7dc577',{cache:'no-store',referrerPolicy:'no-referrer'})
-const raw=await response.arrayBuffer()
-const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))
-document.open();document.write(new TextDecoder().decode(data));document.close()
-}catch{document.querySelector('main').textContent='Страница недоступна. Проверьте полную ссылку.'}})()
-</script></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Личный просмотр</title>
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#faf8f4;color:#314f49;font:16px/1.46 system-ui,sans-serif;text-align:center}
+main{width:min(315px,78vw);margin:0 auto;display:grid;justify-items:center;gap:18px}
+section{height:3px;background:#ddd7ce;border-radius:4px;overflow:hidden;width:100%}
+span{display:block;background:#31594f;height:100%;width:3%;transition:width .3s ease}
+p{font-size:13px;margin:0;color:#665e51}
+svg{width:44px}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M5 47V24a21 21 0 0142 0v23zM12 47V25a14 14 0 0128 0v22M26 11v36M12 32h28M2 47h48"/></svg>
+<div role="status" aria-live="polite">Открываем страницу…</div>
+<section><span></span></section>
+<p></p>
+</main>
+<script>
+(async()=>{
+ const main=document.querySelector('main'),status=main.querySelector('div'),bar=document.querySelector('span'),note=document.querySelector('p')
+ try{
+ const token=location.hash.slice(1)
+ if(!/^[A-Za-z0-9_-]{43}$/.test(token)||!crypto.subtle)throw Error()
+ const k=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),x=>x.charCodeAt(0))
+ const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt'])
+ const parts=[["6a57879339cb4d50d63fc7b83e79e553.bin",0,7200000],["1fe0073d7f0faa86b9481cbf465026bc.bin",7200000,4438924]],size=11638924
+ let loaded=0,next=0,received=parts.map(()=>0)
+ const raw=new Uint8Array(size)
+ async function load(){
+  while(next<parts.length){
+   const at=next++, [file,offset,length]=parts[at]
+   let ok=false
+   for(let n=0;n<2&&!ok;n++){
+    try{
+     const res=await fetch(file,{cache:n?'reload':'default',referrerPolicy:'no-referrer',credentials:'same-origin'})
+     if(!res.ok)throw Error('file')
+     if(!res.body){
+      const bytes=new Uint8Array(await res.arrayBuffer())
+      if(bytes.length!==length)throw Error('size')
+      raw.set(bytes,offset);loaded+=length
+     }else{
+      const stream=res.body.getReader()
+      let count=0
+      for(;;){
+       const {done,value}=await stream.read()
+       if(done)break
+       if(count+value.length>length)throw Error('size')
+       raw.set(value,offset+count);count+=value.length;received[at]=count;const pct=received.reduce((a,b)=>a+b,0)*100/size
+       note.textContent=Math.min(99,Math.floor(pct))+' %'
+       bar.style.width=Math.max(parseFloat(bar.style.width||'3'),Math.min(99,pct))+'%'
+      }
+      if(count!==length)throw Error('size')
+      loaded+=length
+     }
+     ok=true
+    }catch{if(n)throw Error('network')}
+   }
+  }
+ }
+ await Promise.all([load(),load()])
+ if(loaded!==size)throw Error()
+ bar.style.width='100%';status.textContent='Подготавливаем просмотр…';note.textContent=''
+ const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.subarray(0,12)},key,raw.subarray(12))
+ document.open();document.write(new TextDecoder().decode(data));document.close()
+ }catch(error){
+  main.textContent=error?.message==='network'?'Не удалось загрузить страницу. Проверьте соединение и обновите её.':'Страница недоступна. Проверьте полную ссылку.'
+ }
+})()
+</script></body></html>
