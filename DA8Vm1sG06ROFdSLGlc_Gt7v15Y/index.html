@@ -1,0 +1,12 @@
+<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer"><title>Личный просмотр</title><style>body{font:17px system-ui;background:#faf8f4;color:#342623;display:grid;height:93vh;place-items:center}</style><main>Открываем страницу…</main><script>
+(async()=>{try{
+const token=location.hash.slice(1)
+if(!/^[A-Za-z0-9_-]{43}$/.test(token))throw Error()
+const k=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),x=>x.charCodeAt(0))
+const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt'])
+const response=await fetch('content.bin',{cache:'no-store',referrerPolicy:'no-referrer'})
+const raw=await response.arrayBuffer()
+const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))
+document.open();document.write(new TextDecoder().decode(data));document.close()
+}catch{document.querySelector('main').textContent='Страница недоступна. Проверьте полную ссылку.'}})()
+</script></html>
