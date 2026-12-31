@@ -149,6 +149,16 @@ dialog::backdrop{background:#242d29}
 @media(max-width:510px){.metal{grid-template-columns:1fr}.tile{display:grid;grid-template-columns:103px auto;gap:15px}.tile img,.tile figure img{width:103px;aspect-ratio:1}.tile figure{height:103px}.tile figure .met{aspect-ratio:1}.tile h3{margin:0 0 7px;font-size:22px}.tile p{font-size:14px}.tile h3 span{display:block;margin-bottom:4px}.meta{letter-spacing:.12em}}
 @media(max-width:374px){.tabs a{font-size:13px}.tabs i{display:none}.brand small{display:none}.brand strong{font-size:11px}.brand svg{width:25px}.navmob select{font-size:15px}.wrap{padding-inline:12px}.navmob{gap:5px}.item strong{font-size:14.5px}.btn{font-size:13px}.tile{grid-template-columns:81px auto;gap:12px}.tile figure,.tile figure img{width:81px;height:81px}.overlaybar b{max-width:29%}.tint small{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.editions{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 0 12px;border-bottom:1px solid var(--line)}
+.editions>a,.editions>span{display:flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid transparent;border-radius:32px;font-size:13px;font-weight:500;color:#43544e;line-height:1.4}
+.editions>span{background:#e5ece8;border-color:#d2dfd9;color:#1e413a}
+.editions>a:hover{background:white;border-color:#d2dfd9}
+.editions i{flex:none;width:42px;height:17px;display:block;border-radius:11px;box-shadow:0 0 0 1px #2b37331a inset;background:linear-gradient(110deg,#f9f7f0 0 27%,#d5c8b8 28% 55%,#af9379 56% 79%,#645143 80%)}
+.editions .tide i{background:linear-gradient(110deg,#f8f6f0 0 18%,#d7e1e6 19% 34%,#94a7a4 35% 59%,#af9882 60% 78%,#293932 79%)}
+.editions+main .toc{margin:15px 0 23px}
+@media(max-width:750px){.editions{gap:2px;justify-content:space-between;padding:10px 0}.editions :is(span,a){padding:8px 10px;gap:7px;font-size:12.5px}.editions i{width:31px;height:15px}}
+@media(max-width:390px){.editions :is(span,a){padding-inline:7px;font-size:12px}.editions i{width:24px}}
+@media(max-width:338px){.editions :is(span,a){padding-inline:5px;gap:4px;font-size:11.8px}.editions i{width:20px}}
 </style>
 </head>
 <body>
@@ -175,6 +185,7 @@ dialog::backdrop{background:#242d29}
 </nav>
 <a class="back" href="../"><svg aria-hidden="true"><use href="#arrow"/></svg>3D-прогулка</a>
 </header>
+<nav class="editions" aria-label="Выбор палитры"><span aria-current="page"><i></i>Жемчуг и дуб</span><a href="shore/" id="other-edition" class="tide"><i></i>Жемчужный берег</a></nav>
 <main>
 <section id="view">
 <nav class="toc" aria-label="Выбор листа"></nav>
@@ -419,6 +430,8 @@ saveAll.onclick=async()=>{
  }catch{showMessage('Не удалось загрузить все листы. Попробуй ещё раз.')}
  finally{saveAll.innerHTML=before;saveAll.disabled=false}
 }
+function newVersion(){const hash=location.hash;document.getElementById('other-edition').href='shore/'+(/^#(0[1-9]|10|items|samples|checks)$/.test(hash)?hash:'')}
+newVersion();addEventListener('hashchange',newVersion)
 buildnav();palette();addEventListener('hashchange',route);route()
 </script>
 </body>
