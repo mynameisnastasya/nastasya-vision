@@ -19,7 +19,7 @@ h1,h2,p,figure,ol,dl {margin:0}
 .bar,.actions,.more {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .bar {padding:20px 0;border-bottom:1px solid var(--rule)}
 .brand {font-size:1.9rem;letter-spacing:-.07em;text-decoration:none;font-weight:560;display:inline-flex;align-items:center;gap:.35em}
-.brand:before{content:"";flex:none;width:1.1em;height:1.1em;background:url("../assets/nastasya.svg?v=stays1") center/contain no-repeat}
+.brand:before{content:"";flex:none;width:1.1em;height:1.1em;background:url("../assets/nastasya.svg?v=stais1") center/contain no-repeat}
 .bar .brand{white-space:nowrap;min-height:44px}
 @media(max-width:435px){
   .bar a.brand{font-size:clamp(1rem,5vw,1.34rem)}

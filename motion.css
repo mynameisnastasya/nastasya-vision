@@ -9,6 +9,7 @@
   .word i{animation:letter .92s cubic-bezier(.16,.84,.24,1) both;animation-delay:calc(var(--n)*42ms)}
   .word i:nth-child(2){--n:1}.word i:nth-child(3){--n:2}.word i:nth-child(4){--n:3}
   .word i:nth-child(5){--n:4}.word i:nth-child(6){--n:5}.word i:nth-child(7){--n:6}.word i:nth-child(8){--n:7}
+  .word i:nth-child(9){--n:8}.word i:nth-child(10){--n:9}.word i:nth-child(11){--n:10}
   .word i:first-child{--n:0}
   /* The bottom inset grows with the offset, so the mask itself never moves. */
   @keyframes letter{

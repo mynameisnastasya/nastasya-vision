@@ -11,6 +11,6 @@
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 nav .who{display:inline-flex;align-items:center;justify-content:center;gap:.35em;min-height:44px;font-size:19px;font-weight:560;letter-spacing:-.055em;white-space:nowrap}
-nav .who:before{content:"";width:1.4em;height:1.4em;background:currentColor;-webkit-mask:url("../assets/nastasya.svg?v=stays1") center/contain no-repeat;mask:url("../assets/nastasya.svg?v=stays1") center/contain no-repeat}
+nav .who:before{content:"";width:1.4em;height:1.4em;background:currentColor;-webkit-mask:url("../assets/nastasya.svg?v=stais1") center/contain no-repeat;mask:url("../assets/nastasya.svg?v=stais1") center/contain no-repeat}
 @media(max-width:515px){nav .who span{display:none}nav .who{min-width:36px}}
 @media(max-width:360px){nav{font-size:13px;gap:5px}}

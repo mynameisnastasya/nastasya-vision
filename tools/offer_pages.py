@@ -46,7 +46,7 @@ def page(en, paths, title, description, label, heading, picture, alt, body, acti
   <link rel="alternate" hreflang="en" href="{SITE}{paths[1]}">
   <link rel="alternate" hreflang="x-default" href="{SITE}{paths[0]}">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="stays space">
+  <meta property="og:site_name" content="stais.space">
   <meta property="og:locale" content="{tr('ru_RU','en_US')}">
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
@@ -55,18 +55,18 @@ def page(en, paths, title, description, label, heading, picture, alt, body, acti
   <meta property="og:image:alt" content="{escape(alt)}">
   <meta property="og:image:width" content="{social_w}"><meta property="og:image:height" content="{social_h}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="{base}icon.svg?v=stays1" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="{base}assets/touch-icon.png?v=stays1">
+  <link rel="icon" href="{base}icon.svg?v=stais1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{base}assets/touch-icon.png?v=stais1">
   <link rel="stylesheet" href="{base}projects/fonts/onest.css">
   <link rel="stylesheet" href="{base}projects/fonts/cormorant-garamond.css">
-  <link rel="stylesheet" href="{base}guides/guide.css?v=stays1">
+  <link rel="stylesheet" href="{base}guides/guide.css?v=stais1">
   <link rel="stylesheet" href="{base}services/service.css?v=scope2">
   <script type="application/ld+json">{json.dumps(graph,ensure_ascii=False,separators=(',',':'))}</script>
   <script defer src="{base}source.js?v=requests1"></script>{calc}
 </head>
 <body id="top">
 <header class="bar">
-  <a class="brand" href="{base}{home}" aria-label="{tr('stays space, на главную','stays space home')}"><span>stays space</span></a>
+  <a class="brand" href="{base}{home}" aria-label="{tr('stais.space, на главную','stais.space home')}"><span>stais.space</span></a>
   <a class="language" lang="{tr('en','ru')}" hreflang="{tr('en','ru')}" href="{base}{paths[not en]}" aria-label="{tr('English','Русский')}">{tr("EN","RU")}</a>
   <a class="btn" href="{base}{home}#brief{action}">{tr('Обсудить проект','Get a quote')}</a>
 </header>
@@ -122,7 +122,7 @@ def service(slug, data, en):
                (service_url('app',en),'Telegram Mini App'),
                (service_url('audit' if key != 'audit' else 'landing', en),tr('UX-аудит','Product audit') if key != 'audit' else tr('Лендинг','Landing page'))]
     offers = [row for row in catalog(en)['itemListElement'] if row['url'].split('#price-')[-1] in keys]
-    return page(en,paths,value('title')+tr(' · Настасья',' · Nastasya'),value('description'),RATES[key].title[en],
+    return page(en,paths,value('title')+' · stais.space',value('description'),RATES[key].title[en],
                 value('name'),pic,caption[en],body,'-'+key,related,
                 {'@type':'Service','serviceType':value('name'),'offers':offers})
 
@@ -214,7 +214,7 @@ def calculator(en):
       <a class="btn" href="{home}#brief">{tr("Описать задачу","Describe my project")}</a>
     </section>'''
     return page(en, COST, title, description, tr('Калькулятор','Calculator'), title,
-                'assets/og/'+tr('index.jpg','index-en.jpg'), tr('Настасья Баклыкова','Nastasya Baklykova'),
+                'assets/og/'+tr('index.jpg','index-en.jpg')+'?v=stais1', tr('Настасья Баклыкова','Nastasya Baklykova'),
                 body,'', [(tr('guides/site-or-bot.html','en/site-or-bot.html'),tr("Как выбрать формат","Choose a format")),
                           (service_url('audit',en),tr('Аудит проекта','Product audit')),
                           (service_url('care',en),tr('Сопровождение','Maintenance'))],

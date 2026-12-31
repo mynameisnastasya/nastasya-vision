@@ -23,7 +23,7 @@ def main():
     halves = re.findall(r'<path id="stays-[ab]"[^>]* d="([^"]+)"', mark)
     assert len(halves) == 2 and halves[0] == halves[1]
     assert 'transform="rotate(180 50 50)"' in mark
-    assert '<title>stays space</title>' in read('assets/stays-space.svg')
+    assert '<title>stais.space</title>' in read('assets/stays-space.svg')
     for page in [*home, read('icon.svg'), *(f.read_text() for f in (ROOT / 'cases').glob('*.html'))]:
         assert page.count(mark) == 1, 'Inconsistent portfolio logo'
     for document in home:
@@ -39,7 +39,7 @@ def main():
         initial = re.sub(r'<template\b.*?</template>', '', head, flags=re.S)
         assert not re.search(r'<link rel="stylesheet"[^>]+href="lab/', initial)
         cover = document.split('<div class="word"', 1)[1].split('<img src="assets/studio.webp"', 1)[0]
-        assert ''.join(re.findall(r'<i>([a-z])</i>', cover)) == 'nastasya'
+        assert ''.join(re.findall(r'<i>([a-z.])</i>', cover)) == 'stais.space'
         assert 'class="signature"' in cover
         assert document.count('class="cost-label"') == len(projects)
         # Both the compact picker and the wide bar use the same filter buttons.

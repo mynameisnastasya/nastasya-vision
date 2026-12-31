@@ -1,4 +1,4 @@
-# Настасья Баклыкова · stays space
+# Настасья Баклыкова · stais.space
 
 [Портфолио](https://nastasya.space/) · [Галерея](https://nastasya.space/#gallery) · [Услуги и цены](https://nastasya.space/#prices) · [Обсудить проект](https://nastasya.space/#brief) · [English](https://nastasya.space/en.html)
 

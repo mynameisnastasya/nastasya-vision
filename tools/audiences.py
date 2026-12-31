@@ -151,10 +151,10 @@ def build(slug, data, en):
     url=slugs[lang]
     def to_brief(key):
         return f'{home}?goal={slug}#brief-{key}'
-    title = phrase('title') + tr(' · Настасья',' · Nastasya')
+    title = phrase('title') + ' · stais.space'
     intro = phrase('intro')
     project=data['case']
-    picture=SITE+'assets/og/'+slug+'-'+lang+'.jpg'
+    picture=SITE+'assets/og/'+slug+'-'+lang+'.jpg?v=stais1'
     chapter = phrase('link') if isinstance(data['link'], tuple) else data['link']
     proof_url=base+tr('cases/','en/')+project+'.html'
     primary_key=data['primary_en'] if en and 'primary_en' in data else data['primary']
@@ -204,7 +204,7 @@ def build(slug, data, en):
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(intro)}">
   <meta property="og:title" content="{escape(title)}">
-  <meta property="og:site_name" content="stays space">
+  <meta property="og:site_name" content="stais.space">
   <meta property="og:locale" content="{tr('ru_RU','en_US')}">
   <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="website">
@@ -219,16 +219,16 @@ def build(slug, data, en):
   <link rel="alternate" hreflang="ru" href="{slugs['ru']}">
   <link rel="alternate" hreflang="en" href="{slugs['en']}">
   <link rel="alternate" hreflang="x-default" href="{slugs['ru']}">
-  <link rel="icon" href="{base}icon.svg?v=stays1">
+  <link rel="icon" href="{base}icon.svg?v=stais1">
   <link rel="stylesheet" href="{base}projects/fonts/onest.css">
   <link rel="stylesheet" href="{base}projects/fonts/cormorant-garamond.css">
-  <link rel="stylesheet" href="{base}assets/audience.css?v=stays2">
+  <link rel="stylesheet" href="{base}assets/audience.css?v=stais2">
   <script type="application/ld+json">{jsonld}</script>
   <script defer src="{base}source.js?v=requests1"></script>
 </head>
 <body class="nl-{slug}">
   <header>
-    <a class="nl-logo" href="{home}" aria-label="{tr("stays space, на главную","stays space home")}"><img src="{base}assets/nastasya.svg?v=stays1" width="38" height="38" alt="">stays space</a>
+    <a class="nl-logo" href="{home}" aria-label="{tr("stais.space, на главную","stais.space home")}"><img src="{base}assets/nastasya.svg?v=stais1" width="38" height="38" alt="">stais.space</a>
     <nav aria-label="{tr("Меню","Menu")}">
       <a href="{home}#solutions">{tr('Решения','Solutions')}</a>
       <a href="#rates">{tr("Цены","Pricing")}</a>

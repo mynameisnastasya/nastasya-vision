@@ -88,7 +88,7 @@ def main():
         if page.missing_hrefs:
             errors.append(f'{url} has {page.missing_hrefs} links without an href')
         for key, expected in [('og:title', page.tags['title']), ('og:description', page.tags['description']),
-                              ('og:site_name', ['stays space']), ('og:url', [url])]:
+                              ('og:site_name', ['stais.space']), ('og:url', [url])]:
             if page.tags[key] != expected:
                 errors.append(f'{url} inconsistent or repeated {key}')
         if len(page.tags['og:image']) != 1 or not page.tags['og:image'][0].startswith(SITE):

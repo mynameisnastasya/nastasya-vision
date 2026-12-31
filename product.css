@@ -166,7 +166,9 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
 @media(max-width:990px){.nav nav a.nav-bio[href="#about"]{display:none}}
 /* Leave a margin between type and the jacket, even at tablet aspect ratios. */
 @media(orientation:landscape){
- .intro .portrait{left:clamp(50%,calc(34% + 34svh),60%)}
+ /* Keep the separator and the second s clear of the hairline. */
+ .intro .word{top:max(22.4%,calc(var(--head) + 6.8vw))}
+ .intro .portrait{left:clamp(50%,calc(34% + 34svh),60%);height:clamp(62%,calc(80% - 7.3vw),70.5%);min-height:0}
  .intro .lead{left:var(--pad);width:31vw;bottom:8%}
  .intro .lead:before{display:none}
  .intro .lead .intro-actions{gap:clamp(12px,1.32vw,28px)}
@@ -202,7 +204,7 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
  .intro .lead .lead-facts{display:none}
  .intro .lead .intro-actions{margin-top:10px}
  .intro .lead{bottom:3.5svh}
- .intro .word{font-size:min(25vw,49svh)}
+ .intro .word{font-size:min(20vw,40svh)}
 }
 #solutions{scroll-margin-top:var(--head)}
 .dm-list .dm-text{margin-bottom:1em}
@@ -232,4 +234,13 @@ html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
 @media(max-width:790px){
  .nv-combined{grid-template-columns:1fr;gap:10px;padding:21px 21px 12px;margin-bottom:42px}
  .nv-combined p{grid-column:auto;grid-row:auto;max-width:53ch}
+}
+
+.intro .word .signature{top:80%}
+@media(orientation:portrait) and (min-aspect-ratio:2/3){
+ .intro .word{top:21%}
+ .intro .portrait{height:72%}
+}
+@media(orientation:landscape) and (min-aspect-ratio:2/1){
+ .intro .word{font-size:min(20vw,42svh);top:calc(var(--head) + 11svh)}
 }
