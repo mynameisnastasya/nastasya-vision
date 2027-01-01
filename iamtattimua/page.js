@@ -32,8 +32,10 @@ header.classList.add('has-menu');
 
 // The visitor can edit the draft in Telegram. Nothing is sent here.
 document.querySelectorAll('.inquiry').forEach(link => {
-  const message = 'Таня, привет! Я с сайта. Меня интересует «' + link.dataset.service
-    + '». Подскажешь, сколько это стоит и когда можно начать?';
+  const service = link.dataset.service;
+  const message = 'Таня, привет! Я с сайта. ' + (service
+    ? 'Меня интересует «' + service + '». Подскажешь, сколько это стоит и когда можно начать?'
+    : 'Хочу обсудить ');
   link.href += '?text=' + encodeURIComponent(message);
 });
 
@@ -127,6 +129,47 @@ if (destinations.has(location.hash.slice(1))) {
   // Initial browser fragment scrolling runs after deferred scripts.
   window.addEventListener('load', restorePanel, {once: true});
 }
+
+// Short answers become an editable Telegram draft. Nothing leaves the page.
+const letter = document.querySelector('.letter');
+const wishes = {
+  blog: 'Хочу найти свой стиль и темы для Reels',
+  strategy: 'Хочу запустить продукт через блог',
+  matrix: 'Хочу разобраться в своих талантах',
+  session: 'Хочу решить один конкретный вопрос',
+  support: 'Хочу работать вместе каждую неделю'
+};
+
+function writeDraft() {
+  const {now, want, job} = letter.elements;
+  const about = job.value.trim().replace(/[.!\s]+$/, '');
+  const format = wishes[want.value] && byId(want.value + '-name').textContent;
+  const text = ['Таня, привет! Я с сайта.', now.value, about && 'О себе: ' + about + '.',
+    format
+      ? wishes[want.value] + '. Думаю про формат «' + format + '». Подскажешь, сколько это стоит и когда можно начать?'
+      : 'Подскажешь, какой формат мне подойдёт, сколько это стоит и когда можно начать?'
+  ].filter(Boolean).join(' ');
+  letter.querySelector('.draft').textContent = text;
+  byId('send').href = letter.action + '?text=' + encodeURIComponent(text);
+}
+
+letter.addEventListener('input', writeDraft);
+letter.addEventListener('submit', event => {
+  event.preventDefault();
+  byId('send').click();
+});
+// The format someone reads above is already selected in the message.
+choices.forEach(button => button.addEventListener('click', () => {
+  if (button.getAttribute('aria-expanded') !== 'true') return;
+  letter.elements.want.value = panelId(button);
+  writeDraft();
+}));
+document.querySelector('[data-unsure]').addEventListener('click', () => {
+  letter.elements.want.value = 'any';
+  writeDraft();
+});
+writeDraft();
+letter.classList.add('ready');
 
 const ideas = [
   [
