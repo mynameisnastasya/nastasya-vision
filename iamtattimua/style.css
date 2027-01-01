@@ -144,6 +144,7 @@ details[open] summary{color:var(--wine)}
 .path dd{margin:0}
 .story-body p+p{margin-top:1em}
 .topics{margin:.7em 0 0;padding:0 0 0 1.1em}
+.brands{margin-top:.9em}
 .topics li+li{margin-top:.55em}
 .topics li::marker{color:var(--wine)}
 .topics li strong{color:var(--wine)}
