@@ -1,5 +1,5 @@
 /* Nastasya Vision – portrait, signature and focus. */
-:root{--leaf:#c7e4a5;--dark:#111310;--paper:#f8f8f5;--ink:#151714;--track:174svh}
+:root{--leaf:#c7e4a5;--dark:#111310;--paper:#f8f8f5;--ink:#151714;--track:118svh}
 html{scrollbar-gutter:stable}
 .bypass{position:fixed;top:12px;left:18px;transform:translateY(-165%);background:var(--leaf);padding:12px 22px;border-radius:99px;z-index:40}
 .bypass:focus{transform:none}
@@ -28,7 +28,7 @@ html{scrollbar-gutter:stable}
 .finish-links .choose:after{rotate:90deg}
 .bio .detail{border-radius:5px}
 @media(max-aspect-ratio:1/1){
- :root{--track:145svh}
+ :root{--track:92svh}
  .signature{width:29%;top:69%;right:-.5%;rotate:-12deg;color:#607d3b}
 }
 @media(max-width:680px) and (orientation:portrait){
@@ -49,6 +49,8 @@ html{scrollbar-gutter:stable}
 .work-feed.entering{overflow:hidden;overflow:clip}
 .work-heading{align-items:baseline;margin-bottom:clamp(26px,3vw,66px);gap:1.15em}
 .work-heading h2{font-size:min(6.75vw,11svh,9rem)}
+#work .work-heading>div:first-child{flex-wrap:wrap;row-gap:0}
+#work .work-summary{flex:0 0 100%;max-width:none;margin-top:.55em}
 .work-grid{--col:clamp(24px,3.4vw,65px);--gap:clamp(54px,5.9vw,110px);gap:0 var(--col);align-items:stretch}
 .work-grid .project:not(.compact){padding-block-end:var(--gap)}
 .project{isolation:isolate}

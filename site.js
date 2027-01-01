@@ -407,7 +407,7 @@
     for (const card of cards) card.hidden = value !== 'all' && !card.dataset.group.split(' ').includes(value);
     const offers = $('.work-offer');
     const subset = value === 'sites' ? (english ? ['landing','website','store'] : ['landing','sitebiz','website']) : value === 'telegram' ? ['bot','crm','app'] : [];
-    $('.work-summary').hidden = subset.length > 0;
+    $('.work-summary').hidden = value !== 'all';
     offers.hidden = !subset.length;
     offers.replaceChildren();
     if (subset.length) {
