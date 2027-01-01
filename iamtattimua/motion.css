@@ -1,0 +1,102 @@
+/* Continuous transitions keep the document scroll and deep links native. */
+.page-progress{display:block;position:absolute;bottom:-1px;left:0;right:0;height:2px;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#8e2449 0%,#d78978 70%,#c58c41)}
+#menu a{position:relative}
+#menu a[aria-current]{color:var(--wine)}
+@media(min-width:941px){
+  #menu a:after{content:"";position:absolute;inset:auto 0 6px;height:1px;background:#a54c58;transform:scaleX(0);transition:transform .44s ease}
+  #menu a[aria-current]:after{transform:scaleX(1)}
+}
+.title-line{display:inline-block}
+.hero{z-index:1}
+.sky img{transform-origin:55% 100%}
+.sky:after{background:linear-gradient(0deg,#fff7f5,transparent 12%),linear-gradient(90deg,#fff3ed6b,transparent 63%)}
+.sky-thread,.lotus-seam,.night-lights,.page-progress{pointer-events:none;user-select:none}
+.sky-thread{position:absolute;z-index:2;left:0;width:100%;height:clamp(58px,8vw,158px);bottom:0;transform:translateY(50%)}
+.sky-thread>svg:first-child{width:100%;height:100%;overflow:hidden}
+.sky-thread path{vector-effect:non-scaling-stroke}
+.thread-star,.thread-starlet{position:absolute;aspect-ratio:1;width:clamp(24px,3vw,54px);height:auto;translate:-50% -50%;color:#b27539;left:17%;top:33%;filter:drop-shadow(0 0 5px #fff0c3)}
+.thread-star svg{width:100%;height:auto}
+.thread-starlet{width:clamp(10px,1.52vw,29px);left:85%;top:28%;color:#fff8dc;filter:drop-shadow(0 0 5px #d4a16a)}
+#formats{position:relative}
+.lotus-seam{position:absolute;z-index:1;top:0;left:50%;width:clamp(230px,27vw,496px);transform:translate(-50%,-50%);color:#b77b40}
+.lotus-seam svg{width:100%;height:auto}
+.matrix-tool{border-bottom:0;--dawn:#fff7f5}
+.matrix-tool:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--dawn),transparent 110px,transparent calc(100% - 104px),var(--cream))}
+#m-orbits,#m-lines g circle{transform-box:fill-box;transform-origin:center}
+.m-wheel #m-drawing{rotate:var(--turn,0deg)}
+.m-wheel .orchid-cut{translate:0 var(--drift,0px)}
+.m-wheel .sun-cut{translate:0 calc(-1 * var(--drift,0px))}
+.matrix-tool:not([data-stage=input]) #m-drawing{rotate:0deg}
+.matrix-tool:not([data-stage=input]) .talisman{translate:none}
+.matrix-tool:not([data-stage=input]) .m-wheel .m-shrine{display:block;visibility:hidden;opacity:0;transform:scale(.22)}
+.m-wheel .m-shrine{transition:opacity .4s,visibility .4s,transform .52s cubic-bezier(.5,.02,.3,1)}
+.matrix-tool:not([data-stage=input]) .m-wheel .m-shrine{transition-duration:.34s,.35s,.49s}
+.matrix-tool[data-stage=preview] .m-wheel>.orchid-cut,.matrix-tool[data-stage=preview] .m-wheel>.sun-cut{transition:width .66s ease,top .66s,left .66s,bottom .66s,right .66s}
+.matrix-tool[data-stage=preview] #m-visual{position:relative;z-index:1}
+#m-lines,#m-preview,#m-report{animation:none}
+.photo{overflow:hidden}
+#case{background:linear-gradient(var(--cream),#fce4eb 138px,#fce4eb calc(100% - 146px),#fff1ee)}
+.about{position:relative;background:linear-gradient(#fff1ee,transparent 25%)}
+.about-curve{display:block;position:absolute;width:100%;height:clamp(46px,5vw,80px);left:0;bottom:calc(100% - 1px);pointer-events:none}
+.about-curve path{vector-effect:non-scaling-stroke}
+.picture .orchid-cut{z-index:1}
+#ask{padding-top:clamp(46px,6.5vw,110px)}
+.oracle{position:relative;overflow:visible;z-index:1;background:radial-gradient(ellipse at 50% 58%,#fff9f5,transparent 60%),linear-gradient(#fff9f5 6%,#fedfe8 63%,#efbac8 82%,#97647e 95%,#51354f)}
+.twilight{bottom:0;transform:translateY(25%) scaleX(-1)}
+.twilight .thread-star{color:#ffe4ae}
+.lesson{overflow:hidden}
+.lesson>img{z-index:-2}
+.lesson img{transform-origin:50% 60%}
+.night-lights{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#51354f,transparent 15%);z-index:-1}
+.night-lights i{position:absolute;display:block;width:var(--size);height:var(--size);background:#fff5d6;border-radius:50%;box-shadow:0 0 8px 1px #ffc980;opacity:.65;animation:pulse-star 4.7s ease-in-out infinite}
+.night-lights b{position:absolute;top:7%;right:20%;width:135px;height:1px;background:linear-gradient(90deg,#fff5dd,transparent);opacity:0;animation:meteor 9s ease-in-out 1.2s infinite}
+@keyframes meteor{0%,20%,100%{opacity:0;transform:translate(30px,-28px) rotate(-32deg) scaleX(.05)}4%{opacity:1}12%,19%{opacity:0;transform:translate(-240px,148px) rotate(-32deg) scaleX(1)}}
+@keyframes pulse-star{0%,100%{opacity:.16;transform:scale(.55)}48%{opacity:.84;transform:scale(1.1)}}
+@keyframes enter-box{from{opacity:.2;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes enter-light{from{opacity:0}to{opacity:1}}
+@keyframes deal{from{opacity:.25;transform:perspective(450px) rotateY(-70deg) scale(.85)}to{opacity:1;transform:perspective(450px) rotateY(0) scale(1)}}
+@keyframes reveal-line{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:enter-box .45s cubic-bezier(.16,.88,.21,1)}
+  dialog[open]::backdrop{animation:enter-light .34s ease}
+  #reading[open] .art{animation:deal .59s cubic-bezier(.23,.71,.26,1) both}
+  #reading[open] #idea-text,#m-checkout[open] .m-receipt:before{animation:reveal-line .47s ease both}
+  #m-checkout[open] .lotus-cut{animation:enter-box .6s cubic-bezier(.24,.8,.15,1)}
+  .btn:active{transform:scale(.976);transition-duration:.1s}
+  details[open]>p{animation:reveal-line .32s ease both}
+  .btn svg{transition:translate .32s ease}
+  .deck .art:after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(111deg,transparent 18%,#fff9e143 46%,transparent 73%);transition:transform .84s ease}
+  .deck button:is(:focus-visible,:hover) .art:after{transform:translateX(120%)}
+}
+@media(hover:hover){
+  .btn:hover .down{translate:0 3px}
+  .m-field button:hover svg{transform:scale(1.08)}
+  .m-field svg{transition:transform .26s}
+  #m-form .btn:hover svg,#m-buy:hover svg{translate:4px 0}
+  .deck button:hover{z-index:2}
+}
+@media(max-width:940px){
+  .sky:after{background:linear-gradient(0deg,#fff7f5,transparent 12%),linear-gradient(90deg,#fff3ed82,transparent 66%)}
+  nav.open{animation:enter-box .26s ease}
+}
+@media(max-width:740px){
+  .hero{background:linear-gradient(#ffedef 62%,#fff4f1)}
+  .matrix-tool{--dawn:#fff4f1}
+  .sky:after{background:linear-gradient(transparent 73%,#ffedef 99%)}
+  .sky-thread{height:54px}
+  .dawn{height:40px;bottom:0}
+  .twilight{height:65px}
+  #m-example{bottom:6px}
+  #formats{padding-top:62px}
+  .lotus-seam{width:min(215px,63vw)}
+  #case{background:linear-gradient(var(--cream),#fce4eb 115px,#fce4eb calc(100% - 110px),#ffedef)}
+  .about-curve{height:36px}
+  .photo{border-radius:50% / 7%}
+  .oracle{padding-bottom:clamp(98px,23.5vw,158px)}
+  .lesson:before{z-index:-1;background:linear-gradient(transparent,#11133394 66%,#11133313)}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-progress,.thread-spark,.night-lights b{display:none}
+  .night-lights i{opacity:.5}
+  .matrix-tool[data-stage=input] #m-drawing,.matrix-tool[data-stage=input] .talisman,.deck button{translate:none;rotate:none}
+}

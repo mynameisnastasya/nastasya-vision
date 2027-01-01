@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
   <meta name="theme-color" content="#fff6f3">
   <title>iamtattimua — Таня · Архетипы, матрица судьбы и блог</title>
-  <meta name="description" content="Личные разборы с Таней. Как найти свой стиль, выбрать темы для Reels и зарабатывать на блоге. Консультация «Блог + матрица», кейсы и бесплатный урок.">
+  <meta name="description" content="Расчёт матрицы по дате рождения, идея для Reels и личные разборы с Таней. Как найти свой стиль, выбрать темы для Reels и зарабатывать на блоге. Консультация «Блог + матрица», кейсы и бесплатный урок.">
   <meta property="og:title" content="Какой блог вести тебе? · iamtattimua">
   <meta property="og:description" content="Архетипы и матрица судьбы с Таней. Личные разборы, идеи для Reels и бесплатный урок.">
   <meta property="og:locale" content="ru_RU">
@@ -17,7 +17,13 @@
   <link rel="preload" href="display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=studio4">
+  <link rel="stylesheet" href="matrix.css?v=1">
+  <link rel="stylesheet" href="motion.css?v=1">
   <script src="page.js?v=studio3" defer></script>
+  <script src="matrix-core.js?v=1" defer></script>
+  <script src="matrix-copy.js?v=1" defer></script>
+  <script src="matrix.js?v=1" defer></script>
+  <script src="motion.js?v=1" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -32,6 +38,7 @@
     <div class="nav-bar wide">
       <a class="brand" href="#top" aria-label="iamtattimua — наверх"><img src="lotus.svg" alt="" width="46" height="40">iamtattimua</a>
       <nav id="menu" aria-label="По странице">
+        <a class="m-link" href="#calculate" hidden>Матрица</a>
         <a href="#formats">Форматы работы</a>
         <a href="#case">Кейсы</a>
         <a href="#about">Обо мне</a>
@@ -53,12 +60,87 @@
       <div class="hero-wrap wide">
         <div class="intro">
           <p class="kicker"><svg aria-hidden="true"><use href="#star"/></svg>Архетипы и матрица судьбы</p>
-          <h1 id="headline">Какой блог<br><em>вести тебе?</em><svg aria-hidden="true"><use href="#star"/></svg></h1>
-          <p class="lede">Я Таня. На консультации «Блог&nbsp;+&nbsp;матрица» мы&nbsp;найдём твой стиль, придумаем рубрики для Reels и&nbsp;решим, на&nbsp;чём ты можешь зарабатывать.</p>
+          <h1 id="headline"><span class="title-line">Какой блог</span><br><em class="title-line">вести тебе?</em><span class="talisman sun-cut" aria-hidden="true"></span></h1>
+          <p class="lede">Я Таня. Начни с&nbsp;идеи для Reels по&nbsp;дате рождения. А&nbsp;на&nbsp;консультации «Блог&nbsp;+&nbsp;матрица» подберём рубрики и&nbsp;решим, на&nbsp;чём ты можешь зарабатывать.</p>
           <div class="actions">
-            <a class="btn" href="#formats">Подобрать формат <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn m-link" hidden href="#calculate">Рассчитать матрицу <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn formats-link" href="#formats">Подобрать формат <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="watch" href="#katya"><span class="ring"><img src="katya.webp" alt="" width="46" height="46"></span>Кейс Кати: первые<br>сотрудничества</a>
           </div>
+        </div>
+      </div>
+    </section>
+    <section id="calculate" class="matrix-tool" aria-labelledby="m-title" hidden>
+      <div class="container matrix-layout">
+        <div id="m-input">
+          <p class="kicker"><svg aria-hidden="true"><use href="#star"/></svg>Бесплатный расчёт</p>
+          <h2 id="m-title">Твоя матрица<br><em>судьбы</em></h2>
+          <p class="m-lead">Введи дату рождения. Увидишь свою матрицу, узнаешь, что значит аркан в центре, и получишь первую фразу для&nbsp;Reels.</p>
+          <form id="m-form" novalidate>
+            <label for="m-date">Дата рождения</label>
+            <div class="m-field">
+              <input id="m-date" type="text" inputmode="numeric" autocomplete="off" placeholder="ДД.ММ.ГГГГ" aria-describedby="m-error m-private" required>
+              <button id="m-picker" type="button" aria-label="Выбрать дату в календаре" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M7.5 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg>
+              </button>
+              <input id="m-calendar" type="date" min="1900-01-01" aria-hidden="true" tabindex="-1" aria-label="Календарь">
+            </div>
+            <p id="m-error" role="alert"></p>
+            <button type="submit" class="btn">Рассчитать матрицу <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <p id="m-private" class="m-note">Дата остаётся в этой вкладке.</p>
+          </form>
+        </div>
+
+        <div id="m-visual">
+          <div class="m-wheel">
+            <svg id="m-drawing" viewBox="0 0 600 600" aria-hidden="true">
+              <defs>
+                <linearGradient id="m-gild" x1="0" x2=".8" y1="0" y2="1">
+                  <stop stop-color="#915120"/><stop offset=".29" stop-color="#d99c60"/><stop offset=".55" stop-color="#a75b27"/><stop offset=".8" stop-color="#e3b46d"/><stop offset="1" stop-color="#ad5929"/>
+                </linearGradient>
+                <radialGradient id="m-gem" cx=".35" cy=".21" r=".85"><stop stop-color="#c95076"/><stop offset=".8" stop-color="#8f244b"/><stop offset="1" stop-color="#601532"/></radialGradient>
+                <radialGradient id="m-pearl" cx=".32" cy=".17" r=".85"><stop stop-color="white"/><stop offset=".68" stop-color="#fff5ef"/><stop offset="1" stop-color="#f2c0c2"/></radialGradient>
+                <radialGradient id="m-amber" cx=".3" cy=".3" r=".75"><stop stop-color="#fff2cb"/><stop offset=".78" stop-color="#f3c27c"/><stop offset="1" stop-color="#df9750"/></radialGradient>
+              </defs>
+              <g id="m-orbits"></g>
+              <g id="m-lines"></g>
+            </svg>
+            <div class="m-shrine" aria-hidden="true">
+              <span class="talisman lotus-cut"></span><span class="talisman buddha-cut"></span>
+            </div>
+            <span class="talisman orchid-cut" aria-hidden="true"></span>
+            <span class="talisman sun-cut" aria-hidden="true"></span>
+            <svg class="m-glint" aria-hidden="true"><use href="#shine"/></svg>
+            <svg class="m-glint" aria-hidden="true"><use href="#shine"/></svg>
+          </div>
+          <button id="m-example" class="text-link" type="button">Посмотреть пример <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <details id="m-math" hidden>
+            <summary>Как получились числа</summary>
+            <p>Если число больше 22, складываем его цифры. Повторяем, пока не останется число от 1 до 22.</p>
+            <dl id="m-steps"></dl>
+            <p>Матрица — нумерологическая практика для размышления о себе. Примерь к себе только то, что тебе близко.</p>
+          </details>
+        </div>
+
+        <div id="m-meta" hidden>
+          <p class="m-meta-row"><span id="m-result-date"></span><button type="button" id="m-edit" class="text-link">Изменить дату</button></p>
+          <p class="kicker" id="m-status" role="status"></p>
+          <h2 id="m-headline" tabindex="-1"></h2>
+        </div>
+        <div id="m-preview" hidden>
+          <p id="m-portrait"></p>
+          <div class="m-quote"><span>Твоя первая фраза для Reels</span><blockquote id="m-hook"></blockquote></div>
+          <p class="m-includes">В полном разборе — твои таланты, предназначение, деньги, отношения и сценарий для Reels.</p>
+          <button class="btn" id="m-buy" type="button" aria-haspopup="dialog" aria-controls="m-checkout">Купить разбор · <span data-m-price></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p class="m-note">Демо-покупка. Деньги не спишутся.</p>
+        </div>
+        <div id="m-report" hidden>
+          <div id="m-chapters"></div>
+          <div class="m-report-tools">
+            <button id="m-pdf" type="button" class="btn"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg> <span>Скачать PDF</span></button>
+            <a class="text-link" href="#matrix">Разобрать с Таней <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <p class="m-note" id="m-file-status" role="status"></p>
         </div>
       </div>
     </section>
@@ -117,6 +199,7 @@
             <p>Матрицу я использую как повод для размышления о себе. Обсудим, как ты сама видишь эти ситуации.</p>
             <div class="answer-actions">
               <a class="btn inquiry" href="https://t.me/iamtattimua" data-service="Только матрица" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tg"/></svg>Узнать цену и даты</a>
+              <a class="text-link m-link" href="#calculate" hidden>Рассчитать самой<svg class="up-arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
             <small>Откроется Telegram с готовым текстом. Его можно изменить.</small>
           </article>
@@ -202,6 +285,7 @@
           <div class="picture">
             <img src="tatti.webp" width="512" height="910" alt="Таня с микрофоном в кадре своего Reels" loading="lazy">
             <img class="sticker" src="budai.webp" width="180" height="180" loading="lazy" alt="">
+            <span class="talisman orchid-cut" aria-hidden="true"></span>
             <svg aria-hidden="true"><use href="#star"/></svg>
           </div>
         </div>
@@ -297,6 +381,21 @@
     <a class="contact inquiry" href="https://t.me/iamtattimua" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tg"/></svg>Обсудить задачу с Таней</a>
     <a class="ring up" href="#top" aria-label="Наверх"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
+  <dialog id="m-checkout" aria-labelledby="m-product" aria-describedby="m-disclaimer">
+    <div class="m-receipt">
+      <button type="button" class="close ring" aria-label="Закрыть оформление" autofocus></button>
+      <span class="talisman lotus-cut" aria-hidden="true"></span>
+      <p class="kicker">Демо-покупка</p>
+      <h2 id="m-product">Разбор <em>матрицы</em></h2>
+      <p id="m-order-date"></p>
+      <p>Откроются пять тем с примерами и заданиями. Весь разбор со схемой можно будет скачать в PDF.</p>
+      <p class="m-total">Стоимость разбора <strong data-m-price></strong></p>
+      <p id="m-disclaimer">Это демонстрация. <strong>К списанию 0&nbsp;₽.</strong> Карта не нужна. Личная консультация с Таней сюда не входит.</p>
+      <button id="m-confirm" type="button" class="btn">Подтвердить демо-покупку<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button type="button" class="text-link" id="m-cancel">Вернуться к матрице</button>
+      <p id="m-order-error" role="alert"></p>
+    </div>
+  </dialog>
   <dialog id="reading" aria-labelledby="idea">
     <button class="close ring" type="button" aria-label="Закрыть" autofocus></button>
     <div class="modal">
