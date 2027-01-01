@@ -59,7 +59,6 @@ html:not(.still) .copy .actions .faint:hover svg{transform:translate(2px,-2px)}
 .path-more{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .trail-layout,.trail-next{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.92fr);gap:9%}
 .trail-layout{align-items:start;padding-top:38px}
-.trail-next{align-items:center}
 .trail-controls,.trail-bar,.trail-links,#pathCount,#keepPath,.trail-done,.trail-meter{display:flex;align-items:center}
 .trail-bar{justify-content:space-between;gap:10px;flex-wrap:wrap}
 .trail-bar .inline{color:var(--text);font-size:14px}
@@ -76,6 +75,7 @@ html:not(.still) .copy .actions .faint:hover svg{transform:translate(2px,-2px)}
 .trail-step:last-child{border-bottom:1px solid var(--line)}
 .trail-step summary{justify-content:flex-start;gap:23px;padding-block:24px}
 .trail-step summary>svg{margin-left:auto}
+.trail-step summary:focus-visible{outline-width:2px;outline-offset:-1px;border-radius:4px}
 .trail-step summary strong{display:block;font:500 clamp(27px,2.3vw,40px)/1.08 CG,Georgia,serif;letter-spacing:-.02em;margin-top:5px}
 .trail-step small{display:block;line-height:1.5;letter-spacing:.045em}
 .trail-num{width:42px;flex:none;height:42px;display:grid;place-items:center;font-size:14px;border:1px solid #c7bdae;border-radius:50%;color:var(--copper);font-weight:500}
@@ -97,12 +97,27 @@ details.is-done[open] summary .trail-num svg{transform:none}
 .trail-poster canvas{width:100%;height:auto;border-radius:9px;box-shadow:0 16px 35px #382c1a26;aspect-ratio:5/7;background:var(--navy)}
 .trail-poster .btn{margin-top:25px;min-height:50px;padding-block:12px}
 .trail-poster p{margin-top:11px}
-.trail-next h2{margin:17px 0 19px}
-.trail-next p{max-width:50ch}
-.trail-next strong{font-size:16px}
-.trail-extras a{border-top:1px solid #cfcabe;width:100%;justify-content:space-between;padding-block:21px}
-.trail-extras a:last-child{border-bottom:1px solid #cfcabe}
-.my-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 35px}
+.trail-next{align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.trail-next>div{display:flex;flex-direction:column;align-items:start;min-width:0;padding-right:10%}
+.trail-next>div+div{border-left:1px solid #ccc6b9;padding:0 0 0 10%}
+.trail-next h3{margin:13px 0 15px;font-size:clamp(33px,3.25vw,55px)}
+.trail-next p{max-width:50ch;text-wrap:pretty}
+.trail-next .btn{margin-top:auto}
+.trail-next .outline{border:1px solid var(--ink);color:var(--ink);background:none}
+.trail-next .outline:hover{color:var(--cream);background:var(--ink)}
+.trail-length{font-weight:600;padding:12px 0 24px;color:var(--copper)}
+.trail-example{margin:16px 0 22px;width:100%}
+.trail-example summary{font-size:14px;padding-block:10px;gap:13px;justify-content:start}
+.trail-example img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+.trail-example small{display:block;font-size:14px;color:var(--text);font-weight:400;line-height:1.5;margin-top:2px;letter-spacing:0;text-transform:none}
+.trail-example summary svg{margin-left:auto}
+.trail-example p{font-size:16px;margin:2px 0 4px}
+.trail-example p:first-of-type{color:var(--copper);font-size:13px;margin-top:16px}
+.trail-example a{min-height:42px}
+.trail-extras{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;margin-top:42px;padding-top:19px;border-top:1px solid var(--line)}
+.trail-extras a{min-height:44px}
+.trail-heading-next{gap:12px 24px;flex-wrap:wrap}
+#confirmRead{margin-right:6px}
 .trail-mini{display:flex;align-items:center;gap:24px;border-block:1px solid var(--line);padding:16px 0}
 .trail-mini img{width:85px;height:85px;border-radius:var(--radius)}
 .trail-mini h3{margin-bottom:5px}
@@ -132,7 +147,7 @@ details.is-done[open] summary .trail-num svg{transform:none}
  .feature{min-height:420px}
  .feature h3{font-size:40px}
  .feature .issue-text p{font-size:15px}
- .trail-layout,.trail-next{gap:5%;grid-template-columns:minmax(0,1.42fr) minmax(0,.88fr)}
+ .trail-layout{gap:5%;grid-template-columns:minmax(0,1.42fr) minmax(0,.88fr)}
  .trail-plan h1{font-size:54px}
  .trail-step summary{gap:14px}
  .trail-body{padding-left:0}
@@ -170,6 +185,14 @@ details.is-done[open] summary .trail-num svg{transform:none}
  .path-more{margin-top:22px;gap:5px 18px}
  .path-more a{padding-block:9px}
  .trail-layout{padding-top:14px;gap:30px}
+ .trail-next>div{padding:0}
+ .trail-next>div+div{border:0;border-top:1px solid var(--line);padding:26px 0 0}
+ .trail-heading-next{margin-bottom:24px;display:flex;flex-direction:column;align-items:start}
+ .trail-extras{margin-top:26px}
+ .trail-extras a{flex-basis:100%;justify-content:space-between}
+ .trail-example{margin:10px 0 16px}
+ .trail-example img{width:42px;height:42px}
+ .trail-example summary{gap:10px}
  .trail-plan h1{margin:12px 0 14px}
  .trail-bar.controls{margin-bottom:10px}
  .trail-step summary{padding-block:18px}

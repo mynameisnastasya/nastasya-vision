@@ -37,8 +37,8 @@ const questions={
  general:[
  ['С чего начать, если я здесь впервые?','Попробуйте открытый прогноз на неделю. Если хочется изучить одну тему, загляните в школу. Для регулярных разборов есть клуб, а конкретный вопрос можно обсудить с Мариной на личной встрече. <button class="inline" data-start>Помочь с выбором</button>'],
  ['Нужно ли разбираться в астрологии?','Для знакомства с прогнозами специальная подготовка не нужна. В некоторых практиках школы понадобится натальная карта и начальные навыки её чтения. Требования есть в описании программы.'],
- ['Чем отличаются клуб, школа и консультации?','В клубе по подписке выходят прогнозы и эфиры. В школе вы один раз оплачиваете выбранную программу и изучаете её в своём темпе. На консультации Марина разбирает ваш личный запрос.'],
- ['Где найти купленные материалы?','За прогнозами и эфирами входите в <a href="'+acct+'">кабинет клуба</a>. Записи лекций школы доступны отдельно в GetCourse. Используйте адрес, с которым оформляли покупку.']
+ ['Чем отличаются клуб, школа и консультации?','В клубе по подписке выходят прогнозы и эфиры. В школе можно изучить отдельную тему по записи. Доступность программы уточните у Марины. На консультации Марина разбирает ваш личный запрос.'],
+ ['Где найти купленные материалы?','За прогнозами и эфирами входите в <a href="'+acct+'">кабинет клуба</a>. Если не открывается купленная запись в GetCourse, напишите на <a href="mailto:info@astrowoman.me">info@astrowoman.me</a> с почты, указанной при заказе.']
  ],
  club:[
  ['Кому подойдёт клуб?','Если вы хотите следить за переменами в течение месяца и возвращаться к одному вопросу несколько раз, начните с прогноза. На эфире можно обсудить свои наблюдения с Мариной. Специальных знаний по астрологии не требуется.'],
@@ -52,8 +52,8 @@ const questions={
  ['Деньги списались, но доступ не появился. Что делать?','Проверьте аккаунт, через который оформляли подписку. Не оплачивайте повторно. Напишите на <a href="mailto:info@astrowoman.me">info@astrowoman.me</a> и укажите время и номер заказа. Данные карты и пароль не нужны. Условия возврата при ошибке или двойном списании описаны в разделе 5 оферты.']
  ],
  school:[
- ['Покупка лекции оформляет подписку?','Нет. Каждая программа оплачивается один раз, отдельно от клуба. Условия и способ оплаты указаны на странице программы.'],
- ['Где посмотреть запись?','После оплаты материалы школы появятся в вашем кабинете на платформе GetCourse. Войдите с почтой, на которую оформляли заказ. Срок доступа зависит от программы.'],
+ ['Покупка лекции оформляет подписку?','Нет. Каждая программа оплачивается один раз, отдельно от клуба. Стоимость и способ оплаты уточните у школы.'],
+ ['Где посмотреть запись?','Если у вас уже есть заказ, проверьте ссылку в письме от GetCourse. Если запись не открывается, напишите на <a href="mailto:info@astrowoman.me">info@astrowoman.me</a> с адреса покупки. Повторно оплачивать её не нужно.'],
  ['Можно ли учиться с нуля?','Начните со знакомства с темой на лекции. Если в программе есть практика по личной карте, заранее посмотрите, понадобится ли её построить.']
  ],
  consult:[
@@ -101,7 +101,7 @@ function forecast(a,front=false){
  <a class="issue-art" href="${h(a.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic(cover+'.webp')}</a>
  <div class="issue-text"><span class="meta">${period}</span><h3>${link(a.url,title,'issue-name')}</h3>
  ${front?'<p>Как оценить свои достижения и что взять с собой в новый год? Марина разбирает период от зимнего солнцестояния до январского новолуния.</p>':''}
- ${link('#path/'+themeByDate[a.date],front?'Перейти к практике':'Практика','textlink issue-activity')}</div>${markButton(a)}</article>`;
+ ${link('#path/'+themeByDate[a.date]+'/practice',front?'Перейти к практике':'Практика','textlink issue-activity')}</div>${markButton(a)}</article>`;
 }
 function shelf(){
  const issues=openItems.filter(a=>editions[a.date]);
@@ -167,16 +167,14 @@ function clubPage(){
  const promo=clubOffer();
  const price=(year,standard,offer)=>`<div class="rate"><h3>${year?'Год':'Месяц'}</h3>
  <div class="price">${promo?offer:standard} € ${promo?'<s>'+standard+' €</s>':''}</div>
- <p>${year?'Доступ на 12 месяцев, включая архив за весь период.':'Доступ к материалам и встречам на один месяц.'}</p>
  ${promo?'<div class="code">Промокод <strong>CLUB'+offer+'</strong></div>':''}
- <p class="pay-period">${year?'Оплата за весь год сразу. В пересчёте на месяц — '+((promo?offer:standard)/12).toFixed(2).replace('.',',')+' €.':'Оплата за один месяц. Можно начать с него и познакомиться с форматом.'}</p>
- <p>При продлении — ${standard} € ${year?'в год':'в месяц'}.</p>
- ${link(base+'club/#price','Условия на сайте клуба','btn')}</div>`;
+ <p class="pay-period">${year?'Оплата за весь год сразу. В пересчёте на месяц — '+((promo?offer:standard)/12).toFixed(2).replace('.',',')+' €.':'Месяц, чтобы познакомиться с клубом и задать вопрос на эфире.'}</p>
+ ${promo?`<p>При продлении — ${standard} € ${year?'в год':'в месяц'}.</p>`:''}</div>`;
  const events=[['25 декабря','2026-12-24','club3.webp'],['18 декабря','2026-12-16','club4.webp'],['25 ноября','2026-11-25','club5.webp'],['18 ноября','2026-11-17','club6.webp']];
  return `<section class="club-sky"><div class="wrap">${breadcrumbs('club')}
  <div class="club-cover" aria-hidden="true"><div class="solar"></div></div>
- <div class="club-intro">${kicker('Закрытое сообщество')}<h1>Astro Woman <em>Club</em></h1>
- <p>На встречах с Мариной можно задать вопрос по своей карте. Между эфирами вас ждут прогнозы, общение в Telegram и библиотека из 300+ материалов.</p>
+ <div class="club-intro">${kicker('35 € в месяц · 350 € за год')}<h1>Astro Woman <em>Club</em></h1>
+ <p>Прогнозы на месяц, закрытые эфиры с ответами Марины и более 300 материалов на сайте. В Telegram можно обсудить их с участниками.</p>
  <div class="actions"><a href="#month" class="btn gold">Пример месяца ${icon('down')}</a> <a href="#plans" class="textlink">Тарифы ${icon('down')}</a>${link(base+'club-main/','Я в клубе')}</div></div>
  </div></section>
  <div class="wrap member-links">${link('#library?type=Месяц','Прогнозы месяца')}${link('#events','Записи эфиров')}${link('#calendar','Лунный календарь')}${link(acct,'Мой кабинет')}</div>
@@ -186,22 +184,24 @@ function clubPage(){
  return '<a class="event" target="_blank" rel="noopener" href="'+h(item.url)+'">'+pic(img)+'<div><small>'+when+' 2026 · Клуб</small><h3>'+h(item.title)+'</h3></div>'+icon('out')+'</a>';
  }).join('')}</div><div class="actions">${link(base+'club-main/','Материалы клуба')}<a class="textlink" href="assets/club2.png" target="_blank" rel="noopener">Архив программы за декабрь 2026 ${icon('out')}</a></div></section>
  <section id="plans" class="dark"><div class="wrap pad"><h2>Подписка на клуб</h2>
- <p>Оба варианта включают прогнозы, эфиры, вопросы Марине и участие в сообществе.</p>
+ <p>В обоих тарифах есть прогнозы, эфиры, ответы Марины и общение с участниками.</p>
  <div class="rates">${price(false,35,29)}${price(true,350,290)}</div>
- <p><strong>При обычных тарифах годовая подписка экономит 70 €.</strong> Год стоит 350 €, а 12 отдельных месяцев по 35 € обойдутся в 420 €.</p>
+ <p><strong>При базовых тарифах годовая подписка экономит 70 €.</strong> Двенадцать месяцев по базовому тарифу стоят 420 €.</p>
  ${promo?'<p>С 1 по 31 декабря 2026 года введите промокод при оформлении на сайте. Скидка действует только в первый период.</p>':''}
- <p>Суммы в евро указаны для ориентира. Списание в тенге по курсу на дату платежа. По информации клуба, при оплате российской картой дополнительно начисляется НДС 22%. Итог проверьте до оплаты.</p>
- <p>В оферте автопродление указано для Robokassa.kz. Проверьте настройки в <a href="${acct}subscriptions/">разделе «Подписки»</a>. После отмены продления доступ сохраняется до конца оплаченного срока. <a href="${base}dogovor-oferta/">Оферта клуба</a></p>
+ <div class="before-pay"><div><h3>Перед оплатой</h3>
+ <p>Платёж проходит в тенге по курсу на дату оплаты. Цены в евро даны для ориентира. Клуб указывает, что для российских карт добавляется НДС 22%.</p>
+ <p>В <a href="${base}dogovor-oferta/">оферте</a> указано автопродление через Robokassa.kz. Его можно отключить в <a href="${acct}subscriptions/">кабинете</a>. Доступ сохранится до конца оплаченного срока.</p></div>
+ <div>${link(base+'club/#price','К тарифам на сайте клуба','btn gold')}<p>Выберите срок на сайте Марины и проверьте итоговую сумму до оплаты.</p></div></div>
  <p>Клуб открывается, а подписка не отображается? Уточните срок доступа и следующее списание в <a href="mailto:info@astrowoman.me">службе поддержки</a> до повторной покупки.</p></div></section>
  ${bottomFAQ('club')}${reviews('club')}`;
 }
 function catalogue(k){
  const isSchool=k==='school', data=isSchool?school:consult;
- return lead(k,isSchool?'Astro Woman <em>School</em>':'Личные <em>консультации</em>',isSchool?'Лекции и практические вебинары Марины Вергелес в записи. Каждую программу можно приобрести отдельно. Материалы открываются в GetCourse.':'Выберите, что хотите обсудить с Мариной. Встречи проходят в Zoom. Время и формат вы согласуете с Мариной до оплаты.',`<div class="picker-row"><button class="btn" data-match="${k}">${isSchool?'Подобрать лекцию':'Выбрать по вопросу'} ${icon('compass')}</button>${link('#compare','Сравнить форматы')}</div>`)+
+ return lead(k,isSchool?'Astro Woman <em>School</em>':'Личные <em>консультации</em>',isSchool?'Лекции и практические вебинары Марины Вергелес в записи. Выберите тему, чтобы узнать программу и запросить у школы цену и срок доступа.':'Выберите, что хотите обсудить с Мариной. Встречи проходят в Zoom. Время и формат вы согласуете с Мариной до оплаты.',`<div class="picker-row"><button class="btn" data-match="${k}">${isSchool?'Подобрать лекцию':'Выбрать по вопросу'} ${icon('compass')}</button>${link('#compare','Сравнить форматы')}</div>`)+
  '<section class="wrap grid products">'+data.map((item,i)=>`<a class="product" href="#${k}/${i+1}">
- <div class="photobox" style="view-transition-name:cover-${k}-${i}">${pic(images[k][i])}</div><div class="bar"><small>${isSchool?'В записи':'Zoom'} · ${item.duration}</small><strong>${item.price}</strong></div>
+ <div class="photobox" style="view-transition-name:cover-${k}-${i}">${pic(images[k][i])}</div><div class="bar"><small>${isSchool?'В записи':'Zoom · '+item.duration}</small><strong>${isSchool?'Цена по запросу':item.price}</strong></div>
  <h2 class="title3">${h(item.title)}</h2><p>${h(item.subtitle)}</p><span class="textlink">${isSchool?'Что в программе':'Как проходит встреча'} ${icon('right')}</span></a>`).join('')+'</section>'+
- '<div class="wrap noteRow"><p>'+(isSchool?'Программы оплачиваются один раз. На странице каждой лекции указано, что входит в комплект.':'Цены указаны в евро. Платёж проходит в тенге по курсу банка. Сумму уточните при записи.')+'</p>'+link(base+(isSchool?'astro-woman-school/':'consult/'),'Раздел на сайте Марины')+'</div>'+
+ '<div class="wrap noteRow"><p>'+(isSchool?'Лекции не входят в подписку на клуб. Если вы уже купили запись и не можете её открыть, напишите на info@astrowoman.me.':'Цены указаны в евро. Платёж проходит в тенге по курсу банка. Сумму уточните при записи.')+'</p>'+link(base+(isSchool?'astro-woman-school/':'consult/'),'Раздел на сайте Марины')+'</div>'+
  reviews(k)+bottomFAQ(k);
 }
 function detail(k,i){
@@ -209,9 +209,9 @@ function detail(k,i){
  if(!item)return catalogue(k);
  document.title=item.title+' — Astro Woman';
  return `<div class="wrap">${breadcrumbs(k,item.title)}
- <section class="split intro detail"><div>${kicker((isSchool?'Видеозапись':'Zoom')+' · '+item.duration)}<h1>${h(item.title)}</h1><p>${h(item.summary)}</p>
- <div class="actions"><strong class="money">${item.price}</strong>${isSchool?link(item.url,'Страница программы','btn'):'<button class="btn" data-enquire="'+i+'">Предложить время '+icon('right')+'</button>'}</div>
- ${isSchool?'<p class="request-note">Программа продаётся отдельно от клуба. Уточните срок доступа и цену на странице школы.</p>':'<div class="handoff">'+link(item.url,'Записаться на сайте Марины')+'</div>'}</div><img src="assets/${images[k][i]}" alt="" fetchpriority="high" style="view-transition-name:cover-${k}-${i}"></section>
+ <section class="split intro detail"><div>${kicker(isSchool?'Видеозапись':'Zoom · '+item.duration)}<h1>${h(item.title)}</h1><p>${h(item.summary)}</p>
+ <div class="actions">${isSchool?'<button class="btn" data-school="'+i+'">Уточнить цену и доступ '+icon('right')+'</button>':'<strong class="money">'+item.price+'</strong><button class="btn" data-enquire="'+i+'">Предложить время '+icon('right')+'</button>'}</div>
+ ${isSchool?'<p class="request-note">Запись не входит в подписку на клуб. Школа подтвердит стоимость и срок доступа по почте.</p>':'<div class="handoff">'+link(item.url,'Записаться на сайте Марины')+'</div>'}</div><img src="assets/${images[k][i]}" alt="" fetchpriority="high" style="view-transition-name:cover-${k}-${i}"></section>
  <section class="pad frontier splitfaq"><h2>${isSchool?'Что в программе':'Что входит'}</h2><ul class="checks">${item.includes.map(s=>'<li>'+icon('check')+h(s)+'</li>').join('')}</ul></section>
  <section class="pad frontier splitfaq"><div><h2>Полезно знать</h2>${link('#'+k,isSchool?'Все программы':'Все консультации')}</div>${faq(item.details.map(({q,a})=>[h(q),h(a)]))}</section></div>`;
 }
@@ -379,7 +379,7 @@ function showSearch(){
 const startOptions=[
  ['Почитать открытый прогноз','Бесплатно, без регистрации','Начните с одного материала','Откройте прогноз на неделю. Отметьте одну дату, к которой хочется вернуться, и сохраните статью в закладках.','#forecasts','Показать открытые прогнозы'],
  ['Получать регулярные разборы','Подписка на месяц или год','Astro Woman Club','Посмотрите, как связаны прогноз на месяц, открытая статья и две встречи с Мариной. Полные записи эфиров доступны участникам.','#month','Посмотреть пример месяца'],
- ['Научиться читать карту','Одна лекция от '+minimumPrice(school)+' без подписки','Школа Astro Woman','Выберите одну тему, посмотрите, что входит в программу, и изучайте запись в GetCourse. Подписка на клуб для этого не нужна.','#school','Выбрать программу'],
+ ['Научиться читать карту','Лекции и вебинары в записи','Школа Astro Woman','Выберите тему и посмотрите, что входит в программу. Стоимость и доступность записи можно уточнить у школы.','#school','Выбрать программу'],
  ['Обсудить свою ситуацию','Встреча в Zoom от '+minimumPrice(consult),'Личный разбор с Мариной','Определите, с каким вопросом вы идёте на встречу. Сравните направления, стоимость и то, что получите после разговора.','#consult','Подобрать встречу'],
  ['Я уже в клубе','Найти эфир или войти в кабинет','Вход для участников','В разделе «Моя страница» найдутся ваши закладки, записи эфиров и вход в кабинет клуба. Для закрытых материалов войдите на сайт под своей учётной записью.','#mine','Моя страница']
 ];
@@ -417,6 +417,14 @@ function render(){
  main.focus({preventScroll:true});window.scrollTo(0,0);if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView()}
  backdrop.mount();
  if(route()==='start')start();
+ if(current==='path'){
+   const part=location.hash.split('/')[2];
+   const focus=part==='card'?byId('getCard'):part==='practice'?$('.trail-step[open] summary'):null;
+   if(focus){
+     focus.focus({preventScroll:true});
+     (part==='card'?$('.trail-poster'):$('.trail-step[open]')).scrollIntoView({block:'center'});
+   }
+ }
  // Restore the actual reading position after a visit to another section.
  if(!target && history.state?.awPosition && history.state.section===location.hash){
    window.scrollTo(0,history.state.awPosition);
@@ -437,6 +445,7 @@ document.addEventListener('click',e=>{
    if(show)$('#nav a').focus({preventScroll:true});
  }
  if(b.hasAttribute('data-match'))pickTopic(b.dataset.match,Number(b.dataset.option));
+ if(b.hasAttribute('data-school'))askSchool(+b.dataset.school);
  if(b.hasAttribute('data-enquire'))prepareEnquiry(+b.dataset.enquire);
  if(b.hasAttribute('data-search'))showSearch();
  if(b.hasAttribute('data-start'))start();

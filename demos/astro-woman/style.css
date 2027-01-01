@@ -78,7 +78,7 @@ nav a:hover,nav a[aria-current],footer a:hover,.faint:hover{color:var(--gold)}
 .bio p,.intro p,.pagehead p{font-size:clamp(17px,1.25vw,20px);line-height:1.68;max-width:38em}
 .bio p+p{margin-top:15px}.bio .btn,.bio .textlink{margin-top:30px}
 .splitfaq{grid-template-columns:36% 1fr;gap:10%;align-items:start}
-.splitfaq h2{margin-bottom:20px}
+.splitfaq h2{margin-bottom:20px;overflow-wrap:anywhere;hyphens:auto}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
 summary{display:flex;justify-content:space-between;align-items:center;gap:18px;list-style:none;font-size:18px;line-height:1.4;font-weight:600;padding:23px 0}
@@ -491,6 +491,7 @@ dialog::backdrop{background:#071320ab;backdrop-filter:blur(4px)}
 .solar:before,.solar:after{content:"";position:absolute;inset:-8%;border-radius:50%;border:1px dashed #ffeabb77}
 .solar:after{inset:-23%;border:1px solid #ffeabb48}
 .club-intro{padding:clamp(76px,8.5vw,136px) 0 clamp(108px,11vw,175px);max-width:59%}
+.club-sky .club-intro .kicker{font-size:clamp(13px,1.1vw,17px);letter-spacing:.08em}
 .club-sky h1{font-size:clamp(65px,6.4vw,106px);margin:22px 0 29px}
 .club-sky .crumb,.club-sky p{color:var(--cream)}
 .club-sky .crumb a,.club-intro em,.club-intro .kicker,.club-intro .textlink:hover{color:var(--gold)}
@@ -504,7 +505,23 @@ dialog::backdrop{background:#071320ab;backdrop-filter:blur(4px)}
 #plans .rate p{font-size:16px}
 .rate{display:flex;flex-direction:column;align-items:flex-start}
 .rate .btn{margin-top:auto}
-.rate p:last-of-type{padding-bottom:26px}
+.before-pay{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:7%;border-block:1px solid #ffffff38;margin:32px 0;padding:34px 0}
+.before-pay h3{color:var(--gold)}
+.before-pay .btn{font-size:15px;text-decoration:none;gap:15px}
+.before-pay>div:last-child{max-width:340px}
+#plans .before-pay>div:last-child p{font-size:14px;color:#d6d4cd}
+@media(max-width:900px){
+ .before-pay{grid-template-columns:1fr;gap:22px}
+ #plans .rates{gap:12px;margin:22px 0}
+ #plans .price{margin-top:6px;font-size:46px}
+ #plans .rate{padding:20px}
+ #plans .rate p{margin-top:10px;font-size:15px}
+}
+@media(max-width:760px){
+ .textlink,.faint,.sky-date,.crumb a,.footgrid a,.legal a,.credit a{min-height:32px}
+ .crumb a,.footgrid a,.legal a,.credit a{display:flex;align-items:center}
+ .footgrid div{gap:6px}
+}
 .rate h3{font-size:clamp(32px,3.2vw,54px)}
 .code strong{margin-left:8px}
 .dark .price{color:var(--copper)}

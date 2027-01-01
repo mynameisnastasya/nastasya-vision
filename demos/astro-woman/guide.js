@@ -12,7 +12,7 @@ function compareFormats(){
  const promo=clubOffer();
  const formats=[
   ['club','Клуб','Прогнозы и эфиры','Для тех, кто хочет следить за событиями месяца и задавать вопросы на эфирах.','eclipse.webp','35 € в месяц','350 € за год'],
-  ['school','Школа','Лекции в записи','Чтобы изучить одну тему в своём темпе. Запись можно смотреть в GetCourse.','instrument.webp','от '+minimumPrice(school),'за программу'],
+  ['school','Школа','Лекции в записи','Чтобы изучить одну тему в своём темпе. Доступность записи уточните у школы.','instrument.webp','Цена по запросу',''],
   ['consult','Консультации','Личная встреча','Чтобы обсудить с Мариной свою ситуацию и разобрать личную карту в Zoom.','chair.webp','от '+minimumPrice(consult),'за 1,5 часа']
  ];
  return `<section class="panel choices" id="compare"><div class="wrap pad">
@@ -55,7 +55,7 @@ function showStop(index,update=false){
  all('[data-stop]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.stop===active)));
  stage.innerHTML=`<div class="journey-art">${pic(stop.image,'',false)}${markButton(post)}</div>
  <div class="journey-copy"><div class="meta">${label}</div><h3>${h(title)}</h3>
- <p>${stop.action}</p><div class="actions">${link(post.url,cta,'btn')}${open?link('#guide','Практика по теме'):link('#month/21','Бесплатный пример')}</div></div>`;
+ <p>${stop.action}</p><div class="actions">${link(post.url,cta,'btn')}${open?link('#path/year/practice','Практика по теме'):link('#month/21','Бесплатный пример')}</div></div>`;
  if(update){
    try{history.replaceState(null,'','#month/'+stop.day)}catch{}
  }
@@ -90,7 +90,7 @@ function readingGuide(){
  <div>${kicker('Пример практики на две минуты')}<h2>Ваша цель <em>на год</em></h2></div>
  <div><p>Вспомните одну цель, которую вы ставили в январе. Что уже получилось? Какое действие вы сможете повторить на этой неделе?</p>
  <p>Запишите ответ у себя. Делиться им на сайте не нужно.</p>
- <div class="actions">${link('#path/year','Собрать маршрут на год','btn')}${link('#month/21','Как проходит месяц в клубе')}</div></div></div></section>
+ <div class="actions">${link('#path/year/practice','Выбрать один приоритет','btn')}${link('#month/18','Пример встречи в клубе')}</div></div></div></section>
  <div class="wrap pad guide-more"><h2>Куда дальше?</h2>${link('#compare','Сравнить форматы')}${link('#forecasts','Другие прогнозы')}${link('bot.html#yt','Пример диалога в боте')}</div>`;
 }
 
@@ -116,13 +116,13 @@ function pickTopic(type,index){
  const choice=choices[index],item=group[index];
  if(!choice||!item){
   modal(`<h2 id="boxtitle">${study?'Что хотите изучить?':'Что хотите обсудить?'}</h2>
-    <p>${study?'Выберите тему, чтобы увидеть подходящую запись и её стоимость.':'Выберите близкий вам вопрос. Личные данные и подробности ситуации не нужны.'}</p>
+    <p>${study?'Выберите тему, чтобы найти запись и уточнить её стоимость у школы.':'Выберите близкий вам вопрос. Личные данные и подробности ситуации не нужны.'}</p>
     ${choices.map(([q],i)=>`<button class="hit ask" data-match="${type}" data-option="${i}">${h(q)}${icon('right')}</button>`).join('')}
     ${link('#compare','Сравнить с другими форматами')}`);
  }else{
   modal(`<button class="inline" data-match="${type}">Другой вопрос</button>
    <img class="picked-cover" src="assets/${images[type][index]}" alt="">
-   <small>${study?'Лекция в записи':'Личная встреча в Zoom'} · ${item.duration} · ${item.price}</small>
+   <small>${study?'Лекция в записи':'Личная встреча в Zoom · '+item.duration} · ${study?'Цена по запросу':item.price}</small>
    <h2 id="boxtitle">${h(item.title)}</h2><p>${choice[1]}</p>
    ${link('#'+type+'/'+(index+1),study?'Посмотреть программу':'Как проходит встреча','btn')}`);
  }

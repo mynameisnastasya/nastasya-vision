@@ -40,6 +40,13 @@ const navigatorAW = (() => {
    points:[[15,53],[31,36],[42,50],[36,66],[57,56],[61,29],[81,40],[71,61],[57,56],[42,50]],color:'#40598e'
   }
  ];
+ // Only public titles and publication dates. Closed materials open on the member site.
+ const examples={
+  career:['2026-12-01','Какие результаты вы хотите закрепить в следующем месяце?'],
+  love:['2026-09-12','С какой привычной ролью в отношениях вы готовы расстаться?'],
+  year:['2026-12-16','Что в вашем плане зависит от вас, а для чего нужна помощь?'],
+  learn:['2026-10-22','Как отличить общее описание аспекта от разбора конкретной карты?']
+ };
  const key='aw-paths-v1';
  const find=k=>subjects.find(s=>s.key===k);
  const state=new Map();
@@ -47,7 +54,8 @@ const navigatorAW = (() => {
  const number=s=>[1,2,4].filter(n=>(entry(s)&n)!==0).length;
  const active=()=>find(Array.from(state.keys()).at(-1));
  const get=()=>find(location.hash.split('/')[1]);
- const missing=s=>[0,1,2].find(n=>(entry(s)&(1<<n))===0)??2;
+ // Someone can start with the practice. Keep going before returning to unread material.
+ const missing=s=>(entry(s)===2?[2,0,1]:[0,1,2]).find(n=>(entry(s)&(1<<n))===0)??2;
  let durable=true;
  try{
   const stored=JSON.parse(localStorage.getItem(key)||'[]');
@@ -88,6 +96,10 @@ const navigatorAW = (() => {
  const saveText=s=>state.has(s.key)?icon('check')+'Сохранено'+(durable?'':' до перезагрузки'):icon('mark')+'Сохранить маршрут';
  function detail(s){
   const post=lib.find(a=>a.date===s.date&&a.access==='open');
+  const [date,question]=examples[s.key];
+  const example=lib.find(a=>a.date===date && a.access==='club');
+  const practice=location.hash.split('/')[2]==='practice';
+  const start=practice && !(entry(s)&2)?1:missing(s);
   if(!post)return picker();
   const product=s.key==='learn'?school[1]:consult[Number(s.next.split('/')[1])-1];
   const steps=[
@@ -103,18 +115,30 @@ const navigatorAW = (() => {
    <div class="trail-bar controls"><div id="pathCount" aria-live="polite">${progress(s)}</div>
    <button id="keepPath" aria-pressed="${state.has(s.key)}">${saveText(s)}</button></div>
    <div class="trail-steps">${steps.map(([name,meta,description,to],index)=>
-   `<details class="trail-step" ${index===missing(s)?'open':''}><summary><span class="trail-num"></span><span><small>${meta}</small><strong>${name}</strong></span>${icon('plus')}</summary>
+   `<details class="trail-step" ${index===start?'open':''}><summary><span class="trail-num"></span><span><small>${meta}</small><strong>${name}</strong></span>${icon('plus')}</summary>
     <div class="trail-body"><p>${description}</p>
-    <div class="trail-links">${to}<button class="trail-done" data-done="${index}"></button></div></div></details>`).join('')}</div>
+    <div class="trail-links">${to}${practice&&index===1?'<button id="confirmRead" class="inline">Отметить прочтение</button>':''}<button class="trail-done" data-done="${index}"></button></div></div></details>`).join('')}</div>
    <p id="trailFoot"></p><div id="completePath" hidden>${icon('sparkle')} Все три шага пройдены. Сохраните карточку на неделю или выберите ещё одну тему.</div></div>
    <div class="trail-poster"><canvas width="1080" height="1512" id="poster" role="img" aria-label="${s.lines.join(' ')} ${s.reminder}"></canvas>
     <button class="btn" id="getCard">${icon('download')} Скачать карточку</button>
     <p>PNG · Для экрана телефона</p>
     <button id="weekReminder" class="inline">Напомнить через неделю</button></div></div>
    </section>
-   <section class="panel"><div class="wrap pad trail-next"><div>${kicker('Если хотите продолжить')}<h2>${h(product.title)}</h2><p>${s.more}</p>
-    <div class="actions">${link(s.next,s.key==='learn'?'О программе':'О консультации','btn')}<strong>${product.price} · ${product.duration}</strong></div></div>
-    <div class="trail-extras">${link('#month/21','Как проходит месяц в клубе')}${link('bot.html#'+s.key,'Продолжить в демо бота')}${link('#mine','Моя страница')}</div>
+   <section class="panel"><div class="wrap pad">
+    <div class="sectionbar trail-heading-next"><h2>Как <em>продолжить?</em></h2>${link('#compare','Сравнить все форматы')}</div>
+    <div class="trail-next">
+     <div>${kicker('Подписка · 35 € в месяц')}<h3>Astro Woman Club</h3>
+      <p>Читайте прогнозы на месяц и задавайте Марине вопросы на закрытых эфирах. Общение участников продолжается в Telegram.</p>
+      ${example?`<details class="trail-example"><summary>${pic('eclipse.webp')}<span>Пример из клуба<small>${h(example.title)}</small></span>${icon('plus')}</summary>
+       <p>Вопрос для размышления</p><p>${question}</p>
+       ${link(example.url,'Открыть по подписке')}</details>`:''}
+      ${link('#club','Как устроен клуб','btn')}</div>
+     <div>${kicker(s.key==='learn'?'Школа · Цена по запросу':'Личная встреча · '+product.price)}
+      <h3>${h(product.title)}</h3><p>${s.more}</p>
+      <p class="trail-length">${s.key==='learn'?'Лекция в записи':'Zoom · '+product.duration}</p>
+      ${link(s.next,s.key==='learn'?'О программе':'О консультации','btn outline')}</div>
+    </div>
+    <div class="trail-extras"><a class="textlink" id="continueChat" href="bot.html#${s.key}">Продолжить в демо бота ${icon('right')}</a>${link('#mine','Моя страница')}</div>
    </div></section>`;
  }
  function reminder(s){
@@ -147,6 +171,9 @@ const navigatorAW = (() => {
    byId('pathCount').innerHTML=progress(s);
    byId('trailFoot').textContent=durable?'Отметки сохраняются в разделе «Моё» в этом браузере. Ответы остаются у вас.':'Хранилище браузера недоступно. Отметки сохраняются до обновления страницы.';
    byId('completePath').hidden=entry(s)!==7;
+   if(byId('confirmRead'))byId('confirmRead').hidden=!!(entry(s)&1);
+   const next=entry(s)===7?'/reflect':['','/practice','/week'][missing(s)];
+   byId('continueChat').href='bot.html#'+s.key+next;
    steps.forEach((step,i)=>{
     const done=!!(entry(s)&(1<<i));
     step.classList.toggle('is-done',done);
@@ -156,6 +183,11 @@ const navigatorAW = (() => {
     btn.textContent=done?'Снять отметку':i===0?'Прочитано':i===1?'Задание выполнено':'Завершить шаг';
    });
   }
+  if(byId('confirmRead'))byId('confirmRead').onclick=()=>{
+   store(s,entry(s)|1);paint();
+   steps[1].querySelector('.trail-done').focus({preventScroll:true});
+   message('Прогноз отмечен как прочитанный');
+  };
   button.onclick=()=>{
    if(!state.has(s.key)){
      store(s,entry(s));paint();message(durable?'Маршрут сохранён в разделе «Моё»':'Сохранено до перезагрузки страницы');

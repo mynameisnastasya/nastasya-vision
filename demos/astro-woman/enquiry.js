@@ -49,3 +49,27 @@ function prepareEnquiry(index) {
    }
  };
 }
+
+// Keep school enquiries usable when an external lecture page cannot take orders.
+function askSchool(index){
+ const item=school[index];
+ if(!item)return;
+ const to='info@astrowoman.me';
+ const subject='Astro Woman School · '+item.title;
+ const body='Здравствуйте! Меня интересует запись «'+item.title+'». Подскажите, пожалуйста, доступна ли она сейчас, сколько стоит и на какой срок открывается доступ?';
+ const href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ modal(`<small>ASTRO WOMAN SCHOOL</small><h2 id="boxtitle">Запрос в школу</h2>
+  <div id="draft"><label>Кому — ${to}<textarea id="schoolLetter" readonly rows="5">${h(body)}</textarea></label>
+  <p class="request-note" id="letterNote" role="status">Откройте черновик в почте или скопируйте текст. Письмо отправляете вы.</p>
+  <div class="actions">${link(href,'Открыть почту','btn')}<button class="inline" id="schoolCopy">Скопировать текст</button></div></div>`);
+ const letter=byId('schoolLetter'),note=byId('letterNote');
+ byId('schoolCopy').onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(letter.value);
+   note.textContent='Текст скопирован. Вставьте его в письмо для '+to+'.';
+  }catch{
+   letter.focus();letter.select();
+   note.textContent='Текст выделен. Скопируйте его через меню устройства.';
+  }
+ };
+}
