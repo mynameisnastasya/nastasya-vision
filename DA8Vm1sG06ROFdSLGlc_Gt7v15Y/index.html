@@ -532,11 +532,21 @@ background:linear-gradient(110deg,#ece8e0 0%,#ffffff 13%,#d8e0e6 28%,#94a7a4 29%
 #bootText{position:absolute;bottom:12px;background:#fffdf7f2;color:#244b43;border-radius:24px;padding:7px 16px;font:500 14px/1.4 system-ui}
 #bootText a{border:0;text-decoration:underline;padding:0}
 #bayLoading+canvas{position:relative}
+
+#oldBrowserFilm{display:none;min-height:46px;font-size:15px;background:#244b41;color:#fff;border:none;border-radius:14px;width:100%;margin:10px 0 0}
+#still:not([hidden]) ~ #oldBrowserFilm{display:block}
+#film{width:min(100vw - 24px,61svh,630px);max-width:100%;max-height:96svh;margin:auto;padding:0;overflow:hidden;border:0;border-radius:16px;background:#f4f1eb;color:#173f36}
+#film::backdrop{background:rgba(13,27,25,.78)}
+#film video{display:block;width:100%;aspect-ratio:4/5;max-height:79svh;object-fit:contain}
+#film header{display:flex;align-items:center;justify-content:space-between;margin:0;position:static;padding:6px 9px 6px 16px;gap:4px;text-transform:none;letter-spacing:0;font:500 clamp(13px,3.8vw,16px)/1.25 system-ui;color:#173f36}
+#film button{border:none;min-width:44px;min-height:44px;font-size:26px;color:#173f36;background:none;padding:0}
+#film a{display:block;text-align:center;border:0;font-size:14px;padding:11px}
+@media(max-width:940px){#bayBook .bayControls{display:grid;grid-template-columns:1fr 1fr}#bayBook .bayControls>*{padding:8px 3px;min-width:0;line-height:1.25}#bayBook .bayControls:has(#bayEnter[hidden]) [data-film]{grid-column:1/-1}}
 </style>
 <header><div class="mark">
 <svg viewBox="0 0 42 42" fill="none" stroke="#7b5e49" stroke-width="1.45" aria-hidden="true"><path d="M4 39V20a17 17 0 1 1 34 0v19H4Zm7 0V20a10 10 0 1 1 20 0v19M21 10v29m0-14h10"/></svg>
 <span><strong>Настасья</strong><small>Интерьер квартиры</small></span></div>
-<div class="links"><button id="seePhotos">Галерея</button><button id="compare">До и после</button><a download="Album.pdf" aria-label="Скачать PDF с планировками, размерами и материалами" href="assets/album-7e33adc3b7bd.pdf">PDF ↓</a><a class="mood" rel="noreferrer" href="mood/">Мудборды</a></div></header>
+<div class="links"><button id="seePhotos">Галерея</button><button id="compare">До и после</button><a download="Album.pdf" aria-label="Скачать PDF с планировками, размерами и материалами" href="assets/album-e31ca67b55b2.pdf">PDF ↓</a><a class="mood" rel="noreferrer" href="mood/">Мудборды</a></div></header>
 <main id="viewer"><div class="row"><h1>Квартира в жемчужных тонах</h1>
 <div id="modes"><button data-mode="1" aria-pressed="true">3D сверху</button><button data-mode="2">Прогулка</button><button data-mode="0">План 2D</button></div></div>
 <div class="shell">
@@ -558,7 +568,7 @@ background:linear-gradient(110deg,#ece8e0 0%,#ffffff 13%,#d8e0e6 28%,#94a7a4 29%
 </div><div id="motion" hidden><button data-move="0" aria-label="Вперёд">↑</button><button data-move="1" aria-label="Влево">←</button><button data-move="2" aria-label="Назад">↓</button><button data-move="3" aria-label="Вправо">→</button></div>
 <canvas id="overview" hidden width="270" height="234" aria-label="Положение в квартире" title="Нажмите, чтобы перейти в комнату"></canvas>
 <div id="inFrame" hidden><select id="actionFinder" aria-label="Выбрать дверцу, ящик или технику"><option value="">Открыть предмет…</option></select><button id="actionReturn">Вернуть</button></div><div id="quick" hidden><select id="quickrooms" aria-label="Положение камеры"></select><button id="quicklight">День / вечер</button><button id="quickTour">Тур</button></div></div>
-<div id="bayFallbackNav" hidden role="group" aria-label="Визуализации без 3D"></div><figcaption id="tip"></figcaption><p id="message" role="status"></p>
+<div id="bayFallbackNav" hidden role="group" aria-label="Визуализации без 3D"></div><button id="oldBrowserFilm" data-film>▷ Видеопрогулка · 20 сек</button><figcaption id="tip"></figcaption><p id="message" role="status"></p>
 </figure>
 <aside id="sidebar"><div id="settingsHead"><strong>Панель дизайна</strong><button id="closeSettings" aria-label="Скрыть панель">×</button></div>
 <div id="backModes"><button id="returnPlan">3D сверху</button><button id="returnWalk">Прогулка</button></div><div class="switch"><small>Вариант</small><div class="plans"><button data-plan="0">01</button><button data-plan="1">02</button><button data-plan="2">03</button></div></div>
@@ -615,7 +625,7 @@ background:linear-gradient(110deg,#ece8e0 0%,#ffffff 13%,#d8e0e6 28%,#94a7a4 29%
     <div class="bayControls">
       <button id="bayCompare" aria-pressed="false">До и после</button>
       <a download="Palm-Bay.webp" id="baySave">Сохранить ↓</a>
-      <button id="bayEnter">Войти в 3D ↗</button>
+      <button data-film>▷ Видео · 20 сек</button><button id="bayEnter">Войти в 3D ↗</button>
     </div>
     <figcaption id="bayNote">Визуализация отделки. Вид из окна условный.</figcaption>
   </figure>
@@ -639,4 +649,21 @@ background:linear-gradient(110deg,#ece8e0 0%,#ffffff 13%,#d8e0e6 28%,#94a7a4 29%
 <section id="resources" hidden><aside><small>Архив</small><h2>Файлы проекта</h2><p>Загрузка по запросу. Скачанные файлы доступны без ключа. Полную ссылку храните у себя.</p></aside>
 <div><div id="bundles"></div><p id="downloadState" role="status" aria-live="polite"></p></div></section>
 <footer>Эскиз для согласования. Высота 2700, проёмы и инженерные узлы условны. Для плавности прогулки в браузере уменьшены текстуры и детализация. На слабых устройствах отключены зеркальные отражения и часть теней. Положения створок иллюстративны. В PDF приведены три планировки и схема кухни. <details><summary>Исходная схема и ограничения</summary><img decoding="async" loading="lazy" src="assets/e45f22f97bba.png" alt="Схема квартиры">Полное раскрытие гостиной принято по описанию. Размеры комнат с плана. До заказа мебели нужны обмеры и проверка конструкций. Варианты не предусматривают перенос окон или стояков.</details><button id="toTop">К 3D-модели ↑</button></footer>
-<script>window.library=null;window.probes=null;window.panos=[];window.records=[["Круглый стол","День","assets/e2a72684b47a.webp","Chair","day"],["Угол у входа","День","assets/7398d40faace.webp","Return","day"],["Рабочая зона","День","assets/39ca98ca94e8.webp","Kitchen","day"],["Рельефная опора","День","assets/4642711294f3.webp","Plinth","day"],["Две конфорки","День","assets/962bccd9f1f9.webp","Flame","day"],["Загрузка посуды","Открывание","assets/192f53e096d5.webp","Dishwasher","day"],["Выдвижной ящик","Открывание","assets/5262cac91e4e.webp","Drawer","day"]];window.historyPics=[["assets/aa7e6999a162.webp","assets/e2a72684b47a.webp"],["assets/4de194da2bfa.webp","assets/39ca98ca94e8.webp"],["assets/c96fd48349d9.webp","assets/7398d40faace.webp"]];window.art={"stone":"assets/ffbd516993ec.jpg","stone_bump":"assets/1e6cb65b468f.jpg","walnut":"assets/1482fa9cf91a.jpg","walnut_bump":"assets/4107f2b3fa49.jpg","oak":"assets/120c74cabae8.jpg","oak_bump":"assets/314fdaaa1960.jpg","boards":"assets/3bf603d7975c.jpg","boards_bump":"assets/da52a31efde2.jpg","wool":"assets/7578bd6b973e.jpg","wool_bump":"assets/22477b89ed80.jpg","linen":"assets/e083f761fe29.jpg","linen_bump":"assets/fae1dd5dbe39.jpg","plaster":"assets/09a78976b26a.jpg","plaster_bump":"assets/d4b30a973071.jpg","leather":"assets/6f8db91d082d.jpg","leather_bump":"assets/20b7f04af244.jpg","wash":"assets/27d195b479ca.jpg","wash_bump":"assets/a302bc147cd1.jpg","patagonia":"assets/376822e12aaf.jpg","patagonia_bump":"assets/adfc435aec6e.jpg","nacre":"assets/00f5d82f4a15.jpg","nacre_bump":"assets/22921990b03d.jpg"};window.images=["","assets/f204d7d29921.webp","assets/d9c8d6987db4.webp","assets/e4f4c8b6a839.webp","assets/f204d7d29921.webp","assets/f204d7d29921.webp","assets/f204d7d29921.webp","assets/d9c8d6987db4.webp","assets/e4f4c8b6a839.webp"]</script></html>
+<script>window.library=null;window.probes=null;window.panos=[];window.records=[["Круглый стол","День","assets/e2a72684b47a.webp","Chair","day"],["Угол у входа","День","assets/7398d40faace.webp","Return","day"],["Рабочая зона","День","assets/39ca98ca94e8.webp","Kitchen","day"],["Рельефная опора","День","assets/4642711294f3.webp","Plinth","day"],["Две конфорки","День","assets/962bccd9f1f9.webp","Flame","day"],["Загрузка посуды","Открывание","assets/192f53e096d5.webp","Dishwasher","day"],["Выдвижной ящик","Открывание","assets/5262cac91e4e.webp","Drawer","day"]];window.historyPics=[["assets/aa7e6999a162.webp","assets/e2a72684b47a.webp"],["assets/4de194da2bfa.webp","assets/39ca98ca94e8.webp"],["assets/c96fd48349d9.webp","assets/7398d40faace.webp"]];window.art={"stone":"assets/ffbd516993ec.jpg","stone_bump":"assets/1e6cb65b468f.jpg","walnut":"assets/1482fa9cf91a.jpg","walnut_bump":"assets/4107f2b3fa49.jpg","oak":"assets/120c74cabae8.jpg","oak_bump":"assets/314fdaaa1960.jpg","boards":"assets/3bf603d7975c.jpg","boards_bump":"assets/da52a31efde2.jpg","wool":"assets/7578bd6b973e.jpg","wool_bump":"assets/22477b89ed80.jpg","linen":"assets/e083f761fe29.jpg","linen_bump":"assets/fae1dd5dbe39.jpg","plaster":"assets/09a78976b26a.jpg","plaster_bump":"assets/d4b30a973071.jpg","leather":"assets/6f8db91d082d.jpg","leather_bump":"assets/20b7f04af244.jpg","wash":"assets/27d195b479ca.jpg","wash_bump":"assets/a302bc147cd1.jpg","patagonia":"assets/376822e12aaf.jpg","patagonia_bump":"assets/adfc435aec6e.jpg","nacre":"assets/00f5d82f4a15.jpg","nacre_bump":"assets/22921990b03d.jpg"};window.images=["","assets/f204d7d29921.webp","assets/d9c8d6987db4.webp","assets/e4f4c8b6a839.webp","assets/f204d7d29921.webp","assets/f204d7d29921.webp","assets/f204d7d29921.webp","assets/d9c8d6987db4.webp","assets/e4f4c8b6a839.webp"]</script>
+<dialog id="film" aria-label="Пальмовый залив, видео квартиры">
+<header>Пальмовый залив · 20 сек<button type="button" aria-label="Закрыть видео">×</button></header>
+<video playsinline muted controls preload="none" aria-label="Три расстановки, гостиная, кухня и спальня"></video>
+<a href="assets/tour-d5e3e85dfacc.mp4" download="Palm-Bay.mp4">Скачать видео ↓</a></dialog>
+<script>
+(()=>{
+ const d=document.getElementById("film"),v=d.querySelector('video'),a=d.querySelector('a');
+ const stop=()=>{v.pause();v.removeAttribute("src");v.load()};
+ for(const b of document.querySelectorAll("[data-film]"))b.addEventListener("click",()=>{
+  if(!d.showModal){location.href=a.href;return}
+  d.showModal();v.src=a.href;v.play().catch(()=>{});
+ });
+ d.querySelector('button').onclick=()=>d.close();
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ d.addEventListener('close',stop);
+})();
+</script></html>
