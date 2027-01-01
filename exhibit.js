@@ -141,7 +141,7 @@ window.createExhibit = ({cards,english,reduce,remember,openGallery}) => {
   }
   buttons[0].onclick=()=>travel(-Math.max(1,Math.floor(line.clientWidth/at(1))));
   buttons[1].onclick=()=>travel(Math.max(1,Math.floor(line.clientWidth/at(1))));
-  $('.wall-all').onclick=()=>openGallery('ideas');
+  $('.wall-all').onclick=()=>openGallery();
   line.addEventListener('keydown',e=>{
     if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;
     const step={ArrowRight:1,ArrowLeft:-1,Home:-slots.length,End:slots.length}[e.key];

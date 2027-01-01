@@ -186,8 +186,6 @@
 #work .teaser:not([hidden]){display:flex;flex:none;border-color:#c3da9a86;color:var(--leaf);background:none;min-height:44px;padding:.76em 1.12em}
 #work .teaser small{color:inherit}
 #work .teaser:hover,#work .teaser:focus-visible{background:var(--leaf);color:var(--ink)}
-#work .project[data-group~=ideas] .kind::after{content:'Концепт';font-size:.82em;border-bottom:1px dotted #ffffff73;padding-bottom:.1em}
-html[lang=en] #work .project[data-group~=ideas] .kind::after{content:'Concept'}
 #work[data-folded] .own-ideas{display:none}
 @media(max-width:990px){.nav .nav-bio{display:none}}
 @media(min-aspect-ratio:1.86/1){

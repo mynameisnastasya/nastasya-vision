@@ -48,7 +48,7 @@ def main():
         )]
         counts = re.findall(r'data-filter="(\w+)" [^>]*>[^<]*<sup>(\d+)</sup>', document)
         assert len(groups) == len(projects)
-        assert {key for key, _ in counts} == {'all'}.union(*groups)
+        assert {key for key, _ in counts} == {'all'}.union(*groups) - {'ideas', 'clients'}
         for name, total in counts:
             assert int(total) == sum(name == 'all' or name in row for row in groups), name
         assert 'class="category-toggle"' in document and 'id="work-categories"' in document

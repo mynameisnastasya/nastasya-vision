@@ -97,9 +97,7 @@ function createShowcase(options){
     show.classList.toggle('missing',!image.naturalWidth);
     title.replaceChildren(...Array.from(item.querySelector('h3').childNodes,n=>n.cloneNode(true)));
     label.textContent=english ? item.querySelector('.kind').lastChild.textContent.trim() : detail[0];
-    const projectType=item.dataset.group.split(' ').includes('clients')
-      ? (english ? 'Client work' : 'Для клиента') : (english ? 'Concept' : 'Концепт');
-    find('.show-counter').textContent=pad(project+1)+' / '+pad(list.length)+' · '+projectType;
+    find('.show-counter').textContent=pad(project+1)+' / '+pad(list.length);
     caption.textContent=image.naturalWidth?alt:(english ? "Image unavailable. Try the case study." : 'Экран не загрузился. Попробуйте открыть кейс.');
     read.href=item.querySelector('.project-link').href;
     const miniApp=english ? "Get a Mini App" : 'Хочу Mini App';

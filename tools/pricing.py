@@ -218,7 +218,7 @@ def render(en):
             steps = ''.join(f'<li>{step}</li>' for step in STEPS[key][en])
             return f'<div class="rates-examples"><ol class="rate-steps">{steps}</ol></div>'
         slug,ru,title=SCREENS[key]
-        label = tr("Фрагмент проекта", "From a client project") if slug in ('liza','astroday','yulia') else tr("Пример интерфейса","Interface concept")
+        label = tr("Фрагмент проекта", "From a project") if slug in ('liza','astroday','yulia') else tr("Пример интерфейса","Interface example")
         return (f'<div class="rates-examples"><a class="rates-shot" href="{tr("cases","en")}/{slug}.html">'
                 f'<span class="rates-by">{label}<b>{tr(ru,title)} <i class="outbound" aria-hidden="true"></i></b></span>'
                 f'<img src="cases/phone/small/{slug}.webp" alt="" loading="lazy" width="480" height="1039"></a></div>')

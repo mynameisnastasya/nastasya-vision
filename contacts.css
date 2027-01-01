@@ -57,7 +57,6 @@
 }
 
 /* Portfolio and project briefs */
-html[lang=en] #work .project[data-group~=clients] .kind::after {content:'Client work'}
 html[lang=en] .directory [aria-current] small:after {content:' · current project'}
 .locale-tag {font:550 11px/1 Onest,Arial,sans-serif;letter-spacing:.04em;padding:.32em .44em;border:1px solid #ffffff45;border-radius:5px}
 .project:not(.compact) :is(.description,.kind,h3,.project-actions) {max-width:100%;min-width:0}

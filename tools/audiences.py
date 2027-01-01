@@ -257,7 +257,7 @@ def build(slug, data, en):
     </section>
     <section class="nl-example" id="example">
       <div>
-        <p class="nl-kicker">{tr("Из клиентского проекта","Client project")}</p>
+        <p class="nl-kicker">{tr("Из проекта","From a project")}</p>
         <h2>{phrase("client")}</h2>
         <p>{phrase("proof")}</p>
         <div class="nl-actions">

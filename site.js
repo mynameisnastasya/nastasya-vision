@@ -646,16 +646,20 @@
       const restoring=performance.getEntriesByType?.('navigation')[0]?.type==='back_forward';
       if(initial&&restoring&&history.state?.galleryOpen){
         const group=history.state.galleryOpen;
-        openGallery(typeof group==='string' && group!=='all'?group:'',card.querySelector('.project-link').href);
+        openGallery(['sites','telegram','shop','apps','biz'].includes(group)?group:'',card.querySelector('.project-link').href);
       }
     } else if (hash==='#gallery'){
       move(run,0,work);
       openGallery();
-    } else if (['#ideas','#sites','#telegram','#clients','#shop','#apps','#biz'].includes(hash)) {
+    } else if (['#ideas','#clients'].includes(hash)) {
+      // Old links keep working. The portfolio is one list now.
+      if (category !== 'all') filter('all');
+      move(run, 0, work);
+    } else if (['#sites','#telegram','#shop','#apps','#biz'].includes(hash)) {
       filter(hash.slice(1));
       move(run, 0, work);
     } else if (hash === '#work') {
-      if (initial && ['ideas','sites','telegram','clients','shop','apps','biz'].includes(history.state?.category)) filter(history.state.category);
+      if (initial && ['sites','telegram','shop','apps','biz'].includes(history.state?.category)) filter(history.state.category);
       else if (category !== 'all') filter('all');
       const duration = stillCover || !fly || initial || scrollY >= run ? 0 : Math.max(220, 600*(1-progress));
       move(run, duration, work);

@@ -12,13 +12,13 @@ STORE = {
         "Покупатель нашёл кольцо нужного размера. Можно ли его забрать завтра? Спроектирую карточку товара и корзину так, чтобы до оплаты были понятны наличие, срок и полная стоимость заказа.",
         "A customer has found the right ring in the right size. Can they pick it up tomorrow? I design product pages and checkout around the questions shoppers ask before they pay."),
     "photo": ("cases/lyub", "lyub", ("Каталог украшений L’YUB на телефоне", "L’YUB jewellery catalogue on mobile"),
-              ("L’YUB · концепт каталога с заказом в Telegram", "L’YUB · catalogue concept with Telegram ordering")),
+              ("L’YUB · каталог с заказом в Telegram", "L’YUB · catalogue with Telegram ordering")),
     "cta": ("Оценить магазин", "Request a shop quote"),
     "sections": [
         ("catalogue", ("Когда хватит <em>каталога</em>", "When a <em>catalogue</em> is enough"),
-         ("""<p>Если изделие делается на заказ, остаток и срок часто знает только мастер. В этом случае удобно выбрать модель и размер на сайте, а детали обсудить в чате. В <a href="../cases/lyub.html">концепте L’YUB</a> выбранные украшения собираются в одно сообщение.</p>
+         ("""<p>Если изделие делается на заказ, остаток и срок часто знает только мастер. В этом случае удобно выбрать модель и размер на сайте, а детали обсудить в чате. В <a href="../cases/lyub.html">проекте L’YUB</a> выбранные украшения собираются в одно сообщение.</p>
 <p>Для продажи со склада нужен другой порядок. До оплаты магазин проверяет конкретный размер и цвет, считает доставку и показывает итог. После оплаты покупатель видит номер заказа, а продавец получает его состав.</p>""",
-          """<p>For a made-to-order piece, the maker may be the only person who knows the lead time. In the <a href="../lyub.html">L’YUB catalogue concept</a>, shoppers pick pieces on the site and send their selections to the seller in one Telegram message.</p>
+          """<p>For a made-to-order piece, the maker may be the only person who knows the lead time. In the <a href="../lyub.html">L’YUB catalogue</a>, shoppers pick pieces on the site and send their selections to the seller in one Telegram message.</p>
 <p>For stocked items, I’d check availability for the exact size and colour, calculate shipping and show the total before payment. The buyer needs an order number and the seller needs the exact items to pack.</p>""")),
         ("checkout", ("Как проверить <em>корзину</em>", "Test the <em>basket</em>"),
          ("""<p>В <a href="../projects/studio/soku.html">магазине кроссовок SOKU 08</a> подберите размер по длине стопы, добавьте пару в корзину и сохраните свой список. Размер можно изменить прямо в корзине.</p>
@@ -55,9 +55,9 @@ MOBILE = {
 <p>For a production build we’d decide where entries live, how offline edits work and how someone restores their history on another phone. Those choices determine which screens and backend features belong in the first release.</p>""")),
         ("migration", ("Перенос <em>готового сервиса</em>", "Bring a service <em>to iPhone</em>"),
          ("""<p>Сначала изучу ваш сайт или Mini App и документацию API. Проверю, можно ли сохранить аккаунты, права доступа и историю заказов. Если сервер уже отдаёт нужные данные, отдельно оценю мобильный интерфейс и доработки сервера.</p>
-<p>В <a href="../lab/bort.html">концепте «Борт»</a> диспетчер сравнивает свободных курьеров по времени прибытия. В телефоне курьеру достаточно видеть свой маршрут и срок доставки.</p><p><a href="../#brief-ios">Оценить перенос сервиса</a></p>""",
+<p>В <a href="../lab/bort.html">проекте «Борт»</a> диспетчер сравнивает свободных курьеров по времени прибытия. В телефоне курьеру достаточно видеть свой маршрут и срок доставки.</p><p><a href="../#brief-ios">Оценить перенос сервиса</a></p>""",
           """<p>I’ll review your existing service and API documentation. Can we reuse sign-in, permissions and order history? With a suitable backend, I can quote the iOS interface and device testing separately from server changes.</p>
-<p>In the <a href="../bort.html">Bort dispatch concept</a>, the dispatcher compares available couriers by arrival time. The courier’s mobile view only needs their route and deadline.</p><p><a href="../../en.html#brief-ios">Discuss an iOS companion app</a></p>""")),
+<p>In the <a href="../bort.html">Bort dispatch app</a>, the dispatcher compares available couriers by arrival time. The courier’s mobile view only needs their route and deadline.</p><p><a href="../../en.html#brief-ios">Discuss an iOS companion app</a></p>""")),
         ("platform", ("Как выбрать <em>платформу</em>", "Choose <em>a platform</em>"),
          ("""<p>Если аудитория уже в Telegram и задача сводится к записи или просмотру личного календаря, попробуйте <a href="mini-app.html">Telegram Mini App</a>. Когда нужны работа без сети или тесная связь с функциями телефона, разберём отдельную сборку.</p>
 <p>Уточним, какими устройствами пользуются клиенты. Вторую платформу, интеграции, публикацию и <a href="support.html">поддержку</a> обсудим отдельно. Решение о допуске и сроки проверки зависят от магазина приложений.</p>""",
@@ -78,7 +78,7 @@ AUDIT = {
     "lead": ("Клиент дошёл до цены, закрыл страницу и написал «А что мне выбрать?». На аудите разберём один такой момент, проверим, какой информации не хватило, и соберём новый вариант экрана.",
              "Your client reached the pricing page, closed it and sent a message asking which plan to pick. I’ll trace that decision, identify what’s missing and map out a clearer path to an enquiry."),
     "photo": ("cases/yulia", "yulia-alt", ("Сообщение с выбранным форматом тренировки в боте Юли", "Training enquiry prepared by Yulia’s Telegram bot"),
-              ("Юля онлайн · клиентский проект", "Yulia Online · client project")),
+              ("Юля онлайн · сайт и Telegram-бот", "Yulia Online · website and Telegram bot")),
     "cta": ("Обсудить аудит", "Request an audit"),
     "sections": [
         ("example", ("Что мешает <em>выбрать</em>", "The <em>decision point</em>"),

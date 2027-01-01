@@ -10,7 +10,7 @@
     const tag = (entry?.source || 'check') + (entry?.code ? '&utm_content=' + entry.code : '');
     const home = en ? '../en.html?lang=en' : './?lang=ru';
     get('home').href = home + '&utm_source=' + tag;
-    get('cases').href = get('home').href + '#clients';
+    get('cases').href = get('home').href + '#work';
     if (entry) get('lang').href += '?utm_source=' + tag;
 
     const t=(ru,eng)=>en?eng:ru;
