@@ -1,15 +1,22 @@
 'use strict';
 
-const menu = document.getElementById('menu');
-const burger = document.querySelector('.burger');
+const byId = id => document.getElementById(id);
+const header = document.querySelector('.site-header');
+const menu = byId('menu');
+const burger = header.querySelector('.burger');
+const narrow = matchMedia('(max-width: 740px)');
 
 function setMenu(open) {
   burger.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   menu.classList.toggle('open', open);
+  // The links precede the toggle in the desktop tab order.
+  if (open) menu.querySelector('a').focus({preventScroll: true});
 }
+
 burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 document.addEventListener('click', event => {
-  if (!burger.contains(event.target) && menu.classList.contains("open")) setMenu(false);
+  if (!burger.contains(event.target) && menu.classList.contains('open')) setMenu(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menu.classList.contains('open')) {
@@ -17,28 +24,109 @@ document.addEventListener('keydown', event => {
     burger.focus();
   }
 });
-document.querySelector('.site-header').addEventListener('focusout', event => {
-  if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+document.addEventListener('focusin', event => {
+  if (menu.classList.contains('open') && !header.contains(event.target)) setMenu(false);
 });
 matchMedia('(max-width: 940px)').addEventListener('change', () => setMenu(false));
+header.classList.add('has-menu');
 
-// Telegram only opens a draft. The visitor decides whether to send it.
+// The visitor can edit the draft in Telegram. Nothing is sent here.
 document.querySelectorAll('.inquiry').forEach(link => {
-  const message = 'Таня, привет! Меня интересует формат «' + link.dataset.service
-    + '». Подскажешь, пожалуйста, стоимость и ближайшие даты?';
+  const message = 'Таня, привет! Я с сайта. Меня интересует «' + link.dataset.service
+    + '». Подскажешь, сколько это стоит и когда можно начать?';
   link.href += '?text=' + encodeURIComponent(message);
 });
 
-const tabs = document.querySelectorAll('.switcher button');
-function selectCase(selected) {
-  tabs.forEach(tab => {
-    const active = selected === tab;
-    tab.setAttribute('aria-pressed', String(active));
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+const picker = document.querySelector('.picker');
+const story = byId('case');
+const dialog = byId('reading');
+const choices = [...picker.querySelectorAll('.choice')];
+const cases = [...story.querySelectorAll('.switcher button')];
+const panelId = button => button.getAttribute('aria-controls');
+
+function select(buttons, selected, attribute) {
+  for (const button of buttons) {
+    const active = selected === button;
+    button.setAttribute(attribute, String(active));
+    byId(panelId(button)).hidden = !active;
+  }
+}
+
+function choose(button) {
+  select(choices, button, 'aria-expanded');
+}
+
+function chooseCase(button) {
+  select(cases, button, 'aria-pressed');
+}
+
+function remember(id) {
+  const hash = '#' + id;
+  if (location.hash !== hash) history.pushState(null, '', hash);
+}
+
+function reveal(button, navigate = false) {
+  const isChoice = choices.includes(button);
+  if (isChoice) choose(button);
+  else chooseCase(button);
+
+  // Keep the controls in view, including after a taller answer closes.
+  if (navigate) button.focus({preventScroll: true});
+  if (isChoice && narrow.matches) {
+    button.scrollIntoView({block: 'start'});
+  } else if (navigate) {
+    (isChoice ? byId('formats') : story).scrollIntoView({block: 'start'});
+  }
+}
+
+for (const button of [...choices, ...cases]) {
+  button.addEventListener('click', () => {
+    if (narrow.matches && button.getAttribute('aria-expanded') === 'true') {
+      remember('formats');
+      choose(null);
+      return;
+    }
+    remember(panelId(button));
+    reveal(button);
   });
 }
-tabs.forEach(tab => tab.addEventListener('click', () => selectCase(tab)));
-selectCase(tabs[0]);
+choose(narrow.matches ? null : choices[0]);
+chooseCase(cases[0]);
+picker.classList.add('ready');
+story.classList.add('ready');
+narrow.addEventListener('change', () => {
+  if (!narrow.matches && !choices.some(b => b.getAttribute('aria-expanded') === 'true')) {
+    choose(choices[0]);
+  }
+});
+
+const destinations = new Map([...choices, ...cases].map(button => [panelId(button), button]));
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  const id = link.hash.slice(1);
+  const target = destinations.get(id);
+  if (!target) continue;
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (dialog.open) dialog.close();
+    remember(id);
+    reveal(target, true);
+  });
+}
+
+function restorePanel() {
+  if (dialog.open) dialog.close();
+  const id = location.hash.slice(1);
+  const target = destinations.get(id);
+  if (target) reveal(target, true);
+  else if (id === 'formats') choose(narrow.matches ? null : choices[0]);
+  else if (id === 'case') chooseCase(cases[0]);
+}
+window.addEventListener('hashchange', restorePanel);
+if (destinations.has(location.hash.slice(1))) {
+  // Initial browser fragment scrolling runs after deferred scripts.
+  window.addEventListener('load', restorePanel, {once: true});
+}
 
 const ideas = [
   [
@@ -58,40 +146,73 @@ const ideas = [
   ]
 ];
 
-const dialog = document.getElementById('reading');
-const modal = dialog.querySelector('.modal');
-const cards = document.querySelectorAll('.deck button');
-let cardIndex = 0;
-let ideaIndex = 0;
-function showIdea() {
-  const [title, script, hook] = ideas[cardIndex][ideaIndex];
-  const name = cards[cardIndex].querySelector('.card-name').textContent;
-  modal.dataset.card = cardIndex;
-  document.getElementById('chosen').textContent = name + ' · ' + (ideaIndex + 1) + ' / ' + ideas[cardIndex].length;
-  document.getElementById('idea').textContent = title;
-  document.getElementById('script').textContent = script;
-  document.getElementById('hook').textContent = '«' + hook + '»';
-}
-cards.forEach((card, index) => card.addEventListener('click', () => {
-  cardIndex = index;
-  ideaIndex = Math.floor(Date.now() / 86400000) % ideas[index].length;
-  showIdea();
-  dialog.showModal();
-  dialog.scrollTop = 0;
-}));
-document.getElementById('more').addEventListener('click', () => {
-  ideaIndex = (ideaIndex + 1) % ideas[cardIndex].length;
-  showIdea();
-  if (dialog.scrollHeight > dialog.clientHeight) document.getElementById('chosen').scrollIntoView({block:'start'});
-});
-dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+function enableCards() {
+  const modal = dialog.querySelector('.modal');
+  const cards = document.querySelectorAll('.deck button');
+  const notice = byId('notice');
+  const manual = byId('manual');
+  const copy = byId('copy');
+  let cardIndex = 0;
+  let ideaIndex = 0;
+  let copyAttempt = 0;
 
-// Closing a long previous panel can move the chosen heading off the screen.
-document.querySelectorAll('.list details').forEach(panel => {
-  panel.addEventListener('toggle', () => {
-    if (panel.open && panel.matches(':focus-within') && panel.getBoundingClientRect().top < 0) {
-      panel.scrollIntoView({block: 'start'});
+  function showIdea() {
+    const [title, script, hook] = ideas[cardIndex][ideaIndex];
+    const name = cards[cardIndex].querySelector('.card-name').textContent;
+    modal.dataset.card = cardIndex;
+    byId('chosen').textContent = name + ' · ' + (ideaIndex + 1) + ' / ' + ideas[cardIndex].length;
+    byId('idea').textContent = title;
+    byId('script').textContent = script;
+    byId('hook').textContent = '«' + hook + '»';
+    notice.textContent = '';
+    manual.hidden = true;
+    manual.value = '';
+    copyAttempt++;
+  }
+
+  cards.forEach((card, index) => card.addEventListener('click', () => {
+    cardIndex = index;
+    const now = new Date();
+    const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+    ideaIndex = day % ideas[index].length;
+    showIdea();
+    dialog.showModal();
+    modal.scrollTop = 0;
+    dialog.scrollTop = 0;
+  }));
+
+  byId('more').addEventListener('click', () => {
+    ideaIndex = (ideaIndex + 1) % ideas[cardIndex].length;
+    showIdea();
+    if (modal.scrollHeight > modal.clientHeight || dialog.scrollHeight > dialog.clientHeight) {
+      byId('idea-text').scrollIntoView({block: 'nearest'});
     }
   });
-});
+
+  copy.addEventListener('click', async () => {
+    const text = ['idea', 'script', 'hook'].map(id => byId(id).textContent).join('\n\n');
+    const attempt = ++copyAttempt;
+    notice.textContent = '';
+    manual.hidden = true;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (attempt === copyAttempt && dialog.open) notice.textContent = 'Сценарий скопирован';
+    } catch {
+      if (attempt !== copyAttempt || !dialog.open) return;
+      notice.textContent = 'Скопируй выделенный текст вручную.';
+      manual.value = text;
+      manual.hidden = false;
+      manual.focus();
+      manual.select();
+    }
+  });
+
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  byId('cards').classList.add('ready');
+  header.classList.add('has-cards');
+}
+
+if (typeof dialog.showModal === 'function') enableCards();
