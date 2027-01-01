@@ -96,6 +96,7 @@ h1 .sun-cut{display:inline-block;vertical-align:top;width:.57em;transform:rotate
 #m-buy{gap:.35em;max-width:100%;flex-wrap:wrap}
 #m-buy svg{margin-left:.5em}
 .m-includes{color:var(--muted);font-size:.96em}
+.m-reading-tip{margin:.15em 0 1em}
 #m-math{max-width:450px;margin:12px auto 0;border:0;text-align:left}
 #m-math summary{font:700 15px/1.4 Manrope,Arial,sans-serif;letter-spacing:0;display:flex;justify-content:center;width:fit-content;margin:auto;gap:12px;padding:11px 0;color:var(--wine)}
 #m-math summary:after{width:15px}

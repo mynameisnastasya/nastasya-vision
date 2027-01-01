@@ -324,7 +324,8 @@
     try {
       if (!window.jspdf) await loadLocal('pdf/jspdf.umd.min.js');
       if (!window.matrixFonts) await loadLocal('pdf/fonts.js');
-      if (!window.saveMatrixPDF) await loadLocal('pdf/report.js');
+      if (!window.matrixProfiles) await loadLocal('pdf/reading.js?v=2');
+      if (!window.saveMatrixPDF) await loadLocal('pdf/report.js?v=2');
       if (result !== current) return;
       await window.saveMatrixPDF(current, chapters, matrixArcana, el('drawing'));
       if (result === current) el('file-status').textContent = 'PDF готов. Если телефон открыл предпросмотр, выбери «Сохранить в Файлы».';
